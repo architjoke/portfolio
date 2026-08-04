@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archit Gupta — AI Engineer × Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --bg:#080B10;
+  --bg-2:#0D1119;
+  --surface: rgba(255,255,255,0.035);
+  --surface-border: rgba(255,255,255,0.09);
+  --cyan:#4FD1FF;
+  --cyan-dim: rgba(79,209,255,0.35);
+  --violet:#A78BFA;
+  --violet-dim: rgba(167,139,250,0.35);
+  --text:#E8ECF3;
+  --muted:#8B93A7;
+  --muted-2:#5C6478;
+  --display: 'Space Grotesk', sans-serif;
+  --body: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+a{color:inherit;text-decoration:none;}
+::selection{background:var(--violet);color:#0A0A0A;}
+
+/* ---------- utility ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12.5px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{
+  content:'';
+  width:16px;height:1px;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));
+}
+.grad-text{
+  background:linear-gradient(100deg,var(--cyan) 0%, #C7D8FF 45%, var(--violet) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+section{position:relative;padding:150px 0;}
+.section-head{margin-bottom:64px;max-width:640px;}
+.section-head h2{
+  font-family:var(--display);
+  font-size:clamp(30px,4vw,44px);
+  font-weight:600;
+  letter-spacing:-0.02em;
+  margin-top:14px;
+}
+.section-head p{color:var(--muted);margin-top:14px;font-size:16px;max-width:520px;}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  backdrop-filter:blur(14px) saturate(140%);
+  background:rgba(8,11,16,0.55);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.nav-inner{
+  max-width:1180px;margin:0 auto;padding:18px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:0.02em;
+  display:flex;align-items:center;gap:8px;
+}
+.logo .dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 10px var(--cyan-dim);}
+.nav-links{display:flex;gap:34px;font-size:13.5px;color:var(--muted);}
+.nav-links a{transition:color .2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-cta{
+  font-family:var(--mono);font-size:12.5px;
+  border:1px solid var(--surface-border);
+  padding:8px 16px;border-radius:100px;
+  color:var(--text);
+  transition:.25s;
+}
+.nav-cta:hover{border-color:var(--cyan);box-shadow:0 0 16px -4px var(--cyan-dim);}
+@media(max-width:860px){.nav-links{display:none;}}
+
+/* ---------- hero ---------- */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  position:relative;
+  padding-top:100px;
+  overflow:hidden;
+}
+#dsu-canvas{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  z-index:0;
+  opacity:0.9;
+}
+.hero-inner{position:relative;z-index:2;width:100%;}
+.status-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  border:1px solid var(--surface-border);
+  padding:6px 14px;border-radius:100px;
+  background:var(--surface);
+  margin-bottom:28px;
+}
+.status-pill .pulse{
+  width:7px;height:7px;border-radius:50%;background:#5EE6A0;
+  box-shadow:0 0 0 0 rgba(94,230,160,0.6);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(94,230,160,0.55);}
+  70%{box-shadow:0 0 0 8px rgba(94,230,160,0);}
+  100%{box-shadow:0 0 0 0 rgba(94,230,160,0);}
+}
+.hero h1{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(40px,6.4vw,84px);
+  line-height:1.03;
+  letter-spacing:-0.03em;
+  max-width:900px;
+}
+.hero h1 .line2{display:block;}
+.hero-sub{
+  margin-top:26px;
+  max-width:560px;
+  font-size:17.5px;
+  color:var(--muted);
+}
+.hero-sub b{color:var(--text);font-weight:500;}
+.hero-meta{
+  margin-top:14px;
+  display:flex;gap:22px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:12.5px;color:var(--muted-2);
+}
+.hero-actions{
+  margin-top:42px;
+  display:flex;gap:14px;flex-wrap:wrap;
+  align-items:center;
+}
+.btn{
+  font-family:var(--body);font-weight:500;font-size:14.5px;
+  padding:14px 26px;border-radius:10px;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:.25s;cursor:pointer;border:none;
+}
+.btn-primary{
+  background:linear-gradient(100deg,var(--cyan),var(--violet));
+  color:#080B10;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--cyan-dim);}
+.btn-ghost{
+  border:1px solid var(--surface-border);
+  color:var(--text);
+  background:var(--surface);
+}
+.btn-ghost:hover{border-color:var(--muted);transform:translateY(-2px);}
+.resume-dd{position:relative;display:inline-block;}
+.resume-dd-menu{
+  position:absolute;top:calc(100% + 8px);left:0;
+  background:var(--bg-2);border:1px solid var(--surface-border);border-radius:12px;
+  padding:8px;min-width:220px;
+  opacity:0;visibility:hidden;transform:translateY(-6px);
+  transition:.2s;z-index:20;
+  box-shadow:0 20px 40px -12px rgba(0,0,0,0.5);
+}
+.resume-dd.open .resume-dd-menu{opacity:1;visibility:visible;transform:translateY(0);}
+.resume-dd-item{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 12px;border-radius:8px;
+  font-family:var(--body);font-size:13.5px;color:var(--text);
+  transition:.15s;
+}
+.resume-dd-item:hover{background:rgba(255,255,255,0.06);}
+.resume-dd-item .swatch{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.resume-dd-item .meta{display:flex;flex-direction:column;}
+.resume-dd-item .meta small{color:var(--muted-2);font-family:var(--mono);font-size:10.5px;margin-top:1px;}
+.hero-links{display:flex;gap:18px;margin-top:36px;font-family:var(--mono);font-size:12.5px;}
+.hero-links a{color:var(--muted);border-bottom:1px solid transparent;padding-bottom:2px;transition:.2s;}
+.hero-links a:hover{color:var(--cyan);border-color:var(--cyan);}
+
+.hero-stats{
+  margin-top:76px;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--surface-border);
+  border:1px solid var(--surface-border);
+  border-radius:14px;overflow:hidden;
+  max-width:820px;
+}
+.stat{background:rgba(10,13,20,0.7);padding:22px 20px;}
+.stat .num{font-family:var(--display);font-size:28px;font-weight:600;}
+.stat .lbl{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:0.04em;text-transform:uppercase;}
+@media(max-width:720px){.hero-stats{grid-template-columns:repeat(2,1fr);}}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(28px);}
+
+/* ---------- about / duality ---------- */
+.duality{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;
+  border:1px solid var(--surface-border);border-radius:20px;overflow:hidden;
+  background:var(--surface);
+}
+.dside{padding:44px 38px;}
+.dside.ai{border-right:none;}
+.dside h3{
+  font-family:var(--display);font-size:22px;font-weight:600;
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.dside.ai h3{color:var(--violet);}
+.dside.sde h3{color:var(--cyan);}
+.dside p{color:var(--muted);font-size:14.5px;margin-bottom:18px;}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;}
+.tag{
+  font-family:var(--mono);font-size:11.5px;
+  padding:5px 11px;border-radius:100px;
+  border:1px solid var(--surface-border);
+  color:var(--muted);
+}
+.dside.ai .tag:hover{border-color:var(--violet);color:var(--violet);}
+.dside.sde .tag:hover{border-color:var(--cyan);color:var(--cyan);}
+.dmerge{
+  width:1px;background:linear-gradient(180deg,transparent,var(--surface-border) 20%,var(--surface-border) 80%,transparent);
+  position:relative;
+}
+.dmerge-node{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:11px;font-weight:600;color:#080B10;
+  box-shadow:0 0 30px -4px var(--cyan-dim), 0 0 30px -4px var(--violet-dim);
+}
+@media(max-width:820px){
+  .duality{grid-template-columns:1fr;}
+  .dmerge{display:none;}
+  .dside.ai{border-bottom:1px solid var(--surface-border);}
+}
+.about-story{margin-top:56px;max-width:680px;}
+.about-story p{color:var(--muted);font-size:16px;margin-bottom:16px;}
+.about-story b{color:var(--text);font-weight:500;}
+
+/* ---------- skills ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:860px){.skill-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.skill-grid{grid-template-columns:1fr;}}
+.skill-card{
+  border:1px solid var(--surface-border);
+  background:var(--surface);
+  border-radius:14px;padding:22px;
+  transition:.3s;
+}
+.skill-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(255,255,255,0.18);
+  background:rgba(255,255,255,0.05);
+}
+.skill-card .cat{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--muted-2);margin-bottom:10px;
+}
+.skill-card h4{font-family:var(--display);font-size:17px;font-weight:600;margin-bottom:10px;}
+.skill-card .items{color:var(--muted);font-size:13.5px;line-height:1.75;}
+
+/* ---------- projects ---------- */
+.proj-list{display:flex;flex-direction:column;gap:1px;background:var(--surface-border);border:1px solid var(--surface-border);border-radius:16px;overflow:hidden;}
+.proj-row{
+  background:var(--bg-2);
+  padding:32px 34px;
+  display:grid;grid-template-columns:44px 1fr auto;gap:24px;align-items:start;
+  cursor:pointer;transition:.25s;
+  position:relative;
+}
+.proj-row:hover{background:rgba(255,255,255,0.035);}
+.proj-idx{font-family:var(--mono);font-size:13px;color:var(--muted-2);padding-top:3px;}
+.proj-main h3{font-family:var(--display);font-size:20px;font-weight:600;margin-bottom:8px;}
+.proj-main p{color:var(--muted);font-size:14.5px;max-width:560px;}
+.proj-stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.proj-stack span{font-family:var(--mono);font-size:11px;color:var(--muted-2);border:1px solid var(--surface-border);padding:4px 9px;border-radius:6px;}
+.proj-arrow{font-size:20px;color:var(--muted-2);transition:.25s;padding-top:3px;}
+.proj-row:hover .proj-arrow{color:var(--cyan);transform:translate(3px,-3px);}
+
+/* modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(4,5,8,0.75);backdrop-filter:blur(6px);
+  z-index:200;display:none;align-items:center;justify-content:center;padding:24px;
+}
+.modal-backdrop.open{display:flex;}
+.modal{
+  background:var(--bg-2);border:1px solid var(--surface-border);border-radius:18px;
+  max-width:640px;width:100%;max-height:82vh;overflow-y:auto;padding:40px;
+  position:relative;
+}
+.modal-close{
+  position:absolute;top:20px;right:20px;
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--surface-border);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--muted);font-size:16px;
+}
+.modal-close:hover{color:var(--text);border-color:var(--muted);}
+.modal h3{font-family:var(--display);font-size:24px;margin-bottom:6px;padding-right:40px;}
+.modal .diff{font-family:var(--mono);font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:20px;}
+.modal-sec{margin-bottom:20px;}
+.modal-sec .k{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted-2);margin-bottom:8px;}
+.modal-sec .v{color:var(--muted);font-size:14.5px;}
+.modal-stack{display:flex;flex-wrap:wrap;gap:8px;}
+.modal-stack span{font-family:var(--mono);font-size:11.5px;border:1px solid var(--surface-border);padding:5px 11px;border-radius:100px;color:var(--text);}
+
+/* ---------- cp ---------- */
+.cp-panel{
+  border:1px solid var(--surface-border);border-radius:20px;background:var(--surface);
+  padding:44px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;
+}
+@media(max-width:860px){.cp-panel{grid-template-columns:1fr;padding:28px;}}
+.cp-bar{margin-top:22px;}
+.cp-bar-row{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.cp-bar-label{font-family:var(--mono);font-size:12px;color:var(--muted);width:70px;flex-shrink:0;}
+.cp-bar-track{flex:1;height:8px;background:rgba(255,255,255,0.06);border-radius:100px;overflow:hidden;}
+.cp-bar-fill{height:100%;border-radius:100px;width:0;}
+.cp-bar-num{font-family:var(--mono);font-size:12px;color:var(--muted-2);width:36px;text-align:right;}
+.heatmap{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:18px;}
+.heatmap div{aspect-ratio:1;border-radius:2px;background:rgba(255,255,255,0.05);}
+.cp-total{font-family:var(--display);font-size:52px;font-weight:600;line-height:1;}
+.cp-total-lbl{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:8px;}
+.cp-badges{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;}
+.cp-badge{
+  font-family:var(--mono);font-size:11.5px;padding:8px 14px;border-radius:10px;
+  border:1px solid var(--surface-border);color:var(--muted);
+}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;padding-left:40px;}
+.tl::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,var(--cyan),var(--violet));}
+.tl-item{position:relative;padding-bottom:52px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-dot{position:absolute;left:-40px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);}
+.tl-item:nth-child(even) .tl-dot{border-color:var(--violet);}
+.tl-date{font-family:var(--mono);font-size:12px;color:var(--muted-2);margin-bottom:6px;}
+.tl-item h4{font-family:var(--display);font-size:18px;font-weight:600;margin-bottom:8px;}
+.tl-item p{color:var(--muted);font-size:14.5px;max-width:560px;}
+
+/* ---------- hackathons / certs ---------- */
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr;}}
+.hcard{border:1px solid var(--surface-border);background:var(--surface);border-radius:14px;padding:26px;transition:.3s;}
+.hcard:hover{transform:translateY(-4px);border-color:rgba(255,255,255,0.16);}
+.hcard .rank{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:12px;}
+.hcard h4{font-family:var(--display);font-size:16.5px;font-weight:600;margin-bottom:8px;}
+.hcard p{color:var(--muted);font-size:13.5px;}
+
+/* ---------- contact ---------- */
+.contact-wrap{
+  border:1px solid var(--surface-border);border-radius:24px;
+  background:radial-gradient(circle at 30% 20%, rgba(79,209,255,0.08), transparent 60%),
+             radial-gradient(circle at 80% 80%, rgba(167,139,250,0.08), transparent 60%),
+             var(--surface);
+  padding:70px 50px;text-align:center;
+}
+.contact-wrap h2{font-family:var(--display);font-size:clamp(30px,4.4vw,50px);font-weight:600;letter-spacing:-0.02em;}
+.contact-wrap p{color:var(--muted);margin-top:16px;max-width:480px;margin-left:auto;margin-right:auto;}
+.contact-actions{display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap;}
+.contact-links{display:flex;gap:28px;justify-content:center;margin-top:44px;font-family:var(--mono);font-size:13px;flex-wrap:wrap;}
+.contact-links a{color:var(--muted);transition:.2s;}
+.contact-links a:hover{color:var(--text);}
+
+footer{padding:36px 0;border-top:1px solid rgba(255,255,255,0.06);}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted-2);flex-wrap:wrap;gap:14px;}
+.back-top{cursor:pointer;transition:.2s;}
+.back-top:hover{color:var(--text);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo"><span class="dot"></span>ARCHIT.GUPTA</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#stack">Stack</a>
+      <a href="#projects">Projects</a>
+      <a href="#cp">Competitive</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="dsu-canvas"></canvas>
+  <div class="wrap hero-inner">
+    <div class="status-pill"><span class="pulse"></span>Available for SDE-1 internships — joining immediately</div>
+    <h1>Two disciplines,<span class="line2">one <span class="grad-text">root node</span>.</span></h1>
+    <p class="hero-sub">I'm <b>Archit Gupta</b> — a CSE undergrad who builds machine learning systems and writes the algorithms that make software fast. Like a union-find structure, every path I take compresses back to the same place: clean, provable, working code.</p>
+    <div class="hero-meta">
+      <span>B.Tech CSE · Jaypee University</span>
+      <span>·</span>
+      <span>CGPA 8.8</span>
+      <span>·</span>
+      <span>Rohtak, Haryana</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View projects →</a>
+      <div class="resume-dd" id="resume-dd-hero">
+        <div class="btn btn-ghost" onclick="toggleDD('resume-dd-hero')">Download resume ▾</div>
+        <div class="resume-dd-menu">
+          <a class="resume-dd-item" href="Archit_Gupta_SDE_Resume.docx" download>
+            <span class="swatch" style="background:var(--cyan);"></span>
+            <span class="meta">SDE Resume<small>.docx — DSA & software focus</small></span>
+          </a>
+          <a class="resume-dd-item" href="Archit_Gupta_AI-ML_Resume.pdf" download>
+            <span class="swatch" style="background:var(--violet);"></span>
+            <span class="meta">AI/ML Resume<small>.pdf — ML & data science focus</small></span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-links">
+      <a href="https://github.com/architjoke" target="_blank">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/archit-gupta-41379b293" target="_blank">LinkedIn ↗</a>
+      <a href="https://leetcode.com/u/architgupta147/" target="_blank">LeetCode ↗</a>
+      <a href="mailto:architgupta147@gmail.com">architgupta147@gmail.com</a>
+    </div>
+
+    <div class="hero-stats reveal">
+      <div class="stat"><div class="num">250+</div><div class="lbl">Problems solved</div></div>
+      <div class="stat"><div class="num">5</div><div class="lbl">Shipped projects</div></div>
+      <div class="stat"><div class="num">3</div><div class="lbl">Hackathon podiums</div></div>
+      <div class="stat"><div class="num">20+</div><div class="lbl">AI certifications</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / DUALITY -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">01 — About</div>
+      <h2>Find, don't force, the connection.</h2>
+      <p>A union-find structure doesn't care whether a node comes from the "AI" side or the "SDE" side — it just finds the fastest correct path to the root. That's the same instinct I bring to problems: find the representative structure, then optimize the path to it.</p>
+    </div>
+
+    <div class="duality reveal">
+      <div class="dside ai">
+        <h3>◆ AI / ML</h3>
+        <p>Trained and evaluated Random Forest, XGBoost, and DCGAN models — from an earthquake-impact predictor built during my Infosys Springboard internship to a from-scratch DCGAN generating Fashion-MNIST images.</p>
+        <div class="tag-row">
+          <span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">Scikit-learn</span>
+          <span class="tag">Feature Engineering</span><span class="tag">OpenCV</span><span class="tag">Pandas</span>
+        </div>
+      </div>
+      <div class="dmerge"><div class="dmerge-node">find()</div></div>
+      <div class="dside sde">
+        <h3>◆ Software Engineering</h3>
+        <p>250+ LeetCode problems deep, with production-shaped projects: a Django LMS with role-based dashboards, and a DSU + binary-lifting engine for logarithmic-time graph queries.</p>
+        <div class="tag-row">
+          <span class="tag">C++</span><span class="tag">DSA</span><span class="tag">Django</span>
+          <span class="tag">System Design</span><span class="tag">MySQL</span><span class="tag">Git</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-story reveal">
+      <p>I got into competitive programming the way most people get into a good habit — reluctantly, then obsessively. Somewhere around my 200th LeetCode problem, DSU and binary lifting stopped feeling like syllabus topics and started feeling like a way of thinking: <b>compress the path, cache the answer, don't repeat work</b>.</p>
+      <p>That same instinct carried over when I started training models at Infosys Springboard. Feature engineering is path compression for data. A good pipeline is a well-designed graph. I don't see AI and software engineering as two résumés — I see them as the same discipline, applied to different structures.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">02 — Tech Stack</div>
+      <h2>Tools I reach for.</h2>
+    </div>
+    <div class="skill-grid reveal">
+      <div class="skill-card"><div class="cat">Languages</div><h4>Core</h4><div class="items">C++ · C · Python · JavaScript · HTML5 · CSS3</div></div>
+      <div class="skill-card"><div class="cat">Core CS</div><h4>Algorithms</h4><div class="items">Trees · Graphs · DSU / Union-Find · Binary Lifting · Number Theory · OOP</div></div>
+      <div class="skill-card"><div class="cat">AI / ML</div><h4>Modeling</h4><div class="items">TensorFlow · PyTorch · Scikit-learn · NumPy · Pandas · OpenCV</div></div>
+      <div class="skill-card"><div class="cat">Backend</div><h4>Web</h4><div class="items">Django · REST-style design · MySQL · Auth & access control</div></div>
+      <div class="skill-card"><div class="cat">Tools</div><h4>Workflow</h4><div class="items">Git · GitHub · VS Code · Jupyter Notebook</div></div>
+      <div class="skill-card"><div class="cat">Analysis</div><h4>Complexity</h4><div class="items">Time / space complexity · Big-O reasoning · Optimization</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">03 — Projects</div>
+      <h2>Case studies, not just repos.</h2>
+      <p>Click any row for the full breakdown — problem, approach, and what I'd change next.</p>
+    </div>
+    <div class="proj-list reveal" id="proj-list"></div>
+  </div>
+</section>
+
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<!-- COMPETITIVE PROGRAMMING -->
+<section id="cp">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">04 — Competitive Programming</div>
+      <h2>250+ problems, one habit.</h2>
+    </div>
+    <div class="cp-panel reveal">
+      <div>
+        <div class="cp-total">250+</div>
+        <div class="cp-total-lbl">Problems solved on LeetCode · 50+ active days</div>
+        <div class="cp-bar">
+          <div class="cp-bar-row"><span class="cp-bar-label">Easy</span><div class="cp-bar-track"><div class="cp-bar-fill" data-w="100" style="background:#5EE6A0;"></div></div><span class="cp-bar-num">100</span></div>
+          <div class="cp-bar-row"><span class="cp-bar-label">Medium</span><div class="cp-bar-track"><div class="cp-bar-fill" data-w="135" style="background:var(--cyan);"></div></div><span class="cp-bar-num">135</span></div>
+          <div class="cp-bar-row"><span class="cp-bar-label">Hard</span><div class="cp-bar-track"><div class="cp-bar-fill" data-w="18" style="background:var(--violet);"></div></div><span class="cp-bar-num">18</span></div>
+        </div>
+        <div class="cp-badges">
+          <div class="cp-badge">Top Ranker — Algorithms & Problem Solving, Jaypee University Anoopshahr</div>
+          <div class="cp-badge">Top Ranker — JIIT</div>
+        </div>
+      </div>
+      <div>
+        <div class="cp-total-lbl" style="margin-bottom:6px;">FOCUS AREAS</div>
+        <p style="color:var(--muted);font-size:14.5px;">Arrays, graphs, trees, dynamic programming, and DSU-based problems — primarily in C++. Recurring themes: binary tree reconstruction from traversals, DSU-based account merging, and shortest-path queries on implicit graphs.</p>
+        <div class="heatmap" id="heatmap"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">05 — Experience</div>
+      <h2>Where I've worked.</h2>
+    </div>
+    <div class="tl reveal">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Sept 2025 — Nov 2025</div>
+        <h4>AI Intern, Infosys Springboard (Virtual)</h4>
+        <p>Engineered end-to-end ML pipelines in Python — preprocessing, feature engineering, training, and evaluation — for a disaster-assessment prediction system. Compared Random Forest, XGBoost, and Decision Tree architectures and tuned parameters to improve prediction reliability.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2023 — Present</div>
+        <h4>NEP Saarthi Campus Ambassador</h4>
+        <p>Promoted NEP awareness and student engagement across Jaypee University — coordinating outreach and translating policy into something students actually read.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Aug 2023 — Apr 2027</div>
+        <h4>B.Tech, Computer Science Engineering</h4>
+        <p>Jaypee University, Anoopshahr — CGPA 8.8. Coursework and independent practice spanning DSA, algorithms, and applied machine learning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HACKATHONS + CERTS -->
+<section id="hackathons">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">06 — Hackathons & Certifications</div>
+      <h2>Built under pressure.</h2>
+    </div>
+    <div class="hgrid reveal">
+      <div class="hcard"><div class="rank">Top 50 · Pan-India</div><h4>RIDEhack '25</h4><p>Advanced to the top 50 teams nationally after placing top 50 in 2024 as well — back-to-back finishes.</p></div>
+      <div class="hcard"><div class="rank">Top 200 / 2600+</div><h4>Unstoppable Hackathon, LNMIIT Jaipur</h4><p>Placed in the top 200 out of over 2,600 competing teams.</p></div>
+      <div class="hcard"><div class="rank">National</div><h4>Hackathon, IIT Madras</h4><p>Competed at a national-level hackathon hosted at IIT Madras.</p></div>
+    </div>
+    <div class="hgrid reveal" style="margin-top:16px;">
+      <div class="hcard"><div class="rank">Certifications</div><h4>20+ AI Certifications</h4><p>Infosys Springboard — machine learning, data science, and AI fundamentals.</p></div>
+      <div class="hcard"><div class="rank">Workshops</div><h4>AWS · Robotics · Deep Learning</h4><p>Hands-on technical workshops across cloud infrastructure and applied AI.</p></div>
+      <div class="hcard"><div class="rank">Recognition</div><h4>Top Ranker, Algorithms</h4><p>Jaypee University Anoopshahr and JIIT — algorithms & problem solving.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-wrap reveal">
+      <div class="eyebrow" style="justify-content:center;">07 — Contact</div>
+      <h2 style="margin-top:14px;">Let's find the <span class="grad-text">root node</span> together.</h2>
+      <p>Open to SDE-1 internships and roles where AI and software engineering meet. I reply fast — usually within a day.</p>
+      <div class="contact-actions">
+        <a href="mailto:architgupta147@gmail.com" class="btn btn-primary">Email me →</a>
+        <div class="resume-dd" id="resume-dd-contact">
+          <div class="btn btn-ghost" onclick="toggleDD('resume-dd-contact')">Download resume ▾</div>
+          <div class="resume-dd-menu">
+            <a class="resume-dd-item" href="Archit Gupta SDE - Resume.docx" download>
+              <span class="swatch" style="background:var(--cyan);"></span>
+              <span class="meta">SDE Resume<small>.docx — DSA & software focus</small></span>
+            </a>
+            <a class="resume-dd-item" href="Archit Gupta - Resume.pdf" download>
+              <span class="swatch" style="background:var(--violet);"></span>
+              <span class="meta">AI/ML Resume<small>.pdf — ML & data science focus</small></span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-links">
+        <a href="#">GitHub ↗</a>
+        <a href="#">LinkedIn ↗</a>
+        <a href="#">LeetCode ↗</a>
+        <span>Rohtak, Haryana, IN</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Archit Gupta — built with a lot of union-find</span>
+    <span class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</span>
+  </div>
+</footer>
+
+<script>
+/* ---------------- resume dropdown ---------------- */
+function toggleDD(id){
+  const el = document.getElementById(id);
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.resume-dd.open').forEach(d=>d.classList.remove('open'));
+  if(!isOpen) el.classList.add('open');
+}
+document.addEventListener('click', (e)=>{
+  document.querySelectorAll('.resume-dd').forEach(d=>{
+    if(!d.contains(e.target)) d.classList.remove('open');
+  });
+});
+
+/* ---------------- DSU canvas background ---------------- */
+const canvas = document.getElementById('dsu-canvas');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize(){
+  W = canvas.width = canvas.offsetWidth * devicePixelRatio;
+  H = canvas.height = canvas.offsetHeight * devicePixelRatio;
+}
+window.addEventListener('resize', resize);
+resize();
+
+const N = window.innerWidth < 700 ? 22 : 40;
+const nodes = [];
+const cx = () => canvas.offsetWidth * 0.72;
+const cy = () => canvas.offsetHeight * 0.5;
+
+for(let i=0;i<N;i++){
+  const isRoot = i === 0;
+  nodes.push({
+    x: Math.random()*canvas.offsetWidth,
+    y: Math.random()*canvas.offsetHeight,
+    vx: (Math.random()-0.5)*0.15,
+    vy: (Math.random()-0.5)*0.15,
+    r: isRoot ? 6 : (2 + Math.random()*2),
+    side: Math.random() > 0.5 ? 'cyan' : 'violet',
+    root: isRoot,
+    phase: Math.random()*Math.PI*2
+  });
+}
+
+function colorFor(n, alpha){
+  if(n.root) return `rgba(200,215,255,${alpha})`;
+  return n.side === 'cyan' ? `rgba(79,209,255,${alpha})` : `rgba(167,139,250,${alpha})`;
+}
+
+let t = 0;
+function draw(){
+  t += 0.01;
+  ctx.clearRect(0,0,W,H);
+  ctx.save();
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+
+  const root = nodes[0];
+  root.x = cx() + Math.sin(t*0.5)*8;
+  root.y = cy() + Math.cos(t*0.4)*8;
+
+  // edges: each node connects toward root with slight curve (union-find path)
+  for(let i=1;i<nodes.length;i++){
+    const n = nodes[i];
+    n.x += n.vx; n.y += n.vy;
+    if(n.x<0||n.x>canvas.offsetWidth) n.vx*=-1;
+    if(n.y<0||n.y>canvas.offsetHeight) n.vy*=-1;
+
+    const dist = Math.hypot(n.x-root.x, n.y-root.y);
+    const alpha = Math.max(0.02, 0.16 - dist/4000);
+    ctx.beginPath();
+    ctx.moveTo(n.x, n.y);
+    const midx = (n.x+root.x)/2 + Math.sin(t+n.phase)*14;
+    const midy = (n.y+root.y)/2 + Math.cos(t+n.phase)*14;
+    ctx.quadraticCurveTo(midx, midy, root.x, root.y);
+    ctx.strokeStyle = colorFor(n, alpha);
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // nodes
+  for(let i=0;i<nodes.length;i++){
+    const n = nodes[i];
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.r, 0, Math.PI*2);
+    ctx.fillStyle = colorFor(n, n.root ? 0.9 : 0.55);
+    ctx.fill();
+    if(n.root){
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r + 5 + Math.sin(t*2)*2, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(200,215,255,0.25)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* ---------------- scroll reveal ---------------- */
+gsap.registerPlugin(ScrollTrigger);
+document.querySelectorAll('.reveal').forEach((el, i)=>{
+  gsap.to(el, {
+    opacity:1, y:0, duration:0.9, ease:'power3.out',
+    scrollTrigger:{ trigger: el, start:'top 85%' }
+  });
+});
+gsap.to('.hero-stats', {opacity:1, y:0, duration:0.9, delay:0.3, ease:'power3.out'});
+
+/* ---------------- CP bars ---------------- */
+ScrollTrigger.create({
+  trigger: '#cp',
+  start: 'top 70%',
+  once: true,
+  onEnter: () => {
+    document.querySelectorAll('.cp-bar-fill').forEach(el=>{
+      const w = el.dataset.w;
+      gsap.to(el, {width: (w/135*100)+'%', duration:1.2, ease:'power3.out'});
+    });
+  }
+});
+
+// heatmap
+const heatmap = document.getElementById('heatmap');
+for(let i=0;i<80;i++){
+  const d = document.createElement('div');
+  const r = Math.random();
+  if(r>0.85) d.style.background = 'var(--violet)';
+  else if(r>0.6) d.style.background = 'var(--cyan)';
+  else if(r>0.4) d.style.background = 'rgba(255,255,255,0.12)';
+  heatmap.appendChild(d);
+}
+
+/* ---------------- projects data + render ---------------- */
+const projects = [
+  {
+    title: "Graph Connectivity & Shortest-Path Engine",
+    tag: "C++ · DSA",
+    summary: "A Disjoint Set Union structure extended with binary lifting to answer connectivity and shortest-path queries in logarithmic time.",
+    difficulty: "Advanced",
+    problem: "Answering dynamic connectivity and shortest-path queries efficiently on graphs where edges are defined implicitly by value thresholds.",
+    solution: "Implemented DSU with path compression and union by rank for near-constant-time connectivity checks, then extended it with binary lifting to resolve ancestor and shortest-path queries in O(log n).",
+    stack: ["C++", "DSU", "Binary Lifting", "Graph Theory"],
+    learnings: "The equivalence — and subtle differences — between union-by-rank and union-by-size initialization taught me to be precise about invariants, not just asymptotic complexity.",
+    future: "Extend to weighted binary lifting for k-th ancestor queries with edge-weight sums."
+  },
+  {
+    title: "Number-Theoretic Query System",
+    tag: "C++ · Number Theory",
+    summary: "A GCD-based range query system using sieve preprocessing and inclusion-exclusion to answer large batches of queries efficiently.",
+    difficulty: "Advanced",
+    problem: "Answering large batches of GCD-frequency queries over ranges without recomputation.",
+    solution: "Built a sieve-based preprocessing step combined with inclusion-exclusion and prefix sums, trading preprocessing time for near-instant query resolution.",
+    stack: ["C++", "Sieve", "Inclusion-Exclusion", "Prefix Sums"],
+    learnings: "Precomputation is the same idea as memoization at a structural level — pay once, query forever.",
+    future: "Generalize to LCM-based queries with the same preprocessing backbone."
+  },
+  {
+    title: "Learning Management Web App",
+    tag: "Django · Full-Stack",
+    summary: "A full-stack LMS with role-based dashboards for students and instructors, enrollment, and per-student video progress tracking.",
+    difficulty: "Intermediate",
+    problem: "Students and instructors needed distinct, authenticated views into course content, enrollment, and progress — without duplicating logic.",
+    solution: "Structured the app into separate courses and users Django apps, with role-based dashboards, enrollment models, and authentication-gated access control throughout.",
+    stack: ["Django", "Python", "MySQL", "HTML/CSS"],
+    learnings: "Debugged six distinct issues spanning templates, views, URLs, settings, and forms — reinforced how much of full-stack work is disciplined tracing, not just writing new code.",
+    future: "Add REST endpoints so the dashboards can be consumed by a separate frontend."
+  },
+  {
+    title: "Earthquake Impact Prediction System",
+    tag: "Python · Scikit-learn",
+    summary: "Built during my Infosys Springboard internship — Random Forest, XGBoost, and Decision Tree models trained on seismic data.",
+    difficulty: "Intermediate",
+    problem: "Support data-driven disaster assessment by predicting earthquake impact from seismic data.",
+    solution: "Engineered preprocessing and feature pipelines, then trained and compared Random Forest, XGBoost, and Decision Tree models, tuning parameters for prediction reliability.",
+    stack: ["Python", "Scikit-learn", "Pandas", "NumPy"],
+    learnings: "Model comparison is only as good as the feature engineering underneath it — most of my gains came from preprocessing, not model choice.",
+    future: "Incorporate real-time seismic feeds and evaluate ensemble stacking."
+  },
+  {
+    title: "DCGAN Fashion Item Generator",
+    tag: "TensorFlow · Deep Learning",
+    summary: "A Deep Convolutional GAN generating Fashion-MNIST images, with a custom Generator/Discriminator and training visualization pipeline.",
+    difficulty: "Advanced",
+    problem: "Generate realistic fashion item images from noise while keeping training stable enough to actually converge.",
+    solution: "Designed custom Generator and Discriminator architectures in TensorFlow, built the adversarial training loop from scratch, and automated image/GIF snapshots to visualize model evolution over training.",
+    stack: ["TensorFlow", "DCGAN", "Python", "Computer Vision"],
+    learnings: "GAN training instability is real — logging intermediate generations as GIFs made mode collapse visible in a way loss curves alone didn't.",
+    future: "Experiment with conditional GANs to control generated garment categories."
+  }
+];
+
+const list = document.getElementById('proj-list');
+projects.forEach((p, i)=>{
+  const row = document.createElement('div');
+  row.className = 'proj-row';
+  row.innerHTML = `
+    <div class="proj-idx">${String(i+1).padStart(2,'0')}</div>
+    <div class="proj-main">
+      <h3>${p.title}</h3>
+      <p>${p.summary}</p>
+      <div class="proj-stack">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div>
+    </div>
+    <div class="proj-arrow">↗</div>
+  `;
+  row.addEventListener('click', ()=> openModal(p));
+  list.appendChild(row);
+});
+
+function openModal(p){
+  const content = document.getElementById('modal-content');
+  content.innerHTML = `
+    <div class="modal-close" onclick="closeModal()">✕</div>
+    <div class="diff">${p.difficulty}</div>
+    <h3>${p.title}</h3>
+    <div class="modal-sec"><div class="k">Problem</div><div class="v">${p.problem}</div></div>
+    <div class="modal-sec"><div class="k">Solution</div><div class="v">${p.solution}</div></div>
+    <div class="modal-sec"><div class="k">Stack</div><div class="modal-stack">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div></div>
+    <div class="modal-sec"><div class="k">Key learning</div><div class="v">${p.learnings}</div></div>
+    <div class="modal-sec"><div class="k">Future improvement</div><div class="v">${p.future}</div></div>
+  `;
+  document.getElementById('modal-backdrop').classList.add('open');
+}
+function closeModal(){
+  document.getElementById('modal-backdrop').classList.remove('open');
+}
+document.getElementById('modal-backdrop').addEventListener('click', (e)=>{
+  if(e.target.id === 'modal-backdrop') closeModal();
+});
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
