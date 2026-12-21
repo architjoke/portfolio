@@ -206,7 +206,7 @@ async function botMessage(text, { source = "about", topic, r = {}, id, turn, opt
   scrollChat();
   if (tts && $("#auto-read").checked) speak(text, tools.querySelector("button"));
 }
-const META_TEXT = () => `I’m Arc, Archit’s portfolio assistant, and I run entirely in your browser. A small language model (MiniLM, about 23 MB) turns your question into a meaning vector, and I compare it with ${indexSize} example questions across ${Object.keys(profileTopics).length} topics to find what you’re really asking. My answers are written by Archit and come only from details he has made public. Nothing you type leaves this device. Archit built me to show how he puts AI inside real products.`;
+const META_TEXT = () => `I’m Arc, Archit’s portfolio assistant, and I run entirely in your browser. A small language model (MiniLM, about 23 MB) turns your question into a meaning vector, and I compare it with ${indexSize} example questions across ${Object.keys(profileTopics).length} topics to find what you’re really asking. My answers are written by Archit and come only from details he has made public. ${window.arcInbox?.on ? "Questions I can’t answer are sent anonymously to Archit so he can teach me (you can turn that off in settings). Everything else stays on this device." : "Nothing you type leaves this device."} Archit built me to show how he puts AI inside real products.`;
 
 /* ---------------------------------------------------------------- personality */
 const sassTurn = {}, kickTurn = {};
@@ -238,6 +238,13 @@ async function ask(question, direct) {
   catch (e) { console.warn(e); r = { kind: "unsure", text: "Something went wrong on my side. Try asking again?", suggest: ["intro", "projects"] }; }
   if (turn !== generation) return;
   wait.remove();
+  if (!direct && window.arcInbox) {
+    const lang = r.lang === "hinglish" ? "hinglish" : /[\u0900-\u097f]/.test(input) ? "hi" : "en";
+    const why = r.kind === "unsure" ? "unsure" : r.kind === "clarify" ? "clarify"
+      : r.kind === "offtopic" && r.sass === "general" && r.via === "semantic" ? "offtopic"
+      : r.id && r.via === "semantic" && r.confidence < 60 ? "low" : null;
+    if (why) arcInbox.send(input, { kind: why, guess: r.id || (r.options || r.suggest || [])[0] || "", conf: r.confidence || 0, lang });
+  }
   if (r.kind === "meta") {
     await botMessage(META_TEXT(), { source: "about", r: { ...r, confidence: null }, turn });
     return setChips(["intro", "projects", "workflow"]);
@@ -394,7 +401,7 @@ function resetAssistant() {
     b.dataset.topic = id;
     grid.append(b);
   }
-  w.append(grid, el("p", "arc-private mono", "🔒 Runs on your device · nothing you type is sent anywhere"));
+  w.append(grid, el("p", "arc-private mono", window.arcInbox?.on ? "🔒 Runs on your device · only questions I can’t answer are shared, anonymously" : "🔒 Runs on your device · nothing you type is sent anywhere"));
   log.replaceChildren(w);
   chips.replaceChildren();
   activity.textContent = "";
@@ -423,3 +430,16 @@ chatBox.onclose = () => { generation++; endMic(); speakStop(); activity.textCont
 document.addEventListener("visibilitychange", () => { if (document.hidden) { endMic(); speakStop(); } });
 setStatus("idle", "On-device AI · semantic search", 0);
 resetAssistant();
+
+/* Inbox opt-out toggle: only shown when the inbox is configured. */
+(() => {
+  const box = $("#arc-share"), row = box && box.closest("label"), note = $("#settings p");
+  if (!box || !window.arcInbox?.available) { if (row) row.hidden = true; return; }
+  row.hidden = false;
+  box.checked = arcInbox.on;
+  const say = () => { if (note) note.textContent = arcInbox.on
+    ? "Arc runs a small language model inside your browser and answers only from details Archit has made public. If it can’t answer a question, that question (with emails and numbers removed) is sent anonymously to Archit so he can improve Arc. Nothing else leaves your device. Voice input uses your browser’s speech service."
+    : "Arc runs a small language model inside your browser and answers only from details Archit has made public. Nothing you type is sent to a server. Voice input uses your browser’s speech service."; };
+  box.onchange = () => { arcInbox.on = box.checked; say(); };
+  say();
+})();

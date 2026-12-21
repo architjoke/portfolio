@@ -27,6 +27,7 @@
   <script defer src="assets/js/knowledge.js?v=6"></script>
   <script defer src="assets/js/arc-extra.js?v=6"></script>
   <script defer src="assets/js/arc-brain.js?v=6"></script>
+  <script defer src="assets/js/arc-inbox.js?v=6"></script>
   <script defer src="assets/js/arc.js?v=6"></script>
 </head>
 <body id="top">
@@ -461,7 +462,7 @@
           <strong>Arc</strong>
           <span class="arc-status" data-state="idle"><b></b><span class="arc-status-text">On-device AI · semantic search</span></span>
         </div>
-        <button class="arc-icon" id="arc-settings-btn" aria-label="Voice settings" aria-expanded="false" title="Voice settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+        <button class="arc-icon" id="arc-settings-btn" aria-label="Arc settings" aria-expanded="false" title="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
         <button class="arc-icon" id="reset" aria-label="New conversation" title="New conversation"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
         <button class="arc-icon close" aria-label="Close assistant" title="Close (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </header>
@@ -473,6 +474,7 @@
         <label class="arc-switch">Send after speaking<input type="checkbox" id="converse"></label>
         <label class="arc-switch">Read replies aloud<input type="checkbox" id="auto-read"></label>
         <label class="arc-switch">Show how Arc understood each answer<input type="checkbox" id="arc-explain" checked></label>
+        <label class="arc-switch" hidden>Help Arc learn (share questions it can’t answer, anonymously)<input type="checkbox" id="arc-share"></label>
         <p>Arc runs a small language model inside your browser and answers only from details Archit has made public. Nothing you type is sent to a server. Voice input uses your browser's speech service.</p>
       </div>
       <div class="arc-log" role="log" aria-live="polite" aria-label="Conversation"></div>
