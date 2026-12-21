@@ -11,10 +11,14 @@
   const T = { high: 0.6, mid: 0.47, gap: 0.025, offMargin: 0.03, offMin: 0.5 };
 
   // Hinglish (Hindi typed in Latin letters): translate common words to English before routing.
-  const HL_STRONG = /\b(batao|bataiye|bataye|btao|bata|kya|kaun|kitne|kitna|kitni|kaise|kaisa|kaisi|kyu|kyun|kyon|kahan|kaha|bhejo|tumhara|tumhari|aapka|aapki|tera|teri|baare|bare|naam|chahiye|sakta|sakte|sakti|karta|karte|karti|padhai|naukri|uska|uski|uske|unka|unki|unke|usne|unhone|banaya|banaye|mujhe|hai|hain)\b/g;
+  const HL_STRONG = /\b(aata|aati|aate|ata|janta|jaanta|jante|jaante|seekha|sikha|seekh|sikh|padha|kiya|kiye|karna|karenge|milega|milta|chahta|chahte|wala|wali|wale|kis|kisne|kahaan|abhi|batao|bataiye|bataye|btao|bata|kya|kaun|kitne|kitna|kitni|kaise|kaisa|kaisi|kyu|kyun|kyon|kahan|kaha|bhejo|tumhara|tumhari|aapka|aapki|tera|teri|baare|bare|naam|chahiye|sakta|sakte|sakti|karta|karte|karti|padhai|naukri|uska|uski|uske|unka|unki|unke|usne|unhone|banaya|banaye|mujhe|hai|hain)\b/g;
   const HL_MAP = [
     [/^(.*?)\s*\b(ke|ki|ka)\s+ba+re\s+(me|mein|main|mai|m)\b\s*(.*)$/, "tell me about $1 $4"],
     [/^(.*?)\s+kaun\s+(hai|h|he|hain|ho)\s*$/, "who is $1"], [/^(.*?)\s+kya\s+(hai|h|he|hain)\s*$/, "what is $1"],
+    [/\bkya kya\b/g, "what all"], [/\b(seekh|sikh) (raha|rahe|rahi)\b/g, "is learning"], [/\b(sabse acha|sabse accha|sabse achha|sabse badhiya)\b/g, "best"], [/\b(kaunsa|kaunse|konsa|konse)\b/g, "which"],
+    [/^(archit|woh|vo|wo|he)?\s*(kaha|kahan) se (hai|h|he|hain)$/, "where is he from"], [/\b(kaha|kahan) se\b/g, "from where"], [/\b(banana|banane)\b/g, "build"], [/\b(raha|rahe|rahi)\b/g, ""], [/\b(aata|aati|aate|ata|ati|aata hai|janta|jaanta|jante|jaante)\b/g, "knows"], [/\b(seekha|sikha|seekh|sikh)\b/g, "is learning"],
+    [/\b(padha|padhta|padhte)\b/g, "studied"], [/\b(chahta|chahte|chahti)\b/g, "wants"], [/\b(milega|milta|milte)\b/g, "available"], [/\babhi\b/g, "now"], [/\b(kis|kisne)\b/g, "which"],
+    [/\b(kiya|kiye)\b/g, "did"], [/\b(karna|karenge)\b/g, "do"], [/\b(wala|wali|wale)\b/g, ""], [/\b(achi|acchi|achchi)\b/g, "good"], [/\b(sabse|sab se)\b/g, "most"], [/\b(kuch)\b/g, "some"],
     [/\b(batao|bataiye|bataye|btao|bata do|batado|bata|bolo)\b/g, "tell me"], [/\b(kitne|kitna|kitni)\b/g, "how many"], [/\b(kaise|kaisa|kaisi)\b/g, "how"],
     [/\b(kyu|kyun|kyon)\b/g, "why"], [/\bkab\b/g, "when"], [/\b(kahan|kaha)\b/g, "where"], [/\bkaun\b/g, "who"], [/\bkya\b/g, "what"],
     [/\b(uska|uski|uske|unka|unki|unke)\b/g, "his"], [/\b(usne|unhone|woh|vo|wo)\b/g, "he"], [/\bnaam\b/g, "name"], [/\b(tumhara|tumhari|tera|teri|aapka|aapki)\b/g, "your"],
