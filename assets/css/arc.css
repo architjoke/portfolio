@@ -128,3 +128,7 @@ dialog#assistant.arc::backdrop{background:#02040acc;backdrop-filter:blur(3px)}
 .arc .mono,.arc .arc-private,.arc .arc-legal{text-transform:none;letter-spacing:.01em;font-family:Jet,monospace}
 .arc .arc-private{font-size:11px;line-height:1.5;margin-top:16px}
 .arc .arc-legal{font-size:10.5px;line-height:1.4}
+.arc-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding:10px 12px;border:1px dashed #68f4db55;border-radius:10px;font-size:13px;color:#b9c5d3}
+.arc-share span{flex:1 1 220px}
+.arc-share button{padding:6px 12px;border-radius:99px;border:1px solid #68f4db;color:#68f4db;font-size:12.5px;cursor:pointer}
+.arc-share button:first-of-type{background:#68f4db;color:#04070e}

@@ -1,0 +1,286 @@
+{
+ "english": {
+  "wat r his skillz": "skills",
+  "wht projects has he done": "projects",
+  "tell me abt his experiance": [
+   "experience",
+   "msg"
+  ],
+  "is he availble for internship": "availability",
+  "his hackthon achievments": [
+   "hackathons",
+   "awards"
+  ],
+  "pls share his cv": "resume",
+  "how 2 contact him": "contact",
+  "wats his cgpa": "education",
+  "which collage is he in": "education",
+  "r u a bot": "meta",
+  "does he kno python": [
+   "skills",
+   "backend"
+  ],
+  "can he build rag systems": [
+   "ml",
+   "skills",
+   "learning",
+   "workflow"
+  ],
+  "has he worked with llms": [
+   "ml",
+   "skills",
+   "learning",
+   "intent"
+  ],
+  "wat does he do at msg": [
+   "msg",
+   "experience",
+   "ppap"
+  ],
+  "tell me about the pothole detector": "road",
+  "earthquake thingy": "quake",
+  "the carbon credits one": "carbon",
+  "lead scoring ai": "intent",
+  "quiz app": "exam",
+  "gan fashion": "gan",
+  "why hire him over others": [
+   "hire",
+   "compare"
+  ],
+  "whats he looking for": [
+   "goals",
+   "availability"
+  ],
+  "where is he based": "home",
+  "remote or onsite": [
+   "workmode",
+   "availability"
+  ],
+  "how does he work in a team": "teamwork",
+  "his biggest weakness": "weakness",
+  "strenghts": "strengths",
+  "tell me something fun about him": [
+   "hobbies",
+   "humor",
+   "personality",
+   "interests"
+  ],
+  "leetcode count": "coding",
+  "linkedin pls": "linkedin",
+  "github link": "github",
+  "what is he building rn": [
+   "personal",
+   "msg",
+   "experience",
+   "founder"
+  ],
+  "does he want to start a startup": "founder",
+  "how did he get into tech": "journey",
+  "fav tech stack": [
+   "stackpref",
+   "skills"
+  ],
+  "how does he test his code": "testing",
+  "tell me about a challenge he faced": "challenge",
+  "a failure": "failure",
+  "why ai": "whyai",
+  "how does he handle deadlines": "deadlines",
+  "what is he proud of": "proud",
+  "what kind of company does he want": "culture",
+  "is he good at system design": [
+   "backend",
+   "learning",
+   "skills"
+  ],
+  "does he use cursor": "workflow",
+  "how old is he": "privacy",
+  "his salary expectations": [
+   "privacy",
+   "salary"
+  ],
+  "hiii": "small",
+  "thx": "small",
+  "who is elon musk": "off:celebrity",
+  "wat is 2+2": "off:math",
+  "gimme his resume": "resume",
+  "is he any gud": [
+   "hire",
+   "compare",
+   "strengths"
+  ],
+  "what tech does he use": [
+   "skills",
+   "stackpref"
+  ],
+  "is he a fresher": [
+   "experience",
+   "education",
+   "availability"
+  ]
+ },
+ "hindi": {
+  "अर्चित कौन है": "intro",
+  "अर्चित के बारे में बताओ": "intro",
+  "उसके प्रोजेक्ट्स बताओ": "projects",
+  "उसे क्या क्या आता है": "skills",
+  "उसकी स्किल्स क्या हैं": "skills",
+  "वह कहाँ काम करता है": [
+   "msg",
+   "experience"
+  ],
+  "उसकी पढ़ाई कहाँ से हुई": "education",
+  "उसका सीजीपीए कितना है": "education",
+  "वह कब जॉइन कर सकता है": "availability",
+  "उसका रिज़्यूमे भेजो": "resume",
+  "उससे संपर्क कैसे करें": "contact",
+  "उसे क्यों हायर करें": "hire",
+  "उसकी कमज़ोरी क्या है": "weakness",
+  "उसकी ताकत क्या है": "strengths",
+  "उसने कितने हैकाथॉन किए हैं": [
+   "hackathons",
+   "awards"
+  ],
+  "वह क्या सीख रहा है": "learning",
+  "वह आगे क्या बनाना चाहता है": [
+   "founder",
+   "goals"
+  ],
+  "वह कहाँ से है": "home",
+  "रोड इंस्पेक्शन प्रोजेक्ट क्या है": "road",
+  "भूकंप वाला प्रोजेक्ट": "quake",
+  "उसका गिटहब कहाँ मिलेगा": "github",
+  "लिंक्डइन": "linkedin",
+  "वह टीम में कैसे काम करता है": "teamwork",
+  "वह डेडलाइन कैसे संभालता है": "deadlines",
+  "उसने एआई क्यों चुना": "whyai",
+  "तुम कौन हो": "meta",
+  "तुम्हारा नाम क्या है": "meta",
+  "नमस्ते": "small",
+  "धन्यवाद": "small",
+  "उसकी सैलरी कितनी है": [
+   "privacy",
+   "salary"
+  ],
+  "क्या उसकी गर्लफ्रेंड है": "guard",
+  "एलन मस्क कौन है": "off:celebrity",
+  "कैसे हो": "off:chitchat",
+  "मौसम कैसा है": "off:weather",
+  "एक जोक सुनाओ": "off:creative",
+  "वह कौन सी भाषाएं जानता है": [
+   "skills",
+   "speech"
+  ],
+  "क्या वह हिंदी बोलता है": "speech",
+  "उसका अनुभव क्या है": [
+   "experience",
+   "msg"
+  ],
+  "वह इंटर्नशिप कहाँ कर रहा है": [
+   "msg",
+   "experience"
+  ],
+  "उसका सबसे अच्छा प्रोजेक्ट कौन सा है": "projects",
+  "क्या वह पायथन जानता है": [
+   "skills",
+   "backend"
+  ],
+  "उसने कौन से प्रोजेक्ट बनाए हैं": "projects",
+  "क्या वह रिमोट काम करेगा": [
+   "workmode",
+   "availability"
+  ],
+  "उसके शौक क्या हैं": [
+   "hobbies",
+   "interests"
+  ]
+ },
+ "hinglish": {
+  "Archit ke baare me batao": "intro",
+  "Tumhara naam kya h": "meta",
+  "tum kaun ho": "meta",
+  "archit kaun hai": "intro",
+  "uske projects batao": "projects",
+  "usne kya kya banaya hai": "projects",
+  "archit kitne projects pe kaam kiya hai": "projects",
+  "uska resume bhejo": "resume",
+  "kya woh abhi join kar sakta hai": "availability",
+  "uski padhai kaha se hui": "education",
+  "uski skills kya hai": "skills",
+  "archit ko hire kyu kare": "hire",
+  "contact kaise kare": "contact",
+  "uski salary kitni hai": [
+   "privacy",
+   "salary"
+  ],
+  "kya uski girlfriend hai": "guard",
+  "road inspection project kya hai": "road",
+  "hackathon me kya kiya": "hackathons",
+  "uski weakness kya hai": "weakness",
+  "woh kaha kaam karta hai": [
+   "msg",
+   "experience"
+  ],
+  "kya kya aata h archit ko": "skills",
+  "usko python aata hai kya": [
+   "skills",
+   "backend"
+  ],
+  "usne kya seekha hai": "learning",
+  "woh kya seekh raha hai": "learning",
+  "archit kis company me kaam karta hai": [
+   "msg",
+   "experience"
+  ],
+  "woh kab join kar sakta hai": "availability",
+  "uska sabse acha project kaunsa hai": "projects",
+  "usne kitne hackathon kiye hai": [
+   "hackathons",
+   "awards"
+  ],
+  "archit kya banana chahta hai": [
+   "founder",
+   "goals"
+  ],
+  "uska github kaha milega": "github",
+  "uski cgpa kitni hai": "education",
+  "archit kaha se hai": "home",
+  "uska resume kaha milega": "resume",
+  "archit ke bare mein kuch batao": "intro",
+  "bhai iske skills kya hai": "skills",
+  "ye banda kya karta hai": [
+   "intro",
+   "msg",
+   "experience"
+  ],
+  "isko hire kyu karu": "hire",
+  "iska resume de do": "resume",
+  "iska linkedin do": "linkedin",
+  "kab se join kar payega": "availability",
+  "kitna experience hai": [
+   "experience",
+   "msg"
+  ],
+  "koi internship ki hai": [
+   "msg",
+   "experience"
+  ],
+  "remote kaam karega kya": [
+   "workmode",
+   "availability"
+  ],
+  "python me kitna strong hai": [
+   "skills",
+   "backend"
+  ],
+  "kaise ho arc": "off:chitchat",
+  "kuch funny bolo": "off:creative",
+  "elon musk kaun hai": "off:celebrity",
+  "tum insaan ho kya": "off:botlife",
+  "namaste": "small",
+  "shukriya": "small",
+  "uski strength kya hai": "strengths",
+  "team me kaise kaam karta hai": "teamwork",
+  "deadline kaise handle karta hai": "deadlines",
+  "ai kyu chuna": "whyai"
+ }
+}

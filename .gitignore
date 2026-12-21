@@ -1,0 +1,5 @@
+training/.work/
+training/__pycache__/
+training/data/inbox_labeled.csv
+training/.venv/
+node_modules/

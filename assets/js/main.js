@@ -212,14 +212,25 @@ function tagSphere() {
     el.textContent = t;
     if (KEY.has(t)) el.className = "k";
     host.appendChild(el);
-    return { el, x: Math.cos(th) * r, y, z: Math.sin(th) * r };
+    return { el, x: Math.cos(th) * r, y, z: Math.sin(th) * r, fade: 1 };
   });
   // Time-based rotation (radians per second), so speed is the same at 60, 90 or 120 Hz.
   // Dragging sets a target velocity; the globe eases toward it and coasts when released.
   const IDLE_X = 0.09, IDLE_Y = 0.18;
   let vx = IDLE_X, vy = IDLE_Y, tx = IDLE_X, ty = IDLE_Y, drag = null, visible = false, last = 0, R = 0;
-  const size = () => { R = host.clientWidth * 0.4; };
+  const order = pts.slice();
+  // Cache unscaled text bounds. Only transforms and opacity change during rotation.
+  const size = () => {
+    R = host.clientWidth * 0.4;
+    for (const p of pts) {
+      p.w = p.el.offsetWidth;
+      p.h = p.el.offsetHeight;
+      p.minScale = Math.min(1, 11 / parseFloat(getComputedStyle(p.el).fontSize));
+    }
+    draw(1);
+  };
   size(); new ResizeObserver(size).observe(host);
+  document.fonts?.ready.then(size);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(host);
   host.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, t: e.timeStamp }; host.setPointerCapture(e.pointerId); });
   host.addEventListener("pointermove", (e) => {
@@ -230,11 +241,28 @@ function tagSphere() {
     drag = { x: e.clientX, y: e.clientY, t: e.timeStamp };
   });
   host.addEventListener("lostpointercapture", () => { drag = null; });
-  function draw() {
+  function draw(dt) {
     for (const p of pts) {
-      const s = 0.62 + (p.z + 1) * 0.19, z = Math.round((p.z + 1) * 10);
-      p.el.style.transform = `translate3d(${(p.x * R).toFixed(2)}px,${(p.y * R).toFixed(2)}px,0) translate(-50%,-50%) scale(${s.toFixed(3)})`;
-      p.el.style.opacity = (0.22 + (p.z + 1) * 0.39).toFixed(3);
+      p.scale = Math.max(p.minScale, 0.62 + (p.z + 1) * 0.19);
+      p.px = p.x * Math.min(R, Math.max(0, 1.25 * R - p.w * p.scale / 2));
+      p.py = p.y * R;
+    }
+    // A rear label fades before touching a nearer one and eases back into
+    // view when clear. The sphere positions and angular velocity are unchanged.
+    order.sort((a,b) => b.z - a.z);
+    for (let i = 0; i < order.length; i++) {
+      const p = order[i], z = Math.round((p.z + 1) * 10);
+      let clear = 1;
+      for (let j = 0; j < i && clear > 0; j++) {
+        const other = order[j];
+        if (other.fade < .001) continue;
+        const gapX = Math.abs(p.px - other.px) - (p.w*p.scale + other.w*other.scale)/2;
+        const gapY = Math.abs(p.py - other.py) - (p.h*p.scale + other.h*other.scale)/2;
+        clear = Math.min(clear, Math.max(0, (Math.max(gapX, gapY) - 3) / 10));
+      }
+      p.fade = Math.min(clear, p.fade + dt * 7);
+      p.el.style.transform = `translate3d(${p.px.toFixed(2)}px,${p.py.toFixed(2)}px,0) translate(-50%,-50%) scale(${p.scale.toFixed(3)})`;
+      p.el.style.opacity = ((0.22 + (p.z + 1) * 0.39) * p.fade).toFixed(3);
       if (p.zi !== z) { p.el.style.zIndex = z; p.zi = z; }
     }
   }
@@ -256,9 +284,8 @@ function tagSphere() {
         const x = p.x * cy + p.z * sy; z = -p.x * sy + p.z * cy; p.x = x; p.z = z;
       }
     }
-    draw();
+    draw(dt);
   }
-  draw();
   requestAnimationFrame(rot);
 }
 

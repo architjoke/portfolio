@@ -567,5 +567,22 @@ h1{font-size:clamp(76px,min(10.45vw,18vh),188px);line-height:.89}
 }
 
 .motion-adjusted .intro>*,.motion-adjusted .arrive{animation:none}
+
+/* Keep the particle field visible between chapters. A feathered backdrop
+   follows each text block as wrapping and screen size change. */
+#world{opacity:.72}
+main :is(.intro,.pair>div:first-child,.stats,.job,.recognition,.archive,.lab-intro,.lab-side,.project){
+  position:relative;isolation:isolate
+}
+main :is(.intro,.pair>div:first-child,.stats,.job,.recognition,.archive,.lab-intro,.lab-side,.project)::before{
+  content:"";position:absolute;inset:-8px -10px;pointer-events:none;z-index:-1;
+  background:#05091199;box-shadow:0 0 28px 12px #05091199;border-radius:18px
+}
+main :is(h1,h2,h3,p,dt,dd,.label),footer{text-shadow:0 1px 5px #03060d}
+@media(max-width:900px){
+  #world{opacity:.46}
+  #atmosphere{opacity:.78}
+  main :is(.pair,.job,.lab,.project,.recognition,.archive) p,main dd{color:#d0d9e5}
+}
 @media(max-width:700px){.bar .actions{gap:4px}.launch.compact .wave i:nth-child(2n){height:15px}.launch.compact .wave i:nth-child(3){height:27px}}
 

@@ -88,7 +88,9 @@
           td.textContent = v == null ? "" : v >= c.lo && v <= c.hi ? "OK" : "NOK";
           td.className = v == null ? "" : v >= c.lo && v <= c.hi ? "r-ok" : "r-nok";
         }
-        $(".ppap-next", panel).disabled = !C.every((c) => c.measured != null);
+        const all = C.every((c) => c.measured != null);
+        $(".ppap-next", panel).disabled = !all;
+        if (!all && state.reached > 3) { state.reached = 3; steps[4].disabled = true; steps[4].classList.remove("done"); }
         markNok();
       };
       $$("[data-m]", panel).forEach((inp) => (inp.oninput = () => { const v = parseFloat(inp.value); C[inp.dataset.m - 1].measured = Number.isFinite(v) ? v : null; focus(inp.dataset.m); upd(); }));
@@ -98,9 +100,10 @@
           if (!motionOff()) await new Promise((r) => setTimeout(r, 160));
         }
       };
-      $("[data-clear]", panel).onclick = () => { C.forEach((c) => (c.measured = null)); render(); };
+      $("[data-clear]", panel).onclick = () => { C.forEach((c) => (c.measured = null)); state.reached = 3; go(3); };
       upd();
     }
+    if (s === 4 && !C.every((c) => c.measured != null)) return go(3);
     if (s === 4) {
       const nok = C.filter((c) => c.measured < c.lo || c.measured > c.hi);
       panel.innerHTML = `<h4>5 · Dimensional report</h4>

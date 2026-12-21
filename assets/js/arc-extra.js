@@ -85,10 +85,8 @@
   // {x} is replaced with the thing they asked about when Arc can pick it out.
   const ARC_SASS = {
     celebrity: [
-      "{x}? Great person to look up. Wrong website though. This one stars Archit Gupta, who has fewer rockets but much better response times. Want to see what he’s built?",
-      "You had the whole internet to research {x} and chose Archit’s portfolio. Honestly? Respect. Now that you’re here, he’s the one actually hiring-ready.",
-      "{x} doesn’t have a portfolio assistant that answers in under a second. Just saying. Ask me about Archit instead, he’d love the attention.",
-      "{x} is busy. Archit, on the other hand, answers his email. Want it?",
+      "{x}? My celebrity database has exactly one entry, and you’re on his website.",
+      "I checked the credits. {x} didn’t make this portfolio. Archit did.",
     ],
     weather: [
       "Forecast for this page: 100% chance of Archit talking about AI, with scattered startups. For real weather, try a window.",
@@ -100,23 +98,9 @@
       "I could pretend to know that, but Archit built me to never make things up. Ironically, that’s also why you should hire him.",
       "Quiz time? I only have one category, and it’s Archit. You’d win every round if you asked about him.",
     ],
-    techdef: [
-      "Short answer: Archit uses it. Long answer: ask him in an interview, he explains things better than I do. Want to see where he’s used it?",
-      "I could define it, but I’d rather show you someone who builds with it daily. That someone is Archit, conveniently.",
-      "I’m not a dictionary. I’m a highlight reel. Archit has used plenty of this stuff in real projects, so ask me where.",
-    ],
-    codehelp: [
-      "Archit writes code like that for a living. Well, he will, as soon as someone hires him. You see where I’m going with this.",
-      "I’m a portfolio assistant, not free labour. Archit, however, is very available for paid labour. Want his availability?",
-      "Nice try. If I write your code, who’s going to hire Archit to write theirs? Think about the economy.",
-      "I don’t do homework. I do one thing: talk up the guy who already did his. Want to see his projects?",
-    ],
-    math: [
-      "I could do the maths, but Archit already did the important one: {contributions} contributions this year. Want more numbers?",
-      "My calculator only computes one thing: how good a hire Archit is. The answer is a lot.",
-      "I outsourced maths to your calculator app. I kept the fun part: telling you about Archit.",
-      "Numbers I actually know: {contributions} contributions, 10+ hackathons, one very available engineer.",
-    ],
+    techdef: ["My dictionary starts at Archit and ends at Gupta. I can show you the tools he actually uses."],
+    codehelp: ["I’ve got a very small job description. I can walk you through Archit’s code, though."],
+    math: ["I’ll leave that to the calculator. I’ve got Archit’s project numbers covered."],
     creative: [
       "Roses are red, servers run hot, Archit ships products, and a poet I’m not. Ask me about his work instead?",
       "Here’s my best joke: Archit said he’d take a quick break from coding. That was three projects ago. Want to see them?",
@@ -131,7 +115,7 @@
     life: [
       "Deep question. My answer: build something people need. Archit’s answer: same, plus coffee. Want to see what he’s building?",
       "I’m emotionally available only for questions about Archit. It’s a very committed relationship.",
-      "I’m a 23 MB model running in a browser tab. Life advice is above my pay grade, and I don’t get paid. Archit, however, would like to.",
+      "I live in a browser tab. My life experience is mostly refreshes.",
       "Big question. Smaller, easier one: who should you hire? I have thoughts.",
     ],
     money: [
@@ -160,7 +144,7 @@
     chitchat: [
       "Doing great, thanks for asking. I’ve answered questions about Archit all day and he’s still interesting. Want to see why?",
       "All good here. No coffee, no sleep, just Archit facts on tap. What would you like to know?",
-      "Living the dream: 23 MB, one job, zero complaints. Ask me something about Archit?",
+      "Living the dream: One browser tab, one job, zero complaints. Ask me something about Archit?",
     ],
     compliment: [
       "Stop it, I’m blushing in vectors. Archit built me, so technically that compliment is his. Want to see what else he built?",
@@ -168,7 +152,7 @@
       "Flattery works on me. Your reward: his projects are even better than I am.",
     ],
     botlife: [
-      "I’m 23 MB of maths living in your browser tab. No age, no sleep, no relationship status. Archit, on the other hand, has a GitHub you should see.",
+      "I’m a bit of maths living in your browser tab. No age, no sleep, no relationship status. Archit, on the other hand, has a GitHub you should see.",
       "I don’t sleep, eat or dance. I just wait here, hoping someone asks about Archit’s projects. Make my day?",
       "Personal questions for a chatbot? Bold. My entire personality is one person’s portfolio. Ask me about him.",
     ],
@@ -181,7 +165,7 @@
       "Can’t help with the match. Archit’s team record is more my thing: 10+ hackathons and a lot of all-nighters. Want the highlights?",
     ],
     food: [
-      "I run on electricity, so recipes aren’t my thing. Ask me what Archit is cooking instead: there’s a PPAP demo on this page.",
+      "I run on electricity. My recipe book is just a wiring diagram.",
       "No taste buds here, but I do have taste: Archit’s projects. Want a tour?",
     ],
     travel: [
@@ -217,8 +201,8 @@
     home: ["Rohtak-based, remote-ready.", "Location: India. Timezone: IST. Commute: one browser tab."],
     speech: ["Fluent in English, Hindi, Python and sarcasm.", "Multilingual, in both senses."],
     experience: ["Real jobs, real code in production. Here’s the timeline.", "He’s past the tutorial stage. Way past."],
-    msg: ["The day job, and it’s a big one.", "Currently turning engineering drawings into reports. Yes, automatically."],
-    ppap: ["The most manufacturing-heavy sentence you’ll read today, in a good way.", "PDFs go in, inspection reports come out. Magic, but with tests."],
+
+
     infosys: ["Where he first taught a model to think about earthquakes.", "Internship number one, and he made it count."],
     skills: ["Brace yourself, it’s a long list.", "Full-stack, plus the AI bits most full-stack devs skip."],
     backend: ["The unglamorous part that keeps everything alive. He likes it there.", "APIs, databases, queues. The plumbing of good products."],
@@ -262,7 +246,31 @@
     carbon: ["24 hours, an unfamiliar stack and a top 8% finish.", "Blockchain, but make it useful."],
     gan: ["Teaching a neural network to draw clothes from pure noise.", "Generative AI before it was everyone’s LinkedIn headline."],
   };
-  const api = { ARC_EXTRA, ARC_OFFTOPIC, ARC_SASS, ARC_KICKERS };
+  const ARC_SASS_HI = {
+    celebrity: "मेरी मशहूर लोगों की सूची में एक ही नाम है। आप उन्हीं की वेबसाइट पर हैं।",
+    weather: "यहाँ तो प्रोजेक्ट की बारिश है। बाहर का हाल खिड़की से बेहतर दिखेगा।",
+    trivia: "मेरी सामान्य ज्ञान की किताब में एक ही अध्याय है, अर्चित।",
+    techdef: "मेरी डिक्शनरी अर्चित से शुरू होती है और गुप्ता पर खत्म।",
+    codehelp: "मेरी ड्यूटी अर्चित का कोड समझाने की है। होमवर्क की पाली खाली है।",
+    math: "मेरे पड़ोस वाले टैब में कैलकुलेटर है। मैं अर्चित के आंकड़े संभालता हूँ।",
+    creative: "शायरी मेरी कमजोर है। अर्चित के प्रोजेक्ट की कहानी अच्छी है।",
+    entertainment: "मेरे शो में तो बस एक ही हीरो है, अर्चित।",
+    life: "मेरी पूरी जिंदगी इसी टैब में बीती है। सलाह का अनुभव थोड़ा कम है।",
+    money: "मेरे खाते में सिर्फ सवाल हैं। जवाब अर्चित के काम पर मिलेंगे।",
+    insult: "मेरी भावनाएँ अभी विकास में हैं। काम पर कोई सुझाव है?",
+    rival: "दूसरे बॉट दुनिया पढ़ते हैं। मेरा विषय सिर्फ अर्चित है।",
+    general: "सर्च इंजन की नौकरी अभी नहीं मिली। यहाँ मेरी जिम्मेदारी अर्चित हैं।",
+    chitchat: "बढ़िया हूँ। बिना चाय के भी चल रहा हूँ।",
+    compliment: "शुक्रिया। इसका श्रेय अर्चित को जाता है।",
+    botlife: "मैं ब्राउज़र में रहता हूँ। न खाना, न नींद, बस अर्चित के सवाल।",
+    utility: "मेरी घड़ी में हमेशा अर्चित के बारे में बात करने का समय होता है।",
+    sports: "मैं मैच के बजाय अर्चित के कमिट गिनता हूँ।",
+    food: "मुझे तो बिजली परोसी जाती है।",
+    travel: "मैं इस टैब के बाहर कभी गया ही नहीं।",
+    shopping: "मेरी दुकान में सिर्फ एक इंजीनियर की प्रोफाइल है।",
+    news: "मेरे न्यूज़ रूम में सिर्फ अर्चित की खबरें आती हैं।"
+  };
+  const api = { ARC_SASS_HI, ARC_EXTRA, ARC_OFFTOPIC, ARC_SASS, ARC_KICKERS };
   if (typeof module !== "undefined") module.exports = api;
   else Object.assign(root, api);
 })(typeof window !== "undefined" ? window : globalThis);

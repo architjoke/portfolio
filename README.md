@@ -9,8 +9,8 @@ An interactive portfolio that introduces my work by letting you use it: a 3D wor
 | Feature | What it does | Built with |
 |---|---|---|
 | **3D world** | ~6,500 particles in WebGL that take a new shape per chapter: an embedding sphere, two sets joined by a union, a timeline helix, a terrain, a neural network, a knot of skills and a portal. Follows the cursor; falls back to a 2D canvas without WebGL. | Three.js, custom GLSL shaders |
-| **Arc, the AI assistant** | Understands paraphrases semantically, not by keywords. Shows its reasoning (“How Arc understood this”), its confidence, and asks when a question is ambiguous. Off-topic questions get a sarcastic answer in my voice, then a way back to my work. Hindi supported. | Transformers.js, all-MiniLM-L6-v2 (quantized ONNX) running in the browser via WebAssembly |
-| **The Lab** | Five interactive demos: road-damage detection with repair cost, lead scoring with feature contributions, an earthquake impact model, a GAN training visualiser and a union-find playground. Each is labelled as a simulation and links to the real project. | Canvas, SVG |
+| **Arc, the AI assistant** | Understands paraphrases semantically, not by keywords. Shows its reasoning (“How Arc understood this”), its confidence, and asks when a question is ambiguous. Off-topic questions get a sarcastic answer in my voice, then a way back to my work. English, Hindi and Hinglish supported. | Transformers.js, fine-tuned multilingual MiniLM-L12 (quantized ONNX) running in the browser via WebAssembly |
+| **The Lab** | Five interactive demos: road-damage detection with repair cost, lead scoring with feature contributions, an earthquake impact model, a GAN training visualiser and an interactive breakdown of a student lead score. Each is labelled as a simulation and links to the real project. | Canvas, SVG |
 | **Live stats** | Contributions (including private), LeetCode, the 26-week activity chart and per-project “N commits · updated X ago” tags come from my profile repo’s stats bot, refreshed every 6 hours by GitHub Actions. | [architjoke/architjoke](https://github.com/architjoke/architjoke) `data/cache.json` |
 | **Résumé picker** | Four one-page, ATS-friendly résumés (AI Engineer, Software Engineer, AI Product, ML Engineer). Arc hands over the right one when you name the role. | Generated with Playwright |
 | **Extras** | 3D processor hero, flip ID card, project reel, case studies, a terminal (press <kbd>`</kbd>), keyboard shortcuts, a pause control and full reduced-motion support. | Vanilla JS |
@@ -25,21 +25,13 @@ Then open `http://localhost:8051/`. Paths are relative, so it works unchanged un
 
 ## How Arc understands questions
 
-1. **Guards first:** privacy requests (such as a phone number), prompt injection, greetings, thanks, questions about Arc itself and follow-ups like “what stack?” or “repo link”.
-2. **Semantic match:** the question is embedded on-device with MiniLM and compared, using cosine similarity, against ~700 precomputed example phrasings (`assets/data/arc-index.json`, int8-quantized). Names are replaced with “he” on both sides, so a name can’t outweigh what the question means.
-3. **Decision:** a confident match answers, a near-tie asks you to choose, and off-topic anchors (celebrities, weather, trivia, coding help and more) trigger a comeback.
-4. **Fallback:** if the model can’t load, a rule-based router keeps Arc working.
+Arc checks privacy, safety and follow-ups before routing questions. A fine-tuned multilingual MiniLM encoder runs in the browser. A classifier, nearest examples and spelling matches select an approved answer or ask for clarification. Replies follow the question’s language.
 
-The model (23 MB) and WebAssembly runtime are served from this repo and load only when you open Arc. Nothing you type leaves your browser.
+Opening Arc loads the local model, classifier and index (29.4 MB combined), plus the WebAssembly runtime. Data saver, 2G and 3G connections use Light mode. The same keyword fallback works if loading fails.
 
-**Change Arc’s answers:** edit `assets/js/knowledge.js` (topics), `assets/js/arc-extra.js` (extra phrasings, off-topic comebacks, openers), then rebuild the index and run the tests:
+Unanswered questions stay on the device unless a visitor taps Send or enables automatic sharing. Do Not Track disables sharing. Voice input uses the browser’s speech service.
 
-```bash
-npm i @huggingface/transformers
-node tools/build-arc-index.mjs
-node tests/arc-semantic.test.mjs
-node tests/assistant.test.cjs
-```
+Edit approved answers in `assets/js/knowledge.js`. See [training and evaluation](training/README.md) to teach Arc new phrasings.
 
 ## Update the résumés
 

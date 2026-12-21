@@ -31,7 +31,7 @@
     });
     if (focus) tab.focus();
     const id = tab.getAttribute("aria-controls");
-    if (!inits[id]) { inits[id] = true; ({ "lab-vision": vision, "lab-leads": leads, "lab-quake": quake, "lab-gan": gan, "lab-uf": uf })[id](); }
+    if (!inits[id]) { inits[id] = true; ({ "lab-vision": vision, "lab-leads": leads, "lab-quake": quake, "lab-gan": gan, "lab-explain": explain })[id](); }
   }
   tabs.forEach((t, i) => {
     t.onclick = () => show(t);
@@ -40,7 +40,7 @@
       if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
     };
   });
-  new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { show(tabs[0]); ob.disconnect(); } }, { rootMargin: "300px" }).observe(root);
+  new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { if (!Object.keys(inits).length) show(tabs[0]); ob.disconnect(); } }, { rootMargin: "300px" }).observe(root);
 
   /* ------------------------------------------------------------ 01 vision */
   function vision() {
@@ -351,43 +351,60 @@
     newZ(); render();
   }
 
-  /* ------------------------------------------------------------ 05 union-find */
-  function uf() {
-    const svg = q(".uf-svg"), log = q("[data-uf-log]"), NS = "http://www.w3.org/2000/svg";
-    const nodes = [
-      { k: "user", x: 60, y: 60 }, { k: "problem", x: 40, y: 165 }, { k: "model", x: 135, y: 205 }, { k: "data", x: 150, y: 95 },
-      { k: "api", x: 255, y: 60 }, { k: "db", x: 350, y: 90 }, { k: "ui", x: 268, y: 182 }, { k: "ship", x: 360, y: 198 },
-    ];
-    const pal = ["#68f4db", "#a78bfa", "#38bdf8", "#fb923c", "#f472b6", "#4ade80", "#facc15", "#e2e8f0"];
-    let parent, size, sel = null;
-    const edges = svg.appendChild(document.createElementNS(NS, "g"));
-    const gs = nodes.map((n, i) => {
-      const g = document.createElementNS(NS, "g");
-      g.setAttribute("class", "n"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", "node " + n.k);
-      g.innerHTML = `<circle cx="${n.x}" cy="${n.y}" r="22"/><text x="${n.x}" y="${n.y}">${n.k}</text>`;
-      g.onclick = () => pick(i);
-      g.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(i); } };
-      svg.appendChild(g); return g;
+  // Additive simulation. Individual bounds sum to 50, so the breakdown
+  // always reconciles with the final score without any hidden clipping.
+  function explain() {
+    const form = q(".explain-fields"), fields = form.elements;
+    const locations = { London: [1200, -6], Leeds: [700, 6], Bristol: [900, 0] };
+    const now = new Date();
+    const day = 86400000, start = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const date = offset => new Date(start + offset * day).toISOString().slice(0,10);
+    fields.move.min = date(0);
+    fields.move.defaultValue = date(21);
+    const signed = n => n > 0 ? "+" + n : String(n);
+    const list = q(".explain-bars");
+    const labels = ["Budget fit", "Move-in", "City supply", "Messages", "Sentiment"];
+    const bars = labels.map(name => {
+      const li = document.createElement("li");
+      li.innerHTML = "<span></span><i aria-hidden='true'></i><b class='mono'></b>";
+      li.firstElementChild.textContent = name;
+      list.append(li);
+      return li;
     });
-    const find = (i, path = []) => { path.push(nodes[i].k); if (parent[i] === i) return i; const r = find(parent[i], path); parent[i] = r; return r; };
-    const paint = () => gs.forEach((g, i) => { const r = find(i); g.style.setProperty("--c", pal[r]); g.classList.toggle("root", r === i && size[i] > 1); g.classList.toggle("sel", sel === i); });
-    const say = (h) => (log.innerHTML = `<p>${h}</p>`);
-    function reset() { parent = nodes.map((_, i) => i); size = nodes.map(() => 1); sel = null; edges.innerHTML = ""; say("&gt; select two nodes"); paint(); }
-    function pick(i) {
-      if (sel === null) { sel = i; const p = []; find(i, p); say(`&gt; find(${nodes[i].k}) → <b>${p[p.length - 1]}</b> <span>path: ${p.join(" → ")}</span>`); return paint(); }
-      if (sel === i) { sel = null; return paint(); }
-      let a = find(sel), b = find(i); const A = nodes[sel], B = nodes[i];
-      if (a === b) { say(`&gt; ${A.k} and ${B.k} already share root <b>${nodes[a].k}</b>. No cycle added.`); sel = null; return paint(); }
-      if (size[a] < size[b]) [a, b] = [b, a];
-      parent[b] = a; size[a] += size[b];
-      const ln = document.createElementNS(NS, "line");
-      ln.setAttribute("x1", A.x); ln.setAttribute("y1", A.y); ln.setAttribute("x2", B.x); ln.setAttribute("y2", B.y);
-      ln.style.setProperty("--len", Math.hypot(A.x - B.x, A.y - B.y)); edges.appendChild(ln);
-      const sets = new Set(nodes.map((_, k) => find(k))).size;
-      say(sets === 1 ? `&gt; union(${A.k}, ${B.k}) · <b>one root, everything connected.</b> That’s a product.` : `&gt; union(${A.k}, ${B.k}) → root <b>${nodes[a].k}</b> · ${sets} sets left`);
-      sel = null; paint();
+    function update() {
+      const city = fields.city.value, [rent, supply] = locations[city];
+      const amount = +fields.budget.value, count = +fields.messages.value;
+      const days = (fields.move.valueAsNumber - start) / day;
+      const dateValid = fields.move.validity.valid && Number.isFinite(days);
+      const factors = [
+        clamp(Math.round((amount - rent) / 25), -14, 14),
+        dateValid ? clamp(Math.round(12 - days / 4), -12, 12) : 0,
+        supply, clamp((count - 4) * 2, -8, 8), +fields.tone.value
+      ];
+      const score = 50 + factors.reduce((sum, n) => sum + n, 0);
+      const order = factors.map((_, i) => i).sort((a,b) => Math.abs(factors[b]) - Math.abs(factors[a]));
+      q('output[for="lead-budget"]').value = "£" + amount;
+      q('output[for="lead-messages"]').value = count;
+      q("[data-score]").textContent = score;
+      q("[data-mobile-score]").textContent = score + " / 100";
+      q(".explain-dial").style.setProperty("--score", score + "%");
+      q("[data-priority]").textContent = score >= 70 ? "Call first" : score >= 40 ? "Follow up" : "Check the fit";
+      const lead = order[0];
+      q("[data-reason]").textContent = dateValid ?
+        (factors[lead] ? labels[lead] + " has the largest impact (" + signed(factors[lead]) + "). " : "All signals are neutral. ") +
+        "Sample rent in " + city + " is £" + rent + "." : "Choose today or later. A missing date adds zero points.";
+      for (const i of order) {
+        const li = bars[i], value = factors[i];
+        li.classList.toggle("negative", value < 0);
+        li.style.setProperty("--extent", Math.abs(value) / 14 * 50 + "%");
+        li.lastElementChild.textContent = signed(value);
+        list.append(li);
+      }
+      q("[data-total]").textContent = "50 " + factors.map(signed).map(x => x === "0" ? "+0" : x).join(" ") + " = " + score;
     }
-    q("[data-uf-reset]").onclick = reset;
-    reset();
+    form.oninput = update;
+    form.onreset = () => requestAnimationFrame(update);
+    form.onsubmit = e => e.preventDefault();
+    update();
   }
 })();

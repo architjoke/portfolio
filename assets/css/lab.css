@@ -75,17 +75,39 @@
 .gan-grid{image-rendering:pixelated}
 .gan-loss{display:block;width:100%;height:auto;border-top:1px solid var(--line)}
 
-/* union-find */
-.uf-svg{display:block;width:100%;height:auto;background:radial-gradient(80% 80% at 50% 50%,#68f4db0d,transparent)}
-.uf-svg line{stroke:var(--hot);stroke-width:1.8;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:uf-draw .6s cubic-bezier(.22,1,.36,1) forwards}
-@keyframes uf-draw{to{stroke-dashoffset:0}}
-.uf-svg g.n{cursor:pointer;outline:none}
-.uf-svg g.n circle{fill:#0a1020;stroke:var(--c,#8b98ad);stroke-width:1.8;transition:fill .3s,stroke .3s}
-.uf-svg g.n text{fill:#e8eef6;font:500 9.5px Jet,monospace;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.uf-svg g.n.sel circle{fill:var(--hot);stroke:#fff}.uf-svg g.n.sel text{fill:#05080f}
-.uf-svg g.n.root circle{stroke-width:3.4}
-.uf-svg g.n:focus-visible circle{stroke:#fff;stroke-width:3}
-
+/* University Living · local feature contributions */
+.explain-stage{padding:clamp(16px,3vw,34px);background:radial-gradient(ellipse at 15% 0,#12323780,transparent 60%),#070d18}
+.explain-head,.explain-key{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c2cedd}
+.explain-head span:last-child{color:var(--hot);border:1px solid #68f4db4d;border-radius:20px;padding:5px 9px;font-size:11px}
+.explain-summary{display:flex;align-items:center;gap:clamp(14px,2.5vw,30px);margin:25px 0}
+.explain-summary p{font-size:14px;line-height:1.5;color:#bdcad9;margin:6px 0 0}
+.explain-summary b{font:600 clamp(20px,2.2vw,32px)/1.1 Space,sans-serif}
+.explain-dial{width:34%;max-width:156px;aspect-ratio:1;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--hot) var(--score),#263346 0);box-shadow:0 0 36px #68f4db12}
+.explain-dial div{display:grid;place-content:center;text-align:center;width:92%;height:92%;background:#091522;border-radius:50%}
+.explain-dial strong{font:600 clamp(34px,4vw,60px)/1 Space,sans-serif;letter-spacing:-.06em}
+.explain-dial small{font-size:11px;color:#c5ccda}
+.explain-key span:first-child{color:#ffab82}.explain-key span:last-child{color:var(--hot)}
+.explain-bars{list-style:none;padding:12px 0;margin:10px 0 14px;border-block:1px solid var(--line)}
+.explain-bars li{display:grid;grid-template-columns:minmax(84px,24%) 1fr 36px;align-items:center;gap:8px;font-size:13px;min-height:36px;--tone:var(--hot)}
+.explain-bars .negative{--tone:#ffab82}
+.explain-bars b{color:var(--tone);text-align:right;font-size:13px}
+.explain-bars i{position:relative;background:#ffffff0a;height:10px;border-radius:3px}
+.explain-bars i:before,.explain-bars i:after{content:"";position:absolute;left:50%}
+.explain-bars i:before{height:36px;top:-13px;background:#8392ab;width:1px}
+.explain-bars i:after{width:var(--extent);height:100%;border-radius:2px;background:var(--tone);transition:width .28s}
+.explain-bars .negative i:after{left:auto;right:50%}
+.explain-total{font-size:13px;color:#d3e0ed;text-align:center;margin:0}
+.explain-live{display:none}
+.explain-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;align-items:end;margin:18px 0}
+@media (max-width:900px){.explain-live{display:flex;grid-column:1/-1;justify-content:space-between;position:sticky;top:74px;background:#0b1927;padding:10px 12px;border-radius:10px;color:var(--hot);font-size:13px;z-index:1}}
+.explain-fields label{min-width:0;color:#d9e1ed;font-size:14px}
+.explain-fields label:has(input[type=range]){grid-column:1/-1}
+.explain-fields output{float:right;color:var(--hot);font:14px Jet,monospace}
+.explain-fields input,.explain-fields select{display:block;min-width:0;width:100%;accent-color:var(--hot);cursor:pointer;margin:6px 0 0}
+.explain-fields select,.explain-fields input[type=date]{background:#0d1726;color:#edf5ff;color-scheme:dark;padding:6px;border-radius:9px;border:1px solid #47556b;height:42px;font-size:14px}
+.explain-fields input[type=range]{height:24px}
+.explain-fields button{min-height:42px;justify-content:center;padding:8px}
+@media (prefers-reduced-motion:reduce){.explain-bars i:after{transition:none}}
 @media (max-width:900px){
   .lab-panel{grid-template-columns:1fr}
   .lab-tabs{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
@@ -120,7 +142,6 @@
 
 /* fixes: global svg sizing/stroke leaked into demos */
 .gauge svg{height:auto}
-.uf-svg text{stroke:none;font-weight:600;font-size:10px}
 /* contact */
 .cta-mail{display:inline-flex;align-items:center;gap:12px;padding:18px 30px;border-radius:99px;background:var(--hot);color:#05110f;font:600 clamp(18px,2vw,24px)/1 Space,sans-serif;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .cta-mail svg{width:22px;height:22px}
@@ -213,3 +234,14 @@
 .ppap-body>*{min-width:0}.ppap-sys{overflow-wrap:anywhere}
 .ppap-sheet figcaption{position:static;transform:none;display:block;white-space:normal;text-shadow:none}
 @media (max-width:360px){.art figcaption{font-size:7.5px;letter-spacing:.02em}.art figcaption span,.art figcaption svg{display:none}}
+
+/* Accessibility: no readable text below 11px, at any screen size. */
+.scroll,.cover span,.chat-head small,.status,.place,dt,footer,.stages button,.art figcaption,.layer,.telemetry,.sky-foot,.sky-head output,.pass-stub,.illustration figcaption,.pass-role,.pass-meta,.pass-meta span,.chapters,.chapters *,.pass strong small,.ppap-gate,.ppap-steps button{font-size:11px!important}
+@media (max-width:360px){.art figcaption{letter-spacing:0!important}}
+/* Lab tabs: wrap onto two rows on phones instead of hiding tabs off-screen. */
+@media (max-width:900px){
+  .lab-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;width:100%}
+  .lab-tabs button{grid-column:span 2;justify-content:center;padding:10px 3px;min-height:42px;font-size:12px;gap:5px}
+  .lab-tabs button:nth-child(n+4){grid-column:span 3}
+}
+@media (max-width:420px){.lab-tabs button i{display:none}.explain-fields label:has(input[type=date]){grid-column:1/-1}.explain-fields button{grid-column:1/-1}.explain-key,.explain-total{font-size:11px}}
