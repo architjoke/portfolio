@@ -2,7 +2,7 @@
 // Arc: Archit's portfolio assistant.
 // Understanding: a MiniLM sentence-embedding model running in the browser (Transformers.js
 // + ONNX Runtime WebAssembly) compares the meaning of each question with ~640 example
-// phrasings across 41 topics (assets/data/arc-index.json). Guard rules handle privacy,
+// phrasings across all topics (assets/data/arc-index.json). Guard rules handle privacy,
 // prompt injection, greetings and follow-ups. Answers come only from knowledge.js.
 const chatBox = $("#assistant");
 const query = $("#query"), activity = $(".arc-activity"), log = $(".arc-log"), chips = $(".arc-chips");
@@ -73,7 +73,7 @@ async function embed(text) {
 }
 async function getBrain() {
   if (brain) return brain;
-  const index = await fetch(SITE("assets/data/arc-index.json")).then((r) => r.json()).catch(() => null);
+  const index = await fetch(SITE("assets/data/arc-index.json?v=6")).then((r) => r.json()).catch(() => null);
   if (index) indexSize = index.count;
   brain = ArcBrain.createBrain({ topics: profileTopics, index, embed, legacy: trainRouter(profileTopics) });
   return brain;
@@ -94,7 +94,7 @@ const scrollChat = () => log.scrollTo({ top: log.scrollHeight, behavior: "smooth
 function setChips(ids, label = "Suggested") {
   chips.replaceChildren(...ids.filter((id) => profileTopics[id]).slice(0, 4).map((id) => {
     const b = el("button", "arc-chip", profileTopics[id][0]);
-    b.onclick = () => ask(profileTopics[id][0], id);
+    b.onclick = () => { if (pending && brain) brain.learn(pending, id); pending = null; ask(profileTopics[id][0], id); };
     return b;
   }));
   chips.setAttribute("aria-label", label);
@@ -166,7 +166,7 @@ async function botMessage(text, { source = "about", topic, r = {}, id, turn, opt
     const opts = el("div", "arc-options");
     for (const o of options) {
       const b = el("button", null, profileTopics[o][0]);
-      b.onclick = () => ask(profileTopics[o][0], o);
+      b.onclick = () => { if (pending && brain) brain.learn(pending, o); pending = null; ask(profileTopics[o][0], o); };
       opts.append(b);
     }
     m.append(opts);
@@ -206,7 +206,7 @@ async function botMessage(text, { source = "about", topic, r = {}, id, turn, opt
   scrollChat();
   if (tts && $("#auto-read").checked) speak(text, tools.querySelector("button"));
 }
-const META_TEXT = () => `I’m Arc, Archit’s portfolio assistant, and I run entirely in your browser. A small language model (MiniLM, about 23 MB) turns your question into a meaning vector, and I compare it with ${indexSize} example questions across 41 topics to find what you’re really asking. My answers are written by Archit and come only from details he has made public. Nothing you type leaves this device. Archit built me to show how he puts AI inside real products.`;
+const META_TEXT = () => `I’m Arc, Archit’s portfolio assistant, and I run entirely in your browser. A small language model (MiniLM, about 23 MB) turns your question into a meaning vector, and I compare it with ${indexSize} example questions across ${Object.keys(profileTopics).length} topics to find what you’re really asking. My answers are written by Archit and come only from details he has made public. Nothing you type leaves this device. Archit built me to show how he puts AI inside real products.`;
 
 /* ---------------------------------------------------------------- personality */
 const sassTurn = {}, kickTurn = {};
@@ -218,6 +218,7 @@ function sass(r) {
 }
 
 /* ---------------------------------------------------------------- ask */
+let pending = null; // last question Arc wasn’t sure about; a follow-up pick teaches it
 async function ask(question, direct) {
   const input = question.trim();
   if (!input) return;
@@ -232,7 +233,7 @@ async function ask(question, direct) {
   const b = await getBrain();
   let r;
   // A message that names a résumé/CV always gets the résumé answer (with role matching below).
-  const wantsCv = !direct && /\b(resume|résumé|cv|curriculum vitae)\b|रिज़्यूमे|रिज्यूमे|सीवी/i.test(input);
+  const wantsCv = !direct && /\b(resume|résumé|cv|curriculum vitae)\b|रिज़्यूमे|रिज्यूमे|सीवी/i.test(input) && !/\b(fake|fraud|real|lie|lies|lying|legit|genuine|exaggerat\w*|true|honest)\b/i.test(input);
   try { r = direct ? { id: direct, confidence: 100, via: "context" } : wantsCv ? { id: "resume", confidence: 97, via: "keyword" } : await b.route(input, previous); }
   catch (e) { console.warn(e); r = { kind: "unsure", text: "Something went wrong on my side. Try asking again?", suggest: ["intro", "projects"] }; }
   if (turn !== generation) return;
@@ -241,6 +242,7 @@ async function ask(question, direct) {
     await botMessage(META_TEXT(), { source: "about", r: { ...r, confidence: null }, turn });
     return setChips(["intro", "projects", "workflow"]);
   }
+  pending = r.kind === "clarify" || r.kind === "unsure" ? input : null;
   if (r.kind === "clarify") {
     await botMessage("I want to get this right. Which of these did you mean?", { r, turn, options: r.options, source: null });
     return setChips(r.options);
@@ -256,10 +258,12 @@ async function ask(question, direct) {
   }
   previous = r.id;
   const project = projectFor(r.id);
-  const hindi = isHindi(input) || (direct && locale.value === "hi-IN");
+  const hinglish = !direct && r.lang === "hinglish";
+  const hindi = hinglish || isHindi(input) || (direct && locale.value === "hi-IN");
   let text = topic[hindi ? 4 : 3]
     .replace("{contributions}", $("[data-stat=contributions]")?.textContent || "190+")
     .replace("{leetcode}", $("[data-stat=leetcode]")?.textContent || "270+");
+  if (hinglish) text = toRoman(text);
   if (r.stack && project) text = `${topic[0]} was built with ${project.nextElementSibling.content.querySelector(".tools").textContent.trim()}.`;
   if (r.repo && project) text = `The source code for ${topic[0]} is public on GitHub.`;
   const kicks = !hindi && !r.repo && !r.stack && (window.ARC_KICKERS || {})[r.id];
@@ -270,6 +274,44 @@ async function ask(question, direct) {
   await botMessage(text, { source: cv ? cv.href : r.repo && project ? project.href : topic[1], topic: cv ? [cv.name + " résumé"] : r.repo ? ["View on GitHub"] : topic, r, id: r.id, turn, kicker });
   setChips(topic[5].split(" "), "Follow-up topics");
 }
+
+/* Devanagari → Roman Hindi, so Hinglish questions get Hinglish answers. Includes a common schwa-deletion rule. */
+const DV_C = { "क":"k","ख":"kh","ग":"g","घ":"gh","ङ":"n","च":"ch","छ":"chh","ज":"j","झ":"jh","ञ":"n","ट":"t","ठ":"th","ड":"d","ढ":"dh","ण":"n","त":"t","थ":"th","द":"d","ध":"dh","न":"n","प":"p","फ":"ph","ब":"b","भ":"bh","म":"m","य":"y","र":"r","ल":"l","व":"v","श":"sh","ष":"sh","स":"s","ह":"h" };
+const DV_N = { "क":"q","ख":"kh","ग":"g","ज":"z","ड":"r","ढ":"rh","फ":"f" };
+const DV_V = { "ऑ":"o","अ":"a","आ":"aa","इ":"i","ई":"i","उ":"u","ऊ":"oo","ए":"e","ऐ":"ai","ओ":"o","औ":"au","ऋ":"ri" };
+const DV_M = { "ॉ":"o","ॅ":"e","ा":"a","ि":"i","ी":"i","ु":"u","ू":"u","े":"e","ै":"ai","ो":"o","ौ":"au","ृ":"ri" };
+function romanWord(w) {
+  const ak = []; // [consonant text, vowel text or null for inherent a, isConsonant]
+  for (let i = 0; i < w.length; i++) {
+    let ch = w[i];
+    if (DV_C[ch]) {
+      let c = DV_C[ch];
+      if (w[i + 1] === "\u093c") { c = DV_N[ch] || c; i++; }
+      if (w[i + 1] === "\u094d") { i++; if (ak.length && ak[ak.length - 1].open) ak[ak.length - 1].c += c; else ak.push({ c, v: "", open: true }); continue; }
+      const prev = ak[ak.length - 1];
+      if (prev && prev.open) { prev.c += c; prev.open = false; prev.v = null; } else ak.push({ c, v: null });
+      const m = w[i + 1];
+      if (DV_M[m]) { ak[ak.length - 1].v = DV_M[m]; i++; }
+    } else if (DV_V[ch]) ak.push({ c: "", v: DV_V[ch] });
+    else if (ch === "\u0902" || ch === "\u0901") { if (ak.length) ak[ak.length - 1].n = true; }
+    else if (ch === "\u0903") { if (ak.length) ak[ak.length - 1].h = true; }
+    else ak.push({ raw: ch });
+  }
+  const isA = (a) => a && !a.raw && a.v === null && !a.open;
+  const del = [];
+  // Schwa deletion, right to left: drop a final "a", and a medial "a" between a vowel and a sounded syllable.
+  for (let i = ak.length - 1; i > 0; i--) {
+    const a = ak[i], nx = ak[i + 1], pv = ak[i - 1];
+    if (!isA(a) || a.n || pv.raw) continue;
+    if (i === ak.length - 1) { del[i] = true; continue; }
+    if (nx && !nx.raw && (nx.v || (isA(nx) && !del[i + 1]))) del[i] = true;
+  }
+  return ak.map((a, i) => a.raw || a.c + (a.v === null ? (del[i] ? "" : "a") : a.v) + (a.n ? "n" : "") + (a.h ? "h" : "")).join("");
+}
+const DV_WORDS = { "एआई":"AI","बीटेक":"B.Tech","सीजीपीए":"CGPA","ईमेल":"email","में":"mein","हैं":"hain","है":"hai","नहीं":"nahi","यह":"yeh","वह":"woh","कंप्यूटर":"computer","इंजीनियर":"engineer","इंजीनियरिंग":"engineering","प्रोजेक्ट":"project","बैकएंड":"backend","प्लेटफ़ॉर्म":"platform","टेक":"tech","प्रोडक्ट":"product","इंटर्न":"intern" };
+const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || romanWord(w)).replace(/।/g, ".")
+  .replace(/\b(archit|gupta|rohtak|jaypi)\b/g, (w) => w[0].toUpperCase() + w.slice(1)).replace(/(^|[.?!:]\s+)([a-z])/g, (m, p, c) => p + c.toUpperCase());
+const _unused = (s) => s.replace(/[\u0900-\u097f]+/g, romanWord).replace(/।/g, ".");
 
 /* ---------------------------------------------------------------- voice (from v4, unchanged behaviour) */
 function speakStop() {

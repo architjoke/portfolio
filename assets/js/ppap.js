@@ -107,8 +107,8 @@
         <p>One row per balloon, generated from the locked table. No typing.</p>
         <div class="ppap-score"><b class="r-ok">${C.length - nok.length} OK</b><b class="${nok.length ? "r-nok" : "r-ok"}">${nok.length} NOK</b></div>
         ${nok.length ? `<p class="ppap-sys mono">Balloon ${nok.map((c) => c.n).join(", ")} out of tolerance → the engineer decides: rework or deviation.</p>` : '<p class="ppap-sys mono">All characteristics within tolerance.</p>'}
-        <table class="ppap-table"><thead><tr><th>#</th><th>Characteristic</th><th>Spec</th><th>Measured</th><th>Gauge</th><th></th></tr></thead><tbody>
-        ${C.map((c) => { const ok = c.measured >= c.lo && c.measured <= c.hi; return `<tr data-c="${c.n}"><td><i>${c.n}</i></td><td>${c.name}</td><td class="mono">${c.text}</td><td class="mono">${fmt(c, c.measured)}</td><td>${c.gauge}</td><td class="${ok ? "r-ok" : "r-nok"}">${ok ? "OK" : "NOK"}</td></tr>`; }).join("")}</tbody></table>
+        <table class="ppap-table"><thead><tr><th>#</th><th>Characteristic</th><th>Spec</th><th>Measured</th><th class="pp-g">Gauge</th><th></th></tr></thead><tbody>
+        ${C.map((c) => { const ok = c.measured >= c.lo && c.measured <= c.hi; return `<tr data-c="${c.n}"><td><i>${c.n}</i></td><td>${c.name}</td><td class="mono">${c.text}</td><td class="mono">${fmt(c, c.measured)}</td><td class="pp-g">${c.gauge}</td><td class="${ok ? "r-ok" : "r-nok"}">${ok ? "OK" : "NOK"}</td></tr>`; }).join("")}</tbody></table>
         <div class="ppap-actions"><button class="ppap-run" data-csv>Download report (CSV)</button><button class="ppap-ghost" data-restart>Start over</button></div>
         <p class="ppap-later">From the same locked table, the full platform drafts the <b>control plan</b>, <b>checking aids</b>, <b>Cpk / Ppk</b> and the <b>PSW</b>, each reviewed by a person before sign-off.</p>`;
       $("[data-csv]", panel).onclick = csv;

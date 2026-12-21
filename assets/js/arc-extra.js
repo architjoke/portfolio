@@ -88,64 +88,121 @@
       "{x}? Great person to look up. Wrong website though. This one stars Archit Gupta, who has fewer rockets but much better response times. Want to see what he’s built?",
       "You had the whole internet to research {x} and chose Archit’s portfolio. Honestly? Respect. Now that you’re here, he’s the one actually hiring-ready.",
       "{x} doesn’t have a portfolio assistant that answers in under a second. Just saying. Ask me about Archit instead, he’d love the attention.",
+      "{x} is busy. Archit, on the other hand, answers his email. Want it?",
     ],
     weather: [
       "Forecast for this page: 100% chance of Archit talking about AI, with scattered startups. For real weather, try a window.",
       "I don’t do weather. I do Archit. Currently sunny, with a high chance of shipping.",
+      "No idea what it’s like outside. In here it’s always clear skies and good code.",
     ],
     trivia: [
       "Fun fact: I only know facts about Archit. The good news is they’re all impressive. Want one?",
       "I could pretend to know that, but Archit built me to never make things up. Ironically, that’s also why you should hire him.",
+      "Quiz time? I only have one category, and it’s Archit. You’d win every round if you asked about him.",
     ],
     techdef: [
       "Short answer: Archit uses it. Long answer: ask him in an interview, he explains things better than I do. Want to see where he’s used it?",
       "I could define it, but I’d rather show you someone who builds with it daily. That someone is Archit, conveniently.",
+      "I’m not a dictionary. I’m a highlight reel. Archit has used plenty of this stuff in real projects, so ask me where.",
     ],
     codehelp: [
       "Archit writes code like that for a living. Well, he will, as soon as someone hires him. You see where I’m going with this.",
       "I’m a portfolio assistant, not free labour. Archit, however, is very available for paid labour. Want his availability?",
+      "Nice try. If I write your code, who’s going to hire Archit to write theirs? Think about the economy.",
+      "I don’t do homework. I do one thing: talk up the guy who already did his. Want to see his projects?",
     ],
     math: [
       "I could do the maths, but Archit already did the important one: {contributions} contributions this year. Want more numbers?",
       "My calculator only computes one thing: how good a hire Archit is. The answer is a lot.",
+      "I outsourced maths to your calculator app. I kept the fun part: telling you about Archit.",
+      "Numbers I actually know: {contributions} contributions, 10+ hackathons, one very available engineer.",
     ],
     creative: [
       "Roses are red, servers run hot, Archit ships products, and a poet I’m not. Ask me about his work instead?",
       "Here’s my best joke: Archit said he’d take a quick break from coding. That was three projects ago. Want to see them?",
+      "I’m a portfolio assistant, not a poet. But here’s a haiku: Archit writes the code / tests pass and the demo works / please send him an email.",
+      "Comedy isn’t my day job. Neither is anything except talking about Archit. Want the serious stuff?",
     ],
     entertainment: [
       "Best thing to watch right now? This portfolio. The plot twists include YOLO, PostGIS and a 24-hour hackathon.",
       "I’d recommend binge-watching Archit’s projects. Six episodes, no filler, great ending.",
+      "My watchlist has one show: ‘Archit Ships Things’. Critics call it ‘surprisingly consistent’.",
     ],
     life: [
       "Deep question. My answer: build something people need. Archit’s answer: same, plus coffee. Want to see what he’s building?",
       "I’m emotionally available only for questions about Archit. It’s a very committed relationship.",
+      "I’m a 23 MB model running in a browser tab. Life advice is above my pay grade, and I don’t get paid. Archit, however, would like to.",
+      "Big question. Smaller, easier one: who should you hire? I have thoughts.",
     ],
     money: [
       "Best investment I know: hiring Archit before he starts his own company. No financial advice, obviously.",
       "I can’t predict markets. I can predict that Archit will answer your email. Want it?",
+      "Financial advice from a chatbot? Bold strategy. My only tip: talent is cheaper before it’s famous.",
     ],
     insult: [
       "Bold opinion. Archit would probably take the feedback, write a test for it and ship a fix by Monday. Want to see his projects first?",
       "I’ve been called worse by failing builds. Archit fixes those too. Ask me something and I’ll prove you wrong.",
+      "Noted. I’ll file that under ‘feedback’, right next to ‘hire him anyway’.",
+      "Harsh. Luckily I don’t have feelings, and Archit has a test suite. Want to see the work before you decide?",
     ],
     rival: [
       "ChatGPT knows everything about everyone. I know everything about Archit. For this page, I win.",
       "Different job. They’re general-purpose; I’m Archit-purpose. And I run on your device, which is honestly cooler.",
+      "Comparing me to ChatGPT is like comparing a specialist to a search engine. I only know one person, but I know him properly.",
     ],
     general: [
       "I’m flattered you think I know everything, but my entire brain is about one person. Fortunately, he’s worth it. Ask me about Archit?",
       "That’s a great question for a search engine. I’m more of an Archit engine. Want to see what he’s built?",
       "Archit trained me on exactly one subject, and it’s him. Bit self-centred, I know, but the material’s good.",
+      "Interesting question. Completely wrong website, but interesting. I only know about Archit, and frankly that’s been working out for me.",
+      "If I answered that, I’d be making it up, and Archit built me not to. That’s the kind of engineer he is, by the way.",
+    ],
+    chitchat: [
+      "Doing great, thanks for asking. I’ve answered questions about Archit all day and he’s still interesting. Want to see why?",
+      "All good here. No coffee, no sleep, just Archit facts on tap. What would you like to know?",
+      "Living the dream: 23 MB, one job, zero complaints. Ask me something about Archit?",
+    ],
+    compliment: [
+      "Stop it, I’m blushing in vectors. Archit built me, so technically that compliment is his. Want to see what else he built?",
+      "Thank you. I’ll pass it on to Archit. He’ll say it’s no big deal and then tell everyone.",
+      "Flattery works on me. Your reward: his projects are even better than I am.",
+    ],
+    botlife: [
+      "I’m 23 MB of maths living in your browser tab. No age, no sleep, no relationship status. Archit, on the other hand, has a GitHub you should see.",
+      "I don’t sleep, eat or dance. I just wait here, hoping someone asks about Archit’s projects. Make my day?",
+      "Personal questions for a chatbot? Bold. My entire personality is one person’s portfolio. Ask me about him.",
+    ],
+    utility: [
+      "I’m a portfolio assistant, not a personal assistant. Archit does build assistants, though. Want to see one?",
+      "Your phone does that better than I do. What I do best is Archit. Ask away.",
+    ],
+    sports: [
+      "I don’t follow scores. I follow Archit’s commits, and his streak looks strong this season.",
+      "Can’t help with the match. Archit’s team record is more my thing: 10+ hackathons and a lot of all-nighters. Want the highlights?",
+    ],
+    food: [
+      "I run on electricity, so recipes aren’t my thing. Ask me what Archit is cooking instead: there’s a PPAP demo on this page.",
+      "No taste buds here, but I do have taste: Archit’s projects. Want a tour?",
+    ],
+    travel: [
+      "The only place I can take you is Archit’s project gallery. Fewer beaches, more good engineering.",
+      "I’ve never left this browser tab. Archit, though, went from ‘got into tech by accident’ to shipping production code. Want the story?",
+    ],
+    shopping: [
+      "I’m not a gadget reviewer. If you’re shopping for an engineer, though, I have a strong recommendation.",
+      "Buy anything that runs a browser, so you can keep reading about Archit. That’s my whole review.",
     ],
     news: [
       "Breaking: local engineer Archit Gupta still open to SDE and AI roles. More at 11. Want the details?",
       "Today’s headline: Archit shipped something. It’s almost always true. Ask me what.",
+      "I don’t read the news. I am the news, on this page, and the headline is always Archit.",
     ],
   };
   // One-line openers in Archit's voice, shown above the factual answer. Personality on
   // top, facts underneath: these never add claims the answer doesn't support.
   const ARC_KICKERS = {
+    proof: ["Skepticism welcome. Here’s how to check."],
+    compare: ["Careful, you’re asking his biggest fan."],
     intro: ["Short version: he builds the thing, then the thing around the thing.", "Main character of this website. Fair warning, he knows it."],
     personality: ["Equal parts curious and sarcastic. You’re talking to the evidence.", "Learns fast, jokes faster."],
     journey: ["Origin story incoming. No radioactive spiders, just a lot of late nights.", "Tech found him by accident. He stayed on purpose."],

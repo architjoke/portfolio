@@ -133,7 +133,7 @@ dt{color:var(--hot);padding-top:20px}
 .skill-art{text-align:center;color:var(--muted)}
 [data-sphere]{position:relative;width:min(95%,500px);margin:auto;aspect-ratio:1;cursor:grab;touch-action:pan-y;isolation:isolate}
 [data-sphere]:active{cursor:grabbing}
-[data-sphere] span{position:absolute;top:50%;left:50%;color:var(--ink);user-select:none;font:500 clamp(14px,1.7vw,27px) Space;letter-spacing:-.04em;text-shadow:0 2px 6px #000}
+[data-sphere] span{position:absolute;top:50%;left:50%;color:var(--ink);user-select:none;font:500 clamp(14px,1.7vw,27px) Space;letter-spacing:-.04em;will-change:transform,opacity;backface-visibility:hidden;white-space:nowrap}
 [data-sphere] .k{color:var(--hot)}
 #contact{background:radial-gradient(ellipse at bottom right,#2f298558,transparent 61%)}
 #contact .section{padding-bottom:0}

@@ -214,31 +214,52 @@ function tagSphere() {
     host.appendChild(el);
     return { el, x: Math.cos(th) * r, y, z: Math.sin(th) * r };
   });
-  let ax = 0.002, ay = 0.004, drag = null, visible = false;
+  // Time-based rotation (radians per second), so speed is the same at 60, 90 or 120 Hz.
+  // Dragging sets a target velocity; the globe eases toward it and coasts when released.
+  const IDLE_X = 0.09, IDLE_Y = 0.18;
+  let vx = IDLE_X, vy = IDLE_Y, tx = IDLE_X, ty = IDLE_Y, drag = null, visible = false, last = 0, R = 0;
+  const size = () => { R = host.clientWidth * 0.4; };
+  size(); new ResizeObserver(size).observe(host);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(host);
-  host.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY }; host.setPointerCapture(e.pointerId); });
+  host.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, t: e.timeStamp }; host.setPointerCapture(e.pointerId); });
   host.addEventListener("pointermove", (e) => {
     if (!drag) return;
-    ay = (e.clientX - drag.x) * 0.0009; ax = -(e.clientY - drag.y) * 0.0009;
-    drag = { x: e.clientX, y: e.clientY };
+    const dt = Math.max(8, e.timeStamp - drag.t) / 1000;
+    ty = Math.max(-6, Math.min(6, (e.clientX - drag.x) / R / dt));
+    tx = Math.max(-6, Math.min(6, -(e.clientY - drag.y) / R / dt));
+    drag = { x: e.clientX, y: e.clientY, t: e.timeStamp };
   });
   host.addEventListener("lostpointercapture", () => { drag = null; });
-  function rot() {
-    requestAnimationFrame(rot);
-    if (!visible || (reduced && !drag && ax===0 && ay===0)) return;
-    const R = host.clientWidth * 0.4, cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay);
+  function draw() {
     for (const p of pts) {
-      let y = p.y * cx - p.z * sx, z = p.y * sx + p.z * cx; p.y = y; p.z = z;
-      let x = p.x * cy + p.z * sy; z = -p.x * sy + p.z * cy; p.x = x; p.z = z;
-      const s = (p.z + 2) / 3;
-      p.el.style.transform = `translate(-50%,-50%) translate3d(${p.x * R}px,${p.y * R}px,0) scale(${s})`;
-      p.el.style.opacity = 0.25 + ((p.z + 1) / 2) * 0.75;
-      p.el.style.zIndex = Math.round((p.z + 1) * 50);
+      const s = 0.62 + (p.z + 1) * 0.19, z = Math.round((p.z + 1) * 10);
+      p.el.style.transform = `translate3d(${(p.x * R).toFixed(2)}px,${(p.y * R).toFixed(2)}px,0) translate(-50%,-50%) scale(${s.toFixed(3)})`;
+      p.el.style.opacity = (0.22 + (p.z + 1) * 0.39).toFixed(3);
+      if (p.zi !== z) { p.el.style.zIndex = z; p.zi = z; }
     }
-    if (!drag && !reduced) { ax += (0.0015 - ax) * 0.02; ay += (0.003 - ay) * 0.02; }
-    if (reduced && !drag) { ax = 0; ay = 0; }
   }
-  rot();
+  function rot(now) {
+    requestAnimationFrame(rot);
+    const dt = Math.min(0.05, last ? (now - last) / 1000 : 0); last = now;
+    if (!visible) return;
+    if (reduced && !drag) { vx = vy = 0; }
+    else {
+      if (!drag) { tx += (IDLE_X - tx) * (1 - Math.exp(-dt * 1.2)); ty += (IDLE_Y - ty) * (1 - Math.exp(-dt * 1.2)); }
+      const k = 1 - Math.exp(-dt * (drag ? 14 : 3));
+      vx += (tx - vx) * k; vy += (ty - vy) * k;
+    }
+    const ax = vx * dt, ay = vy * dt;
+    if (ax || ay) {
+      const cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay);
+      for (const p of pts) {
+        let y = p.y * cx - p.z * sx, z = p.y * sx + p.z * cx; p.y = y; p.z = z;
+        const x = p.x * cy + p.z * sy; z = -p.x * sy + p.z * cy; p.x = x; p.z = z;
+      }
+    }
+    draw();
+  }
+  draw();
+  requestAnimationFrame(rot);
 }
 
 
