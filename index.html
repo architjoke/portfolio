@@ -1,348 +1,477 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Archit Gupta — AI Engineer × Backend Developer</title>
-  <meta name="description" content="Archit Gupta: AI Engineer Intern at MSG Technologies and B.Tech CSE '27. I ship AI products end to end with FastAPI, Node/TypeScript, PostgreSQL, YOLO and LLMs." />
-  <meta name="theme-color" content="#05080f" />
-  <meta property="og:title" content="Archit Gupta — AI Engineer × Backend Developer" />
-  <meta property="og:description" content="Backends with AI inside: computer vision, lead-intent AI, exam platforms. Open to SDE / AI Engineer roles in India." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://architjoke.github.io/portfolio/" />
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#04070e">
+  <title>Archit Gupta — AI Engineer & Product Builder</title>
+  <meta name="description" content="Explore Archit Gupta’s AI and backend engineering projects, from road repair verification to drawing automation at MSG Technologies. Based in Rohtak, India.">
+  <meta property="og:title" content="Archit Gupta — AI Engineer & Product Builder">
+  <meta property="og:description" content="Meet Archit Gupta, an AI engineer from Rohtak who loves building products from scratch. Explore his journey or talk to Arc, his voice assistant.">
+  <meta property="og:url" content="https://architjoke.github.io/portfolio/">
+  <meta property="og:image" content="https://architjoke.github.io/portfolio/assets/img/work/intent.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/arc.css?v=5">
+  <link rel="stylesheet" href="assets/css/lab.css?v=5">
+  <script defer src="assets/js/main.js?v=5"></script>
+  <script defer src="assets/js/scene.js?v=5"></script>
+  <script defer src="assets/js/motion.js?v=5"></script>
+  <script defer src="assets/js/covers.js?v=5"></script>
+  <script defer src="assets/js/lab.js?v=5"></script>
+  <script type="module" src="assets/js/world.js?v=5"></script>
+  <script defer src="assets/js/resumes.js?v=5"></script>
+  <script defer src="assets/js/knowledge.js?v=5"></script>
+  <script defer src="assets/js/arc-extra.js?v=5"></script>
+  <script defer src="assets/js/arc-brain.js?v=5"></script>
+  <script defer src="assets/js/arc.js?v=5"></script>
 </head>
-<body class="is-loading">
+<body id="top">
+  <canvas aria-hidden="true" id="atmosphere"></canvas>
+  <div class="progress" aria-hidden="true"></div>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7Zm0 0v6h5M9 13h6m-6 4h5"/></symbol>
+    <symbol id="term" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9-1h7"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.8 11.8 0 0 0-3.73 23c.6.11.81-.25.81-.57v-2.2c-3.28.71-3.97-1.39-3.97-1.39-.54-1.36-1.31-1.72-1.31-1.72-1.07-.73.08-.72.08-.72 1.18.08 1.81 1.21 1.81 1.21 1.05 1.8 2.76 1.28 3.43.98.11-.76.41-1.28.75-1.58-2.62-.3-5.38-1.31-5.38-5.84 0-1.29.46-2.34 1.22-3.17-.12-.3-.53-1.5.12-3.12 0 0 .99-.31 3.25 1.21a11.2 11.2 0 0 1 5.92 0c2.25-1.52 3.24-1.21 3.24-1.21.65 1.62.24 2.82.12 3.12.76.83 1.22 1.88 1.22 3.17 0 4.54-2.77 5.54-5.4 5.83.42.37.8 1.09.8 2.2v3.25c0 .32.21.68.81.57A11.8 11.8 0 0 0 12 .5Z"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1 8v11h3.5V9Zm-.25-3.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0ZM10 9v11h3.4v-6q0-2.5 1.9-2.5t1.8 2.5v6h3.4v-6.7q0-4.6-3.9-4.6-2 0-3.3 1.8V9Z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12 0a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></symbol>
+  </svg>
   <a class="skip" href="#main">Skip to content</a>
-
-  <!-- Preloader -->
-  <div class="loader" aria-hidden="true">
-    <div class="loader__inner">
-      <pre class="loader__log mono" data-boot></pre>
-      <div class="loader__count"><span data-count>000</span><span class="loader__pct">%</span></div>
-      <div class="loader__bar"><span></span></div>
+  <header class="header">
+    <div class="wrap bar">
+      <a href="#top" class="logo" aria-label="Archit Gupta, home"><img src="assets/img/favicon.svg" width="53" height="31" alt="AG"></a>
+      <nav id="links" aria-label="Main"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#lab">Lab</a><a href="#skills">Stack</a><a href="#contact">Contact</a></nav>
+      <div class="actions">
+        <button class="circle js" id="motion" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+        <button class="circle js" id="terminal-open" aria-label="Open terminal" title="Terminal (backtick)"><svg><use href="#term"/></svg></button>
+        <a class="pill talk" href="#contact">Let's talk <svg><use href="#down"/></svg></a>
+        <button class="circle burger js" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span></button>
+      </div>
     </div>
-  </div>
-
-  <!-- WebGL stage -->
-  <canvas class="stage" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="vignette" aria-hidden="true"></div>
-
-  <!-- Cursor -->
-  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__label"></span></div></div>
-
-  <!-- HUD -->
-  <div class="hud mono" aria-hidden="true">
-    <span class="hud__tl">ARCHIT.SYS <i>v2.0</i></span>
-    <span class="hud__tr"><b data-fps>60</b> fps · <b data-chapter>00 / boot</b></span>
-    <span class="hud__bl">x <b data-mx>0000</b> y <b data-my>0000</b></span>
-    <span class="hud__br">scroll <b data-scroll>000</b>%</span>
-  </div>
-  <nav class="rail" aria-label="Chapters"></nav>
-
-  <!-- Nav -->
-  <header class="nav">
-    <a href="#top" class="nav__logo magnetic" aria-label="Back to top">
-      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="10" cy="28" r="4"/><circle cx="30" cy="28" r="4"/><circle cx="20" cy="10" r="5"/><path d="M10 28 L20 10 L30 28"/></svg>
-      <span>AG</span>
-    </a>
-    <nav class="nav__links" aria-label="Sections">
-      <a href="#about" data-hover>About</a>
-      <a href="#experience" data-hover>Experience</a>
-      <a href="#work" data-hover>Work</a>
-      <a href="#skills" data-hover>Skills</a>
-      <a href="#contact" data-hover>Contact</a>
-    </nav>
-    <div class="nav__right">
-      <button class="nav__term mono" data-term-open data-hover="Run" aria-label="Open terminal">&gt;_ terminal</button>
-      <div class="nav__status mono"><span class="pulse"></span> Open to SDE / AI roles</div>
-    </div>
-    <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </header>
-  <div class="menu" aria-hidden="true">
-    <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-  </div>
 
+  <aside class="chapters mono js" aria-label="Page chapters">
+    <div class="stops"></div><span aria-hidden="true">00%</span>
+  </aside>
+  <div class="cursor" aria-hidden="true"></div>
   <main id="main">
-    <!-- 01 HERO -->
-    <section class="hero" id="top" data-shape="0">
-      <div class="hero__meta mono">
-        <span>AI Engineer Intern @ MSG Technologies</span>
-        <span class="hero__clock">Rohtak, IN · <time data-clock>--:--</time> IST</span>
-      </div>
-      <h1 class="hero__title" aria-label="Archit Gupta">
-        <span class="line"><span class="split">ARCHIT</span></span>
-        <span class="line line--indent"><span class="split">GUPTA</span></span>
-      </h1>
-      <div class="hero__bottom">
-        <p class="hero__lede">I build <em>backends with AI inside</em>, from computer vision for city roads to lead-intent engines and exam platforms, and I ship them end to end.</p>
-        <div class="hero__roles mono" aria-live="polite">
-          <span class="c-dim">&gt;</span> <span data-roles>AI Engineer</span><span class="caret"></span>
+    <section class="wrap hero" aria-labelledby="name">
+      <div class="intro">
+        <div class="status mono"><i></i> Open to opportunities</div>
+        <h1 id="name"><span class="name-line">Archit</span> <span class="name-line">Gupta<b>.</b></span></h1>
+        <p class="role">AI Engineer <b>/</b> Product Builder</p>
+        <p class="lede">I take AI products from idea to launch. At MSG Technologies, I’m helping manufacturers turn engineering drawings into inspection reports.</p>
+        <div class="actions ctas">
+          <a class="pill primary" href="#about">Get to know me <svg><use href="#down"/></svg></a>
+          <a class="pill" href="resume.pdf" target="_blank" rel="noopener"><svg><use href="#doc"/></svg> Résumé <svg><use href="#ne"/></svg></a>
         </div>
       </div>
-      <a href="#about" class="scrollcue mono" data-hover><span>Scroll</span><i></i></a>
-    </section>
-
-    <!-- Marquee -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>FastAPI</span><b>✦</b><span>Node.js</span><b>✦</b><span>TypeScript</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>PyTorch</span><b>✦</b><span>YOLO</span><b>✦</b><span>LLMs</span><b>✦</b><span>Prisma</span><b>✦</b><span>OpenCV</span><b>✦</b>
-        <span>FastAPI</span><b>✦</b><span>Node.js</span><b>✦</b><span>TypeScript</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>PyTorch</span><b>✦</b><span>YOLO</span><b>✦</b><span>LLMs</span><b>✦</b><span>Prisma</span><b>✦</b><span>OpenCV</span><b>✦</b>
-      </div>
-    </div>
-
-    <!-- 02 ABOUT -->
-    <section class="about section" id="about" data-shape="1">
-      <p class="eyebrow mono"><span>01</span> The idea</p>
-      <h2 class="manifesto" data-words>Find, don't force, the connection. A union-find structure doesn't care whether a node comes from the AI side or the systems side. It finds the shortest path to the root. That's how I build: one product, one root, every piece connected.</h2>
-      <div class="about__grid">
-        <div class="about__text reveal">
-          <p>I'm a Computer Science undergrad at <strong>Jaypee University</strong> (B.Tech '27, CGPA <strong>8.8</strong>) and an <strong>AI Engineer Intern at MSG Technologies</strong>, where I build client SaaS products from an empty repo: schemas, REST APIs, document pipelines and the AI features inside them.</p>
-          <p>I work <strong>AI-native</strong>. Cursor, Claude and friends do the typing, but I own the architecture, the tests and every diff that gets merged.</p>
+      <figure class="art js" aria-label="Explore how I build products">
+        <canvas id="stack" tabindex="0" role="slider" aria-label="Rotate Archit’s 3D stack" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></canvas>
+        <div class="telemetry mono" aria-hidden="true"><i></i><span id="angle">035°</span><span> / </span><span id="rate"></span></div>
+        <div class="layers">
+          <button class="layer mono" aria-expanded="false" aria-controls="explanation"><i></i>Product</button>
+          <button class="layer mono" aria-expanded="false" aria-controls="explanation"><i></i>AI</button>
+          <button class="layer mono" aria-expanded="false" aria-controls="explanation"><i></i>Backend</button>
         </div>
-        <div class="uf reveal">
-          <div class="uf__head mono"><span>union_find.playground</span><button data-uf-reset data-hover>reset</button></div>
-          <svg class="uf__svg" viewBox="0 0 400 240" role="img" aria-label="Interactive union-find: click two nodes to union them"></svg>
-          <p class="uf__log mono" data-uf-log>&gt; click two nodes to <span class="c-acc">union()</span> them</p>
+        <figcaption class="mono"><svg viewBox="0 0 32 20"><path d="M21 4C34 6 33 15 16 15S-2 6 11 4M13 12l4 3-4 3"/></svg> Drag to rotate <span> / </span> Select a layer</figcaption>
+        <div id="explanation" hidden><button aria-label="Close layer">×</button><strong class="mono"></strong><p></p><a class="more"></a></div>
+      </figure>
+      <div class="footline">
+        <div class="social">
+          <a href="https://github.com/architjoke" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#git"/></svg></a>
+          <a href="https://www.linkedin.com/in/archit-gupta-41379b293/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#linkedin"/></svg></a>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=architgupta147%40gmail.com" aria-label="Email Archit in Gmail" title="Compose in Gmail" target="_blank" rel="noopener noreferrer"><svg><use href="#mail"/></svg></a>
+          <span class="place mono"><svg><use href="#globe"/></svg> Rohtak, IN <time></time></span>
         </div>
-        <ul class="about__facts mono reveal">
-          <li><span>Based in</span>Rohtak, Haryana · open to remote / NCR / Bangalore / Hyderabad / Pune</li>
-          <li><span>Looking for</span>SDE · AI Engineer · Backend roles</li>
-          <li><span>Can join</span>within 7–14 days of an offer</li>
-          <li><span>Languages</span>English · Hindi</li>
-        </ul>
+        <a class="scroll mono" href="#about"><svg><use href="#down"/></svg>Scroll to explore</a>
       </div>
     </section>
 
-    <!-- 03 NUMBERS -->
-    <section class="numbers section" aria-label="Numbers">
-      <p class="eyebrow mono"><span>02</span> Live numbers <em class="live"><i></i> synced from GitHub Actions</em></p>
-      <div class="numbers__grid">
-        <div class="stat"><b data-stat="contributions" data-to="183">0</b><span>contributions this year<br/>incl. private work</span></div>
-        <div class="stat"><b data-stat="leetcode" data-to="271">0</b><span>LeetCode problems<br/><i data-stat-text="leetcode_split">108 easy · 144 medium · 19 hard</i></span></div>
-        <div class="stat"><b data-to="60" data-suffix="k">0</b><span>lines in my biggest build<br/>412 automated tests</span></div>
-        <div class="stat"><b data-to="10" data-suffix="+">0</b><span>national hackathons<br/>top 8% of 2,600+ teams</span></div>
-        <div class="stat"><b data-to="20" data-suffix="+">0</b><span>AI certifications<br/>Infosys Springboard</span></div>
-        <div class="stat"><b data-to="8.8" data-dec="1">0</b><span>CGPA<br/>B.Tech CSE '27</span></div>
-      </div>
-    </section>
-
-    <!-- 04 EXPERIENCE -->
-    <section class="experience section" id="experience" data-shape="2">
-      <p class="eyebrow mono"><span>03</span> Experience</p>
-      <h2 class="h2 split-lines">Where I've <em>shipped</em>.</h2>
-      <ol class="timeline">
-        <li class="job reveal">
-          <div class="job__when mono">Aug 2026 — now<br/><span>Remote</span></div>
-          <div class="job__body">
-            <h3>AI Engineer Intern <span>· MSG Technologies</span></h3>
-            <ul>
-              <li>Building a client SaaS <strong>US CMA learning platform</strong> from scratch: 70 API endpoints, 52-model PostgreSQL schema, server-side scoring and race-safe test submission.</li>
-              <li>Building a <strong>PPAP automation platform</strong> that turns vector-PDF engineering drawings into submission-ready PPAP documents: a FastAPI modular monolith with 15+ modules, row-level security and a background job queue.</li>
-              <li>Bridging ML research and production web apps; code goes through PRs into live client projects.</li>
-            </ul>
-            <div class="pipeline mono" aria-label="PPAP pipeline">
-              <span>Vector PDF</span><i></i><span>Layout analysis</span><i></i><span>Dims · GD&amp;T</span><i></i><span>ISO 286/2768</span><i></i><span>Ballooning</span><i></i><span class="hot">PPAP report</span>
-            </div>
-          </div>
-        </li>
-        <li class="job reveal">
-          <div class="job__when mono">Sep — Nov 2025<br/><span>Virtual</span></div>
-          <div class="job__body">
-            <h3>AI Intern <span>· Infosys Springboard</span></h3>
-            <ul>
-              <li>Built <strong>ImpactSense</strong>, an ML pipeline that predicts earthquake impact for disaster assessment.</li>
-              <li>Tuned and compared Random Forest, XGBoost and Decision Tree models, with feature engineering on messy seismic data.</li>
-            </ul>
-          </div>
-        </li>
-        <li class="job reveal">
-          <div class="job__when mono">Jun — Aug 2024<br/><span>On campus</span></div>
-          <div class="job__body">
-            <h3>University Intern <span>· Jaypee University</span></h3>
-            <ul><li>Ran primary university communications and query resolution, learning to explain things clearly and own a workflow end to end.</li></ul>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- 05 WORK (horizontal) -->
-    <section class="work" id="work" data-shape="3">
-      <div class="work__head section">
-        <p class="eyebrow mono"><span>04</span> Selected work</p>
-        <h2 class="h2 split-lines">Things I <em>built</em>.</h2>
-        <p class="work__hint mono">Scroll to explore · hover a card to tilt it</p>
-      </div>
-      <div class="work__pin">
-        <div class="work__track">
-          <article class="card" style="--acc:#2dd4bf" data-accent="#2dd4bf">
-            <div class="card__inner">
-              <header><span class="card__no mono">01</span><span class="card__kick mono">AI platform · working prototype</span></header>
-              <h3>University Living<br/>Lead Intent Layer</h3>
-              <p>An AI layer for a student-housing sales team. It reads website, WhatsApp, call and CRM signals (Hinglish included), scores each lead's intent from High to Low with reasons, and drafts the next best action.</p>
-              <div class="card__stats"><div><b>~60k</b><span>lines</span></div><div><b>412</b><span>tests</span></div><div><b>4</b><span>services</span></div></div>
-              <ul class="tags mono"><li>TypeScript</li><li>Express</li><li>FastAPI</li><li>Supabase</li><li>Gemini</li><li>LightGBM</li><li>Whisper</li></ul>
-              <a class="card__link" href="https://github.com/architjoke/University-Living-MVP" target="_blank" rel="noopener" data-hover="View">View repo ↗</a>
-            </div>
-          </article>
-          <article class="card" style="--acc:#38bdf8" data-accent="#38bdf8">
-            <div class="card__inner">
-              <header><span class="card__no mono">02</span><span class="card__kick mono">Computer vision · GIS</span></header>
-              <h3>AI Road<br/>Inspection System</h3>
-              <p>Field workers photograph roads; YOLO finds potholes and cracks, sizes them and prices the repair, and OpenCV verifies the fix with before/after alignment. Ward polygons and GPS trust checks on PostGIS maps.</p>
-              <div class="card__stats"><div><b>~32k</b><span>lines</span></div><div><b>221</b><span>tests</span></div><div><b>68</b><span>routes</span></div></div>
-              <ul class="tags mono"><li>Flask</li><li>YOLO</li><li>OpenCV</li><li>PostGIS</li><li>SQLAlchemy</li><li>Leaflet</li></ul>
-              <a class="card__link" href="https://github.com/architjoke/Road-Inspection" target="_blank" rel="noopener" data-hover="View">View repo ↗</a>
-            </div>
-          </article>
-          <article class="card" style="--acc:#a78bfa" data-accent="#a78bfa">
-            <div class="card__inner">
-              <header><span class="card__no mono">03</span><span class="card__kick mono">EdTech · full stack</span></header>
-              <h3>CMA Assessment<br/>Engine</h3>
-              <p>US CMA exam prep: syllabus-mapped question bank, practice, timed mock tests that auto-submit, revision plans and a readiness score. Answer keys never leave the server; submissions are race-safe with Postgres advisory locks.</p>
-              <div class="card__stats"><div><b>70</b><span>endpoints</span></div><div><b>52</b><span>models</span></div><div><b>3</b><span>roles</span></div></div>
-              <ul class="tags mono"><li>React</li><li>TypeScript</li><li>Express</li><li>Prisma</li><li>PostgreSQL</li><li>Zod</li></ul>
-              <a class="card__link" href="https://github.com/architjoke/Quiz-Module" target="_blank" rel="noopener" data-hover="View">View repo ↗</a>
-            </div>
-          </article>
-          <article class="card" style="--acc:#4ade80" data-accent="#4ade80">
-            <div class="card__inner">
-              <header><span class="card__no mono">04</span><span class="card__kick mono">Web3 + AI · 24h hackathon</span></header>
-              <h3>CarbonX<br/>Tokenized Carbon</h3>
-              <p>Carbon credits as ERC-1155 tokens on Polygon, with a FastAPI AI oracle that verifies impact before credits are minted. Built in 24 hours in a stack I'd never touched, with a top 8% finish.</p>
-              <div class="card__stats"><div><b>24h</b><span>build</span></div><div><b>Top 8%</b><span>2,600+ teams</span></div><div><b>1155</b><span>ERC standard</span></div></div>
-              <ul class="tags mono"><li>Solidity</li><li>Hardhat</li><li>Polygon</li><li>FastAPI</li><li>React</li></ul>
-              <a class="card__link" href="https://github.com/architjoke/carbonx-tokenized-carbon-credits" target="_blank" rel="noopener" data-hover="View">View repo ↗</a>
-            </div>
-          </article>
-          <article class="card" style="--acc:#fb923c" data-accent="#fb923c">
-            <div class="card__inner">
-              <header><span class="card__no mono">05</span><span class="card__kick mono">Machine learning</span></header>
-              <h3>ImpactSense<br/>Earthquake Impact</h3>
-              <p>Predicts earthquake damage from live USGS data, soil type and depth. Four models compared, SHAP explanations, and a Streamlit dashboard for interactive predictions.</p>
-              <div class="card__stats"><div><b>4</b><span>models</span></div><div><b>SHAP</b><span>explainable</span></div><div><b>USGS</b><span>live data</span></div></div>
-              <ul class="tags mono"><li>scikit-learn</li><li>XGBoost</li><li>Pandas</li><li>Streamlit</li></ul>
-              <a class="card__link" href="https://github.com/architjoke/earthquake-impact-app" target="_blank" rel="noopener" data-hover="View">View repo ↗</a>
-            </div>
-          </article>
-          <article class="card" style="--acc:#f472b6" data-accent="#f472b6">
-            <div class="card__inner">
-              <header><span class="card__no mono">06</span><span class="card__kick mono">Generative deep learning</span></header>
-              <h3>DCGAN<br/>Fashion Generator</h3>
-              <p>A DCGAN built from scratch that synthesises Fashion-MNIST clothing, with custom generator and discriminator, hand-written training loops and a GIF of the model learning epoch by epoch.</p>
-              <div class="card__stats"><div><b>2</b><span>versions</span></div><div><b>28²</b><span>px output</span></div><div><b>GIF</b><span>timelapse</span></div></div>
-              <ul class="tags mono"><li>TensorFlow</li><li>Keras</li><li>Matplotlib</li></ul>
-              <a class="card__link" href="https://github.com/architjoke/DCGAN" target="_blank" rel="noopener" data-hover="View">View repo ↗</a>
-            </div>
-          </article>
-          <article class="card card--more" style="--acc:#e2e8f0">
-            <div class="card__inner">
-              <header><span class="card__no mono">+</span><span class="card__kick mono">More builds</span></header>
-              <h3>And a few<br/>more.</h3>
-              <ul class="more">
-                <li><b>Another U</b> — privacy-first avatar social backend with real-time WebSocket voice</li>
-                <li><b>Ace-Agent</b> — job-application automation agent</li>
-                <li><b>Video platform backend</b> — Express + MongoDB, JWT rotation, Cloudinary</li>
-                <li><b>This portfolio</b> — Three.js particle morphs, GSAP, zero build step</li>
-              </ul>
-              <a class="card__link" href="https://github.com/architjoke?tab=repositories" target="_blank" rel="noopener" data-hover="Open">All repositories ↗</a>
-            </div>
-          </article>
-        </div>
-        <div class="work__progress" aria-hidden="true"><span></span></div>
-      </div>
-    </section>
-
-    <!-- 06 SKILLS -->
-    <section class="skills section" id="skills" data-shape="4">
-      <p class="eyebrow mono"><span>05</span> Toolkit</p>
-      <div class="skills__grid">
+    <section class="wrap section" id="about">
+      <div class="label mono">01 / About me</div>
+      <div class="pair bio">
         <div>
-          <h2 class="h2 split-lines">Tools I <em>reach for</em>.</h2>
-          <dl class="skills__list reveal">
-            <div><dt class="mono">Languages</dt><dd>Python · TypeScript · JavaScript · C++ · SQL</dd></div>
-            <div><dt class="mono">Backend</dt><dd>FastAPI · Node.js · Express · Flask · REST · WebSockets · Prisma</dd></div>
-            <div><dt class="mono">Data</dt><dd>PostgreSQL · PostGIS · MySQL · Supabase · Pandas · NumPy</dd></div>
-            <div><dt class="mono">AI / ML / CV</dt><dd>PyTorch · TensorFlow · scikit-learn · XGBoost · LightGBM · YOLO · OpenCV · Gemini</dd></div>
-            <div><dt class="mono">Tooling</dt><dd>Git · GitHub Actions · Docker · Linux · Cursor · Claude</dd></div>
+          <h2>Hi, I’m Archit<span>.</span></h2>
+          <p>I’m from Rohtak, India. I study computer science at Jaypee University and work as an AI Engineer Intern at MSG Technologies.</p>
+          <p>I got into tech by accident. What kept me here was the freedom to take an idea and build it myself. If that means learning a new language or framework from scratch, that’s part of the fun.</p>
+          <p>Outside of code, I love talking about startups. Tell me about a business and I’ll want to know how it found its first customers, what they were doing before and why they switched.</p>
+          <p>That curiosity is why I’m drawn to product roles. I want to understand the customer, decide what’s worth building and help ship it. I’m already working on a product of my own after hours. One day, I want to start my own company.</p>
+          <button class="more js" id="story">Ask Arc how I got started <svg><use href="#ne"/></svg></button>
+        </div>
+        <div class="pass-holder">
+          <button class="pass" aria-label="Flip Archit’s profile card" aria-pressed="false">
+            <span class="pass-card">
+              <span class="pass-side">
+                <span class="lanyard"></span>
+                <span class="pass-meta mono">@architjoke <span>IN / IST</span></span>
+                <span class="pass-art"><img src="assets/img/favicon.svg" width="135" height="80" alt="AG"></span>
+                <strong>Archit Gupta</strong>
+                <span class="pass-role mono">AI Engineer Intern · MSG</span>
+                <span class="pass-stub mono"><i></i>Flip card ↻</span>
+              </span>
+              <span class="pass-side reverse" aria-hidden="true">
+                <span class="lanyard"></span>
+                <span class="pass-meta mono">My focus <span>01–03</span></span>
+                <strong><small>Building</small>AI tools for manufacturing</strong>
+                <strong><small>Exploring</small>How startups find a market</strong>
+                <strong><small>Long term</small>Founding my own company</strong>
+                <span class="pass-stub mono"><i></i>Flip back ↻</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="stats">
+        <a href="https://github.com/architjoke"><b data-stat="contributions">194</b>GitHub contributions <span data-year></span></a>
+        <a href="https://leetcode.com/u/architgupta147/"><b data-stat="leetcode">271</b>LeetCode problems</a>
+        <div><b>20+</b>AI certifications</div>
+        <div><b>8.8<span>/10</span></b>CGPA · B.Tech CSE ’27</div>
+      </div>
+      <div class="skyline js">
+        <div class="sky-head"><a class="mono" href="https://github.com/architjoke">GitHub activity ↗</a><output class="mono"></output></div>
+        <canvas id="activity" aria-label="Weekly GitHub contributions" tabindex="0" role="slider" aria-valuemin="1" aria-valuemax="53" aria-valuenow="53"></canvas>
+        <div class="sky-foot mono"><span></span><span>Explore by week</span><span></span></div>
+      </div>
+    </section>
+    <section class="wrap section" id="experience">
+      <div class="label mono">02 / Experience</div>
+      <h2>Where I’ve worked<span>.</span></h2>
+      <div class="job"><time class="mono">Aug 2026 — Present</time><div><h3>MSG Technologies</h3><strong>AI Engineer Intern · Remote</strong></div><p>I’m building a platform that turns technical drawings into inspection reports. Its 15+ modules share a FastAPI backend, PostgreSQL job queue and S3 storage. I also work on the CMA learning platform and road inspection software.</p></div>
+      <div class="job"><time class="mono">Sep — Nov 2025</time><div><h3>Infosys Springboard</h3><strong>Artificial Intelligence Intern</strong></div><p>I built ImpactSense to estimate earthquake damage. I prepared seismic data, engineered features and tested how different tree-based models handled the same inputs.</p></div>
+      <div class="job"><time class="mono">Jun — Aug 2024</time><div><h3>Jaypee University</h3><strong>University Intern</strong></div><p>I handled university enquiries, tracked outstanding questions and helped students get the answers they needed.</p></div>
+      <div class="pair lab">
+        <div>
+          <div class="label mono">Interactive demo</div>
+          <h3>From drawing to inspection report</h3>
+          <p>At MSG, I’m building software for the Production Part Approval Process (PPAP). A manufacturer needs to trace every measurement in a report back to a feature on the drawing.</p>
+          <p>Try this sample plate. Follow the dimensions through each step, then move the slider to see which measurements pass inspection.</p>
+        </div>
+        <div class="drawing">
+          <div class="mono">Inside a build / PPAP automation</div>
+          <svg viewBox="0 0 420 192" role="img" aria-label="Illustrative engineering drawing of a machined plate with four holes and a central bore.">
+            <defs><g id="hole"><circle r="10"/><path d="M-16 0h32M0-16v32"/></g></defs>
+            <g fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M100 40h220q15 0 15 15v95q0 15-15 15H100q-15 0-15-15V55q0-15 15-15Z"/>
+              <use href="#hole" x="113" y="67"/><use href="#hole" x="307" y="67"/><use href="#hole" x="113" y="138"/><use href="#hole" x="307" y="138"/>
+              <circle cx="210" cy="102" r="43"/><circle cx="210" cy="102" r="34"/>
+              <path stroke-dasharray="10 4 2 4" opacity=".55" d="M65 102h290M210 30v150"/>
+            </g>
+            <g class="dims" fill="none">
+              <g data-f="1" stroke="currentColor"><path d="M85 35V10m250 25V10M85 17h250"/><path d="m80 22 10-10m240 10 10-10"/><text x="195" y="12" fill="currentColor" stroke="none" font-size="12">100</text></g>
+              <g data-f="2" stroke="currentColor"><path d="M76 40H44m32 125H44m8 0V40"/><path d="M47 45l10-10m-10 135 10-10"/><text x="31" y="105" fill="currentColor" stroke="none" font-size="12">50</text></g>
+              <g data-f="3" stroke="currentColor"><path d="M237 80l24-23h25"/><circle cx="210" cy="102" r="34" class="bore"/><text x="259" y="53" fill="currentColor" stroke="none" font-size="12">Ø28</text></g>
+            </g>
+            <g class="balloons" text-anchor="middle" font-size="13">
+              <g data-f="1" tabindex="0" role="button" aria-label="Feature 1: length 100 mm"><path stroke="#66f1dc" d="M330 17h38"/><circle cx="376" cy="17" r="11" fill="#66f1dc"/><text x="376" y="22" fill="#100c09">1</text></g>
+              <g data-f="2" tabindex="0" role="button" aria-label="Feature 2: height 50 mm"><path stroke="#66f1dc" d="M52 140H21"/><circle cx="20" cy="140" r="11" fill="#66f1dc"/><text x="20" y="145" fill="#100c09">2</text></g>
+              <g data-f="3" tabindex="0" role="button" aria-label="Feature 3: bore diameter 28 mm"><path stroke="#66f1dc" d="m286 57 79 40"/><circle cx="373" cy="101" r="11" fill="#66f1dc"/><text x="373" y="106" fill="#100c09">3</text></g>
+            </g>
+            <rect class="scanline" x="0" y="0" width="420" height="3" fill="#66f1dc"/>
+          </svg>
+          <div class="stages js"><button aria-pressed="true">01 Extract</button><button aria-pressed="false">02 Annotate</button><button aria-pressed="false">03 Report</button></div>
+          <p aria-live="polite">I parse vector PDFs to recover dimensions, tolerances and notes from engineering drawings.</p>
+        </div>
+      </div>
+      <div class="recognition"><h3>Beyond work</h3><p>I led my team at every hackathon I entered. At Unstoppable we picked up an unfamiliar stack and built CarbonX in <strong>24 hours</strong>. I also made the <strong>top 50 at RIDEhack</strong> in 2024 and 2025 and served as a NEP Saarthi Campus Ambassador.</p></div>
+    </section>
+    <section class="wrap section" id="work">
+      <div class="label mono">03 / Projects</div>
+      <div class="heading"><h2>Selected work<span>.</span></h2><a class="more" href="https://github.com/architjoke?tab=repositories" target="_blank" rel="noopener">All repositories <svg><use href="#ne"/></svg></a></div>
+      <div class="views js">
+        <button class="mono" aria-pressed="true" aria-controls="gallery">Grid</button>
+        <button class="mono" aria-pressed="false" aria-controls="gallery">Reel</button>
+        <div class="paging" hidden>
+          <button class="circle" aria-label="Previous project">←</button>
+          <span class="mono" aria-live="polite"></span>
+          <button class="circle" aria-label="Next project">→</button>
+        </div>
+      </div>
+      <div class="projects" id="gallery">
+        <article id="road">
+          <a class="project" href="https://github.com/architjoke/Road-Inspection" target="_blank" rel="noopener">
+            <div class="cover"><img src="assets/img/work/road.webp" alt="Concept art · Pothole outlined as class D40 on a stretch of asphalt" width="1280" height="720" loading="lazy" decoding="async"><span class="mono">01 / Computer vision / GIS</span></div>
+            <h3>AI Road Inspection <svg><use href="#ne"/></svg></h3>
+            <p>A photo flags a pothole. A second photo helps verify the repair.</p>
+          </a>
+          <template>
+            <div class="label mono">Computer vision / GIS</div><h2>AI Road Inspection</h2>
+            <p>Road crews need a way to tell whether two photos show the same patch of road and whether the damage has actually changed.</p><div class="path mono">Capture + GPS → Detect → Map → Verify</div>
+            <h3>How I built it</h3><p>I worked on the team building the inspection workflow. The YOLOv8 pipeline looks for cracks and potholes in GPS-tagged images. PostGIS places each report in a ward so crews can prioritise repairs by severity and estimated cost.</p><p>Before comparing photos, the system matches visual features and aligns the frames with OpenCV. A structural similarity score then helps reviewers check the repair.</p>
+            <strong class="tools">Flask · YOLOv8 · OpenCV · PostGIS</strong>
+            <div class="actions"><a class="pill primary" href="https://github.com/architjoke/Road-Inspection" target="_blank" rel="noopener">View on GitHub <svg><use href="#ne"/></svg></a>
+            <button class="pill ask-case">Ask Arc <svg><use href="#mic"/></svg></button></div>
+          </template>
+        </article>
+        <article id="intent">
+          <a class="project" href="https://github.com/architjoke/University-Living-MVP" target="_blank" rel="noopener">
+            <div class="cover"><img src="assets/img/work/intent.webp" alt="Concept art · Four streams of student activity converge on a London apartment" width="1280" height="720" loading="lazy" decoding="async"><span class="mono">02 / Applied AI / Prototype</span></div>
+            <h3>University Living <svg><use href="#ne"/></svg></h3>
+            <p>Which students need a call today? A lead scoring system that explains its recommendations.</p>
+          </a>
+          <template>
+            <div class="label mono">Applied AI / Prototype</div><h2>University Living</h2>
+            <p>A student might browse listings, message an advisor in Hinglish and then call. The advisor needs context from all three conversations.</p><div class="path mono">Signals → Transcription → Scoring → Suggested reply</div>
+            <h3>How I built it</h3><p>I built a four-service prototype that brings web, WhatsApp, CRM and call signals together. Whisper transcribes calls, identifying details are masked, and Gemini helps interpret the student’s intent.</p><p>Using simulated leads, the dashboard shows readiness, fit, engagement and urgency. Each recommendation comes with reasons and a suggested reply. A separate LightGBM model runs alongside the main scorer for evaluation. The project includes over 400 automated tests.</p>
+            <strong class="tools">TypeScript · FastAPI · Gemini · LightGBM</strong>
+            <div class="actions"><a class="pill primary" href="https://github.com/architjoke/University-Living-MVP" target="_blank" rel="noopener">View on GitHub <svg><use href="#ne"/></svg></a>
+            <button class="pill ask-case">Ask Arc <svg><use href="#mic"/></svg></button></div>
+          </template>
+        </article>
+        <article id="exam">
+          <a class="project" href="https://github.com/architjoke/Quiz-Module" target="_blank" rel="noopener">
+            <div class="cover"><img src="assets/img/work/exam.webp" alt="Concept art · Digital stopwatch counting down over multiple-choice exam sheets" width="1280" height="720" loading="lazy" decoding="async"><span class="mono">03 / Product engineering</span></div>
+            <h3>CMA Assessment Engine <svg><use href="#ne"/></svg></h3>
+            <p>Timed mock exams that score a submission once, even if the network retries it.</p>
+          </a>
+          <template>
+            <div class="label mono">Product engineering</div><h2>CMA Assessment Engine</h2>
+            <p>A student submits a mock exam just as the timer runs out. The app may send the same answers twice.</p><div class="path mono">Question bank → Timed attempt → Score → Review</div>
+            <h3>How I built it</h3><p>I worked on the US CMA assessment platform at MSG Technologies. The backend keeps the answer key on the server and uses PostgreSQL advisory locks to coordinate concurrent submissions.</p><p>Students can practise by topic, mark questions for review and identify weak areas from their attempt history.</p>
+            <strong class="tools">React · TypeScript · Prisma · PostgreSQL</strong>
+            <div class="actions"><a class="pill primary" href="https://github.com/architjoke/Quiz-Module" target="_blank" rel="noopener">View on GitHub <svg><use href="#ne"/></svg></a><a class="pill" href="https://quizmodule-three.vercel.app" target="_blank" rel="noopener">Live app ↗</a>
+            <button class="pill ask-case">Ask Arc <svg><use href="#mic"/></svg></button></div>
+          </template>
+        </article>
+        <article id="quake">
+          <a class="project" href="https://github.com/architjoke/earthquake-impact-app" target="_blank" rel="noopener">
+            <div class="cover"><img src="assets/img/work/quake.webp" alt="Concept art · Red seismic waves radiating from a cross-section of the earth" width="1280" height="720" loading="lazy" decoding="async"><span class="mono">04 / Machine learning</span></div>
+            <h3>ImpactSense <svg><use href="#ne"/></svg></h3>
+            <p>From seismic measurements to an estimate of earthquake damage.</p>
+          </a>
+          <template>
+            <div class="label mono">Machine learning</div><h2>ImpactSense</h2>
+            <p>Two earthquakes of similar magnitude can have different impacts. Local soil and depth help put the measurement in context.</p><div class="path mono">USGS records → Features → Models → Explanation</div>
+            <h3>How I built it</h3><p>At Infosys Springboard, I cleaned seismic records, engineered features and compared Random Forest, XGBoost and Decision Tree models.</p><p>The Streamlit app uses a Random Forest model, USGS data and SHAP explanations to show which inputs influenced an estimate. It explores possible damage after an event, without forecasting earthquakes.</p>
+            <strong class="tools">Python · XGBoost · SHAP · Streamlit</strong>
+            <div class="actions"><a class="pill primary" href="https://github.com/architjoke/earthquake-impact-app" target="_blank" rel="noopener">View on GitHub <svg><use href="#ne"/></svg></a>
+            <button class="pill ask-case">Ask Arc <svg><use href="#mic"/></svg></button></div>
+          </template>
+        </article>
+        <article id="carbon">
+          <a class="project" href="https://github.com/architjoke/carbonx-tokenized-carbon-credits" target="_blank" rel="noopener">
+            <div class="cover"><img src="assets/img/work/carbon.webp" alt="Concept art · Forest cross-section and a token representing a proposed credit" width="1280" height="720" loading="lazy" decoding="async"><span class="mono">05 / Web3 / Hackathon</span></div>
+            <h3>CarbonX <svg><use href="#ne"/></svg></h3>
+            <p>A 24-hour experiment in verifying impact before issuing a carbon credit.</p>
+          </a>
+          <template>
+            <div class="label mono">Web3 / Hackathon</div><h2>CarbonX</h2>
+            <p>What would it take to check a project’s evidence before issuing a credit? Our hackathon team had a day to prototype that process.</p><div class="path mono">Evidence → Confidence score → Verification → Mint</div>
+            <h3>How I built it</h3><p>I helped build a FastAPI verification service and a token workflow using ERC-1155 on a Polygon test network. We used sample evidence and a rule-based confidence score to prototype the check before minting.</p><p>We finished in the top 200 of more than 2,600 teams at Unstoppable, LNMIIT Jaipur.</p>
+            <strong class="tools">Solidity · Polygon · FastAPI · React</strong>
+            <div class="actions"><a class="pill primary" href="https://github.com/architjoke/carbonx-tokenized-carbon-credits" target="_blank" rel="noopener">View on GitHub <svg><use href="#ne"/></svg></a>
+            <button class="pill ask-case">Ask Arc <svg><use href="#mic"/></svg></button></div>
+          </template>
+        </article>
+        <article id="gan">
+          <a class="project" href="https://github.com/architjoke/DCGAN" target="_blank" rel="noopener">
+            <div class="cover"><img src="assets/img/work/gan.webp" alt="Concept art · A sneaker emerging from a cloud of pixels alongside a grid of samples" width="1280" height="720" loading="lazy" decoding="async"><span class="mono">06 / Generative AI</span></div>
+            <h3>DCGAN Fashion Generator <svg><use href="#ne"/></svg></h3>
+            <p>A neural network learns to draw clothing silhouettes from random noise.</p>
+          </a>
+          <template>
+            <div class="label mono">Generative AI</div><h2>DCGAN Fashion Generator</h2>
+            <p>How does a generator learn shape from a collection of tiny grayscale images?</p><div class="path mono">Noise → Generator → Discriminator → Update</div>
+            <h3>How I built it</h3><p>I built a convolutional generator and discriminator in Keras. The generator turns noise into Fashion-MNIST samples while the discriminator learns to distinguish generated images from real examples.</p><p>Each sample starts with 100 random numbers and ends as a 28 × 28 grayscale image. I saved grids of 16 samples during 10,000 training steps and assembled them into a GIF.</p>
+            <strong class="tools">TensorFlow · Keras · Matplotlib</strong>
+            <div class="actions"><a class="pill primary" href="https://github.com/architjoke/DCGAN" target="_blank" rel="noopener">View on GitHub <svg><use href="#ne"/></svg></a>
+            <button class="pill ask-case">Ask Arc <svg><use href="#mic"/></svg></button></div>
+          </template>
+        </article>
+      </div>
+      <div class="archive">
+        <details><summary>More experiments <span>+ 01</span></summary>
+          <p><a href="https://github.com/architjoke/Javascript-Backend-Learning-Project">Video platform backend ↗</a> · Express, MongoDB, JWT rotation and Cloudinary uploads.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap section lab" id="lab" aria-labelledby="lab-title">
+      <div class="label mono">04 / The lab</div>
+      <div class="heading"><h2 id="lab-title">Don’t read it. Run it<span>.</span></h2></div>
+      <p class="lab-intro">Five small, interactive versions of ideas from my projects, running live in your browser. Detect road damage, score a lead, estimate an earthquake’s impact, watch a GAN learn, and union a few sets.</p>
+      <div class="lab-tabs mono" role="tablist" aria-label="Lab experiments">
+        <button role="tab" aria-selected="true" aria-controls="lab-vision" id="tab-vision"><i>01</i>Vision</button>
+        <button role="tab" aria-selected="false" aria-controls="lab-leads" id="tab-leads"><i>02</i>Lead scoring</button>
+        <button role="tab" aria-selected="false" aria-controls="lab-quake" id="tab-quake"><i>03</i>Impact model</button>
+        <button role="tab" aria-selected="false" aria-controls="lab-gan" id="tab-gan"><i>04</i>GAN training</button>
+        <button role="tab" aria-selected="false" aria-controls="lab-uf" id="tab-uf"><i>05</i>Union-find</button>
+      </div>
+
+      <div class="lab-panel" role="tabpanel" id="lab-vision" aria-labelledby="tab-vision">
+        <div class="lab-stage"><canvas class="lab-canvas" data-road width="960" height="560" aria-label="Simulated road photo with detected damage"></canvas>
+          <div class="lab-steps mono" data-steps><span>Capture</span><span>Detect</span><span>Measure</span><span>Score</span><span>Estimate</span></div></div>
+        <div class="lab-side">
+          <h3>Find the damage, price the repair</h3>
+          <p>A field photo comes in. A detector boxes each pothole and crack, its area is measured from the box, and severity and repair cost follow. That’s the core loop of my <a href="#road" data-study="road">AI Road Inspection</a> work.</p>
+          <div class="lab-actions"><button class="pill primary" data-run-road>Run detection</button><button class="pill" data-new-road>New road</button></div>
+          <div class="lab-readout mono" data-road-out><p>Press <b>Run detection</b> to scan this road.</p></div>
+          <p class="lab-note mono">Simulation: the road is generated in your browser and the detector is scripted to show the pipeline. The real system runs YOLOv8 on GPS-tagged photos.</p>
+        </div>
+      </div>
+
+      <div class="lab-panel" role="tabpanel" id="lab-leads" aria-labelledby="tab-leads" hidden>
+        <div class="lab-stage lab-leads">
+          <div class="lead-card"><div class="lead-top"><span class="lead-avatar">PS</span><div><b>Priya S.</b><small class="mono">Student · looking for a room near campus</small></div></div>
+            <div class="lead-msg">“Bhaiya, single room ka rent kitna hai? September se chahiye.”</div>
+            <div class="gauge"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M20 100a80 80 0 0 1 160 0" class="g-bg"/><path d="M20 100a80 80 0 0 1 160 0" class="g-fg" data-gauge/></svg><div class="gauge-n"><b data-lead-score>0</b><span class="mono" data-lead-tier>—</span></div></div>
+            <div class="lead-next"><small class="mono">Suggested next step</small><p data-lead-next>—</p></div></div>
+        </div>
+        <div class="lab-side">
+          <h3>Who should the advisor call first?</h3>
+          <p>Toggle what this student has done. A logistic model weighs each signal and explains its score, the way <a href="#intent" data-study="intent">University Living</a> ranks real leads.</p>
+          <div class="lead-signals" data-signals></div>
+          <div class="lab-bars" data-lead-why></div>
+          <p class="lab-note mono">Real maths, illustrative weights. The prototype combines Whisper transcripts, Gemini intent reading and a scorer tested on simulated leads.</p>
+        </div>
+      </div>
+
+      <div class="lab-panel" role="tabpanel" id="lab-quake" aria-labelledby="tab-quake" hidden>
+        <div class="lab-stage"><canvas class="lab-canvas" data-quake width="960" height="560" aria-label="Map showing shaking intensity around an epicentre"></canvas></div>
+        <div class="lab-side">
+          <h3>Same magnitude, different damage</h3>
+          <p>Move the sliders. The rings show how strongly the ground shakes (Modified Mercalli scale), the city’s buildings sway with the intensity that reaches them, and the cross-section shows why a deep quake hurts less. The bars show which input pushed the estimate, the way <a href="#quake" data-study="quake">ImpactSense</a> explains its predictions.</p>
+          <div class="quake-controls" data-quake-controls></div>
+          <div class="quake-out"><b data-quake-score>0</b><span class="mono" data-quake-tier>—</span></div>
+          <div class="lab-bars" data-quake-why></div>
+          <p class="lab-note mono">A simplified additive model for illustration. ImpactSense itself is a Random Forest trained on USGS data.</p>
+        </div>
+      </div>
+
+      <div class="lab-panel" role="tabpanel" id="lab-gan" aria-labelledby="tab-gan" hidden>
+        <div class="lab-stage gan-stage"><canvas class="lab-canvas gan-grid" data-gan width="560" height="560" aria-label="Sixteen generated clothing samples"></canvas>
+          <canvas class="gan-loss" data-gan-loss width="560" height="140" aria-label="Generator and discriminator loss"></canvas></div>
+        <div class="lab-side">
+          <h3>Watch noise learn to be clothing</h3>
+          <p>Drag through training. At step 0 the generator outputs pure noise; as the discriminator pushes back, shapes appear. My <a href="#gan" data-study="gan">DCGAN</a> did this over 10,000 steps.</p>
+          <label class="lab-range mono">Training step <b data-gan-step>0</b><input type="range" min="0" max="10000" step="50" value="0" data-gan-range></label>
+          <div class="lab-actions"><button class="pill primary" data-gan-play>▶ Train</button><button class="pill" data-gan-z>New noise vector</button></div>
+          <p class="lab-note mono">A visual re-creation of training progress at Fashion-MNIST size (28×28). The images are interpolated, not produced by the trained model.</p>
+        </div>
+      </div>
+
+      <div class="lab-panel" role="tabpanel" id="lab-uf" aria-labelledby="tab-uf" hidden>
+        <div class="lab-stage"><svg class="uf-svg" viewBox="0 0 400 240" role="img" aria-label="Interactive union-find: select two nodes to union them"></svg></div>
+        <div class="lab-side">
+          <h3>Find, don’t force, the connection</h3>
+          <p>Union-find is how I think about products: AI, backend and the user’s problem end up in one connected system. Select two nodes to <code>union()</code> them, and watch <code>find()</code> compress paths until there’s one root.</p>
+          <div class="lab-actions"><button class="pill" data-uf-reset>Reset</button></div>
+          <div class="lab-readout mono" data-uf-log><p>&gt; select two nodes</p></div>
+          <p class="lab-note mono">Real union-find with union by size and path compression.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="skills">
+      <div class="label mono">05 / Stack</div>
+      <div class="pair">
+        <div>
+          <h2>My toolkit<span>.</span></h2>
+          <dl>
+            <dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, C++</dd>
+            <dt>AI &amp; vision</dt><dd>PyTorch, TensorFlow, scikit-learn, YOLOv8, OpenCV, XGBoost, LightGBM, Whisper, Gemini</dd>
+            <dt>Web &amp; APIs</dt><dd>FastAPI, Flask, Node.js, Express, REST, WebSockets, React</dd>
+            <dt>Data</dt><dd>PostgreSQL, PostGIS, MySQL, Supabase, S3, Prisma, Pandas, NumPy</dd>
+            <dt>Workflow</dt><dd>Git, GitHub Actions, Docker, Jupyter, Cursor, Claude, Playwright</dd>
           </dl>
         </div>
-        <div class="sphere-wrap" aria-hidden="true">
-          <div class="sphere" data-sphere></div>
-          <p class="mono sphere-hint">drag to spin</p>
+        <div class="skill-art js" aria-hidden="true"><div data-sphere></div><span class="mono">Drag to spin</span></div>
+      </div>
+      <div class="process">
+        <h3>How I work with AI<span>.</span></h3>
+        <p>I use AI to get up to speed quickly. I’m responsible for the architecture, the tests and every change I ship.</p>
+        <ol>
+          <li><strong>Plan</strong>I sketch the modules, schemas and API contracts with Claude.</li>
+          <li><strong>Build</strong>I work in small steps in Cursor so I can review each change.</li>
+          <li><strong>Verify</strong>I test the risky paths, then read the diff myself.</li>
+          <li><strong>Ship</strong>I open a pull request and work through review before merging.</li>
+        </ol>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="wrap section">
+        <div class="label mono">06 / Contact</div>
+        <h2>Let’s build<span>.</span></h2>
+        <p>I’m most excited by product roles where I can understand the business, talk through a problem and build the solution. I’m also open to AI and backend engineering roles across India.</p>
+        <div class="actions">
+          <a class="cta-mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=architgupta147%40gmail.com&amp;su=Hi%20Archit%20%E2%80%94%20" target="_blank" rel="noopener noreferrer" data-email="architgupta147@gmail.com">Write to me <svg><use href="#ne"/></svg></a>
+          <button class="cta-copy js" id="copy-email" aria-label="Copy email address"><svg><use href="#copy"/></svg> Copy email</button>
+          <span role="status" id="notice"></span>
         </div>
-      </div>
-    </section>
-
-    <!-- 07 WORKFLOW (stacking cards) -->
-    <section class="flow section" aria-label="How I work">
-      <p class="eyebrow mono"><span>06</span> AI-native workflow</p>
-      <h2 class="h2 split-lines">AI types. <em>I own it.</em></h2>
-      <div class="flow__stack">
-        <div class="flow__card"><span class="mono">01 / Plan</span><h3>Requirements → modules, schemas and API contracts</h3><p>I plan with Claude before a line of code exists, so the build has a shape to follow.</p></div>
-        <div class="flow__card"><span class="mono">02 / Build</span><h3>Cursor inside the real codebase</h3><p>Small, reviewable steps, never one giant generated blob.</p></div>
-        <div class="flow__card"><span class="mono">03 / Verify</span><h3>Tests first where it matters</h3><p>Then I read every diff myself. Nothing merges unread.</p></div>
-        <div class="flow__card"><span class="mono">04 / Research</span><h3>Standards, specs and unfamiliar tech</h3><p>ISO tolerances, payment flows, smart contracts: I can ramp up on a new stack in hours.</p></div>
-        <div class="flow__card"><span class="mono">05 / Ship</span><h3>Branch → PR → review → merge</h3><p>Into live client projects, with the history to show for it.</p></div>
-      </div>
-    </section>
-
-    <!-- 08 HACKATHONS -->
-    <section class="hack section" aria-label="Hackathons">
-      <p class="eyebrow mono"><span>07</span> Under pressure</p>
-      <div class="hack__grid">
-        <div class="hack__item reveal"><b>Top 50</b><span>RIDEhack '24 &amp; '25<br/>two years running</span></div>
-        <div class="hack__item hack__item--hot reveal"><b>Top 8%</b><span>Unstoppable · LNMIIT Jaipur<br/>200 of 2,600+ teams</span></div>
-        <div class="hack__item reveal"><b>10+</b><span>national hackathons<br/>&amp; challenges</span></div>
-      </div>
-      <ul class="hack__pills mono reveal">
-        <li>Amazon ML Challenge</li><li>IIT Madras National Hackathon</li><li>Top Ranker · Algorithms &amp; Problem Solving</li><li>NEP Saarthi Campus Ambassador</li><li>GitHub Pull Shark</li>
-      </ul>
-    </section>
-
-    <!-- 09 CONTACT -->
-    <section class="contact section" id="contact" data-shape="5">
-      <p class="eyebrow mono"><span>08</span> Contact</p>
-      <h2 class="contact__title"><span class="line"><span class="split">LET'S BUILD</span></span><span class="line"><span class="split">SOMETHING.</span></span></h2>
-      <div class="contact__row">
-        <a class="btn-big magnetic" href="mailto:architgupta147@gmail.com?subject=Hello%20Archit" data-hover="Write">
-          <span>Say hello</span>
-        </a>
-        <div class="contact__side">
-          <button class="copy mono" data-copy="architgupta147@gmail.com" data-hover="Copy">architgupta147@gmail.com <i>⧉</i></button>
-          <ul class="socials mono">
-            <li><a href="https://www.linkedin.com/in/archit-gupta-41379b293" target="_blank" rel="noopener" data-hover>LinkedIn ↗</a></li>
-            <li><a href="https://github.com/architjoke" target="_blank" rel="noopener" data-hover>GitHub ↗</a></li>
-            <li><a href="https://leetcode.com/u/architgupta147/" target="_blank" rel="noopener" data-hover>LeetCode ↗</a></li>
-            <li><a href="resume.pdf" target="_blank" rel="noopener" data-resume data-hover>Resume ↗</a></li>
-          </ul>
-        </div>
+        <div class="outlinks"><a href="https://github.com/architjoke">GitHub ↗</a><a href="https://www.linkedin.com/in/archit-gupta-41379b293/">LinkedIn ↗</a><a href="https://leetcode.com/u/architgupta147/">LeetCode ↗</a><a href="resume.pdf">Résumé ↗</a></div>
+        <footer class="mono">© 2026 Archit Gupta <a href="#top">Back to top ↑</a></footer>
       </div>
     </section>
   </main>
-
-  <footer class="footer mono">
-    <span>© 2026 Archit Gupta</span>
-    <span>Built with Three.js, GSAP &amp; a lot of union-find · press <kbd>`</kbd> for a terminal</span>
-    <a href="#top" data-hover>Back to top ↑</a>
-  </footer>
-  <!-- Terminal -->
-  <div class="term" role="dialog" aria-modal="true" aria-label="Terminal" hidden>
-    <div class="term__win">
-      <div class="term__bar mono"><i></i><i></i><i></i><span>archit@portfolio: ~</span><button data-term-close aria-label="Close terminal">esc</button></div>
-      <div class="term__out mono" data-term-out></div>
-      <form class="term__in mono" data-term-form><label for="term-input"><span class="c-acc">archit@portfolio</span>:<span class="c-dim">~</span>$</label><input id="term-input" autocomplete="off" spellcheck="false" autocapitalize="off" /></form>
+  <dialog id="resumes" class="rp" aria-labelledby="rp-title">
+    <form method="dialog"><button class="circle close" aria-label="Close résumé picker"><svg><use href="#cross"/></svg></button></form>
+    <p class="mono rp-k">Résumé / pick a role</p>
+    <h2 id="rp-title">Which role are you hiring for?</h2>
+    <p class="rp-lede">Four one-page résumés, each written for its role. Same facts, different focus.</p>
+    <ul class="rp-list">
+      <li data-role="ai"><div><h3>AI Engineer</h3><p>Also for forward-deployed engineer and LLM application roles</p></div><span class="rp-act"><a href="assets/resume/Archit_Gupta_AI_Engineer_Resume.pdf" target="_blank" rel="noopener">View</a><a href="assets/resume/Archit_Gupta_AI_Engineer_Resume.pdf" download>Download</a></span></li>
+      <li data-role="sde"><div><h3>Software Engineer</h3><p>Also for SDE, backend and AI full-stack roles</p></div><span class="rp-act"><a href="assets/resume/Archit_Gupta_Software_Engineer_Resume.pdf" target="_blank" rel="noopener">View</a><a href="assets/resume/Archit_Gupta_Software_Engineer_Resume.pdf" download>Download</a></span></li>
+      <li data-role="product"><div><h3>AI Product</h3><p>Also for product intern, APM and product engineer roles</p></div><span class="rp-act"><a href="assets/resume/Archit_Gupta_AI_Product_Resume.pdf" target="_blank" rel="noopener">View</a><a href="assets/resume/Archit_Gupta_AI_Product_Resume.pdf" download>Download</a></span></li>
+      <li data-role="ml"><div><h3>ML Engineer</h3><p>Also for machine learning, computer vision and data science roles</p></div><span class="rp-act"><a href="assets/resume/Archit_Gupta_ML_Engineer_Resume.pdf" target="_blank" rel="noopener">View</a><a href="assets/resume/Archit_Gupta_ML_Engineer_Resume.pdf" download>Download</a></span></li>
+    </ul>
+    <p class="rp-foot mono">Not sure? The <a href="assets/resume/Archit_Gupta_AI_Engineer_Resume.pdf" target="_blank" rel="noopener">AI Engineer résumé</a> covers the most ground.</p>
+  </dialog>
+  <dialog id="study" aria-labelledby="study-name">
+    <button aria-label="Close project" class="circle close"><svg><use href="#cross"/></svg></button>
+    <div class="study-content"></div>
+  </dialog>
+  <dialog id="terminal" aria-label="Portfolio terminal">
+    <button aria-label="Close terminal" class="circle close"><svg><use href="#cross"/></svg></button>
+    <div class="mono">archit@portfolio ~</div>
+    <pre role="log">Welcome. Type help to see commands.</pre>
+    <form><label for="cmd">❯</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command" autofocus></form>
+  </dialog>
+  <button class="launch js" aria-label="Talk to Arc, Archit’s AI assistant" aria-haspopup="dialog">
+    <span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> <span class="launch-label"><span>Talk to </span>Arc</span> <svg><use href="#mic"/></svg>
+  </button>
+  <dialog id="assistant" class="arc" aria-label="Arc, Archit's AI assistant">
+    <div class="arc-shell">
+      <header class="arc-head">
+        <div class="arc-orb" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="arc-id">
+          <strong>Arc</strong>
+          <span class="arc-status" data-state="idle"><b></b><span class="arc-status-text">On-device AI · semantic search</span></span>
+        </div>
+        <button class="arc-icon" id="arc-settings-btn" aria-label="Voice settings" aria-expanded="false" title="Voice settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+        <button class="arc-icon" id="reset" aria-label="New conversation" title="New conversation"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
+        <button class="arc-icon close" aria-label="Close assistant" title="Close (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </header>
+      <div class="arc-progress" aria-hidden="true"><span></span></div>
+      <div id="settings" class="arc-settings" hidden>
+        <label>Speech input<select id="language"><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="hi-IN">हिन्दी</option></select></label>
+        <label>Reading voice<select id="voice"><option value="">Automatic</option></select></label>
+        <label>Speed<select id="speed"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label>
+        <label class="arc-switch">Send after speaking<input type="checkbox" id="converse"></label>
+        <label class="arc-switch">Read replies aloud<input type="checkbox" id="auto-read"></label>
+        <label class="arc-switch">Show how Arc understood each answer<input type="checkbox" id="arc-explain" checked></label>
+        <p>Arc runs a small language model inside your browser and answers only from details Archit has made public. Nothing you type is sent to a server. Voice input uses your browser's speech service.</p>
+      </div>
+      <div class="arc-log" role="log" aria-live="polite" aria-label="Conversation"></div>
+      <footer class="arc-foot">
+        <div class="arc-chips" aria-label="Suggested questions"></div>
+        <div class="activity arc-activity" role="status"></div>
+        <form id="question" class="arc-form">
+          <button type="button" class="arc-icon" id="listen" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <textarea id="query" rows="1" aria-label="Ask about Archit" placeholder="Ask anything about Archit…" maxlength="450" autocomplete="off"></textarea>
+          <button class="arc-send" aria-label="Send question"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        </form>
+        <p class="arc-legal mono">Enter to send · Shift+Enter for a new line · answers come from Archit's public profile</p>
+      </footer>
     </div>
-  </div>
-  <div class="toast mono" role="status" aria-live="polite"></div>
-
-  <script src="assets/vendor/gsap.min.js"></script>
-  <script src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="assets/vendor/lenis.min.js"></script>
-  <script type="module" src="assets/js/main.js"></script>
+  </dialog>
 </body>
 </html>

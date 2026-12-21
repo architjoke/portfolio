@@ -1,0 +1,393 @@
+"use strict";
+// The Lab: five small interactive versions of ideas from Archit's projects.
+// Everything is computed in the browser; each panel says what is simulated.
+(() => {
+  const root = document.getElementById("lab");
+  if (!root) return;
+  const q = (s, r = root) => r.querySelector(s), qa = (s, r = root) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rnd = (seed) => () => ((seed = Math.imul(seed, 1664525) + 1013904223 >>> 0) / 4294967296);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+  const bars = (host, rows, unit = "") => {
+    const max = Math.max(0.01, ...rows.map((r) => Math.abs(r[1])));
+    host.innerHTML = rows.map(([name, v]) => `<div class="lb ${v < 0 ? "neg" : "pos"}"><span>${name}</span><i><b style="width:${Math.round((Math.abs(v) / max) * 100)}%"></b></i><em>${v > 0 ? "+" : ""}${v.toFixed(1)}${unit}</em></div>`).join("");
+  };
+  // Case-study links inside the lab open the project dialog from main.js
+  root.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-study]");
+    if (!a || typeof study !== "function") return;
+    const p = projects.find((x) => x.parentElement.id === a.dataset.study);
+    if (p) { e.preventDefault(); study(p); }
+  });
+
+  /* ------------------------------------------------------------ tabs */
+  const tabs = qa("[role=tab]"), inits = {};
+  function show(tab, focus) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+    const id = tab.getAttribute("aria-controls");
+    if (!inits[id]) { inits[id] = true; ({ "lab-vision": vision, "lab-leads": leads, "lab-quake": quake, "lab-gan": gan, "lab-uf": uf })[id](); }
+  }
+  tabs.forEach((t, i) => {
+    t.onclick = () => show(t);
+    t.onkeydown = (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+    };
+  });
+  new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { show(tabs[0]); ob.disconnect(); } }, { rootMargin: "300px" }).observe(root);
+
+  /* ------------------------------------------------------------ 01 vision */
+  function vision() {
+    const cv = q("[data-road]"), c = cv.getContext("2d"), out = q("[data-road-out]"), steps = qa("[data-steps] span");
+    const W = cv.width, H = cv.height;
+    let road, running = false, seed = 7;
+    function blob(r, cx, cy, rx, ry) {
+      const pts = [], n = 14;
+      for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, k = 0.72 + r() * 0.5; pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]); }
+      return pts;
+    }
+    function make() {
+      const r = rnd(seed++ * 9973);
+      const items = [];
+      const nP = 1 + Math.floor(r() * 2), nC = 1 + Math.floor(r() * 2);
+      for (let i = 0; i < nP; i++) {
+        const rx = 50 + r() * 70, ry = 26 + r() * 34, cx = 140 + r() * (W - 280), cy = 120 + r() * (H - 240);
+        const pts = blob(r, cx, cy, rx, ry), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+        items.push({ type: "pothole", pts, box: [Math.min(...xs) - 8, Math.min(...ys) - 8, Math.max(...xs) - Math.min(...xs) + 16, Math.max(...ys) - Math.min(...ys) + 16], conf: 0.86 + r() * 0.11 });
+      }
+      const hit = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+      for (let i = 0, tries = 0; i < nC && tries < 40; tries++) {
+        let x = 80 + r() * (W - 300), y = 80 + r() * (H - 160); const pts = [[x, y]];
+        const ang = r() * Math.PI, len = 8 + Math.floor(r() * 8);
+        for (let k = 0; k < len; k++) { x += Math.cos(ang) * 16 + (r() - 0.5) * 18; y += Math.sin(ang) * 12 + (r() - 0.5) * 18; pts.push([x, y]); }
+        const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+        const box = [Math.min(...xs) - 10, Math.min(...ys) - 10, Math.max(...xs) - Math.min(...xs) + 20, Math.max(...ys) - Math.min(...ys) + 20];
+        if (box[0] < 10 || box[1] < 40 || box[0] + box[2] > W - 10 || box[1] + box[3] > H - 70 || items.some((it) => hit(box, it.box))) continue;
+        i++;
+        items.push({ type: "crack", pts, box: [Math.min(...xs) - 10, Math.min(...ys) - 10, Math.max(...xs) - Math.min(...xs) + 20, Math.max(...ys) - Math.min(...ys) + 20], conf: 0.7 + r() * 0.18 });
+      }
+      // texture
+      const tex = document.createElement("canvas"); tex.width = W; tex.height = H;
+      const t = tex.getContext("2d"), g = t.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, "#3a3d44"); g.addColorStop(1, "#24262b"); t.fillStyle = g; t.fillRect(0, 0, W, H);
+      for (let i = 0; i < 9000; i++) { const v = 30 + r() * 70; t.fillStyle = `rgba(${v},${v},${v + 4},${0.25 + r() * 0.4})`; t.fillRect(r() * W, r() * H, 1 + r() * 2.2, 1 + r() * 2.2); }
+      t.fillStyle = "#d9d2b4"; for (let x = 30; x < W; x += 150) t.fillRect(x, H / 2 - 5, 80, 10);
+      t.fillStyle = "#cfc9b0aa"; t.fillRect(0, 22, W, 6); t.fillRect(0, H - 28, W, 6);
+      for (const it of items) {
+        if (it.type === "pothole") {
+          t.beginPath(); it.pts.forEach(([x, y], i) => (i ? t.lineTo(x, y) : t.moveTo(x, y))); t.closePath();
+          const [bx, by, bw, bh] = it.box, pg = t.createRadialGradient(bx + bw / 2, by + bh / 2, 4, bx + bw / 2, by + bh / 2, Math.max(bw, bh) / 2);
+          pg.addColorStop(0, "#0d0f12"); pg.addColorStop(0.7, "#1b1d21"); pg.addColorStop(1, "#4a4c52");
+          t.fillStyle = pg; t.fill(); t.strokeStyle = "#5c5e63"; t.lineWidth = 3; t.stroke();
+          t.fillStyle = "#6f8fa833"; t.beginPath(); t.ellipse(bx + bw * 0.45, by + bh * 0.55, bw * 0.22, bh * 0.14, 0.2, 0, 7); t.fill();
+        } else {
+          t.strokeStyle = "#111316"; t.lineWidth = 3.2; t.lineJoin = "round"; t.beginPath(); it.pts.forEach(([x, y], i) => (i ? t.lineTo(x, y) : t.moveTo(x, y))); t.stroke();
+          t.strokeStyle = "#ffffff18"; t.lineWidth = 1; t.stroke();
+        }
+      }
+      road = { items, tex, found: [] };
+      steps.forEach((s) => s.classList.remove("on"));
+      out.innerHTML = "<p>Press <b>Run detection</b> to scan this road.</p>";
+      draw(-1);
+    }
+    function draw(scan) {
+      c.drawImage(road.tex, 0, 0);
+      if (scan >= 0) {
+        const g = c.createLinearGradient(0, scan - 60, 0, scan);
+        g.addColorStop(0, "#68f4db00"); g.addColorStop(1, "#68f4db55"); c.fillStyle = g; c.fillRect(0, scan - 60, W, 60);
+        c.fillStyle = "#68f4db"; c.fillRect(0, scan - 1, W, 2);
+      }
+      for (const it of road.found) {
+        const [x, y, w, h] = it.box, col = it.type === "pothole" ? "#fb923c" : "#facc15";
+        c.strokeStyle = col; c.lineWidth = 2.5; c.strokeRect(x, y, w, h);
+        const label = `${it.type} ${it.conf.toFixed(2)}`;
+        c.font = "600 15px Jet, monospace"; const tw = c.measureText(label).width + 12;
+        c.fillStyle = col; c.fillRect(x - 1.25, y - 24, tw, 22); c.fillStyle = "#111"; c.fillText(label, x + 5, y - 8);
+      }
+    }
+    function light(n) { steps.forEach((s, i) => s.classList.toggle("on", i < n)); }
+    function report() {
+      const px = 0.006; // 1 px ≈ 6 mm at this capture height (illustrative)
+      let total = 0, worst = "Low";
+      const rows = road.found.map((it) => {
+        const [, , w, h] = it.box;
+        if (it.type === "pothole") {
+          const area = w * h * px * px * 0.62, sev = area > 0.3 ? "High" : area > 0.15 ? "Medium" : "Low", cost = Math.max(900, area * 2400);
+          total += cost; if (sev === "High" || (sev === "Medium" && worst === "Low")) worst = sev;
+          return `<li><b>Pothole</b> · ${area.toFixed(2)} m² · <span class="sev ${sev}">${sev}</span> · ${inr(cost)}</li>`;
+        }
+        const len = it.pts.reduce((a, p, i, arr) => (i ? a + Math.hypot(p[0] - arr[i - 1][0], p[1] - arr[i - 1][1]) : 0), 0) * px, cost = Math.max(300, len * 260);
+        total += cost; if (worst === "Low") worst = "Medium";
+        return `<li><b>Crack</b> · ${len.toFixed(1)} m · <span class="sev Medium">Seal</span> · ${inr(cost)}</li>`;
+      });
+      out.innerHTML = `<ul>${rows.join("")}</ul><p class="lab-total">Ward priority <span class="sev ${worst}">${worst}</span> · estimated repair <b>${inr(total)}</b></p>`;
+    }
+    function run() {
+      if (running) return; running = true; road.found = []; light(1);
+      const todo = [...road.items].sort((a, b) => a.box[1] - b.box[1]);
+      const t0 = performance.now(), dur = reduce ? 1 : 1500;
+      (function step(now) {
+        const p = Math.min(1, (now - t0) / dur), scan = p * (H + 60);
+        while (todo.length && todo[0].box[1] + todo[0].box[3] / 2 < scan) road.found.push(todo.shift());
+        if (p > 0.1) light(2);
+        draw(p < 1 ? scan : -1);
+        if (p < 1) return requestAnimationFrame(step);
+        road.found.push(...todo); draw(-1);
+        setTimeout(() => light(3), 150); setTimeout(() => light(4), 400); setTimeout(() => { light(5); report(); running = false; }, 650);
+      })(t0);
+    }
+    q("[data-run-road]").onclick = run;
+    q("[data-new-road]").onclick = () => { if (!running) make(); };
+    make();
+  }
+
+  /* ------------------------------------------------------------ 02 lead scoring */
+  function leads() {
+    const S = [
+      ["viewed", "Viewed 3+ listings this week", 0.9, true],
+      ["price", "Asked about rent on WhatsApp", 1.1, true],
+      ["date", "Shared a move-in date", 1.5, false],
+      ["call", "Picked up the advisor’s call", 0.8, false],
+      ["budget", "Budget matches the listing", 1.0, false],
+      ["parent", "A parent joined the chat", 0.6, false],
+      ["ghost", "No reply for 5+ days", -1.7, false],
+    ];
+    const BIAS = -2.4;
+    const host = q("[data-signals]");
+    host.innerHTML = S.map(([k, label, , on]) => `<label class="sig"><input type="checkbox" data-k="${k}" ${on ? "checked" : ""}><span>${label}</span></label>`).join("");
+    const gauge = q("[data-gauge]"), L = gauge.getTotalLength();
+    gauge.style.strokeDasharray = L;
+    const NEXT = {
+      High: "Call within the hour. Lead with a single room near campus and hold it for 24 hours.",
+      Medium: "Send the price sheet on WhatsApp in Hinglish and offer a call slot today.",
+      Potential: "Share two matching listings and ask for a move-in month.",
+      Low: "Add to the weekly nurture message. Don’t call yet.",
+    };
+    function update() {
+      const on = qa("input", host).filter((i) => i.checked).map((i) => i.dataset.k);
+      const parts = S.filter((s) => on.includes(s[0])).map((s) => [s[1].replace(/ this week| on WhatsApp| the listing| the advisor’s/g, ""), s[2]]);
+      const z = BIAS + parts.reduce((a, p) => a + p[1], 0), score = Math.round(100 / (1 + Math.exp(-z)));
+      const tier = score >= 75 ? "High" : score >= 55 ? "Medium" : score >= 35 ? "Potential" : "Low";
+      q("[data-lead-score]").textContent = score;
+      q("[data-lead-tier]").textContent = tier + " intent";
+      q("[data-lead-tier]").className = "mono tier-" + tier;
+      gauge.style.strokeDashoffset = L * (1 - score / 100);
+      q("[data-lead-next]").textContent = NEXT[tier];
+      bars(q("[data-lead-why]"), parts.length ? parts.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])) : [["No signals yet", 0]]);
+    }
+    host.addEventListener("change", update);
+    update();
+  }
+
+  /* ------------------------------------------------------------ 03 impact model */
+  function quake() {
+    const cv = q("[data-quake]"), c = cv.getContext("2d"), W = cv.width, H = cv.height;
+    const ctl = q("[data-quake-controls]");
+    const F = [
+      ["mag", "Magnitude", 4, 8, 0.1, 6.2, (v) => "M " + v.toFixed(1)],
+      ["depth", "Depth", 5, 300, 5, 35, (v) => v + " km"],
+      ["dist", "Distance to city", 0, 200, 5, 30, (v) => v + " km"],
+    ];
+    ctl.innerHTML = F.map(([k, l, a, b, s, v, f]) => `<label class="lab-range mono">${l} <b data-v="${k}">${f(v)}</b><input type="range" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${v}"></label>`).join("") +
+      `<div class="soil mono" role="radiogroup" aria-label="Soil type">Soil ${["Rock", "Stiff", "Soft"].map((s, i) => `<label><input type="radio" name="soil" value="${i}" ${i === 1 ? "checked" : ""}><span>${s}</span></label>`).join("")}</div>`;
+    // Intensity at the city on the Modified Mercalli scale (simplified attenuation):
+    // I = 1.5·M − 3.5·log10(hypocentral distance) + 3 + soil amplification.
+    const AMP = [-0.5, 0, 0.8], ROMAN = ["I", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+    const mmi = (M, R, soil) => 1.5 * M - 3.5 * Math.log10(Math.max(R, 1)) + 3 + AMP[soil];
+    const ringKm = (M, depth, soil, I) => { const R = Math.pow(10, (1.5 * M + 3 + AMP[soil] - I) / 3.5); return R > depth ? Math.sqrt(R * R - depth * depth) : null; };
+    let t0 = performance.now(), st = {};
+    function model() {
+      const v = Object.fromEntries(qa("input[type=range]", ctl).map((i) => [i.dataset.k, +i.value]));
+      const soil = +q("input[name=soil]:checked", ctl).value;
+      F.forEach(([k, , , , , , f]) => (q(`[data-v=${k}]`, ctl).textContent = f(v[k])));
+      const R = Math.hypot(v.dist, v.depth), I = mmi(v.mag, R, soil);
+      const pts = (x) => x * 100 / 7; // MMI steps → score points
+      const lg = (d, h) => Math.log10(Math.hypot(d, h));
+      const parts = [["Magnitude", pts(1.5 * (v.mag - 6))], ["Depth", pts(-3.5 * (lg(v.dist, v.depth) - lg(v.dist, 35)))],
+        ["Distance", pts(-3.5 * (lg(v.dist, 35) - lg(30, 35)))], ["Soil", pts(AMP[soil])]];
+      const score = clamp(Math.round((I - 2) / 7 * 100), 0, 100);
+      const tier = I >= 7.5 ? "Severe" : I >= 6 ? "Strong" : I >= 4 ? "Moderate" : "Light";
+      q("[data-quake-score]").textContent = score;
+      q("[data-quake-tier]").textContent = `MMI ${ROMAN[clamp(Math.round(I), 1, 12)]} · ${tier} damage expected`;
+      q("[data-quake-tier]").className = "mono qt-" + tier;
+      bars(q("[data-quake-why]"), parts);
+      st = { ...v, soil, I, R };
+      if (reduce) requestAnimationFrame(draw);
+    }
+    function draw(now = performance.now()) {
+      const t = Math.max(0, now - t0) / 1000, { mag = 6.2, depth = 35, dist = 30, soil = 1, I = 6, R = 46 } = st;
+      const mapH = 300, ex = 120, ey = 140, kx = 3.8; // 1 km = 3.8 px on the map
+      const cx = ex + dist * kx, col = I >= 7.5 ? "#ef4444" : I >= 6 ? "#fb923c" : I >= 4 ? "#facc15" : "#4ade80";
+      c.clearRect(0, 0, W, H);
+      // ---- map (top)
+      c.fillStyle = "#0b1422"; c.fillRect(0, 0, W, mapH);
+      c.strokeStyle = "#ffffff0a"; c.lineWidth = 1;
+      for (let x = 0; x < W; x += 36) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, mapH); c.stroke(); }
+      for (let y = 0; y < mapH; y += 36) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+      c.save(); c.beginPath(); c.rect(0, 0, W, mapH); c.clip();
+      [[8, "#ef4444"], [6, "#fb923c"], [4, "#facc15"]].forEach(([lvl, rc]) => {
+        const km = ringKm(mag, depth, soil, lvl); if (!km) return;
+        const r = km * kx; c.fillStyle = rc + "1c"; c.strokeStyle = rc + "aa"; c.lineWidth = 1.5;
+        c.beginPath(); c.arc(ex, ey, r, 0, 7); c.fill(); c.stroke();
+        c.fillStyle = rc; c.font = "600 12px Jet, monospace"; c.fillText("MMI " + ROMAN[lvl], ex + r * 0.7 + 4, ey - r * 0.7 - 4);
+      });
+      if (!reduce) for (let k = 0; k < 3; k++) { // wavefronts travelling out from the epicentre
+        const p = (t * 0.45 + k / 3) % 1; c.strokeStyle = `rgba(251,146,60,${(1 - p) * 0.5})`; c.lineWidth = 2;
+        c.beginPath(); c.arc(ex, ey, p * W * 0.9, 0, 7); c.stroke();
+      }
+      c.restore();
+      c.fillStyle = "#fb923c"; c.beginPath(); c.arc(ex, ey, 6, 0, 7); c.fill();
+      c.font = "600 12px Jet, monospace"; c.fillStyle = "#fde2c8"; c.fillText("EPICENTRE · M " + mag.toFixed(1), ex - 60, ey - 16);
+      c.strokeStyle = "#ffffff55"; c.setLineDash([5, 6]); c.beginPath(); c.moveTo(ex + 10, ey); c.lineTo(cx - 40, ey); c.stroke(); c.setLineDash([]);
+      c.fillStyle = "#cbd5e1"; c.fillText(dist + " km", (ex + cx) / 2 - 22, ey + 22);
+      // city: buildings sway with the intensity that reaches them
+      const sway = reduce ? 0 : Math.max(0, I - 3) * 1.3 * Math.sin(t * 14), hs = [34, 52, 42, 64, 30, 46];
+      hs.forEach((h, i) => {
+        const bx = cx - 30 + i * 11, by = ey + 4, tilt = sway * (h / 64);
+        c.save(); c.translate(bx, by); c.transform(1, 0, tilt / h, 1, 0, 0);
+        c.fillStyle = "#273449"; c.fillRect(0, -h * 0.8, 9, h * 0.8); c.fillStyle = col; c.globalAlpha = 0.9; c.fillRect(0, -h * 0.8, 9, 3);
+        c.globalAlpha = 1; c.restore();
+      });
+      c.fillStyle = "#e2e8f0"; c.fillText("CITY · MMI " + ROMAN[clamp(Math.round(I), 1, 12)], cx - 34, ey + 44);
+      // ---- cross-section (bottom): how deep the rupture is
+      const gy = mapH + 44, dy = (d) => gy + Math.sqrt(d / 300) * (H - gy - 24); // square-root depth scale keeps shallow quakes readable
+      c.fillStyle = "#08101b"; c.fillRect(0, mapH, W, H - mapH);
+      c.fillStyle = "#7f8ea3"; c.fillText("CROSS-SECTION", 16, mapH + 22);
+      const grd = c.createLinearGradient(0, gy, 0, H); grd.addColorStop(0, "#2a2320"); grd.addColorStop(1, "#120e0c");
+      c.fillStyle = grd; c.fillRect(0, gy, W, H - gy);
+      const soilH = [4, 12, 26][soil]; c.fillStyle = ["#64748b", "#a16207", "#b45309"][soil] + "aa";
+      c.fillRect(cx - 60, gy, 120, soilH); c.fillStyle = "#e2e8f0"; c.fillText(["ROCK", "STIFF SOIL", "SOFT SOIL"][soil], cx + 66, gy + 14);
+      c.strokeStyle = "#94a3b8"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, gy); c.lineTo(W, gy); c.stroke();
+      const hy = dy(depth);
+      c.strokeStyle = "#ffffff44"; c.setLineDash([3, 5]); c.beginPath(); c.moveTo(ex, gy); c.lineTo(ex, hy); c.stroke(); c.setLineDash([]);
+      c.strokeStyle = col + "cc"; c.lineWidth = 2; c.beginPath(); c.moveTo(ex, hy); c.lineTo(cx, gy); c.stroke();
+      if (!reduce) for (let k = 0; k < 3; k++) { const p = (t * 0.45 + k / 3) % 1; c.strokeStyle = `rgba(251,146,60,${(1 - p) * 0.55})`; c.beginPath(); c.arc(ex, hy, p * 420, Math.PI, 2 * Math.PI); c.stroke(); }
+      c.fillStyle = "#fb923c"; c.beginPath(); c.arc(ex, hy, 6, 0, 7); c.fill();
+      c.fillStyle = "#fde2c8"; c.fillText("HYPOCENTRE · " + depth + " km deep", ex + 12, hy + 4);
+      c.fillStyle = "#cbd5e1"; c.fillText("Waves travel " + Math.round(R) + " km to reach the city", W - 330, mapH + 22);
+      c.fillStyle = "#273449"; hs.forEach((h, i) => c.fillRect(cx - 30 + i * 11, gy - h * 0.4, 9, h * 0.4));
+      if (!reduce) requestAnimationFrame(draw);
+    }
+    ctl.addEventListener("input", model);
+    model(); requestAnimationFrame(draw);
+  }
+
+  /* ------------------------------------------------------------ 04 GAN */
+  function gan() {
+    const cv = q("[data-gan]"), c = cv.getContext("2d"), lc = q("[data-gan-loss]"), l = lc.getContext("2d");
+    const range = q("[data-gan-range]"), label = q("[data-gan-step]"), play = q("[data-gan-play]");
+    const N = 28, shapes = [];
+    const draws = [
+      (t) => { t.fillRect(6, 7, 16, 17); t.fillRect(2, 7, 6, 7); t.fillRect(20, 7, 6, 7); t.clearRect(11, 6, 6, 3); },               // t-shirt
+      (t) => { t.fillRect(8, 3, 12, 6); t.fillRect(8, 8, 5, 18); t.fillRect(15, 8, 5, 18); },                                         // trouser
+      (t) => { t.fillRect(7, 5, 14, 20); t.fillRect(3, 6, 5, 18); t.fillRect(20, 6, 5, 18); },                                        // pullover
+      (t) => { t.beginPath(); t.moveTo(11, 3); t.lineTo(17, 3); t.lineTo(23, 26); t.lineTo(5, 26); t.fill(); },                       // dress
+      (t) => { t.beginPath(); t.moveTo(2, 20); t.lineTo(10, 13); t.lineTo(17, 14); t.lineTo(26, 18); t.lineTo(26, 23); t.lineTo(2, 23); t.fill(); }, // sneaker
+      (t) => { t.fillRect(4, 10, 20, 15); t.strokeStyle = "#fff"; t.lineWidth = 2; t.beginPath(); t.arc(14, 10, 6, Math.PI, 0); t.stroke(); }, // bag
+      (t) => { t.fillRect(2, 21, 24, 3); t.fillRect(6, 15, 3, 7); t.fillRect(14, 14, 3, 8); t.fillRect(20, 16, 3, 6); },             // sandal
+      (t) => { t.fillRect(9, 4, 9, 16); t.beginPath(); t.moveTo(9, 18); t.lineTo(26, 20); t.lineTo(26, 25); t.lineTo(6, 25); t.fill(); }, // boot
+    ];
+    for (const d of draws) {
+      const o = document.createElement("canvas"); o.width = o.height = N;
+      const t = o.getContext("2d"); t.fillStyle = "#fff"; d(t);
+      const a = t.getImageData(0, 0, N, N).data, m = new Float32Array(N * N);
+      for (let i = 0; i < N * N; i++) m[i] = a[i * 4 + 3] / 255;
+      const b = new Float32Array(N * N); // blurred version for the "blobby" middle of training
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let s = 0, n = 0; for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < N && Y < N) { s += m[Y * N + X]; n++; } } b[y * N + x] = s / n; }
+      // texture so outputs look like fabric, not flat masks
+      for (let i = 0; i < N * N; i++) m[i] *= 0.75 + 0.25 * Math.sin(i * 0.9) * Math.cos(i * 0.31);
+      shapes.push([m, b]);
+    }
+    let zSeed = 3, Z = [];
+    const newZ = () => { const r = rnd(zSeed++ * 7919); Z = Array.from({ length: 16 }, () => ({ cls: Math.floor(r() * 8), n: Float32Array.from({ length: N * N }, () => r()) })); };
+    const img = c.createImageData(N, N), tile = document.createElement("canvas"); tile.width = tile.height = N;
+    const tc = tile.getContext("2d");
+    const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+    function render() {
+      const step = +range.value, p = step / 10000;
+      label.textContent = step.toLocaleString("en-IN");
+      const wShape = ss(0.04, 0.75, p), wSharp = ss(0.3, 0.95, p), noise = (1 - p) * 0.9 + 0.06;
+      c.fillStyle = "#05080f"; c.fillRect(0, 0, cv.width, cv.height);
+      const cell = cv.width / 4;
+      c.imageSmoothingEnabled = false;
+      Z.forEach((z, k) => {
+        const [m, b] = shapes[z.cls];
+        for (let i = 0; i < N * N; i++) {
+          const target = b[i] * (1 - wSharp) + m[i] * wSharp;
+          const v = clamp((1 - wShape) * z.n[i] + wShape * target + (z.n[i] - 0.5) * noise * 0.5, 0, 1) * 255;
+          img.data[i * 4] = v; img.data[i * 4 + 1] = v; img.data[i * 4 + 2] = v; img.data[i * 4 + 3] = 255;
+        }
+        tc.putImageData(img, 0, 0);
+        c.drawImage(tile, (k % 4) * cell + 6, Math.floor(k / 4) * cell + 6, cell - 12, cell - 12);
+      });
+      // losses
+      const LW = lc.width, LH = lc.height;
+      l.fillStyle = "#0a1220"; l.fillRect(0, 0, LW, LH);
+      const r = rnd(42);
+      const curve = (fn, col) => { l.strokeStyle = col; l.lineWidth = 2; l.beginPath(); for (let x = 0; x <= LW * p; x += 2) { const s = x / LW, y = fn(s) + (r() - 0.5) * 0.08; l.lineTo(x, LH - 14 - y * (LH - 30)); } l.stroke(); };
+      curve((s) => 0.85 - 0.45 * (1 - Math.exp(-s * 5)) + 0.08 * Math.sin(s * 40), "#68f4db");
+      curve((s) => 0.2 + 0.45 * (1 - Math.exp(-s * 4)) + 0.1 * Math.sin(s * 33 + 1), "#f472b6");
+      l.font = "600 12px Jet, monospace"; l.fillStyle = "#68f4db"; l.fillText("generator loss", 10, 18); l.fillStyle = "#f472b6"; l.fillText("discriminator loss", 130, 18);
+    }
+    let anim = 0;
+    play.onclick = () => {
+      if (anim) { cancelAnimationFrame(anim); anim = 0; play.textContent = "▶ Train"; return; }
+      if (+range.value >= 10000) range.value = 0;
+      play.textContent = "❚❚ Pause";
+      const start = performance.now(), from = +range.value;
+      (function f(now) {
+        range.value = Math.min(10000, from + (now - start) * 2.2); render();
+        if (+range.value < 10000) anim = requestAnimationFrame(f); else { anim = 0; play.textContent = "▶ Train again"; }
+      })(start);
+    };
+    q("[data-gan-z]").onclick = () => { newZ(); render(); };
+    range.oninput = render;
+    newZ(); render();
+  }
+
+  /* ------------------------------------------------------------ 05 union-find */
+  function uf() {
+    const svg = q(".uf-svg"), log = q("[data-uf-log]"), NS = "http://www.w3.org/2000/svg";
+    const nodes = [
+      { k: "user", x: 60, y: 60 }, { k: "problem", x: 40, y: 165 }, { k: "model", x: 135, y: 205 }, { k: "data", x: 150, y: 95 },
+      { k: "api", x: 255, y: 60 }, { k: "db", x: 350, y: 90 }, { k: "ui", x: 268, y: 182 }, { k: "ship", x: 360, y: 198 },
+    ];
+    const pal = ["#68f4db", "#a78bfa", "#38bdf8", "#fb923c", "#f472b6", "#4ade80", "#facc15", "#e2e8f0"];
+    let parent, size, sel = null;
+    const edges = svg.appendChild(document.createElementNS(NS, "g"));
+    const gs = nodes.map((n, i) => {
+      const g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "n"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", "node " + n.k);
+      g.innerHTML = `<circle cx="${n.x}" cy="${n.y}" r="22"/><text x="${n.x}" y="${n.y}">${n.k}</text>`;
+      g.onclick = () => pick(i);
+      g.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(i); } };
+      svg.appendChild(g); return g;
+    });
+    const find = (i, path = []) => { path.push(nodes[i].k); if (parent[i] === i) return i; const r = find(parent[i], path); parent[i] = r; return r; };
+    const paint = () => gs.forEach((g, i) => { const r = find(i); g.style.setProperty("--c", pal[r]); g.classList.toggle("root", r === i && size[i] > 1); g.classList.toggle("sel", sel === i); });
+    const say = (h) => (log.innerHTML = `<p>${h}</p>`);
+    function reset() { parent = nodes.map((_, i) => i); size = nodes.map(() => 1); sel = null; edges.innerHTML = ""; say("&gt; select two nodes"); paint(); }
+    function pick(i) {
+      if (sel === null) { sel = i; const p = []; find(i, p); say(`&gt; find(${nodes[i].k}) → <b>${p[p.length - 1]}</b> <span>path: ${p.join(" → ")}</span>`); return paint(); }
+      if (sel === i) { sel = null; return paint(); }
+      let a = find(sel), b = find(i); const A = nodes[sel], B = nodes[i];
+      if (a === b) { say(`&gt; ${A.k} and ${B.k} already share root <b>${nodes[a].k}</b>. No cycle added.`); sel = null; return paint(); }
+      if (size[a] < size[b]) [a, b] = [b, a];
+      parent[b] = a; size[a] += size[b];
+      const ln = document.createElementNS(NS, "line");
+      ln.setAttribute("x1", A.x); ln.setAttribute("y1", A.y); ln.setAttribute("x2", B.x); ln.setAttribute("y2", B.y);
+      ln.style.setProperty("--len", Math.hypot(A.x - B.x, A.y - B.y)); edges.appendChild(ln);
+      const sets = new Set(nodes.map((_, k) => find(k))).size;
+      say(sets === 1 ? `&gt; union(${A.k}, ${B.k}) · <b>one root, everything connected.</b> That’s a product.` : `&gt; union(${A.k}, ${B.k}) → root <b>${nodes[a].k}</b> · ${sets} sets left`);
+      sel = null; paint();
+    }
+    q("[data-uf-reset]").onclick = reset;
+    reset();
+  }
+})();
