@@ -22,6 +22,7 @@
   <script defer src="assets/js/covers.js?v=5"></script>
   <script defer src="assets/js/lab.js?v=5"></script>
   <script type="module" src="assets/js/world.js?v=5"></script>
+  <script defer src="assets/js/ppap.js?v=1"></script>
   <script defer src="assets/js/resumes.js?v=5"></script>
   <script defer src="assets/js/knowledge.js?v=5"></script>
   <script defer src="assets/js/arc-extra.js?v=5"></script>
@@ -150,37 +151,53 @@
       <div class="job"><time class="mono">Aug 2026 — Present</time><div><h3>MSG Technologies</h3><strong>AI Engineer Intern · Remote</strong></div><p>I’m building a platform that turns technical drawings into inspection reports. Its 15+ modules share a FastAPI backend, PostgreSQL job queue and S3 storage. I also work on the CMA learning platform and road inspection software.</p></div>
       <div class="job"><time class="mono">Sep — Nov 2025</time><div><h3>Infosys Springboard</h3><strong>Artificial Intelligence Intern</strong></div><p>I built ImpactSense to estimate earthquake damage. I prepared seismic data, engineered features and tested how different tree-based models handled the same inputs.</p></div>
       <div class="job"><time class="mono">Jun — Aug 2024</time><div><h3>Jaypee University</h3><strong>University Intern</strong></div><p>I handled university enquiries, tracked outstanding questions and helped students get the answers they needed.</p></div>
-      <div class="pair lab">
-        <div>
-          <div class="label mono">Interactive demo</div>
+      <div class="ppap" id="ppap-demo">
+        <div class="ppap-intro">
+          <div class="label mono">Interactive demo · what I’m building at MSG</div>
           <h3>From drawing to inspection report</h3>
-          <p>At MSG, I’m building software for the Production Part Approval Process (PPAP). A manufacturer needs to trace every measurement in a report back to a feature on the drawing.</p>
-          <p>Try this sample plate. Follow the dimensions through each step, then move the slider to see which measurements pass inspection.</p>
+          <p>Before a car maker accepts a new part, the supplier sends a PPAP file: proof that every dimension on the drawing was measured and is in tolerance. Engineers still number each dimension by hand and type the results into spreadsheets. I’m building the platform that does the reading and the paperwork, with a person approving every step that matters.</p>
+          <p>Run the whole flow on a sample flange plate. Steps marked <span class="ppap-gate">Human gate</span> wait for you, just like in the real product.</p>
         </div>
-        <div class="drawing">
-          <div class="mono">Inside a build / PPAP automation</div>
-          <svg viewBox="0 0 420 192" role="img" aria-label="Illustrative engineering drawing of a machined plate with four holes and a central bore.">
-            <defs><g id="hole"><circle r="10"/><path d="M-16 0h32M0-16v32"/></g></defs>
-            <g fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M100 40h220q15 0 15 15v95q0 15-15 15H100q-15 0-15-15V55q0-15 15-15Z"/>
-              <use href="#hole" x="113" y="67"/><use href="#hole" x="307" y="67"/><use href="#hole" x="113" y="138"/><use href="#hole" x="307" y="138"/>
-              <circle cx="210" cy="102" r="43"/><circle cx="210" cy="102" r="34"/>
-              <path stroke-dasharray="10 4 2 4" opacity=".55" d="M65 102h290M210 30v150"/>
-            </g>
-            <g class="dims" fill="none">
-              <g data-f="1" stroke="currentColor"><path d="M85 35V10m250 25V10M85 17h250"/><path d="m80 22 10-10m240 10 10-10"/><text x="195" y="12" fill="currentColor" stroke="none" font-size="12">100</text></g>
-              <g data-f="2" stroke="currentColor"><path d="M76 40H44m32 125H44m8 0V40"/><path d="M47 45l10-10m-10 135 10-10"/><text x="31" y="105" fill="currentColor" stroke="none" font-size="12">50</text></g>
-              <g data-f="3" stroke="currentColor"><path d="M237 80l24-23h25"/><circle cx="210" cy="102" r="34" class="bore"/><text x="259" y="53" fill="currentColor" stroke="none" font-size="12">Ø28</text></g>
-            </g>
-            <g class="balloons" text-anchor="middle" font-size="13">
-              <g data-f="1" tabindex="0" role="button" aria-label="Feature 1: length 100 mm"><path stroke="#66f1dc" d="M330 17h38"/><circle cx="376" cy="17" r="11" fill="#66f1dc"/><text x="376" y="22" fill="#100c09">1</text></g>
-              <g data-f="2" tabindex="0" role="button" aria-label="Feature 2: height 50 mm"><path stroke="#66f1dc" d="M52 140H21"/><circle cx="20" cy="140" r="11" fill="#66f1dc"/><text x="20" y="145" fill="#100c09">2</text></g>
-              <g data-f="3" tabindex="0" role="button" aria-label="Feature 3: bore diameter 28 mm"><path stroke="#66f1dc" d="m286 57 79 40"/><circle cx="373" cy="101" r="11" fill="#66f1dc"/><text x="373" y="106" fill="#100c09">3</text></g>
-            </g>
-            <rect class="scanline" x="0" y="0" width="420" height="3" fill="#66f1dc"/>
-          </svg>
-          <div class="stages js"><button aria-pressed="true">01 Extract</button><button aria-pressed="false">02 Annotate</button><button aria-pressed="false">03 Report</button></div>
-          <p aria-live="polite">I parse vector PDFs to recover dimensions, tolerances and notes from engineering drawings.</p>
+        <ol class="ppap-steps js">
+          <li><button>1 · Upload</button></li><li><button>2 · Extract</button></li><li><button>3 · Review</button></li><li><button>4 · Measure</button></li><li><button>5 · Report</button></li>
+        </ol>
+        <div class="ppap-body">
+          <figure class="ppap-sheet" data-stage="0">
+            <svg viewBox="0 0 480 300" role="img" aria-label="Sample engineering drawing of a flange plate with a central bore and four holes, with seven numbered characteristics.">
+              <defs><pattern id="ppgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="currentColor" stroke-width=".3" opacity=".25"/></pattern></defs>
+              <rect width="480" height="300" fill="url(#ppgrid)"/>
+              <rect x="6" y="6" width="468" height="288" fill="none" stroke="currentColor" stroke-width=".8" opacity=".5"/>
+              <g class="part" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="120" y="70" width="240" height="120" rx="6"/>
+                <circle cx="240" cy="130" r="34"/><circle cx="240" cy="130" r="40" stroke-width=".7" opacity=".6"/>
+                <circle cx="144" cy="94" r="10"/><circle cx="336" cy="94" r="10"/><circle cx="144" cy="166" r="10"/><circle cx="336" cy="166" r="10"/>
+                <path stroke-width=".7" stroke-dasharray="10 3 2 3" opacity=".55" d="M100 130h280M240 52v156M128 94h32M144 78v32M320 94h32M336 78v32M128 166h32M144 150v32M320 166h32M336 150v32"/>
+              </g>
+              <g class="dims" fill="none" stroke="currentColor" stroke-width=".8" font-size="11">
+                <g class="dim" data-c="7"><text x="150" y="60" stroke="none" fill="currentColor">Ra 1.6</text><path d="M188 57l4 6 8-16h20M209 47l12 54"/></g>
+                <g class="dim" data-c="1"><path d="M120 66V32M360 66V32M120 38h240"/><path d="m116 42 8-8m232 8 8-8"/><text x="240" y="33" stroke="none" fill="currentColor" text-anchor="middle">100 ±0.1</text></g>
+                <g class="dim" data-c="2"><path d="M264 106l36-44h40"/><text x="304" y="58" stroke="none" fill="currentColor">Ø28 H7</text></g>
+                <g class="dim" data-c="3"><path d="M343 173l25 31h36"/><text x="372" y="200" stroke="none" fill="currentColor">4× Ø8</text></g>
+                <g class="dim" data-c="4"><path d="M360 124h18"/><rect x="378" y="115" width="62" height="18"/><path d="M398 115v18"/><text x="383" y="128" stroke="none" fill="currentColor">⏥</text><text x="403" y="128" stroke="none" fill="currentColor">0.05</text></g>
+                <g class="dim" data-c="5"><path d="M144 178v52M336 178v52M144 224h192"/><path d="m140 228 8-8m184 8 8-8"/><text x="240" y="219" stroke="none" fill="currentColor" text-anchor="middle">80 ±0.05</text></g>
+                <g class="dim" data-c="6"><path d="M116 70H76M116 190H76M82 70v120"/><path d="m78 74 8-8m-8 128 8-8"/><text x="74" y="130" stroke="none" fill="currentColor" text-anchor="middle" transform="rotate(-90 74 130)">50 ±0.1</text></g>
+              </g>
+              <g class="balloons" font-size="11" text-anchor="middle">
+                <g class="balloon" data-c="1"><path d="M290 30h20"/><circle cx="320" cy="24" r="10"/><text x="320" y="28">1</text></g>
+                <g class="balloon" data-c="2"><path d="M346 55h6"/><circle cx="362" cy="55" r="10"/><text x="362" y="59">2</text></g>
+                <g class="balloon" data-c="3"><path d="M406 196h8"/><circle cx="424" cy="196" r="10"/><text x="424" y="200">3</text></g>
+                <g class="balloon" data-c="4"><path d="M440 124h4"/><circle cx="454" cy="124" r="10"/><text x="454" y="128">4</text></g>
+                <g class="balloon" data-c="5"><path d="M266 222l14 18"/><circle cx="288" cy="248" r="10"/><text x="288" y="252">5</text></g>
+                <g class="balloon" data-c="6"><path d="M66 160l-12 12"/><circle cx="46" cy="180" r="10"/><text x="46" y="184">6</text></g>
+                <g class="balloon" data-c="7"><path d="M148 56h-14"/><circle cx="124" cy="56" r="10"/><text x="124" y="60">7</text></g>
+              </g>
+              <g class="tblock" font-size="8" fill="currentColor"><rect x="326" y="250" width="142" height="38" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M326 266h142" stroke="currentColor" stroke-width=".6"/><text x="332" y="261">FLANGE PLATE · FP-1042</text><text x="332" y="278">REV B · SAMPLE · ISO 2768-m</text></g>
+              <rect class="scanline" x="0" y="0" width="480" height="3"/>
+              <g class="lockmark" font-size="10"><rect x="14" y="256" width="118" height="26" rx="13"/><text x="73" y="273" text-anchor="middle">🔒 Table v1 locked</text></g>
+            </svg>
+            <figcaption class="mono">Sample part · made-up values · no client data</figcaption>
+          </figure>
+          <div class="ppap-panel" aria-live="polite"></div>
         </div>
       </div>
       <div class="recognition"><h3>Beyond work</h3><p>I led my team at every hackathon I entered. At Unstoppable we picked up an unfamiliar stack and built CarbonX in <strong>24 hours</strong>. I also made the <strong>top 50 at RIDEhack</strong> in 2024 and 2025 and served as a NEP Saarthi Campus Ambassador.</p></div>
@@ -290,9 +307,7 @@
         </article>
       </div>
       <div class="archive">
-        <details><summary>More experiments <span>+ 01</span></summary>
-          <p><a href="https://github.com/architjoke/Javascript-Backend-Learning-Project">Video platform backend ↗</a> · Express, MongoDB, JWT rotation and Cloudinary uploads.</p>
-        </details>
+        <p class="also"><span class="mono">Also built</span> <a href="https://github.com/architjoke/Javascript-Backend-Learning-Project" target="_blank" rel="noopener"><b>Video platform backend</b> · Express, MongoDB, JWT rotation, Cloudinary uploads ↗</a> <a class="also-all" href="https://github.com/architjoke?tab=repositories" target="_blank" rel="noopener">All repositories ↗</a></p>
       </div>
     </section>
 

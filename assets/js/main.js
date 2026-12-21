@@ -134,46 +134,6 @@ for(const link of projects) {
   };
 }
 
-// Illustrative dimensions in integer hundredths of a millimetre.
-const panel = $(".drawing");
-const notes = [
-  "Extract: the parser reads the vector PDF and recovers every dimension and tolerance. Press a step to replay it.",
-  "Annotate: each feature gets a numbered balloon. Select a balloon to see which dimension it belongs to.",
-  "Report: every row traces back to a balloon on the drawing. Select a row, or drag the bore measurement to test tolerance."];
-// Illustrative inspection data in integer hundredths of a millimetre.
-const FEAT = [[1, "Length", 10000, 10, 10003], [2, "Height", 5000, 10, 4996], [3, "Bore Ø", 2800, 5, 2803]];
-panel.insertAdjacentHTML("beforeend", `<div class="ppap-report" hidden><table><thead><tr><th>#</th><th>Feature</th><th>Spec (mm)</th><th>Measured</th><th>Result</th></tr></thead><tbody>${
-  FEAT.map(([n, name, nom, tol]) => `<tr data-f="${n}" tabindex="0"><td><i>${n}</i></td><td>${name}</td><td>${(nom/100).toFixed(2)} ± ${(tol/100).toFixed(2)}</td><td data-m></td><td data-r></td></tr>`).join("")
-}</tbody></table><label class="measure">Bore measured by the inspector<input type="range" min="2790" max="2810" value="2803" aria-label="Measured bore diameter in hundredths of a millimetre"></label></div>`);
-function checkBore() {
-  FEAT[2][4] = +$(".measure input").value;
-  for (const [n, , nom, tol, m] of FEAT) {
-    const row = $(`.ppap-report tr[data-f="${n}"]`), pass = Math.abs(m - nom) <= tol;
-    row.querySelector("[data-m]").textContent = (m/100).toFixed(2);
-    row.querySelector("[data-r]").textContent = pass ? "Pass" : "Fail";
-    row.classList.toggle("fail", !pass);
-  }
-  panel.classList.toggle("bore-fail", Math.abs(FEAT[2][4] - FEAT[2][2]) > FEAT[2][3]);
-}
-$(".measure input").oninput = () => { focusFeature(3); checkBore(); };
-checkBore();
-function focusFeature(n) {
-  panel.querySelectorAll("[data-f]").forEach((el) => el.classList.toggle("hot", el.dataset.f == n));
-}
-panel.addEventListener("click", (e) => { const f = e.target.closest("[data-f]"); if (f) focusFeature(f.dataset.f); });
-panel.addEventListener("keydown", (e) => { const f = e.target.closest("[data-f]"); if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); focusFeature(f.dataset.f); } });
-panel.addEventListener("pointerover", (e) => { const f = e.target.closest("[data-f]"); if (f && e.pointerType === "mouse") focusFeature(f.dataset.f); });
-const steps = $$(".stages button");
-function stage(index) {
-  steps.forEach((b, i) => b.setAttribute("aria-pressed", i === index));
-  panel.dataset.stage = index;
-  panel.classList.remove("play"); void panel.offsetWidth; if (!reduced) panel.classList.add("play");
-  $(".drawing p").textContent = notes[index];
-  $(".ppap-report").hidden = index !== 2;
-  focusFeature(index === 2 ? 3 : 0);
-}
-steps.forEach((button, index) => button.onclick = () => stage(index));
-stage(0);
 
 function terminal() {
   const box = $("#terminal"), log = $("#terminal pre"), input = $("#cmd");
