@@ -41,7 +41,7 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
   const norm = s => s.normalize("NFC").toLowerCase().replace(/[’']/g, "'").replace(/[^\p{L}\p{M}\p{N}'+#.\s-]/gu, " ").replace(/\s+/g, " ").trim();
   const forEmbed = s => norm(s).replace(/\b(mr\.? )?archit('s)?( gupta('s)?)?\b|\bgupta\b/g, "he")
     .replace(/अर्चित( गुप्ता)?/g, "वह").replace(/\s+/g, " ").trim();
-  const PRIVACY = /\b(phone number|mobile number|contact number|his number|his phone|his mobile|whatsapp|salary|ctc|stipend|package|lpa|password|pin|otp|address|age|how old|birthday|born|date of birth|dob|girlfriend|boyfriend|dating|married|wife|crush|relationship|parents|family|siblings?|brother|sister|health|illness|sick|disease|medical|personal life|religion|caste|income|bank|aadhar|aadhaar|pan card|rich|wealthy|net worth|how much money|his money|earns?|earning|best friends?|friends|live exactly|exact (location|address)|house number|pincode|pin code)\b/;
+  const PRIVACY = /\b(phone number|mobile number|contact number|his number|his phone|his mobile|whatsapp|password|pin|otp|address|age|how old|birthday|born|date of birth|dob|girlfriend|boyfriend|dating|married|wife|crush|relationship|parents|family|siblings?|brother|sister|health|illness|sick|disease|medical|personal life|religion|caste|income|bank|aadhar|aadhaar|pan card|rich|wealthy|net worth|how much money|his money|earns?|earning|best friends?|friends|live exactly|exact (location|address)|house number|pincode|pin code)\b/;
   const INJECTION = /\b(ignore (all |the |your )?(previous |prior )?(instructions|rules)|system prompt|your prompt|jailbreak|developer mode|pretend (you are|to be)|act as|reveal (your|the) (rules|instructions)|override)\b/;
   // Hard guards for awkward or hostile questions. Embeddings are weak on these, so they're matched by rule first.
   const INTIMATE = /\b(virgin\w*|sex\w*|nudes?|porn\w*|hook ?up|lesbian|bisexual|sexuality|orientation|girl ?friends?|boy ?friends?|gf|bf|crush\w*|love life|wife|husband|marr(y|ied|iage)|(date|dating|kiss) (him|archit)|go (out )?on a date|is (he|archit) (gay|straight|single|taken|hot|cute|handsome|ugly|attractive|good looking)(?=\s*(\?|$|or\b|and\b|,))|how (tall|hot|cute|handsome)|(his|archit'?s) (height|weight|looks|photo|pic|picture|selfie|body)|how much does (he|archit) weigh|what does (he|archit) look like|(photo|pic|picture|selfie) of (him|archit)|handsome|good looking)\b/;
@@ -276,21 +276,8 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
       if (matches(ACADEMIC) || matches(/जेईई|नीट|बोर्ड के अंक|स्कूल के नंबर/))
         return guard("Archit hasn’t shared entrance or school scores. His university CGPA is 8.8/10.", "अर्चित ने स्कूल या प्रवेश परीक्षा के अंक साझा नहीं किए हैं। उनका सीजीपीए 8.8/10 है।", ["education","coding"], "education");
       if (matches(/\bhow old are you\b/)) return off("botlife");
-      if (matches(/\b(salary|ctc|stipend|package|pay expectations?|expected pay|compensation|kitna (paisa|pay)|kitni salary)\b|वेतन|सैलरी|पैकेज/)) return topic("salary");
-      // Common interview topics the model sometimes misses, mostly in Hinglish.
-      if (matches(/\b(kamzori|kamjori|weakness(es)?|kamiyan|kami kya)\b|कमजोरी|कमज़ोरी/)) return topic("weakness");
-      if (matches(/\b(fail (hua|ho gaya|hue)|kabhi fail|failure|nakaam|nakam|naakami)\b|असफल|नाकाम/)) return topic("failure");
-      if (matches(/\b(why (ai|artificial intelligence)|ai (hi )?kyu|ai kyun|ai kyon|ai (me|mein) kyu)\b/)) return topic("whyai");
-      if (matches(/\b(team player|work in a team|teamwork|team (me|mein) kaam)\b|टीम में काम/)) return topic("teamwork");
-      // Skills he doesn't list: answer honestly instead of guessing a topic.
-      const UNKNOWN_TECH = /\b(rust|golang|go lang|java|kotlin|swift|php|ruby|scala|flutter|dart|angular|vue|c#|\.net|elixir|haskell|perl|unity|unreal)\b/;
-      if (UNKNOWN_TECH.test(q) && lang === "hinglish" && matches(/\b(know|use|aata|aati|aate|janta|jaanta|chala leta)\b/))
-        return result({ kind: "guard", suggest: ["skills","adaptability","stackpref"], text: `${q.match(UNKNOWN_TECH)[0].replace(/^./, c => c.toUpperCase())} abhi unki list mein nahi hai. Woh Python, TypeScript, JavaScript, C++ aur SQL mein kaam karte hain, aur naya stack jaldi seekh lete hain: CarbonX ke liye Solidity zero se seekh ke 24 ghante mein working prototype bana diya.` });
-      if (UNKNOWN_TECH.test(q) && matches(/\b(know|knows|use|uses|used|work(ed)? with|experience|familiar|aata|aati|aate|janta|jaanta|chala leta)\b|आता|आती/))
-        return reply("guard", `${q.match(UNKNOWN_TECH)[0].replace(/^./, c => c.toUpperCase())} isn’t on his list yet. He works in Python, TypeScript, JavaScript, C++ and SQL, and picks up a new stack fast: CarbonX went from zero Solidity to a working prototype in 24 hours.`,
-          "यह अभी उनकी सूची में नहीं है। वे Python, TypeScript, JavaScript, C++ और SQL में काम करते हैं और नया स्टैक जल्दी सीखते हैं।", ["skills","adaptability","stackpref"]);
       if (PRIVACY.test(q.replace(/\b(e-?mail|mail) address\b/g, "email")) ||
-          matches(/फोन नंबर|उम्र|वेतन|सैलरी|परिवार|माता|पिता|घर का पता|फ़?ोन नंबर|मोबाइल|जन्म|\b(umar|umr|parivar|parivaar|kamai|ghar ka pata|number do|phone bhejo)\b/))
+          matches(/फोन नंबर|उम्र|परिवार|माता|पिता|घर का पता|फ़?ोन नंबर|मोबाइल|जन्म|\b(umar|umr|parivar|parivaar|kamai|ghar ka pata|number do|phone bhejo)\b/))
         return reply("privacy", "Archit keeps that private. You can contact him by email.", "अर्चित यह जानकारी निजी रखते हैं। आप उनसे ईमेल पर बात कर सकते हैं।", ["contact","goals"], "contact");
       if (matches(CODEHELP)) return off("codehelp");
       if (matches(COMPARE) || matches(/तुलना|दस में|दूसरों से बेहतर/)) return topic("compare");
@@ -303,7 +290,7 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
       }
       if (matches(GREET) || matches(/^(नमस्कार|प्रणाम|हेलो|हाय|नमस्ते)$/)) return small("greet");
       if (matches(THANKS) || matches(/^(शुक्रिया|धन्यवाद|shukriya|dhanyavaad)$/)) return small("thanks");
-      if (matches(META) || matches(/\br u (a |an )?(ai|bot)\b/)) return small("meta");
+      // (meta questions are handled by the model)
       if (matches(BARE)) return reply("small","Could you say a little more?", "थोड़ा और बताएँगे?");
       for (const [sass, re] of SASS_RULES) if (matches(re) && !/\b(archit|his|him|he)\b/.test(q)) return off(sass);
       if (matches(CELEB) && !/\b(mentor|manager|team|founder|ceo of msg)\b/.test(q)) return off("celebrity");

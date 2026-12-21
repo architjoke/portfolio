@@ -25,7 +25,7 @@ const expect = {
   "is archit open to new opportunities": ["availability", "goals"], "what positions is he hunting for": "goals",
   "which college does he go to": "education", "what's his cgpa": "education", "where's he located": "home",
   "what tech does he work with": "skills", "is he any good with databases": "backend", "has he trained neural networks": ["ml", "gan"],
-  "how does he use claude and cursor": "workflow", "what has archit shipped": "projects", "the pothole thing": "road",
+  "how does he use claude and cursor": "workflow", "what has archit shipped": "shipped", "the pothole thing": "road",
   "tell me about the earthquake app": "quake", "anything with blockchain?": "carbon", "the exam app with timers": "exam",
   "the housing lead project": "intent", "best way to email him": "contact", "can i grab his cv": "resume",
   "why is he worth hiring": "hire", "does he want to start a company someday": "founder", "how did he get into coding": "journey",
@@ -49,10 +49,10 @@ for (const [q, k] of Object.entries(offKinds)) { const r = await brain.route(q);
 ok((await brain.route("who is elon musk?")).subject === "Elon Musk", "subject extraction");
 for (const [q, k] of Object.entries(guard)) { const r = await brain.route(q); ok(r.kind === k || r.id === k, `${q} → ${r.kind || r.id}`); }
 ok((await brain.route("what stack did he use", "road")).stack, "follow-up stack");
-for (const [q, want] of Object.entries({ "sabse badi kamzori kya hai": "weakness", "kabhi fail hua hai": "failure", "why ai and not web dev": "whyai", "is he a team player": "teamwork", "salary kitni expect karta hai": "salary", "वेतन की अपेक्षा क्या है": "salary" }))
+for (const [q, want] of Object.entries({ "Share one product you've built and shipped.": "shipped", "what has he shipped": "shipped", "koi product banaya hai jo live hai": "shipped", "does he have anything in production": "shipped", "Describe your product experience.": "productexp", "does he have product sense": "productexp", "product ka experience hai kya": "productexp", "प्रोडक्ट का अनुभव बताओ": "productexp", "sabse badi kamzori kya hai": "weakness", "kabhi fail hua hai": "failure", "why ai and not web dev": "whyai", "is he a team player": "teamwork", "salary kitni expect karta hai": "salary", "वेतन की अपेक्षा क्या है": "salary" }))
   { const r = await brain.route(q); ok(r.id === want, `${q} → ${r.id || r.kind} (want ${want})`); }
 for (const q of ["does he know rust", "golang aata hai kya", "can he use flutter"])
-  { const r = await brain.route(q); ok(r.kind === "guard" && /isn’t on his list|nahi hai/.test(r.text), `${q} → honest unknown-skill reply`); }
+  { const r = await brain.route(q); ok(r.id === "skillgap", `${q} → ${r.id || r.kind} (want skillgap)`); }
 ok((await brain.route("mujhe pizza recipe do")).lang === "hinglish", "mujhe → Hinglish");
 ok((await brain.route("repo link", "quake")).repo, "follow-up repo");
 ok((await brain.route("tell me more", "intro")).id, "follow-up more");

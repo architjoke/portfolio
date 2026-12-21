@@ -76,7 +76,7 @@ function getBrain() {
     if (!slowNet()) {
       try {
         [index, head] = await Promise.all(["arc-index", "arc-head"].map(async name => {
-          const res = await fetch(SITE("assets/data/" + name + ".json?v=9"));
+          const res = await fetch(SITE("assets/data/" + name + ".json?v=11"));
           if (!res.ok) throw Error(name);
           return res.json();
         }));
