@@ -76,7 +76,7 @@ function getBrain() {
     if (!slowNet()) {
       try {
         [index, head] = await Promise.all(["arc-index", "arc-head"].map(async name => {
-          const res = await fetch(SITE("assets/data/" + name + ".json?v=8"));
+          const res = await fetch(SITE("assets/data/" + name + ".json?v=9"));
           if (!res.ok) throw Error(name);
           return res.json();
         }));
@@ -187,8 +187,8 @@ async function botMessage(text, { source = "about", topic, r = {}, id, turn, opt
   const tools = el("div", "arc-tools");
   if (source && !options) tools.append(linkFor(source, topic));
   if (r.confidence != null && id) {
-    const c = el("span", "arc-conf", `${profileTopics[id][0]} · ${r.via === "semantic" ? r.confidence + "% match" : r.via === "context" ? "follow-up" : "rule match"}`);
-    c.title = r.via === "semantic" ? "Estimated probability for this topic" : "Matched by Arc's guard rules";
+    const c = el("span", "arc-conf", `${profileTopics[id][0]} · ${r.via === "semantic" ? (r.confidence >= 45 ? "strong match" : r.confidence >= 25 ? "good match" : "best guess") : r.via === "context" ? "follow-up" : "exact match"}`);
+    c.title = r.via === "semantic" ? `Model confidence ${r.confidence}% across ${Object.keys(profileTopics).length} topics` : "Matched by Arc's guard rules";
     tools.append(c);
   }
   if (tts) {
@@ -210,7 +210,7 @@ async function botMessage(text, { source = "about", topic, r = {}, id, turn, opt
     const { input: q, meta } = offerShare; offerShare = null;
     const box = el("div", "arc-share");
     box.append(el("span", null, meta.lang === "en" ? "I couldn’t answer that well. Send this question to Archit anonymously so he can teach me?" : "Main iska achha jawab nahi de paaya. Kya yeh sawaal Archit ko bina naam ke bhej doon, taaki woh mujhe sikha sake?"));
-    const yes = el("button", null, meta.lang === "en" ? "Send" : "Bhejo"), no = el("button", null, meta.lang === "en" ? "No thanks" : "Rehne do");
+    const yes = el("button", null, "Send"), no = el("button", null, "No thanks");
     yes.onclick = () => { box.replaceChildren(el("span", null, shareQuestion(q, { ...meta, consent: true }) ? "Sent, thank you. Only the question went, with emails and numbers removed." : "Couldn’t send it right now.")); };
     no.onclick = () => box.remove();
     box.append(yes, no);
@@ -231,6 +231,9 @@ async function botMessage(text, { source = "about", topic, r = {}, id, turn, opt
 }
 const META_TEXT = lang => {
   const model = "MiniLM L12 · " + (modelMB || "") + " MB";
+  if (lang === "hinglish") return "Main Arc hoon, Archit ka portfolio assistant. " + (brain?.ready ?
+    `Main aapke browser mein ek fine-tuned multilingual ${model} model chalata hoon. Aapka sawaal ${indexSize} examples se match karke Archit ke likhe ${Object.keys(profileTopics).length} answers mein se sahi wala chunta hoon.` :
+    "Abhi Light mode mein hoon, aapke device pe keywords match kar raha hoon.") + " Jo sawaal main answer na kar paun, use share karna aapki marzi hai.";
   return ArcBrain.localize(lang,
     "I’m Arc, Archit’s portfolio assistant. " + (brain?.ready ?
       `I run a fine-tuned multilingual ${model} model in your browser. I compare your question with ${indexSize} examples and pick from ${Object.keys(profileTopics).length} answers written by Archit.` :
@@ -247,6 +250,7 @@ function sass(r) {
   const i = (sassTurn[r.sass] = ((sassTurn[r.sass] ?? Math.floor(Math.random() * list.length)) + 1) % list.length);
   const x = r.subject && r.sass === "celebrity" ? r.subject : "That";
   const en = list[i].replace(/\{x\}/g, () => x).replace("{contributions}", $("[data-stat=contributions]")?.textContent || "190+");
+  if (r.lang === "hinglish" && window.ARC_SASS_HL) return (ARC_SASS_HL[r.sass] || ARC_SASS_HL.general) + ARC_HL_UI.sassTail;
   return ArcBrain.localize(r.lang, en + (en.endsWith("?") ? "" : " What did you mean to ask about Archit?"),
     (ARC_SASS_HI[r.sass] || ARC_SASS_HI.general) + " अर्चित के बारे में क्या पूछना चाहते थे?");
 }
@@ -284,9 +288,9 @@ async function ask(question, direct) {
 
     const why = r.kind === "unsure" ? "unsure" : r.kind === "clarify" ? "clarify"
       : r.kind === "offtopic" && r.sass === "general" && r.via === "semantic" ? "offtopic"
-      : r.id && r.via === "semantic" && r.confidence < 60 ? "low" : null;
+      : r.id && r.via === "semantic" && r.confidence < 15 ? "low" : null;
     const meta = { kind: why, guess: r.id || (r.options || r.suggest || [])[0] || "", conf: r.confidence || 0, lang };
-    if (why && arcInbox.available) { if (arcInbox.on) shareQuestion(input, meta); else offerShare = { input, meta }; }
+    if (why && arcInbox.available) { if (arcInbox.on) shareQuestion(input, meta); else if (why !== "low") offerShare = { input, meta }; }
   }
   pending = null;
   if (r.kind === "meta") {
@@ -312,7 +316,8 @@ async function ask(question, direct) {
   const project = projectFor(r.id);
   const hinglish = lang === "hinglish";
   const hindi = lang !== "en";
-  let text = topic[hindi ? 4 : 3]
+  const hl = hinglish && (window.ARC_HINGLISH || {})[r.id];
+  let text = (hl || topic[hindi ? 4 : 3])
     .replace("{contributions}", $("[data-stat=contributions]")?.textContent || "190+")
     .replace("{leetcode}", $("[data-stat=leetcode]")?.textContent || "270+");
   if (r.stack && project) {
@@ -320,7 +325,9 @@ async function ask(question, direct) {
     text = ArcBrain.localize(lang, `${topic[0]} was built with ${tools}.`, `${topic[0]} में ${tools} का इस्तेमाल हुआ।`);
   }
   if (r.repo && project) text = ArcBrain.localize(lang, `The source code for ${topic[0]} is public on GitHub.`, `${topic[0]} का कोड GitHub पर है।`);
-  if (hinglish) text = ArcBrain.toRoman(text);
+  if (hinglish && r.stack && project) text = ARC_HL_UI.stack(topic[0], project.nextElementSibling.content.querySelector(".tools").textContent.trim());
+  else if (hinglish && r.repo && project) text = ARC_HL_UI.repo(topic[0]);
+  else if (hinglish && !hl) text = ArcBrain.toRoman(text);
   const kicks = !hindi && !r.repo && !r.stack && !["salary","hire","compare","proof"].includes(r.id) && (window.ARC_KICKERS || {})[r.id];
   const kicker = kicks ? kicks[(kickTurn[r.id] = ((kickTurn[r.id] ?? -1) + 1) % kicks.length)] : null;
   // Résumé: if the visitor named a role, hand over that résumé directly.

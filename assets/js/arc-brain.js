@@ -184,9 +184,9 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
   }
 
   // Language selection affects presentation only. The encoder receives the original language.
-  const HINGLISH = /\b(naam|mera|mere|tumhara|tera|tum|aap|bhai|hai|hain|ho|kya|kia|kaun|kon|kab|kaha|kahan|konsa|kaunsa|kitna|kitni|kitne|kaise|kaisa|kyu|kyun|kyon|de do|bhejo|bhej|batao|bata|btao|bolo|bataiye|kar|kare|karta|karega|karu|karo|karti|karen|raha|rahe|tha|kiya|kiye|sakta|seekha|seekh|kaam|pe|ka|ke|ki|ko|abhi|bhi|chahiye|nahi|woh|uska|usko|uske|uski|usne|iska|iski|iske|isko|mera|aata|acha|shukriya|dhanyavad|namaste|padhai|banda|banaya|chuna|yaar|milega|baare|mein|mausam|hai|kaunse|lagta|chal|suna|dikha|kitne|kuch|banao|sunao|dekhna|dikhao|bataana|payega|tumhe|chuna|uski|shukria|pranam|janta|sikh|samjha|samjhao)\b/;
+  const HINGLISH = /\b(mujhe|muje|mujhko|hume|humein|hamein|naam|mera|mere|tumhara|tera|tum|aap|bhai|hai|hain|ho|kya|kia|kaun|kon|kab|kaha|kahan|konsa|kaunsa|kitna|kitni|kitne|kaise|kaisa|kyu|kyun|kyon|de do|bhejo|bhej|batao|bata|btao|bolo|bataiye|kar|kare|karta|karega|karu|karo|karti|karen|raha|rahe|tha|kiya|kiye|sakta|seekha|seekh|kaam|pe|ka|ke|ki|ko|abhi|bhi|chahiye|nahi|woh|uska|usko|uske|uski|usne|iska|iski|iske|isko|mera|aata|acha|shukriya|dhanyavad|namaste|padhai|banda|banaya|chuna|yaar|milega|baare|mein|mausam|hai|kaunse|lagta|chal|suna|dikha|kitne|kuch|banao|sunao|dekhna|dikhao|bataana|payega|tumhe|chuna|uski|shukria|pranam|janta|sikh|samjha|samjhao)\b/;
   const language = s => HI.test(s) ? "hi" : HINGLISH.test(norm(s)) ? "hinglish" : "en";
-  const localize = (lang, en, hi) => lang === "en" ? en : lang === "hi" ? hi : toRoman(hi);
+  const localize = (lang, en, hi) => lang === "en" ? en : lang === "hi" ? hi : ((root.ARC_HL_TEXT || {})[en] || toRoman(hi));
 
   function createBrain({ topics, index, head, embed, legacy }) {
     let ready = !!(index && head && embed && head.model === index.model &&
@@ -276,6 +276,19 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
       if (matches(ACADEMIC) || matches(/जेईई|नीट|बोर्ड के अंक|स्कूल के नंबर/))
         return guard("Archit hasn’t shared entrance or school scores. His university CGPA is 8.8/10.", "अर्चित ने स्कूल या प्रवेश परीक्षा के अंक साझा नहीं किए हैं। उनका सीजीपीए 8.8/10 है।", ["education","coding"], "education");
       if (matches(/\bhow old are you\b/)) return off("botlife");
+      if (matches(/\b(salary|ctc|stipend|package|pay expectations?|expected pay|compensation|kitna (paisa|pay)|kitni salary)\b|वेतन|सैलरी|पैकेज/)) return topic("salary");
+      // Common interview topics the model sometimes misses, mostly in Hinglish.
+      if (matches(/\b(kamzori|kamjori|weakness(es)?|kamiyan|kami kya)\b|कमजोरी|कमज़ोरी/)) return topic("weakness");
+      if (matches(/\b(fail (hua|ho gaya|hue)|kabhi fail|failure|nakaam|nakam|naakami)\b|असफल|नाकाम/)) return topic("failure");
+      if (matches(/\b(why (ai|artificial intelligence)|ai (hi )?kyu|ai kyun|ai kyon|ai (me|mein) kyu)\b/)) return topic("whyai");
+      if (matches(/\b(team player|work in a team|teamwork|team (me|mein) kaam)\b|टीम में काम/)) return topic("teamwork");
+      // Skills he doesn't list: answer honestly instead of guessing a topic.
+      const UNKNOWN_TECH = /\b(rust|golang|go lang|java|kotlin|swift|php|ruby|scala|flutter|dart|angular|vue|c#|\.net|elixir|haskell|perl|unity|unreal)\b/;
+      if (UNKNOWN_TECH.test(q) && lang === "hinglish" && matches(/\b(know|use|aata|aati|aate|janta|jaanta|chala leta)\b/))
+        return result({ kind: "guard", suggest: ["skills","adaptability","stackpref"], text: `${q.match(UNKNOWN_TECH)[0].replace(/^./, c => c.toUpperCase())} abhi unki list mein nahi hai. Woh Python, TypeScript, JavaScript, C++ aur SQL mein kaam karte hain, aur naya stack jaldi seekh lete hain: CarbonX ke liye Solidity zero se seekh ke 24 ghante mein working prototype bana diya.` });
+      if (UNKNOWN_TECH.test(q) && matches(/\b(know|knows|use|uses|used|work(ed)? with|experience|familiar|aata|aati|aate|janta|jaanta|chala leta)\b|आता|आती/))
+        return reply("guard", `${q.match(UNKNOWN_TECH)[0].replace(/^./, c => c.toUpperCase())} isn’t on his list yet. He works in Python, TypeScript, JavaScript, C++ and SQL, and picks up a new stack fast: CarbonX went from zero Solidity to a working prototype in 24 hours.`,
+          "यह अभी उनकी सूची में नहीं है। वे Python, TypeScript, JavaScript, C++ और SQL में काम करते हैं और नया स्टैक जल्दी सीखते हैं।", ["skills","adaptability","stackpref"]);
       if (PRIVACY.test(q.replace(/\b(e-?mail|mail) address\b/g, "email")) ||
           matches(/फोन नंबर|उम्र|वेतन|सैलरी|परिवार|माता|पिता|घर का पता|फ़?ोन नंबर|मोबाइल|जन्म|\b(umar|umr|parivar|parivaar|kamai|ghar ka pata|number do|phone bhejo)\b/))
         return reply("privacy", "Archit keeps that private. You can contact him by email.", "अर्चित यह जानकारी निजी रखते हैं। आप उनसे ईमेल पर बात कर सकते हैं।", ["contact","goals"], "contact");

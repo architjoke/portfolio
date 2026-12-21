@@ -1,0 +1,130 @@
+/* Arc: hand-written Hinglish answers (Roman Hindi with English tech words).
+   Used when a visitor writes in Hinglish. Topics missing here fall back to
+   transliterated Hindi. Keep {leetcode} and {contributions} placeholders. */
+(function (root) {
+  const ARC_HINGLISH = {
+    intro: "Archit Gupta Rohtak se hain, computer science ke student aur MSG Technologies mein AI Engineer Intern. Tech mein woh by accident aaye, par products ship karna unka plan ban gaya. Unhe koi problem do jo unhe matter karti ho, woh uske liye poora stack seekh lenge. Long term mein unka goal apni khud ki company start karna hai.",
+    personality: "Jaldi adapt karte hain aur joke bhi jaldi maarte hain. Archit pehle samajhna chahte hain ki product kiske liye hai aur log usse kyun switch karenge. Phir usse ship karne ke liye jo stack chahiye, woh seekh lete hain. Products banane se unka break matlab hai, doosron ne apne products kaise banaye uske baare mein baat karna.",
+    journey: "Archit tech mein by accident aaye. Raat bhar jaag kar poora product banana seekhna, woh unki apni choice thi. Infosys Springboard mein unhone earthquake damage estimate karne wale models train kiye. Ab MSG Technologies mein woh AI ke around poora software banate hain, database design se lekar un reports tak jo log sach mein use karte hain.",
+    interests: "Startups unhe motivate karte hain. Unhe yeh samajhna pasand hai ki koi business kyun exist karta hai, kisko serve karta hai aur market opportunity kahan hai. Isliye product roles unhe attract karte hain: pehle problem samjho, phir solution ke liye jo technology chahiye woh seekho.",
+    education: "Archit Jaypee University, Anoopshahr se B.Tech in Computer Science Engineering kar rahe hain. Unka CGPA 8.8/10 hai aur 2027 mein graduate honge. Coursework mein algorithms, operating systems, databases, networks aur machine learning shamil hain.",
+    hobbies: "Archit se coffee pe kisi startup ke baare mein baat karo, coffee thandi hona almost pakka hai. Unhe yeh dhoondhna pasand hai ki pehle customers kaun the, unhone pay kyun kiya aur next opportunity kahan ho sakti hai.",
+    founder: "Archit apna startup found karna chahte hain. Woh is level tak pahunchna chahte hain ki ek idea lein, check karein ki woh real problem solve karta hai, aur first version khud ship karein. Ek personal product pe kaam already chal raha hai, par woh kya karta hai yeh abhi secret hai.",
+    personal: "Woh apna khud ka product bana rahe hain. Maine bhi sneak peek maanga tha, pata chala portfolio assistant bhi waitlist pe hai. Abhi ke liye yeh private hai. MSG Technologies mein woh PPAP software bana rahe hain jo engineering drawings ko inspection reports mein badalta hai.",
+    leadership: "Archit ne har hackathon mein apni team lead ki. Woh ek specific audience ke liye idea se start karte, phir team ke technical skills mein gaps saamne aate. Top three mein kabhi nahi aaye, aur isi wajah se unhone poora product khud build karna seekhne ka decide kiya.",
+    availability: "Offer accept karne ke baad Archit usually 7–14 din mein join kar sakte hain. Dates aur work arrangement confirm karne ke liye unhe email karo.",
+    humor: "Archit ka relaxing weekend matlab: hackathon team lead karna, aisa stack choose karna jo kabhi use nahi kiya, aur phir pata chalna ki deadline kal hai. Phir bhi isi plan se CarbonX 2,600+ teams mein top 200 tak pahunch gaya.",
+    home: "Archit Rohtak, Haryana, India (IST) se hain. Padhai Anoopshahr mein karte hain aur MSG Technologies ke saath remotely kaam karte hain.",
+    speech: "Archit English aur Hindi bolte hain. Programming ke liye Python, TypeScript, JavaScript, C++ aur SQL use karte hain.",
+    experience: "Archit August 2026 se MSG Technologies mein AI Engineer Intern hain. Usse pehle September se November 2025 tak Infosys Springboard mein AI Intern the, aur June se August 2024 tak Jaypee mein university intern.",
+    msg: "MSG Technologies mein Archit ek backend bana rahe hain jo engineering drawings ko inspection documents mein badalta hai. Woh US CMA learning platform aur municipal road inspection software mein bhi contribute karte hain. Unka role APIs, data modelling aur in products ke AI features tak hai.",
+    ppap: "Unka PPAP platform vector PDFs se dimensions, tolerances aur notes padhta hai, har feature ko number deta hai aur Excel ya PDF reports ready karta hai. Unhone 15+ business modules wala modular FastAPI backend design kiya, saath mein PostgreSQL row-level security, audit logs, S3 storage aur background job queue.",
+    infosys: "2025 ki Infosys Springboard internship mein Archit ne ImpactSense banaya. Unhone seismic records clean kiye, features engineer kiye aur damage estimate karne ke liye Random Forest, XGBoost aur Decision Tree models compare kiye.",
+    skills: "Archit Python, TypeScript, JavaScript, C++ aur SQL mein code karte hain. APIs FastAPI, Flask aur Node.js se banate hain, PostgreSQL aur PostGIS ke saath kaam karte hain, aur models PyTorch, TensorFlow aur scikit-learn se train karte hain. Computer vision ke liye YOLOv8 aur OpenCV use karte hain.",
+    backend: "Unke backend kaam mein PostgreSQL aur S3 ke saath FastAPI services, Node.js aur Prisma ke saath TypeScript APIs, aur PostGIS ke saath Flask hai. Examples: drawing extraction ke liye database-backed job queue, aur timed exams mein duplicate-safe submission.",
+    ml: "Unhone seismic data pe tree-based models train kiye, TensorFlow mein DCGAN banaya aur road inspection ke liye YOLOv8 aur OpenCV use kiya. University Living mein Whisper transcription ko Gemini ke saath leads samajhne ke liye joda, aur evaluation ke liye LightGBM use kiya.",
+    workflow: "Woh pehle modules, API contracts aur schemas sketch karte hain. Implementations explore karne ke liye Claude aur Cursor use karte hain, phir diffs check karke review se pehle tests likhte hain. University Living mein Python, Node aur browser flows mila ke 400 se zyada automated tests hain.",
+    projects: "Is page pe chhe featured projects hain: AI Road Inspection (computer vision), University Living (applied language models), CMA Assessment Engine (backend aur concurrency), ImpactSense, CarbonX aur ek DCGAN fashion generator. Iske alawa ek video-platform backend jo unhone seekhne ke liye banaya, MSG mein ban raha PPAP platform, aur GitHub pe aur bhi kaam hai.",
+    side: "Main builds ke alawa Archit ne backend engineering achhe se seekhne ke liye Express, MongoDB aur Cloudinary ke saath ek video platform backend banaya. Kuch aur ideas abhi lab mein hain, ready hone pe dikhayenge.",
+    hackathons: "Archit RIDEhack mein 2024 aur 2025 dono baar top 50 mein aaye. Jaipur ke Unstoppable mein unki team 2,600 se zyada teams mein top 200 mein rahi. Woh Amazon ML Challenge aur IIT Madras ke national hackathon mein bhi participate kar chuke hain.",
+    awards: "Archit ko Algorithms & Problem Solving mein top ranker ka recognition mila aur woh NEP Saarthi Campus Ambassador rahe. Infosys Springboard se 20+ AI certifications hain, aur RIDEhack mein do baar top 50.",
+    coding: "Archit ne {leetcode} LeetCode problems solve kiye hain. Jaypee University Anoopshahr aur JIIT ne unhe Algorithms & Problem Solving mein top ranker ke roop mein recognise kiya.",
+    goals: "Product roles unhe sabse zyada excite karte hain, kyunki unmein business samajhna, sahi problem pehchanna aur solution banana teeno aate hain. Woh India bhar mein AI aur backend roles ke liye bhi open hain, remote aur hybrid teams bhi.",
+    hire: "Archit model aur uske around ka poora workflow, dono pe kaam kar sakte hain. Road inspection team mein iska matlab tha detection ko GIS maps aur repair checks se jodna. CMA platform pe iska matlab tha scoring ko safe rakhna jab do submissions ek saath aayein.",
+    contact: "Archit ko architgupta147@gmail.com pe email karo ya LinkedIn pe connect karo. Role ya idea ke baare mein ek chhota sa note best start hai.",
+    resume: "Unke paas chaar one-page résumés hain, har ek ek role ke liye: AI Engineer (forward-deployed aur LLM roles bhi), Software Engineer (SDE, backend, AI full-stack), AI Product (product intern, APM) aur ML Engineer. Batao kis role ke liye hire kar rahe ho, main sahi wala de dunga, ya neeche se choose karo.",
+    activity: "Archit ne ek GitHub Action banaya jo GitHub aur LeetCode data se har chhe ghante unka profile refresh karta hai. Public snapshot mein {contributions} contributions hain. Is site ke About section mein har tower ek din hai. Total dekhne ke liye koi week choose karo.",
+    video: "Backend engineering seekhne ke liye Archit ne ek video platform banaya. Unka Express 5 API sign-in, token rotation, channel subscriptions aur watch history handle karta hai. Interesting part: MongoDB aggregation ek hi query mein channel aur uske subscriber counts nikaal leta hai.",
+    adaptability: "Unhe naya stack aur deadline do, woh use weekend bolenge. Unstoppable mein Archit apni team ko Solidity aur Polygon jaise naye territory mein le gaye. 24 ghante mein CarbonX bana aur 2,600+ teams mein top 200 aaya.",
+    github: "GitHub pe woh @architjoke hain. Chhe builds pinned hain. Applied AI ke liye University-Living-MVP, vision ke liye Road-Inspection aur backend design ke liye Quiz-Module se start karo. Baaki teen ImpactSense, DCGAN aur CarbonX hain.",
+    linkedin: "Archit LinkedIn pe apni engineering journey aur AI experiments share karte hain. Profile pe MSG Technologies aur Infosys Springboard ki internships listed hain.",
+    road: "Municipal inspection team mein Archit ne YOLOv8 damage detection ko GPS-tagged reports aur PostGIS maps se joda. Repair ko original photo se compare karne se pehle OpenCV dono frames align karta hai, taaki camera angle badalne se reviewer confuse na ho.",
+    intent: "Archit ne student housing advisors ke liye leads prioritise karne wala four-service prototype banaya. Whisper calls transcribe karta hai, Gemini Hinglish samet conversations samajhta hai, aur ek alag LightGBM model scoring evaluate karta hai. Advisors ko reason aur suggested reply dono milte hain.",
+    exam: "US CMA exam prep ke liye Archit ne question banks, practice sessions, timed mocks aur scoring pe kaam kiya. Answer keys server pe rehti hain, aur PostgreSQL advisory locks ensure karte hain ki retry se ek test do baar score na ho.",
+    quake: "ImpactSense seismic data se earthquake damage estimate karta hai, jaise depth aur soil type. Archit ne tree-based models compare kiye aur Streamlit app mein SHAP explanations use kiye taaki estimates samajhna aasaan ho.",
+    carbon: "Unki team ne Unstoppable mein 24 ghante mein CarbonX banaya. Prototype FastAPI service se sample evidence score karta hai, phir Polygon test network pe ERC-1155 tokens mint karta hai. 2,600+ teams mein top 200 finish mila.",
+    gan: "Archit ne TensorFlow aur Keras mein ek DCGAN likha jo noise se Fashion-MNIST clothing images banata hai. Generator aur discriminator banaye, training loop likha aur progress dekhne ke liye sample grids ka GIF banaya.",
+    whyai: "Kyunki idea ko working product banane ka yeh sabse fast tareeka hai. Models heavy lifting karte hain aur AI tools code fast karte hain, toh ek akela insaan bhi sketch se aisi cheez tak pahunch sakta hai jo log use karein. Archit bilkul yahi building karna chahte hain.",
+    deadlines: "Repetitive kaam jaise boilerplate, scaffolding aur tests ke first drafts woh AI tools ko de dete hain, aur apna focus hard parts pe rakhte hain: data model, tricky logic aur edge cases. Isi tarah CarbonX 24 ghante mein idea se working prototype bana.",
+    feedback: "Ek hackathon mein judges ne kaha ki demo mein problem clear nahi thi: tech tha, par 'why' missing tha. Unhone yeh seriously liya. Ab har demo user ke pain se start hota hai, technology baad mein.",
+    proud: "Abhi tak: jin hackathons mein gaye unki finalist list tak pahunchna, jaise RIDEhack mein 2024 aur 2025 dono baar pan-India top 50, aur Unstoppable mein 2,600+ teams mein top 200. Par woh khud kahenge ki asli achievement abhi baaki hai: apna product end to end ship karna.",
+    learning: "LLM agents aur retrieval-augmented generation (RAG): agents tools kaise use karte hain, retrieval answers ko real data pe grounded kaise rakhta hai, aur kaise evaluate karein ki dono sach mein kaam kar rahe hain.",
+    culture: "Koi bhi team jahan woh grow karte rahein: roz same task nahi balki nayi problems, real ownership, aur kaam ke basis pe promotions. Startups unhe sabse zyada excite karte hain kyunki wahan jaldi responsibility aur bahut exposure milta hai, par jahan seekhna chalta rahe wahan woh achha karenge.",
+    stackpref: "Jo problem ke liye fit ho. AI-heavy kaam ho toh Python aur FastAPI, product backend ho toh TypeScript aur Node, aur model hi main cheez ho toh PyTorch ya scikit-learn. Favourite defend karne se achha sahi tool choose karna.",
+    favorite: "Apna khud ka product banana. Archit abhi ek pe kaam kar rahe hain: private hai aur launch ke kareeb, toh mujhe bhi chup rehne ko bola gaya hai. Problem se lekar last edge case tak har decision khud lena, yahi unhe sabse zyada excite karta hai. Launch tak MSG ka PPAP platform aur University Living dekh lo, wahan se pata chalega woh kaise build karte hain.",
+    challenge: "AI Road Inspection mein repair check ko pothole ki 'before' photo ko 'after' photo se compare karna tha. Field workers kabhi exact same jagah khade nahi hote, toh pixel-by-pixel comparison bolta tha sab kuch badal gaya. Archit ne OpenCV ORB se dono photos ke keypoints match kiye, RANSAC se transform estimate kiya taaki guzarti cars jaise outliers ignore hon, after photo ko before photo pe warp kiya, aur tab SSIM se difference score kiya. Unka takeaway: real-world data kabhi demo jitna saaf nahi hota.",
+    weakness: "Woh bahut jaldi haan bol dete hain. Interesting problems ko mana karna unke liye mushkil hai, isliye kuch weeks mein kaam zyada ho gaya tha. Ab haan bolne se pehle dekhte hain ki naya task kya peeche dhakelega, aur impact ke hisaab se prioritise karte hain.",
+    failure: "Ek hackathon mein unhone bada idea pitch kiya: privacy-first, avatar-based social platform jismein real-time voice aur AI personas the. Iske liye ek weekend se kahin zyada chahiye tha, real-time audio aur har jagah edge cases, aur tab na unke paas na team ke paas working prototype banane ke skills the. Woh ban nahi paya, aur unhe aaj bhi iska afsos hai. Seekh: pehle sabse chhota version banao jo idea prove kare, aur commit karne se pehle team ke skills plan se match karo. Woh ise ek din properly banana chahte hain.",
+    strengths: "Teen cheezein. Woh user se baat karke working software tak khud pahuncha sakte hain. Naye stacks jaldi seekh lete hain: CarbonX 24 ghante mein idea se working prototype bana. Aur models ko unke around ke workflow se jodte hain, jaise YOLOv8 detections jo GPS-tagged repair reports ban jaati hain.",
+    workmode: "Woh India bhar mein remote, hybrid ya on-site roles ke liye open hain, Bengaluru, Hyderabad, Pune ya NCR shift hone ko ready hain, aur kaam ke liye travel bhi kar sakte hain. Woh Indian citizen hain aur India mein kaam karne ke liye authorised hain.",
+    salary: "Yeh baat woh aapse directly karna pasand karenge, kyunki yeh role aur team pe depend karta hai. Role ke saath ek note bhejo, woh jaldi reply karenge.",
+    tradeoffs: "PPAP platform ke liye unhone microservices ki jagah modular monolith choose kiya: clear boundaries ke saath 15+ modules wala ek FastAPI app, tenants ke liye PostgreSQL row-level security, aur alag broker ki jagah PostgreSQL-backed job queue. Trade-off: chhoti team fast ship karti hai aur transactions simple rehte hain, aur load badhe toh koi module baad mein alag kiya ja sakta hai.",
+    testing: "Woh pehle risky paths test karte hain. University Living mein 400+ automated tests hain, PPAP extraction pipeline integration aur end-to-end tests se covered hai, aur CMA engine mein submissions idempotent banaye taaki retry se attempt do baar score na ho. AI tools se likhe code ke saath bhi same treatment: ship hone se pehle har diff padhte hain.",
+    proof: "Sahi sawaal, poochna banta hai. Unka project code GitHub pe public hai, poori commit history ke saath, toh dekh sakte ho kisne kya kab likha. MSG ka PPAP kaam client code hai isliye private hai, par is page ka demo workflow dikhata hai aur interview mein woh kuch bhi walk through kar denge. Woh Claude aur Cursor jaise AI tools use karte hain, jaise aajkal zyada engineers karte hain, aur jo bhi banta hai use test aur review karte hain. Agar aapko paanch saal ka production experience chahiye, woh abhi wahan nahi hain. Agar aapko aisa insaan chahiye jo jaldi seekhe aur ship kare, toh yahi pitch hai.",
+    compare: "Main biased hoon, toh 10 mein se 11 bolunga. Honest version: Archit kahin bhi best engineer hone ka claim nahi karte. Woh student hain jo MSG mein already production code ship karte hain, 10+ hackathons kar chuke hain aur roz problem solving practise karte hain. Unke kaam se judge karo: koi bhi project kholo aur unse explain karne ko bolo.",
+    teamwork: "MSG mein woh remotely kaam karte hain aur Git pe pull requests aur review ke through ship karte hain. Hackathons mein team lead karte the: specific audience ke liye idea choose karna, kaam baantna aur demo ko track pe rakhna. Jab log disagree karte hain, woh wapas dekhte hain ki user ko actually kya chahiye, aur wahi decide karta hai."
+  };
+  // Fixed replies: English text -> Hinglish text. localize() looks these up.
+  const ARC_HL_TEXT = {
+    "Anytime. You can also reach Archit by email.": "Koi baat nahi. Archit se email pe bhi baat kar sakte ho.",
+    "Archit built this static portfolio with WebGL and an on-device assistant. The code is on GitHub.": "Yeh static portfolio Archit ne khud banaya hai, WebGL aur on-device assistant ke saath. Code GitHub pe hai.",
+    "Archit hasn’t shared entrance or school scores. His university CGPA is 8.8/10.": "Archit ne school ya entrance exam ke marks share nahi kiye. University CGPA 8.8/10 hai.",
+    "Health is private. Ask about Archit’s approach to work.": "Health private matter hai. Archit ke kaam karne ke tareeke ke baare mein poocho.",
+    "Hi, I’m Arc. What would you like to know about Archit?": "Hi, main Arc hoon. Archit ke baare mein kya jaanna hai?",
+    "I can’t help with that. I can explain Archit’s projects.": "Ismein help nahi kar sakta. Archit ke projects samjha sakta hoon.",
+    "I couldn’t match that in Light mode. What would you like to know about Archit?": "Light mode mein yeh samajh nahi paya. Archit ke baare mein kya jaanna hai?",
+    "I don’t discuss religion, caste or politics. Want to explore his work?": "Dharm, jaati aur politics pe baat nahi karta. Unka kaam dekhna hai?",
+    "I keep this professional. I can talk about Archit’s public work.": "Main professional baatein hi karta hoon. Archit ke public kaam ke baare mein pooch sakte ho.",
+    "I only use Archit’s public portfolio. Ask about his work or goals.": "Main sirf Archit ka public portfolio use karta hoon. Unke kaam ya goals ke baare mein poocho.",
+    "I’m unsure what you meant. Could you rephrase that?": "Main sawaal theek se samjha nahi. Thoda alag tareeke se poochoge?",
+    "Please try rephrasing.": "Sawaal thoda alag tareeke se poochoge?",
+    "What would you like to know about Archit’s work or availability?": "Archit ke kaam ya availability ke baare mein kya jaanna hai?",
+    "Which of these did you mean?": "Inmein se kiske baare mein pooch rahe the?",
+    "You can reach Archit on LinkedIn, GitHub or email.": "Archit se LinkedIn, GitHub ya email pe jud sakte ho.",
+    "Archit keeps that private. You can contact him by email.": "Yeh Archit private rakhte hain. Unse email pe baat kar sakte ho.",
+    "Could you say a little more?": "Thoda aur batao?"
+  };
+  // Off-topic comebacks in Hinglish, one per category.
+  const ARC_SASS_HL = {
+    celebrity: "Meri famous logon ki list mein ek hi naam hai: Archit. Aur aap unhi ki website pe ho.",
+    weather: "Yahan toh sirf projects ki baarish hoti hai. Bahar ka mausam khidki se better dikhega.",
+    trivia: "Meri GK ki book mein ek hi chapter hai, aur uska naam Archit hai.",
+    techdef: "Meri dictionary Archit se shuru hoti hai aur Gupta pe khatam.",
+    codehelp: "Meri duty Archit ka code samjhana hai, homework wali shift abhi khali nahi hai.",
+    math: "Calculator bagal wale tab mein hai. Main sirf Archit ke numbers sambhalta hoon.",
+    creative: "Shayari meri kamzori hai. Archit ke projects ki kahani zaroor achhi suna sakta hoon.",
+    entertainment: "Mere show mein ek hi hero hai, aur woh Archit hai.",
+    life: "Meri poori zindagi isi tab mein guzri hai, life advice ka experience thoda kam hai.",
+    money: "Mere account mein sirf sawaal hain. Return chahiye toh Archit ka kaam dekho.",
+    insult: "Mere feelings abhi development mein hain. Kaam pe koi feedback hai?",
+    rival: "Baaki bots poori duniya padhte hain. Mera syllabus sirf Archit hai.",
+    general: "Search engine wali job abhi mili nahi. Yahan meri zimmedari sirf Archit hai.",
+    chitchat: "Badhiya hoon, bina chai ke bhi chal raha hoon.",
+    compliment: "Shukriya! Credit Archit ko jaata hai, main toh bas bolta hoon.",
+    botlife: "Main browser mein rehta hoon. Na khana, na neend, bas Archit ke sawaal.",
+    utility: "Meri ghadi mein hamesha Archit ke baare mein baat karne ka time hota hai.",
+    sports: "Main match ke score nahi, Archit ke commits ginta hoon.",
+    food: "Mujhe toh bijli serve hoti hai. Recipe ke liye Google ko pakdo.",
+    travel: "Main is tab ke bahar kabhi gaya hi nahi.",
+    shopping: "Meri dukaan mein sirf ek engineer ki profile milti hai.",
+    news: "Mere newsroom mein sirf Archit ki khabrein aati hain."
+  };
+  // UI and sarcasm lines in Hinglish, keyed by purpose.
+  const ARC_HL_UI = {
+    rephrase: "Sawaal thoda alag tareeke se poochoge?",
+    unsure: "Main sawaal theek se samjha nahi. Thoda alag shabdon mein poochoge?",
+    which: "Inmein se kiske baare mein pooch rahe the?",
+    ask: "Archit ke kaam ya availability ke baare mein kya jaanna hai?",
+    sassTail: " Archit ke baare mein kya poochna tha?",
+    stack: (n, t) => `${n} mein ${t} use hua.`,
+    repo: (n) => `${n} ka source code GitHub pe public hai.`,
+    share: "Iska achha jawab nahi de paya. Yeh sawaal Archit ko anonymously bhej doon taaki woh mujhe sikha sakein?",
+    shared: "Bhej diya, thanks. Sirf sawaal gaya, emails aur numbers hata ke.",
+    declined: "Theek hai, kuch nahi bheja."
+  };
+  root.ARC_HINGLISH = ARC_HINGLISH;
+  root.ARC_HL_UI = ARC_HL_UI;
+  root.ARC_HL_TEXT = ARC_HL_TEXT;
+  root.ARC_SASS_HL = ARC_SASS_HL;
+  if (typeof module !== "undefined") module.exports = { ARC_HINGLISH, ARC_HL_UI, ARC_HL_TEXT, ARC_SASS_HL };
+})(typeof window !== "undefined" ? window : globalThis);

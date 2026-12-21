@@ -151,6 +151,7 @@ function terminal() {
     },
     ask: arg=>{box.close();openAssistant(arg);},
     stack: ()=> $$("dd").map(el=>el.textContent).join("\n"),
+    skills: ()=> commands.stack(),
     ls: ()=> "work/ about/ experience/ lab/ skills/ contact/ resume/",
     resume: ()=>{box.close();openResumes();},
     goto: arg=>{
@@ -168,7 +169,7 @@ function terminal() {
     echo: arg=>arg,
     clear: ()=>{log.textContent="";},
     exit: ()=>box.close(),
-    sudo: arg=>{if (arg==="hire archit") location.href="mailto:"+email;else return "Try sudo hire archit";},
+    sudo: arg=>{if (arg.replace(/\s+/g," ").trim().toLowerCase()==="hire archit"){window.open("https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(email)+"&su="+encodeURIComponent("Hiring: "),"_blank","noopener");return "[sudo] access granted. Opening Gmail to "+email+" …";}return "Try sudo hire archit";},
   };
   commands.arc=commands.ask;
   commands.cd=commands.goto;
