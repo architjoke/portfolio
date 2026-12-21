@@ -578,7 +578,9 @@ main :is(.intro,.pair>div:first-child,.stats,.job,.recognition,.archive,.lab-int
   content:"";position:absolute;inset:-8px -10px;pointer-events:none;z-index:-1;
   background:#05091199;box-shadow:0 0 28px 12px #05091199;border-radius:18px
 }
-main :is(h1,h2,h3,p,dt,dd,.label),footer{text-shadow:0 1px 5px #03060d}
+main :is(h2,h3,p,dt,dd,.label),footer{text-shadow:0 1px 5px #03060d}
+/* The name is filled with a clipped gradient; a text-shadow would paint over that fill, so shade it with a filter instead. */
+#name{filter:drop-shadow(0 2px 12px #03060dcc)}
 @media(max-width:900px){
   #world{opacity:.46}
   #atmosphere{opacity:.78}
