@@ -89,6 +89,9 @@ document.querySelector("button").onclick = async function() {
         await until(()=>!w.location.hash.startsWith("#project/"), "case title return");
       } else check(box(".bar .actions #motion").width && box(".bar .actions #terminal-open").width,width+" desktop controls restored");
       if (width > 700) check(Math.abs(box("#road").top-box("#intent").top)<2,width+" project alignment");
+      check(all(".projects .project").every(a=>[...a.children].every(el=>el.scrollWidth<=el.clientWidth+1)),width+" project text fits its card");
+      if (width > 700) for (const [a,b] of [["#road","#intent"],["#exam","#quake"],["#carbon","#gan"]])
+        check(Math.abs(box(a+" .work-foot").top-box(b+" .work-foot").top)<2,width+" card footers align "+a);
     }
     log("Header, projects and lab tabs at 11 widths checked.");
     for (const width of [375,768,1280]) {
@@ -161,6 +164,17 @@ document.querySelector("button").onclick = async function() {
     check(q("#gallery.reel .middle")?.id === "intent","Reel");
     check(all(".reel article:not(.middle) .project").every(a=>[...a.querySelectorAll("h3,p,.mono")].every(el=>w.getComputedStyle(el).visibility==="hidden")),"no background text in Reel");
     hit(".views > button:first-child");
+    // The case study shows a live model that can be turned from the keyboard.
+    hit("#quake .project");
+    await until(()=>q("#study .illustration.live canvas"),"3D model",30000);
+    const turn = () => Number(q("#study canvas").getAttribute("aria-valuenow"));
+    const from = turn();
+    q("#study canvas").dispatchEvent(new w.KeyboardEvent("keydown",{key:"ArrowRight",bubbles:true,cancelable:true}));
+    await until(()=>turn()!==from,"model rotation");
+    check(all("#study .path li").length===4 && q("#study .study-notes h3"),"case study layout");
+    hit("#study .close");
+    await until(()=>!w.location.hash.startsWith("#project/"), "model case return");
+    check(!q("#study canvas") && !q(".cover canvas"),"model released on close");
     for (const link of all(".project")) {
       link.click();
       check(q("#study").open && w.location.hash==="#project/"+link.parentElement.id &&

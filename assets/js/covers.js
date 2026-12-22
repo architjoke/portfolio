@@ -46,17 +46,17 @@
   gallery.addEventListener("click",e=>{
     if(swiped && e.detail){e.preventDefault();e.stopPropagation();swiped=false}
   },true);
-  const colors=["#ffb241","#bd94ff","#65cbff","#ff6648","#6bf1af","#ff81c9"];
+  const colors=["#ffb866","#a99bff","#74c6ff","#ff8468","#68f4db","#f2a5da"];
   projects.forEach((project,i)=>project.style.setProperty("--accent",colors[i]));
-  for(const el of $$(".project,.pass,.drawing")){
-    const box=el.querySelector(".cover")||el;
+  for(const box of $$(".pass,.drawing")){
+    const el=box;
     el.addEventListener("pointermove",e=>{
       if(reduced||e.pointerType!=="mouse")return;
       const r=el.getBoundingClientRect();
       const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
       box.style.setProperty("--x",x*100+"%");
       box.style.setProperty("--y",y*100+"%");
-      const amount=el===box?5:10;
+      const amount=5;
       box.style.transform="perspective(1000px) rotateY("+((x-.5)*amount)+"deg) rotateX("+((.5-y)*amount)+"deg)";
     });
     el.onpointerleave=()=>{box.style.transform=""};
@@ -70,4 +70,106 @@
     pass.setAttribute("aria-label","Flip Archit’s profile card. "+$(".pass-side[aria-hidden=false]").textContent.trim());
   };
   view(false);
+
+  /* Live 3D. Every project ships with a still, so this only ever adds to the page:
+     a pointer brings the model to life on its card, and the case study lets you turn it. */
+  const saveData=navigator.connection&&navigator.connection.saveData;
+  let loading,stage,live=null,ticket=0;
+  const load=()=>loading||=import("./work3d.js?v=28").then(m=>{
+    stage=m.createStage();stage.poses=m.poses;
+    stage.canvas.addEventListener("webglcontextlost",()=>{unmount();loading=Promise.reject(Error("WebGL context lost"));loading.catch(()=>{})});
+    return stage;
+  });
+  function unmount(){
+    ticket++;
+    if(!live)return;
+    cancelAnimationFrame(live.frame);live.observer.disconnect();
+    live.host.classList.remove("live");stage.canvas.remove();
+    live=null;
+  }
+  async function mount(id,host,turnable){
+    unmount();
+    const mine=++ticket;
+    try{
+      await load();
+      const item=await stage.build(id);
+      if(mine!==ticket||!host.isConnected)return null;
+      const canvas=stage.canvas,view={host,px:0,py:0,tx:0,ty:0,turn:0,velocity:0,drag:null,clock:stage.poses[id],last:0,dirty:true,turnable};
+      live=view;
+      const size=()=>{
+        const w=host.clientWidth,h=host.clientHeight;
+        if(!w||!h)return;
+        stage.resize(w,h,Math.min(devicePixelRatio||1,turnable?1.75:1.5));view.dirty=true;
+      };
+      host.append(canvas);size();
+      view.observer=new ResizeObserver(size);view.observer.observe(host);
+      const frame=now=>{
+        view.frame=requestAnimationFrame(frame);
+        if(document.hidden||now-view.last<(view.drag===null?30:14)||(reduced&&!view.dirty))return;
+        const dt=Math.min(.05,(now-view.last)/1000);view.last=now;
+        if(!reduced){
+          view.clock+=dt;
+          view.px+=(view.tx-view.px)*.09;view.py+=(view.ty-view.py)*.09;
+          if(view.drag===null){view.turn+=view.velocity;view.velocity*=.93}
+        }
+        stage.render(item,id,view.clock,view.px,view.py,view.turn);
+        view.dirty=false;host.classList.add("live");
+        if(turnable)canvas.setAttribute("aria-valuenow",Math.round((view.turn*180/Math.PI%360+360)%360));
+      };
+      view.frame=requestAnimationFrame(frame);
+      return view;
+    }catch{unmount();return null} // The still remains.
+  }
+  const canHover=matchMedia("(hover:hover) and (pointer:fine)");
+  if(!saveData)for(const link of projects){
+    const host=link.querySelector(".cover");let wait;
+    link.addEventListener("pointerenter",e=>{
+      if(e.pointerType!=="mouse"||reduced||!canHover.matches)return;
+      wait=setTimeout(()=>{if(!$("#study").open)mount(link.parentElement.id,host,false)},90);
+    });
+    link.addEventListener("pointermove",e=>{
+      if(!live||live.host!==host)return;
+      const r=link.getBoundingClientRect();
+      live.tx=(e.clientX-r.left)/r.width*2-1;live.ty=(e.clientY-r.top)/r.height*2-1;
+    });
+    link.addEventListener("pointerleave",()=>{clearTimeout(wait);if(live?live.host===host:!$("#study").open)unmount()});
+  }
+  addEventListener("motionchange",()=>{if(reduced&&live&&!live.turnable)unmount();else if(live)live.dirty=true});
+  async function openModel(id){
+    const host=$("#study .illustration");
+    if(saveData||!host)return;
+    const view=await mount(id,host,true);
+    if(!view)return;
+    const canvas=stage.canvas;
+    host.querySelector("figcaption").textContent="Concept model · Drag to rotate";
+    host.querySelector("img").alt="";
+    for(const [k,v] of Object.entries({role:"slider",tabindex:"0","aria-label":"Rotate the 3D model. "+$("#"+id+" img").alt.replace("3D model. ",""),"aria-valuemin":"0","aria-valuemax":"359","aria-valuenow":"0"}))canvas.setAttribute(k,v);
+  }
+  const model=()=>live&&live.turnable?live:null;
+  function bind(canvas){
+    canvas.addEventListener("pointerdown",e=>{const v=model();if(!v)return;v.drag=e.clientX;v.velocity=0;canvas.setPointerCapture(e.pointerId)});
+    canvas.addEventListener("pointermove",e=>{
+      const v=model();if(!v||v.drag===null)return;
+      v.velocity=Math.max(-.12,Math.min(.12,(e.clientX-v.drag)*.008));v.turn+=v.velocity;v.drag=e.clientX;v.dirty=true;
+    });
+    canvas.addEventListener("lostpointercapture",()=>{const v=model();if(v){v.drag=null;if(reduced)v.velocity=0}});
+    canvas.addEventListener("keydown",e=>{
+      const v=model(),way={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];
+      if(!v||!(way||e.key==="Home"))return;
+      e.preventDefault();v.turn=way?v.turn+way*.2:0;v.dirty=true;
+    });
+  }
+  let bound=false;
+  const show=id=>load().then(s=>{if(!bound){bound=true;bind(s.canvas)}return openModel(id)}).catch(()=>{});
+  addEventListener("studyopen",e=>{if(!saveData)show(e.detail)});
+  $("#study").addEventListener("close",()=>{
+    unmount();
+    if(stage)for(const k of ["role","tabindex","aria-label","aria-valuemin","aria-valuemax","aria-valuenow"])stage.canvas.removeAttribute(k);
+  });
+  // A shared project link opens its case study before this file runs.
+  if($("#study").open){
+    const id=$("#study").dataset.project.split("/")[1];
+    $("#study .study-content").style.setProperty("--accent",$("#"+id+" .project").style.getPropertyValue("--accent"));
+    show(id);
+  }
 })();

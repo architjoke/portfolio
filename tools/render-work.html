@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>Render project artwork</title>
+<style>
+body{background:#04070e;color:#b1bdcb;font:14px/1.5 system-ui;margin:24px}
+main{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+figure{margin:0}img{width:100%;display:block;border-radius:10px}a{color:#68f4db}
+</style>
+<p>Stills for the Selected work gallery, rendered from assets/js/work3d.js. Serve the repository over localhost, then save each file into assets/img/work.</p>
+<main></main>
+<script type="module">
+import { createStage, poses } from "../assets/js/work3d.js";
+const W = 1600, H = 900, scale = 2;
+const stage = createStage();
+stage.resize(W * scale, H * scale);
+window.still = async (id, t = poses[id], type = "image/webp", quality = .9) => {
+  stage.render(await stage.build(id), id, t);
+  const out = document.createElement("canvas"); out.width = W; out.height = H;
+  const c = out.getContext("2d"); c.imageSmoothingQuality = "high"; c.drawImage(stage.canvas, 0, 0, W, H);
+  return new Promise(done => out.toBlob(done, type, quality));
+};
+const only = new URLSearchParams(location.search).get("id");
+for (const id of Object.keys(poses)) {
+  if (only && !only.split(",").includes(id)) continue;
+  const url = URL.createObjectURL(await still(id)), f = document.createElement("figure");
+  f.innerHTML = `<img src="${url}" alt="${id}"><a download="${id}.webp" href="${url}">${id}.webp</a>`;
+  document.querySelector("main").append(f);
+}
+document.body.dataset.done = "true";
+</script>
+</html>

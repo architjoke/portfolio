@@ -142,9 +142,19 @@ function study(link, fromHistory = false) {
   illustration.className="illustration";
   const caption=document.createElement("figcaption");
   caption.className="mono";
-  caption.textContent="Concept illustration";
+  caption.textContent="Concept model";
   illustration.append(image,caption);
-  $("#study h2").after(illustration);
+  // The model leads. The summary sits beside the build notes on wide screens.
+  const content = $(".study-content"), notes = document.createElement("div"), summary = document.createElement("div");
+  notes.className = "study-notes"; summary.className = "study-summary";
+  const path = content.querySelector(".path"), steps = document.createElement("ol");
+  steps.className = "path mono";
+  steps.append(...path.textContent.split("→").map(text => Object.assign(document.createElement("li"), {textContent:text.trim()})));
+  path.replaceWith(steps);
+  const start = [...content.children].indexOf(steps);
+  [...content.children].forEach((el, i) => (i < start || el.matches(".tools,.actions,.live-repo") ? summary : notes).append(el));
+  content.style.setProperty("--accent", link.style.getPropertyValue("--accent"));
+  content.append(illustration, summary, notes);
   $("#study h2").id = "study-name";
   $(".ask-case").onclick = () => {
     dialog.close();
@@ -153,6 +163,7 @@ function study(link, fromHistory = false) {
   dialog.dataset.project = hash;
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
+  dispatchEvent(new CustomEvent("studyopen", {detail:link.parentElement.id}));
 }
 for(const link of projects) {
   link.setAttribute("aria-haspopup","dialog");
@@ -173,7 +184,8 @@ function syncStudy() {
   else if ($("#study").open) $("#study").close();
 }
 $("#study").addEventListener("close", () => {
-  if (location.hash !== $("#study").dataset.project) return;
+  // The event can arrive after another project has already been opened.
+  if ($("#study").open || location.hash !== $("#study").dataset.project) return;
   if (history.state?.caseStudy) history.back();
   else {
     history.replaceState(null, "", "#work");

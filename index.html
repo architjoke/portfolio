@@ -18,21 +18,22 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/img/favicon.svg">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=26">
+  <link rel="stylesheet" href="assets/css/style.css?v=28">
   <link rel="stylesheet" href="assets/css/arc.css?v=26">
   <link rel="stylesheet" href="assets/css/lab.css?v=27">
   <link rel="stylesheet" href="assets/css/refinements.css?v=23">
-  <script defer src="assets/js/main.js?v=27"></script>
+  <link rel="stylesheet" href="assets/css/work.css?v=28">
+  <script defer src="assets/js/main.js?v=28"></script>
   <script defer src="assets/js/scene.js?v=23"></script>
   <script defer src="assets/js/motion.js?v=26"></script>
-  <script defer src="assets/js/covers.js?v=23"></script>
+  <script defer src="assets/js/covers.js?v=28"></script>
   <script defer src="assets/js/lab.js?v=27"></script>
   <script type="module" src="assets/js/world.js?v=23"></script>
   <script defer src="assets/js/ppap.js?v=23"></script>
   <script defer src="assets/js/resumes.js?v=23"></script>
-  <script defer src="assets/js/knowledge.js?v=23"></script>
+  <script defer src="assets/js/knowledge.js?v=28"></script>
   <script defer src="assets/js/arc-extra.js?v=25"></script>
-  <script defer src="assets/js/arc-hinglish.js?v=25"></script>
+  <script defer src="assets/js/arc-hinglish.js?v=28"></script>
   <script defer src="assets/js/arc-brain.js?v=25"></script>
   <script defer src="assets/js/arc-inbox.js?v=23"></script>
   <script defer src="assets/js/arc.js?v=26"></script>
@@ -114,7 +115,7 @@
         <div>
           <h2>I ship AI products<span>.</span></h2>
           <p>At MSG Technologies, I’m building a PPAP platform that turns engineering drawings into inspection reports. I work across the model, the backend and the interface.</p>
-          <p>I found tech by accident. I stayed because I love turning “What if?” into “Try this.” I’ve led teams to the finals of every hackathon I’ve entered. My CGPA is 8.8 out of 10.</p>
+          <p>I found tech by accident. I stayed because I love turning “What if?” into “Try this.” I’ve led hackathon teams and made the top 50 at RIDEhack twice. My CGPA is 8.8 out of 10.</p>
           <p>When I hear about a startup, I want to know who paid first and why. One day I want to find those first customers for a company of my own.</p>
           <button class="more js" id="story">Ask Arc how I got started <svg><use href="#ne"/></svg></button>
         </div>
@@ -230,9 +231,11 @@
       <div class="projects" id="gallery">
         <article id="road">
           <a class="project" href="https://github.com/architjoke/Road-Inspection" target="_blank" rel="noopener">
-            <div class="cover"><img src="assets/img/work/road.webp" alt="Concept art · Pothole outlined as class D40 on a stretch of asphalt" width="1280" height="720" loading="lazy" decoding="async"><span class="mono">01 / Computer vision / GIS</span></div>
-            <h3>AI Road Inspection <svg><use href="#ne"/></svg></h3>
+            <div class="cover"><img src="assets/img/work/road.webp?v=2" alt="3D model. A photo hovers over a cutaway road, its matched points tied to the same pothole below" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <div class="work-meta mono"><b>01</b>Computer vision / GIS</div>
+            <h3>AI Road Inspection</h3>
             <p>Inspectors flag potholes from a photo and verify repairs with a second shot of the same spot.</p>
+            <div class="work-foot mono"><span>Flask · YOLOv8 · OpenCV · PostGIS</span><i aria-hidden="true"><svg><use href="#ne"/></svg></i></div>
           </a>
           <template>
             <div class="label mono">Computer vision / GIS</div><h2>AI Road Inspection</h2>
@@ -245,9 +248,11 @@
         </article>
         <article id="intent">
           <a class="project" href="https://github.com/architjoke/University-Living-MVP" target="_blank" rel="noopener">
-            <div class="cover"><img src="assets/img/work/intent.webp" alt="Concept art · Four streams of student activity converge on a London apartment" width="1280" height="720" loading="lazy" decoding="async"><span class="mono">02 / Applied AI / Prototype</span></div>
-            <h3>University Living <svg><use href="#ne"/></svg></h3>
+            <div class="cover"><img src="assets/img/work/intent.webp?v=2" alt="3D model. Web, WhatsApp, CRM and call signals feed four score bars and a student building with one room lit" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <div class="work-meta mono"><b>02</b>Applied AI / Prototype</div>
+            <h3>University Living</h3>
             <p>Advisors see which students to call first and what tipped the score.</p>
+            <div class="work-foot mono"><span>TypeScript · FastAPI · Gemini · LightGBM</span><i aria-hidden="true"><svg><use href="#ne"/></svg></i></div>
           </a>
           <template>
             <div class="label mono">Applied AI / Prototype</div><h2>University Living</h2>
@@ -260,9 +265,11 @@
         </article>
         <article id="exam">
           <a class="project" href="https://github.com/architjoke/Quiz-Module" target="_blank" rel="noopener">
-            <div class="cover"><img src="assets/img/work/exam.webp" alt="Concept art · Digital stopwatch counting down over multiple-choice exam sheets" width="1280" height="720" loading="lazy" decoding="async"><span class="mono">03 / Product engineering</span></div>
-            <h3>CMA Assessment Engine <svg><use href="#ne"/></svg></h3>
+            <div class="cover"><img src="assets/img/work/exam.webp?v=2" alt="3D model. One answer sheet passes through a countdown ring and is scored while its duplicates wait behind" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <div class="work-meta mono"><b>03</b>Product engineering</div>
+            <h3>CMA Assessment Engine</h3>
             <p>Timed mock exams that score a submission once, even if the network retries it.</p>
+            <div class="work-foot mono"><span>React · TypeScript · Prisma · PostgreSQL</span><i aria-hidden="true"><svg><use href="#ne"/></svg></i></div>
           </a>
           <template>
             <div class="label mono">Product engineering</div><h2>CMA Assessment Engine</h2>
@@ -275,9 +282,11 @@
         </article>
         <article id="quake">
           <a class="project" href="https://github.com/architjoke/earthquake-impact-app" target="_blank" rel="noopener">
-            <div class="cover"><img src="assets/img/work/quake.webp" alt="Concept art · Red seismic waves radiating from a cross-section of the earth" width="1280" height="720" loading="lazy" decoding="async"><span class="mono">04 / Machine learning</span></div>
-            <h3>ImpactSense <svg><use href="#ne"/></svg></h3>
+            <div class="cover"><img src="assets/img/work/quake.webp?v=2" alt="3D model. Waves spread from a point underground and colour the nearest city blocks above" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <div class="work-meta mono"><b>04</b>Machine learning</div>
+            <h3>ImpactSense</h3>
             <p>How much does the depth of a quake change its impact on a nearby city?</p>
+            <div class="work-foot mono"><span>Python · XGBoost · SHAP · Streamlit</span><i aria-hidden="true"><svg><use href="#ne"/></svg></i></div>
           </a>
           <template>
             <div class="label mono">Machine learning</div><h2>ImpactSense</h2>
@@ -290,9 +299,11 @@
         </article>
         <article id="carbon">
           <a class="project" href="https://github.com/architjoke/carbonx-tokenized-carbon-credits" target="_blank" rel="noopener">
-            <div class="cover"><img src="assets/img/work/carbon.webp" alt="Concept art · Forest cross-section and a token representing a proposed credit" width="1280" height="720" loading="lazy" decoding="async"><span class="mono">05 / Web3 / Hackathon</span></div>
-            <h3>CarbonX <svg><use href="#ne"/></svg></h3>
+            <div class="cover"><img src="assets/img/work/carbon.webp?v=2" alt="3D model. A verification frame sweeps a forest, with a credit token above the checked trees" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <div class="work-meta mono"><b>05</b>Web3 / Hackathon</div>
+            <h3>CarbonX</h3>
             <p>A 24-hour experiment in verifying impact before issuing a carbon credit.</p>
+            <div class="work-foot mono"><span>Solidity · Polygon · FastAPI · React</span><i aria-hidden="true"><svg><use href="#ne"/></svg></i></div>
           </a>
           <template>
             <div class="label mono">Web3 / Hackathon</div><h2>CarbonX</h2>
@@ -305,9 +316,11 @@
         </article>
         <article id="gan">
           <a class="project" href="https://github.com/architjoke/DCGAN" target="_blank" rel="noopener">
-            <div class="cover"><img src="assets/img/work/gan.webp" alt="Concept art · A sneaker emerging from a cloud of pixels alongside a grid of samples" width="1280" height="720" loading="lazy" decoding="async"><span class="mono">06 / Generative AI</span></div>
-            <h3>DCGAN Fashion Generator <svg><use href="#ne"/></svg></h3>
+            <div class="cover"><img src="assets/img/work/gan.webp?v=2" alt="3D model. A 28 by 28 grid of pixels rises out of noise into the shape of a shirt" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <div class="work-meta mono"><b>06</b>Generative AI</div>
+            <h3>DCGAN Fashion Generator</h3>
             <p>A neural network learns to draw clothing silhouettes from random noise.</p>
+            <div class="work-foot mono"><span>TensorFlow · Keras · Matplotlib</span><i aria-hidden="true"><svg><use href="#ne"/></svg></i></div>
           </a>
           <template>
             <div class="label mono">Generative AI</div><h2>DCGAN Fashion Generator</h2>
