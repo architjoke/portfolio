@@ -1,5 +1,5 @@
 /* Arc: assistant console. Loaded after style.css. */
-dialog#assistant.arc{margin:0 0 0 auto;inset:0 0 0 auto;width:min(480px,100vw);height:100dvh;max-height:100dvh;border-radius:0;border:0;border-left:1px solid #ffffff1f;
+dialog#assistant.arc{margin:0 0 0 auto;inset:0 0 0 auto;width:min(480px,100%);height:100dvh;max-height:100dvh;border-radius:0;border:0;border-left:1px solid #ffffff1f;
   background:linear-gradient(180deg,#0a1220f2,#060a13f7);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:-40px 0 120px #000a;overflow:hidden}
 dialog#assistant.arc[open]{animation:arc-in .55s cubic-bezier(.22,1,.36,1)}
 @keyframes arc-in{from{transform:translateX(40px);opacity:0}}
@@ -29,10 +29,10 @@ dialog#assistant.arc::backdrop{background:#02040acc;backdrop-filter:blur(3px)}
 .arc-progress.on span{opacity:1}
 
 /* orb */
-.arc-orb,.arc-hero-orb{position:relative;width:42px;height:42px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#d6fff7,#68f4db 30%,#3b82f6 62%,#7c3aed 100%);box-shadow:0 0 24px #68f4db55,inset 0 -6px 14px #0006}
-.arc-orb i,.arc-hero-orb i{position:absolute;inset:-4px;border-radius:50%;border:1px solid #68f4db55;animation:arc-ring 3.2s linear infinite}
-.arc-orb i:nth-child(2),.arc-hero-orb i:nth-child(2){inset:-9px;border-color:#a78bfa33;animation-duration:4.6s;animation-direction:reverse}
-.arc-orb i:nth-child(3),.arc-hero-orb i:nth-child(3){inset:6px;border:0;background:conic-gradient(from 0deg,#fff0,#ffffff55,#fff0 30%);animation-duration:2.4s}
+.arc-orb{position:relative;width:42px;height:42px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#d6fff7,#68f4db 30%,#3b82f6 62%,#7c3aed 100%);box-shadow:0 0 24px #68f4db55,inset 0 -6px 14px #0006}
+.arc-orb i{position:absolute;inset:-4px;border-radius:50%;border:1px solid #68f4db55;animation:arc-ring 3.2s linear infinite}
+.arc-orb i:nth-child(2){inset:-9px;border-color:#a78bfa33;animation-duration:4.6s;animation-direction:reverse}
+.arc-orb i:nth-child(3){inset:6px;border:0;background:conic-gradient(from 0deg,#fff0,#ffffff55,#fff0 30%);animation-duration:2.4s}
 @keyframes arc-ring{to{transform:rotate(360deg)}}
 .arc.active .arc-orb{animation:arc-talk .5s ease-in-out infinite alternate}
 @keyframes arc-talk{to{transform:scale(1.08);box-shadow:0 0 40px #68f4db99}}
@@ -49,7 +49,6 @@ dialog#assistant.arc::backdrop{background:#02040acc;backdrop-filter:blur(3px)}
 .arc-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:20px 18px 8px;scroll-behavior:smooth}
 .arc-log::-webkit-scrollbar{width:6px}.arc-log::-webkit-scrollbar-thumb{background:#ffffff1f;border-radius:6px}
 .arc-welcome{display:flex;flex-direction:column;align-items:flex-start;padding:22px 4px 8px}
-.arc-hero-orb{width:64px;height:64px;margin-bottom:26px}
 .arc-welcome h2{font:600 clamp(30px,5vw,38px)/1.02 Space,sans-serif;letter-spacing:-.045em;margin:0 0 14px}
 .arc-welcome h2 span{background:linear-gradient(90deg,var(--hot),#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
 .arc-welcome>p{color:#a9b7c8;font-size:14.5px;line-height:1.55;max-width:36ch;margin:0 0 22px}
@@ -117,7 +116,7 @@ dialog#assistant.arc::backdrop{background:#02040acc;backdrop-filter:blur(3px)}
 .arc-legal{margin:9px 2px 0;font-size:11px;color:#66768b}
 
 @media (max-width:700px){
-  dialog#assistant.arc{width:100vw;border-left:0}
+  dialog#assistant.arc{width:100%;border-left:0}
   .arc-head{padding:12px 14px}.arc-log{padding:16px 14px 6px}.arc-foot{padding:8px 12px 12px}
   .arc-legal{display:none}
   .arc-welcome h2{font-size:30px}
@@ -129,8 +128,8 @@ dialog#assistant.arc::backdrop{background:#02040acc;backdrop-filter:blur(3px)}
 .arc-groups button[aria-pressed=true]{color:#84ffe2;background:#68f4db19;box-shadow:inset 0 0 0 1px #68f4db3d}
 .arc-welcome .arc-private{color:#b5c8df}
 .arc-starters button{min-width:0;overflow-wrap:anywhere}
-@media(max-width:410px){.arc-groups{display:grid;grid-template-columns:1fr 1fr}.arc-groups button{padding:8px}.arc-welcome{padding-top:5px}.arc-hero-orb{margin:6px 0 16px 8px;width:45px;height:45px}.arc-welcome>p{margin-bottom:14px}.arc-starters button{padding:10px 12px 23px}}
-@media(max-width:700px){dialog#assistant.arc{max-width:100vw;max-height:100dvh;height:100dvh}}
+@media(max-width:410px){.arc-groups{display:grid;grid-template-columns:1fr 1fr}.arc-groups button{padding:8px}.arc-welcome{padding-top:5px}.arc-welcome>p{margin-bottom:14px}.arc-starters button{padding:10px 12px 23px}}
+@media(max-width:700px){dialog#assistant.arc{max-width:100%;max-height:100dvh;height:100dvh}}
 .arc .arc-form{width:100%;margin:0;position:static}
 .arc .mono,.arc .arc-private,.arc .arc-legal{text-transform:none;letter-spacing:.01em;font-family:Jet,monospace}
 .arc .arc-private{font-size:11px;line-height:1.5;margin-top:16px}

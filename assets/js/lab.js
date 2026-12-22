@@ -60,6 +60,77 @@
       for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, k = 0.72 + r() * 0.5; pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]); }
       return pts;
     }
+    // Bake the asphalt and synthetic damage once. During a scan only the overlay changes.
+    const asphalt = new Image();
+    asphalt.onload = () => {
+      paintSurface();
+      if (!running) draw(-1);
+    };
+    asphalt.src = "assets/img/asphalt.webp";
+
+    function roughPath(points, r, closed) {
+      const path = new Path2D();
+      path.moveTo(...points[0]);
+      for (let i = 1; i < points.length + Number(closed); i++) {
+        const [x, y] = points[i - 1], [u, v] = points[i % points.length];
+        const count = Math.ceil(Math.hypot(u - x, v - y) / 3);
+        for (let j = 1; j < count; j++) {
+          path.lineTo(x + (u - x) * j / count + r() * 4 - 2, y + (v - y) * j / count + r() * 4 - 2);
+        }
+        path.lineTo(u, v);
+      }
+      if (closed) path.closePath();
+      return path;
+    }
+    function paintSurface() {
+      const t = road.tex.getContext("2d"), r = rnd(road.seed);
+      if (asphalt.naturalWidth) {
+        t.drawImage(asphalt, 0, 0, W, H);
+      } else {
+        // The simulation also runs before the surface loads, or offline.
+        t.fillStyle = "#303840"; t.fillRect(0, 0, W, H);
+        t.fillStyle = "#e7a948"; t.fillRect(0, 14, W, 14);
+        t.fillStyle = "#c9caca";
+        for (let x = 20; x < W; x += 150) t.fillRect(x, H - 32, 100, 12);
+      }
+      for (const it of road.items) {
+        const hole = it.type === "pothole", path = roughPath(it.pts, r, hole);
+        t.save();
+        t.lineJoin = "round";
+        // A lit chip along one side of each fracture picks up the grazing light.
+        t.translate(-1, 1.5);
+        t.lineWidth = hole ? 6 : 4;
+        t.strokeStyle = "#dac4a168"; t.stroke(path);
+        t.translate(1, -1.5);
+        t.strokeStyle = "#070b10"; t.stroke(path);
+        if (hole) {
+          const [x, y, w, h] = it.box;
+          t.clip(path);
+          t.fillStyle = "#221e1b"; t.fillRect(x, y, w, h);
+          // Broken aggregate in the exposed edge of the pit.
+          for (let i = 0; i < w * h / 5; i++) {
+            const px = x + r() * w, py = y + r() * h, d = r() * 4;
+            t.fillStyle = r() < .38 ? "#977c5d" : "#0c0c0d";
+            t.fillRect(px, py, d, d);
+            t.fillStyle = "#e9cf9a70"; t.fillRect(px, py, d, .8);
+          }
+          const pool = t.createLinearGradient(0, y, 0, y + h);
+          pool.addColorStop(0, "#201f1f"); pool.addColorStop(.43, "#060e19");
+          pool.addColorStop(.76, "#37475a"); pool.addColorStop(1, "#b39870");
+          t.translate(x + w * .52, y + h * .54);
+          t.scale(.82, .70); t.translate(-x - w / 2, -y - h / 2);
+          t.shadowColor = "#000"; t.shadowBlur = 9;
+          t.fillStyle = pool; t.fill(path);
+        } else {
+          t.lineWidth = 1.5;
+          for (let i = 2; i < it.pts.length - 1; i += 3) {
+            const [x, y] = it.pts[i], [u, v] = it.pts[i + 1], k = r() - .5;
+            t.stroke(roughPath([[x, y], [x + (v-y)*k, y + (x-u)*k], [u + k*12, v + k*14]], r, false));
+          }
+        }
+        t.restore();
+      }
+    }
     function make() {
       const r = rnd(seed++ * 9973);
       const items = [];
@@ -80,26 +151,10 @@
         i++;
         items.push({ type: "crack", pts, box: [Math.min(...xs) - 10, Math.min(...ys) - 10, Math.max(...xs) - Math.min(...xs) + 20, Math.max(...ys) - Math.min(...ys) + 20], conf: 0.7 + r() * 0.18 });
       }
-      // texture
-      const tex = document.createElement("canvas"); tex.width = W; tex.height = H;
-      const t = tex.getContext("2d"), g = t.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, "#3a3d44"); g.addColorStop(1, "#24262b"); t.fillStyle = g; t.fillRect(0, 0, W, H);
-      for (let i = 0; i < 9000; i++) { const v = 30 + r() * 70; t.fillStyle = `rgba(${v},${v},${v + 4},${0.25 + r() * 0.4})`; t.fillRect(r() * W, r() * H, 1 + r() * 2.2, 1 + r() * 2.2); }
-      t.fillStyle = "#d9d2b4"; for (let x = 30; x < W; x += 150) t.fillRect(x, H / 2 - 5, 80, 10);
-      t.fillStyle = "#cfc9b0aa"; t.fillRect(0, 22, W, 6); t.fillRect(0, H - 28, W, 6);
-      for (const it of items) {
-        if (it.type === "pothole") {
-          t.beginPath(); it.pts.forEach(([x, y], i) => (i ? t.lineTo(x, y) : t.moveTo(x, y))); t.closePath();
-          const [bx, by, bw, bh] = it.box, pg = t.createRadialGradient(bx + bw / 2, by + bh / 2, 4, bx + bw / 2, by + bh / 2, Math.max(bw, bh) / 2);
-          pg.addColorStop(0, "#0d0f12"); pg.addColorStop(0.7, "#1b1d21"); pg.addColorStop(1, "#4a4c52");
-          t.fillStyle = pg; t.fill(); t.strokeStyle = "#5c5e63"; t.lineWidth = 3; t.stroke();
-          t.fillStyle = "#6f8fa833"; t.beginPath(); t.ellipse(bx + bw * 0.45, by + bh * 0.55, bw * 0.22, bh * 0.14, 0.2, 0, 7); t.fill();
-        } else {
-          t.strokeStyle = "#111316"; t.lineWidth = 3.2; t.lineJoin = "round"; t.beginPath(); it.pts.forEach(([x, y], i) => (i ? t.lineTo(x, y) : t.moveTo(x, y))); t.stroke();
-          t.strokeStyle = "#ffffff18"; t.lineWidth = 1; t.stroke();
-        }
-      }
-      road = { items, tex, found: [] };
+      const tex = document.createElement("canvas");
+      tex.width = W; tex.height = H;
+      road = { items, tex, found: [], seed };
+      paintSurface();
       steps.forEach((s) => s.classList.remove("on"));
       out.innerHTML = "<p>Press <b>Run detection</b> to scan this road.</p>";
       draw(-1);
@@ -111,12 +166,27 @@
         g.addColorStop(0, "#68f4db00"); g.addColorStop(1, "#68f4db55"); c.fillStyle = g; c.fillRect(0, scan - 60, W, 60);
         c.fillStyle = "#68f4db"; c.fillRect(0, scan - 1, W, 2);
       }
+      if (!road.found.length) return;
+      const font = Math.max(17, Math.ceil(11 * W / (cv.clientWidth || W)));
+      c.font = "700 " + font + "px Jet, monospace";
+      const occupied = road.items.map(it => it.box);
       for (const it of road.found) {
         const [x, y, w, h] = it.box, col = it.type === "pothole" ? "#fb923c" : "#facc15";
-        c.strokeStyle = col; c.lineWidth = 2.5; c.strokeRect(x, y, w, h);
-        const label = `${it.type} ${it.conf.toFixed(2)}`;
-        c.font = "600 15px Jet, monospace"; const tw = c.measureText(label).width + 12;
-        c.fillStyle = col; c.fillRect(x - 1.25, y - 24, tw, 22); c.fillStyle = "#111"; c.fillText(label, x + 5, y - 8);
+        c.lineWidth = Math.max(3, font / 7);
+        c.strokeStyle = col; c.strokeRect(x, y, w, h);
+        c.fillStyle = col + "18"; c.fillRect(x, y, w, h);
+        const label = it.type + " " + Math.round(it.conf * 100) + "%";
+        const tw = Math.ceil(c.measureText(label).width) + 18, th = font + 12;
+        // Place the label above or below the box, avoiding other labels and damage.
+        const edge = Math.min(W - tw - 4, Math.max(4, x - c.lineWidth / 2));
+        const right = Math.max(4, x + w - tw);
+        const candidates = [[edge,y-th], [edge,y+h], [right,y-th], [right,y+h]];
+        const fits = ([l,t]) => t>=0 && t+th<=H && occupied.every(([bx,by,bw,bh]) =>
+          l+tw<=bx || l>=bx+bw || t+th<=by || t>=by+bh);
+        const [left, top] = candidates.find(fits) || [edge, y>=th ? y-th : y+h];
+        occupied.push([left,top,tw,th]);
+        c.fillStyle = col; c.fillRect(left, top, tw, th);
+        c.fillStyle = "#101216"; c.fillText(label, left + 9, top + font + 4);
       }
     }
     function light(n) { steps.forEach((s, i) => s.classList.toggle("on", i < n)); }
@@ -153,6 +223,9 @@
     q("[data-run-road]").onclick = run;
     q("[data-new-road]").onclick = () => { if (!running) make(); };
     make();
+    new ResizeObserver(() => {
+      if (cv.clientWidth && !running && road.found.length) draw(-1);
+    }).observe(cv);
   }
 
   /* ------------------------------------------------------------ 03 impact model */

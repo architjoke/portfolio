@@ -88,7 +88,7 @@
     rail.append(a);return a;
   });
   let width,height,dx=0,dy=0,px=-400,py=-400,mouse=false,chapter=0,from=0,change=0;
-  let time=0,last=0,start=0,frames=0,dirty=true,angle=$("#angle"),rate=$("#rate");
+  let time=0,last=0,dirty=true,angle=$("#angle");
   const cursor=$(".cursor"),progress=$(".chapters>span");
   const {sin,cos,PI}=Math;
   const rand=i=>(sin(i*741.43)*26352.47%1+1)%1;
@@ -116,11 +116,8 @@
   }
   addEventListener("scroll",scroll,{passive:true});
   addEventListener("resize",resize);
-  addEventListener("motionchange",()=>{dirty=true;start=performance.now();frames=0;rate.textContent=reduced?"Paused":"Live"});
-  document.addEventListener("visibilitychange",()=>{start=performance.now();frames=0});
-  start=performance.now();
+  addEventListener("motionchange",()=>{dirty=true});
   resize();
-  rate.textContent=reduced?"Paused":"Live";
   document.addEventListener("pointermove",e=>{
     if(e.pointerType!=="mouse")return;
     px=e.clientX;py=e.clientY;
@@ -185,12 +182,8 @@
   }
   function animate(now){
     requestAnimationFrame(animate);
-    if(document.hidden || document.querySelector("dialog[open]")) { frames=0;start=now;return; }
+    if(document.hidden || document.querySelector("dialog[open]")) return;
     if(!reduced){
-      frames++;
-      if(now-start>700){
-        rate.textContent=Math.round(frames*1000/(now-start))+" fps";start=now;frames=0;
-      }
       if(mouse){
         dx+=(px-dx)*.24;dy+=(py-dy)*.24;
         cursor.style.translate=dx+"px "+dy+"px";

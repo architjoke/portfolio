@@ -444,8 +444,7 @@ function resetAssistant() {
   generation++; endMic(); speakStop(); previous = ""; query.value = ""; autosize();
   chatBox.classList.remove("has-chat");
   const w = el("div", "arc-welcome");
-  w.innerHTML = `<div class="arc-hero-orb" aria-hidden="true"><i></i><i></i><i></i></div>
-    <h2>Meet <span>Archit.</span></h2>
+  w.innerHTML = `<h2>Meet <span>Archit.</span></h2>
     <p>Pick a question or ask your own in English, Hindi or Hinglish.</p>`;
   const grid = el("div", "arc-starters");
   const groups = el("div", "arc-groups");

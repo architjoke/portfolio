@@ -71,6 +71,23 @@ document.querySelector("button").onclick = async function() {
         check(!overlap(a,b), width+" overlap "+a+" and "+b);
       const rows = new Set(all(".lab-tabs button").map(b => b.offsetTop));
       check(rows.size === (width <= 900 ? 2 : 1), width+" tabs on "+rows.size+" rows");
+      check(!q(".telemetry #rate") && q(".telemetry #angle"),width+" rotation without public FPS");
+      check(!q("#gallery .live-repo"),width+" activity kept off the cards");
+      check(w.getComputedStyle(q("[data-sphere]")).backgroundImage.includes("radial-gradient"),width+" globe backdrop");
+      if (width<=700) {
+        check(!box("#motion").width && !box("#terminal-open").width,width+" tools off header");
+        hit(".burger");
+        check(box("#links #terminal-open").width>90 && box("#links #motion").width>90 &&
+              q("#links").scrollWidth<=q("#links").clientWidth,width+" menu tools");
+        hit("#terminal-open");
+        check(q("#terminal").open && q(".burger").getAttribute("aria-expanded")==="false",width+" menu opens terminal");
+        hit("#terminal .close");
+        hit("#exam .project");
+        const line=parseFloat(w.getComputedStyle(q("#study h2")).lineHeight);
+        check(box("#study h2").height<=2*line+1,width+" CMA title fits two lines");
+        hit("#study .close");
+        await until(()=>!w.location.hash.startsWith("#project/"), "case title return");
+      } else check(box(".bar .actions #motion").width && box(".bar .actions #terminal-open").width,width+" desktop controls restored");
       if (width > 700) check(Math.abs(box("#road").top-box("#intent").top)<2,width+" project alignment");
     }
     log("Header, projects and lab tabs at 11 widths checked.");
@@ -102,6 +119,12 @@ document.querySelector("button").onclick = async function() {
       set("#lab-gan input",10000);
       check(q("[data-gan-step]").textContent.replace(/\D/g,"")==="10000",width+" GAN");
       hit("#tab-vision");
+      const roadEdge = box("[data-road]").bottom;
+      const labels = all("[data-steps] span");
+      check(labels.length===5 && labels.every(el=>el.getBoundingClientRect().top>=roadEdge+6),
+        width+" visible steps below the inspection");
+      check(q("[data-steps]").scrollWidth<=q("[data-steps]").clientWidth,width+" step labels fit the panel");
+      hit("[data-new-road]");
       hit("[data-run-road]");
       await until(()=>q("[data-road-out] .lab-total"),"detection");
       check(all("[role=tabpanel]:not([hidden])").length === 1,width+" panel count");
@@ -136,11 +159,13 @@ document.querySelector("button").onclick = async function() {
     hit(".views > button:nth-child(2)");
     hit(".paging button:last-child");
     check(q("#gallery.reel .middle")?.id === "intent","Reel");
+    check(all(".reel article:not(.middle) .project").every(a=>[...a.querySelectorAll("h3,p,.mono")].every(el=>w.getComputedStyle(el).visibility==="hidden")),"no background text in Reel");
     hit(".views > button:first-child");
     for (const link of all(".project")) {
       link.click();
       check(q("#study").open && w.location.hash==="#project/"+link.parentElement.id &&
         q("#study .actions a").href===link.dataset.repo, "Case link "+link.parentElement.id);
+      if (link.dataset.activity) check(q("#study .live-repo")?.textContent.includes(link.dataset.activity), "case activity "+link.parentElement.id);
       hit("#study .close");
       await until(()=>!w.location.hash.startsWith("#project/"), "case return");
     }
@@ -163,6 +188,9 @@ document.querySelector("button").onclick = async function() {
     await settle();
     hit(".launch");
     check(q("#assistant").open && box("#question textarea").width>100,"Arc mobile input");
+    await until(()=>Math.abs(box("#assistant").left)<1,"Arc panel aligned");
+    check(box("#assistant").right<=d.documentElement.clientWidth+1,"Arc fits usable viewport");
+    check(all("#assistant :is(.arc-orb,.arc-hero-orb)").length===1,"one Arc orb");
     set("#question textarea","Archit kaha se hai?");
     q("#question").requestSubmit();
     await until(()=>/Rohtak|रोहतक/i.test(q("#assistant").innerText),"Arc location answer");

@@ -20,12 +20,28 @@ const projects = $$(".project");
 document.body.classList.add("ready");
 
 const burger = $(".burger");
+const mobileHeader = matchMedia("(max-width:700px)");
+const headerTools = [$("#motion"), $("#terminal-open")];
+// Keep one set of controls, including keyboard shortcuts and motion state.
+function placeTools() {
+  menu(false);
+  if (mobileHeader.matches) $("#links").append(...headerTools);
+  else $(".bar .talk").before(...headerTools);
+}
+placeTools();
+mobileHeader.addEventListener("change", placeTools);
 function menu(open) {
   $(".header").classList.toggle("menu-open", open);
   burger.setAttribute("aria-expanded", open);
+  if (open) $("#links a").focus({preventScroll:true});
+  else if ($("#links").contains(document.activeElement) && !$("#links").offsetWidth)
+    burger.focus({preventScroll:true});
 }
 burger.onclick = () => menu(burger.getAttribute("aria-expanded") !== "true");
-document.addEventListener("click", e => { if (!burger.contains(e.target)) menu(false); });
+document.addEventListener("click", e => {
+  if (burger.getAttribute("aria-expanded") === "true" && !burger.contains(e.target) &&
+      !e.target.closest("#motion")) menu(false);
+});
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") menu(false);
   if ($("dialog[open]") || e.target.matches("input,select,textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -66,7 +82,7 @@ if (location.protocol !== "file:") {
       }
       const y = $("[data-year]");
       if (y) y.textContent = "· last 12 months";
-      // Live per-repo activity on each project card (commits + last push), from the same feed.
+      // Keep repository activity in the case study, away from the gallery captions.
       const ago = (iso) => {
         const d = (Date.now() - Date.parse(iso)) / 864e5;
         return d < 1 ? "today" : d < 2 ? "yesterday" : d < 14 ? Math.round(d) + " days ago" : d < 60 ? Math.round(d / 7) + " weeks ago" : d < 365 ? Math.round(d / 30) + " months ago" : "over a year ago";
@@ -74,10 +90,8 @@ if (location.protocol !== "file:") {
       for (const a of projects) {
         const m = (a.dataset.repo || a.href).match(/github\.com\/(architjoke\/[^/?#]+)/i), p = m && stats.projects && stats.projects[m[1]];
         if (!p || !p.pushed) continue;
-        const tag = document.createElement("span");
-        tag.className = "live-repo mono";
-        tag.innerHTML = "<i></i>" + (p.commits ? p.commits + " commits · " : "") + "updated " + ago(p.pushed);
-        a.querySelector("p")?.after(tag);
+        a.dataset.activity = (p.commits ? p.commits + " commits · " : "") + "updated " + ago(p.pushed);
+        if ($("#study").open && $("#study").dataset.project === a.hash) showActivity(a);
       }
       const synced = document.createElement("small");
       synced.className = "synced mono";
@@ -105,6 +119,14 @@ for (const dialog of $$("dialog")) {
     if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
   });
 }
+function showActivity(link) {
+  if (!link.dataset.activity || $("#study .live-repo")) return;
+  const tag = document.createElement("small");
+  tag.className = "live-repo mono";
+  tag.textContent = "GitHub · " + link.dataset.activity;
+  $("#study .actions").after(tag);
+}
+
 // A project can be shared independently of its position in Grid or Reel.
 function study(link, fromHistory = false) {
   const hash = "#project/" + link.parentElement.id;
@@ -113,6 +135,7 @@ function study(link, fromHistory = false) {
   }
   const dialog = $("#study");
   $(".study-content").replaceChildren(link.nextElementSibling.content.cloneNode(true));
+  showActivity(link);
   const image = link.querySelector("img").cloneNode();
   image.loading = "eager";
   const illustration=document.createElement("figure");
@@ -201,7 +224,10 @@ function terminal() {
   for(const service of ["github","linkedin","leetcode"]) commands[service]=()=>{
     window.open($('.outlinks a[href*="'+service+'"]').href,"_blank","noopener");
   };
-  $("#terminal-open").onclick=()=>box.showModal();
+  $("#terminal-open").onclick=()=>{
+    if (mobileHeader.matches) menu(false);
+    box.showModal();
+  };
   $("#terminal form").onsubmit=async e=>{
     e.preventDefault();
     const raw=input.value.trim();input.value="";
