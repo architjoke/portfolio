@@ -188,7 +188,7 @@ function explainPanel(r, id) {
   d.append(list, el("p", "arc-why-note", `Arc compares your question with ${indexSize} examples using a fine-tuned multilingual MiniLM model. A classifier combines meaning and spelling matches. The bars show estimated probabilities. Answers come from the public portfolio.`));
   return d;
 }
-async function botMessage(text, { source = "about", topic, r = {}, id, turn, options } = {}) {
+async function botMessage(text, { source = "about", topic, r = {}, id, turn, options, parts } = {}) {
   const m = el("div", "arc-msg arc-bot");
   if (r.note) m.append(el("span", "arc-note", r.note));
   const p = el("p");
@@ -255,7 +255,7 @@ async function botMessage(text, { source = "about", topic, r = {}, id, turn, opt
     m.append(alt);
   }
   scrollChat();
-  if (talk.on) talk.answer(text, options, id);
+  if (talk.on) talk.answer(text, options, id, parts);
   else if (tts && $("#auto-read").checked) speak(text, tools.querySelector("button"));
 }
 const META_TEXT = lang => {
@@ -380,9 +380,11 @@ async function ask(question, direct, heardIn) {
   // Résumé: if the visitor named a role, hand over that résumé directly.
   const cv = r.id === "resume" && window.resumeFor ? window.resumeFor(input) : null;
   if (cv && lang === "en") text = `For a ${cv.name} role, this is the one to read: his ${cv.name} résumé, one page and written for exactly that. The other three are a tap away if you need them.`;
-  // A question in two parts gets both answers.
-  const also = heard.extra && !cv && profileTopics[heard.extra.id] ? "\n\n" + answerFor(heard.extra, lang) : "";
-  await botMessage(polite(text) + also, { source: r.id === "interview" ? "interview" : cv ? cv.href : r.repo && project ? project.dataset.repo : topic[1], topic: cv ? [cv.name + " résumé"] : r.repo ? ["View on GitHub"] : topic, r, id: r.id, turn });
+  // A question with several parts gets every answer, in the order asked.
+  const more = cv ? [] : (heard.extras || []).filter((x) => x.kind === "lesson" || profileTopics[x.id]).map((x) => ({ id: x.id, text: x.kind === "lesson" ? x.text : answerFor(x, lang) }));
+  const also = more.map((x) => "\n\n" + x.text).join("");
+  const parts = more.length ? { lead: heard.lead, list: [{ id: r.id, text }, ...more] } : null;
+  await botMessage(polite(text) + also, { source: r.id === "interview" ? "interview" : cv ? cv.href : r.repo && project ? project.dataset.repo : topic[1], topic: cv ? [cv.name + " résumé"] : r.repo ? ["View on GitHub"] : topic, r, id: r.id, turn, parts });
   if (turn === generation) setChips(topic[5].split(" "), "Follow-up topics");
 }
 
@@ -397,7 +399,7 @@ const MIC_FAIL = {
   "language-not-supported": "This browser can’t listen in that language."
 };
 const OfflineAudio = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-const player = window.Audio && ArcVoice.createPlayer({ base: SITE("assets/audio/arc/"), version: "?v=31", Player: Audio, load: (url) => fetch(url), Decoder: OfflineAudio });
+const player = window.Audio && ArcVoice.createPlayer({ base: SITE("assets/audio/arc/"), version: "?v=32", Player: Audio, load: (url) => fetch(url), Decoder: OfflineAudio });
 const mouth = tts && ArcVoice.createMouth({ tts, Utterance: window.SpeechSynthesisUtterance, player });
 // Phones allow one microphone user at a time, so the voice meter is for desktop Chrome and Edge.
 const canMeter = !!(navigator.userAgentData && !navigator.userAgentData.mobile && navigator.mediaDevices?.getUserMedia && window.AudioContext);
@@ -542,6 +544,27 @@ function createTalk() {
     chatBox.classList.toggle("active", next === "listening" || next === "speaking");
     orb?.mood(next);
   }
+  // Arc's words stand still and light up as they are spoken. The text moves on line by line.
+  function follow(text) {
+    const list = ArcVoice.pieces(text), groups = [];
+    let at = -1, lit = 0, line = -1;
+    caption.className = "arc-says"; caption.replaceChildren(); caption.scrollTop = 0;
+    for (const piece of list) {
+      groups.push(piece.split(" ").map((word) => { const s = el("span", null, word); caption.append(s, " "); return s; }));
+    }
+    const all = groups.flat(), before = groups.map((_, i) => groups.slice(0, i).flat().length);
+    function light(n) {
+      for (; lit < Math.min(n, all.length); lit++) all[lit].className = "said";
+      const now = all[Math.max(0, lit - 1)], top = now.offsetTop;
+      if (top === line) return;
+      line = top;
+      caption.scrollTo({ top: Math.max(0, top - now.offsetHeight * 1.2), behavior: reduced ? "auto" : "smooth" });
+    }
+    return {
+      piece(p) { const i = list.indexOf(p, Math.max(0, at)); if (i >= 0) { at = i; light(before[i] + 1); } },
+      progress(part) { if (at >= 0) light(before[at] + Math.max(1, Math.ceil(groups[at].length * part))); }
+    };
+  }
   const speech = () => locale.value === "hi-IN" ? "hi" : replyLang;
   const hint = () => met ? ArcBrain.localize(speech() === "hi" ? "hi" : "en", "I’m listening…", "मैं सुन रहा हूँ…")
     : locale.value === "hi-IN" ? "आराम से बोलिए। आपकी बात पूरी होने पर ही मैं जवाब दूँगा।" : "Speak naturally and pause whenever you like. I’ll answer once you’ve finished.";
@@ -617,14 +640,24 @@ function createTalk() {
     const mine = turn, how = voiceFor(text), next = after || (() => listen());
     const then = (ms) => { if (on && mine === turn) timer = setTimeout(next, ms); };
     show("speaking", "", null, "");
+    const script = follow(text);
     mouth.say(text, {
       ...how,
-      onPiece: (piece) => words(piece),
+      onPiece: script.piece, onProgress: script.progress,
       onEnd: () => then(280), // let the room go quiet first
       onError: (why) => { show("speaking", text, why === "missing" ? "No Hindi voice on this device" : "Couldn’t play the voice", ""); then(Math.min(9000, 1500 + text.length * 45)); }
     });
   }
-  function answer(text, options, id) {
+  // These stories only make sense when told to the end.
+  const STORY = /^(challenge|failure|feedback|tradeoffs|deadlines|teamwork|redesign)$/;
+  function answer(text, options, id, parts) {
+    if (parts) {
+      choices = offer = null;
+      for (const p of parts.list) covered.add(p.id);
+      // With three or more parts, keep each one to its main point, as a person would.
+      const short = parts.list.map((p) => parts.list.length > 2 && !STORY.test(p.id) ? ArcVoice.pieces(p.text).slice(0, ArcVoice.pieces(ArcVoice.passages(p.text, replyLang)[0]).length).join(" ") : p.text);
+      return say((parts.lead ? parts.lead + " " : "") + ArcConverse.inTurn(short, replyLang));
+    }
     choices = options || null; offer = null;
     let spoken = options ? text + " " + options.map((x) => profileTopics[x][0].replace(/[^?!.]$/, "$&.")).join(" ") : text;
     if (id) {

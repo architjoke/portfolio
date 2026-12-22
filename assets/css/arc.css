@@ -158,7 +158,11 @@ dialog#assistant.arc::backdrop{background:#02040acc;backdrop-filter:blur(3px)}
 .stage-words{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;min-height:158px;padding:4px 26px 10px;text-align:center}
 #talk-state{font:500 13px/1.4 Inter,sans-serif;color:#9fd9cf}
 .arc-stage[data-state=speaking] #talk-state{color:#c6b6ff}.arc-stage[data-state=paused] #talk-state{color:#f7cf8b}
-#talk-caption{margin:0;max-width:34ch;max-height:calc(5*1.42em);overflow-y:auto;font:500 clamp(17px,2.3vh,20px)/1.42 Inter,sans-serif;letter-spacing:-.012em;color:#f3f8ff;text-wrap:balance;overflow-wrap:anywhere;scrollbar-width:none}
+/* A window of four lines that never changes height, so the orb stays still while the words move. */
+#talk-caption{position:relative;margin:0;width:100%;max-width:32ch;height:calc(4*1.5em);overflow-y:auto;font:500 19px/1.5 Inter,sans-serif;letter-spacing:-.01em;color:#f3f8ff;overflow-wrap:break-word;scrollbar-width:none}
+#talk-caption::-webkit-scrollbar{display:none}
+#talk-caption.arc-says{color:#8494ab;-webkit-mask:linear-gradient(#0008,#000 20%,#000 78%,#0006);mask:linear-gradient(#0008,#000 20%,#000 78%,#0006)}
+#talk-caption span{transition:color .28s ease-out}#talk-caption .said{color:#f6faff}
 #talk-caption.mine{color:#a9ffee;background:none;border:0;padding:0;border-radius:0}
 #talk-caption.hint{color:#93a5bb;font-weight:400}
 .stage-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
@@ -173,7 +177,7 @@ dialog#assistant.arc::backdrop{background:#02040acc;backdrop-filter:blur(3px)}
 #talk-end:hover{background:#ff6b6b;border-color:transparent}
 #talk-mute .slash{display:none}#talk-mute[aria-pressed=true] .slash{display:block}
 #talk-mute[aria-pressed=true]{background:#fff;color:#08101d}
-@media(max-height:560px){.arc-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto minmax(0,1fr) auto}.stage-top{grid-column:1/-1;padding:8px 16px}#talk-orb{grid-row:2/4}.stage-words{align-self:center;min-height:0;padding:0 16px}.stage-controls{padding:6px 12px 14px}.stage-controls button{width:50px;height:50px}#talk-caption{font-size:16px;max-height:calc(4*1.42em)}}
+@media(max-height:560px){.arc-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto minmax(0,1fr) auto}.stage-top{grid-column:1/-1;padding:8px 16px}#talk-orb{grid-row:2/4}.stage-words{align-self:center;min-height:0;padding:0 16px}.stage-controls{padding:6px 12px 14px}.stage-controls button{width:50px;height:50px}#talk-caption{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.stage-sky::before{animation:none}}
 html.paused .stage-sky::before{animation:none}
 .arc-talk-cta{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:14px;padding:13px 16px;text-align:left;border-radius:14px;border:1px solid #68f4db52;background:linear-gradient(100deg,#68f4db21,#7c3aed26);color:#fff;transition:border-color .25s,filter .25s}

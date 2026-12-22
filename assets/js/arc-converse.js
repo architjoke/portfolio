@@ -135,6 +135,10 @@
   const line = (key, lang) => LINES[key][lang === "hi" ? 1 : lang === "hinglish" ? 2 : 0];
   // A few warm words before an answer in a spoken conversation, as a person would.
   const OPEN = { en: ["Sure!", "Good question.", "Happy to tell you.", "Of course.", "Glad you asked!"], hi: ["ज़रूर!", "अच्छा सवाल है।", "जी, बिल्कुल।", "मुझे खुशी है कि आपने पूछा।"], hinglish: ["Zaroor!", "Accha sawaal hai.", "Ji, bilkul.", "Khushi hui ki aapne poocha."] };
+  // Several questions at once are answered in the order they were asked, with a word in between.
+  const LINKS = { en: ["Sure, let me take those one by one.", "Coming to your next question.", "And to your last question."], hi: ["ज़रूर, एक-एक करके बताता हूँ।", "अब आपके अगले सवाल पर आते हैं।", "और आपका आखिरी सवाल।"], hinglish: ["Zaroor, ek ek karke batata hoon.", "Ab aapke agle sawaal par aate hain.", "Aur aapka aakhri sawaal."] };
+  const links = lang => LINKS[lang] || LINKS.en;
+  function inTurn(parts, lang) { const [first, next, last] = links(lang); return parts.map((p, i) => (i === 0 ? first : i === parts.length - 1 ? last : next) + " " + p).join(" "); }
   const openers = lang => OPEN[lang] || OPEN.en;
   // How Arc offers the next topic in a spoken conversation.
   const NEXT = {
@@ -196,22 +200,31 @@
 
   /* ---------------------------------------------------------------- several questions at once */
   const WISH = /^(?:(?:i|we)(?:'d| would| just| really)* ?(?:want|wanted|like|wish|need|am here|came|have)(?: to)? (?:to )?(?:know|ask|learn|understand|hear|find out|discuss)|(?:can|could|would) you (?:please )?(?:tell|explain to) (?:me|us)|(?:please )?(?:tell|let) (?:me|us)(?: know)?|(?:i|we) (?:have|had) (?:a|one|some|few|a few) questions?(?: about (?:him|archit))?)(?: something| anything| a bit| a little| more| in detail| details?| you)*\s+/i;
-  const ASKS = "(?:also\\s+|usually\\s+)?(?:what|what's|how|which|where|when|why|who|is|are|does|did|has|can|could|tell|kya|kaun\\S*|kab|kahan|kaise|kitn[aei]|क्या|कौन|कब|कहाँ|कैसे|कितने)(?=\\s)";
-  const HINGLISH_ASKS = "(?:woh|wo|unka|unke|unki|uska|uske|uski|वो|वे|उनका|उनकी|उनके)\\s+(?=(?:kab|kahan|kaise|kaun\\S*|kitn[aei]|kya|notice|कब|कहाँ|कैसे|कितने|क्या)\\s)";
+  const ASKS = "(?:also\\s+|usually\\s+)?(?:(?:in|at|on|for|from|with)\\s+(?=which|what|whom))?(?:what|what's|how|which|where|when|why|who|is|are|does|did|has|can|could|tell|kya|kaun\\S*|kab|kahan|kaise|kitn[aei]|क्या|कौन|कब|कहाँ|कैसे|कितने)(?=\\s)";
+  const HINGLISH_ASKS = "(?:woh|wo|usne|unhone|sabse|unka|unke|unki|uska|uske|uski|वो|वे|उसने|उन्होंने|सबसे|उनका|उनकी|उनके|उसकी|उसका)\\s+(?=(?:mushkil|मुश्किल|kab|kahan|kaise|kaun\\S*|kitn[aei]|kya|notice|कब|कहाँ|कैसे|कितने|क्या)\\s)";
   const SPLIT = re(`,?\\s+(?:aur|और)\\s+(?=${HINGLISH_ASKS})|[?.!;।]+\\s+|,?\\s+(?:and|also|plus|aur|और)\\s+(?=${ASKS})|,\\s+(?=${ASKS})|\\s+(?=(?:usually|actually|basically)\\s+(?:what|how|where)\\s)`);
+  // Speech has no punctuation: "where does he live what does he do" is two questions.
+  const RUN_ON = /(?<=\S+ \S+ \S+)(?<!\b(?:know|me|us|ask|about|explain|see|idea|and|like|exactly|that|or))\s+(?=(?:what|where|why|how|when|which|who)\s+(?:is|are|was|were|does|did|do|has|have|should|can|one|kind|type)\s)(?!\S+ \S+ (?:that|it|this)\b)/i;
+  // Notice periods and salaries are often asked for in one breath.
+  const TWO_THINGS = /^(what(?:'s| is| are) (?:his |archit(?:'s|’s) ))([\w ]{3,24}?) and (?:his )?((?!(?:what|how|when|where|why|who|is|does|did|can)\b)[\w]+(?: \w+){0,2})$/i;
   // "about his education and his hackathons" is two questions as well.
   const PAIR = /^(.*?\babout (?:his |archit(?:'s|’s) )?)([\w ]{3,28}?) and (?:also )?(?:about )?(his [\w ]{3,28})$/i;
   function split(text) {
+    const named = text.replace(/[.?!]+$/, "").match(/^(.*?)\babout (his .+)$/i), list = named?.[2].split(/,?\s+(?:and\s+|also\s+)*(?=his\s)/i);
+    if (list?.length > 2) { const last = split(list.pop()); return [...list, ...last].slice(0, 5).map(x => /^his\s/i.test(x) ? "tell me about " + x : x); }
     const two = text.replace(/[.?!]+$/, "").match(PAIR);
     if (two) return [two[1] + two[2], "tell me about " + two[3]];
+    text = text.replace(/^(.*?)( and (?:is|does|did|can|has|when|how|where|what|why)\b.*)?$/i, (all, head, tail = "") => { const m = head.match(TWO_THINGS); return m ? `${m[1]}${m[2]} and what is his ${m[3]}${tail}` : all; });
     if (text.split(/\s+/).length < 8) return [text];
-    const parts = text.split(SPLIT).map(s => s.replace(JOIN, "").trim()).filter(s => s.split(/\s+/).length >= 3);
+    const parts = text.split(SPLIT).flatMap(s => s.split(RUN_ON)).map(s => s.replace(JOIN, "").trim()).filter(s => s.split(/\s+/).length >= 3);
     return parts.length > 1 ? parts.slice(0, 5) : [text];
   }
   // Everyday ways of asking that sound like something else.
   const SAME = [
     [/^.*\bdid (?:he|archit) (?:build|make|design|code) this (?:web ?site|site|portfolio)\b.*$/i, "who made this website"], [/^.*\buses? (?:chat ?gpt|claude|cursor|copilot|ai(?: tools)?) (?:for|to|while|in) (?:cod\w*|work|program\w*|develop\w*|writ\w*)\b.*$/i, "how does he use ai tools"],
-    [/^.*\b(?:real|actual|paying) (?:users|customers)\b.*$/i, "what product has he shipped"], [/^.*\b(?:team ?mates?|colleagues?|co-?workers?|friends?) (?:say|think|describe)\b.*$/i, "what is he like to work with"],
+    [/^(?!.*\b(?:msg|ppap|infosys|carbon ?x|this (?:site|website))\b).*\b(?:(?:difficult\w*|bugs?|problems?|challenges?|issues?|struggl\w*)\b.*\b(?:face\w*|solve\w*|fix\w*|overc[ao]me|encounter\w*|he have|he had)|(?:which|what)(?: \w+){0,4} (?:was|is|were) (?:the )?(?:hardest|toughest|most (?:difficult|challenging)))\b.*$/i, "tell me about a hard problem he solved"], [/^.*\bhow (?:did|does|has) (?:he|archit) (?:solve|fix|overcome|handle|resolve)d? (?:that|it|this|them|those)\b.*$/i, "tell me about a hard problem he solved"],
+    [/^.*\b(?:sabse )?(?:mushkil|difficult|tough) (?:tha|thi|kaunsa|kya|project|problem|part)\b.*$|^.*\b(?:usne|unhone) (?:kaise|kese) (?:solve|fix|theek)\b.*$/i, "sabse mushkil problem kaunsi solve ki"], [/^.*सबसे (?:ज़्यादा |ज्यादा )?(?:मुश्किल|कठिन).*$/, "उन्होंने सबसे मुश्किल समस्या कौन सी सुलझाई"],
+    [/^.*\b(?:real|actual|paying) (?:users|customers)\b.*$/i, "what product has he shipped"], [/^.*\b(?:team ?mates?|colleagues?|co-?workers?|friends?) (?:say|think|describe)\b.*$/i, "how does he work in a team"],
     [/^(?:(?:okay|ok|and|so|please|can you|could you) )*(?:tell|give) me (?:some )?more(?: (?:about|on) (?:it|that|this)| details)?[.?!]?$/i, "tell me more"]
   ];
   // A visitor may explain their situation before the question itself.
@@ -235,16 +248,16 @@
       if (again.only || (again.lead && !heard.lead)) heard = again;
     }
     if (heard.only) return { r: { kind: "small", social: heard.only, text: heard.text, lang, via: "guard", suggest: heard.hiring ? ["experience", "projects", "availability"] : ["intro", "projects", "availability"] }, hiring: heard.hiring };
-    const one = async q => {
+    const one = async (q, before = previous) => {
       q = core(q);
-      const first = await route(q, previous);
+      const first = await route(q, before);
       const better = repair(q, words, lang);
       if (better.toLowerCase() === q.toLowerCase() || firm(first)) return first;
       if (first.id && first.via !== "semantic") return first; // a follow-up or an exact rule needs no second guess
       // A question that isn't about him and still has unknown words really is about something else.
       const strange = !first.id && !ABOUT_HIM.test(better) && (better.toLowerCase().match(/[a-z]{4,}/g) || []).some(w => !words.has(w) && !COMMON.has(w));
       if (strange) return first;
-      const second = await route(better, previous);
+      const second = await route(better, before);
       const take = firm(second) || (sure(second) && !(first.id === second.id)) || (!first.id && (second.id || second.kind === "small")) || (second.confidence || 0) > (first.confidence || 0);
       if (take) fixed = better;
       return take ? second : first;
@@ -253,18 +266,22 @@
     if (parts.length === 1) return { r: await one(heard.rest), lead: heard.lead, fixed, hiring: heard.hiring };
     const found = [];
     for (const part of parts) {
-      const r = await one(plain(part));
+      // "What did he learn from it" belongs to the story just told.
+      const lesson = found.length && /\b(?:learn\w*|seekha|सीखा)\b.*\b(?:from|usse|isse)?\b ?(?:it|that|this|them|usse|isse)\b/i.test(part);
+      const r = await one(lesson ? "what did he learn from that" : plain(part), found.at(-1)?.id);
+      if (lesson) { if (r.kind === "lesson") found.push({ ...r, id: "" }); continue; }
       if (firm(r)) return { r, lead: heard.lead, hiring: heard.hiring }; // privacy and safety answers stand alone
       if (strong(r) && !found.some(x => x.id === r.id)) found.push(r);
     }
     fixed = "";
     if (!found.length) return { r: await one(heard.rest), lead: heard.lead, fixed, hiring: heard.hiring };
     // The introduction already covers his current work, so give the other part of the question its turn.
-    const extra = found.slice(1).find(x => found[0].id !== "intro" || !["msg", "experience"].includes(x.id)) || found[1];
-    return { r: found[0], extra, lead: heard.lead, hiring: heard.hiring };
+    const rest = found.slice(1), fresh = rest.filter(x => found[0].id !== "intro" || !["msg", "experience"].includes(x.id));
+    const extras = (fresh.length ? fresh : rest).slice(0, 3);
+    return { r: found[0], extra: extras[0], extras, lead: heard.lead, hiring: heard.hiring };
   }
 
-  const api = { understand, invite, agrees, greet, split, plain, repair, vocabulary, openers, line, keys: Object.keys(LINES) };
+  const api = { understand, invite, agrees, greet, split, plain, repair, vocabulary, openers, links, inTurn, line, keys: Object.keys(LINES) };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else window.ArcConverse = api;
 })();

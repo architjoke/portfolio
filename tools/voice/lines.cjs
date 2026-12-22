@@ -13,13 +13,7 @@ function lines() {
   const topics = vm.runInContext("profileTopics", box);
   const { ArcBrain, ArcVoice, ArcConverse, ARC_HINGLISH, ARC_HL_UI, ARC_HL_TEXT, ARC_SASS, ARC_SASS_HI, ARC_SASS_HL } = box;
   const out = { en: new Set(), hi: new Set(), hinglish: new Set() };
-  const add = (lang, text) => { if (text && !/\{x\}|\$\{/.test(text)) for (const p of passages(ArcVoice.pieces(text).map(ArcVoice.steady), lang === "en" ? 330 : 260)) out[lang].add(p); };
-  // The voice handles about twenty seconds at a time. Longer answers are divided evenly between sentences.
-  function passages(list, most) {
-    const whole = list.join(" "), parts = Math.ceil(whole.length / most), out = [[]];
-    for (const [i, p] of list.entries()) { out.at(-1).push(p); if (i < list.length - 1 && out.length < parts && /[.!?।]$/.test(p) && out.flat().join(" ").length >= whole.length * out.length / parts * .88) out.push([]); }
-    return out.map((x) => x.join(" "));
-  }
+  const add = (lang, text) => { if (text && !/\{x\}|\$\{/.test(text)) for (const p of ArcVoice.passages(text, lang)) out[lang].add(p); };
   const both = (en, hi) => { add("en", en); add("hi", hi); add("hinglish", ArcBrain.localize("hinglish", en, hi)); };
 
   const page = read("index.html"), count = (k) => page.match(new RegExp(`data-stat="${k}">([^<]+)`))[1];
@@ -38,7 +32,7 @@ function lines() {
     add("hi", `${name} में ${tools} का इस्तेमाल हुआ।`); add("hi", `${name} का कोड GitHub पर है।`);
     add("hinglish", ARC_HL_UI.stack(name, tools)); add("hinglish", ARC_HL_UI.repo(name));
   }
-  for (const lang in out) for (const s of ArcConverse.openers(lang)) add(lang, s);
+  for (const lang in out) for (const s of [...ArcConverse.openers(lang), ...ArcConverse.links(lang)]) add(lang, s);
   for (const k of ArcConverse.keys) for (const lang in out) add(lang, ArcConverse.line(k, lang));
   for (const g of ["good morning", "good afternoon", "good evening", "my name is Rahul", "my name is Rahul and I am a recruiter", "good morning I am a recruiter at Google", "hello how are you", "hello I am a recruiter", "hi my name is Rahul and I am a recruiter", "good morning how are you"])
     for (const lang in out) {

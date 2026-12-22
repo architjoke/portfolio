@@ -111,15 +111,16 @@
           const hush = []; // recent silences, skipped to catch up with the visitor
           ctx.resume?.()?.catch?.(() => {});
           const buf = new Float32Array(meter.fftSize);
-          let floor = null;
+          let floor = -60; const recent = [];
           const timer = setInterval(() => {
             meter.getFloatTimeDomainData(buf);
             let sum = 0;
             for (const v of buf) sum += v * v;
             const db = 10 * Math.log10(sum / buf.length + 1e-9);
-            floor ??= Math.min(db, -45);
-            const voiced = db > Math.max(floor + 10, -55);
-            // Learn the room's noise: drop quickly, rise slowly.
+            // The room is as loud as the quietest moment of the last three seconds. Speech always has gaps, a fan doesn't.
+            recent.push(db); if (recent.length > 50) recent.shift();
+            floor = Math.min(...recent);
+            const voiced = recent.length > 4 && db > Math.max(floor + 9, -55);
             const t = ctx.currentTime, l = live?.stream === stream ? live : null;
             if (voiced) { if (hush[0]?.open) hush[0].open = false; }
             else if (hush[0]?.open) hush[0].to = t;
@@ -128,7 +129,6 @@
               const at = t - l.lag, gap = hush.find(h => at >= h.from + .3 && h.to - at > .4);
               if (gap) l.shift(gap.open ? 0 : t - gap.to + .3);
             }
-            floor += db < floor ? (db - floor) * .3 : voiced ? .05 : .15;
             onLevel(Math.max(0, Math.min(1, (db - floor - 4) / 32)), voiced);
           }, 60);
           const input = stream.getAudioTracks()[0];
@@ -237,7 +237,7 @@
           return;
         }
         // A clear voice but no words: this track isn't reaching the service, so use the plain microphone.
-        if (r.usingTrack && r.session && r.voicedFor > 3500) {
+        if (r.usingTrack && r.session && r.voicedFor > (phrases ? 7000 : 3500)) {
           trackWorks = false; r.voicedFor = 0;
           const s = r.session; r.session = null;
           try { s.abort(); } catch {}
@@ -281,6 +281,12 @@
     [/^(It’s lovely to meet you), [^,.]+\./, "$1."], [/^(आपसे मिलकर खुशी हुई), [^,।]+।/, "$1।"], [/^(Aapse milkar khushi hui), [^,.]+\./, "$1."]
   ];
   const steady = text => STEADY.reduce((s, [from, to]) => s.replace(from, to), text);
+  // The voice reads about twenty seconds in one flow. Longer answers divide between sentences.
+  function passages(text, lang) {
+    const list = pieces(text).map(steady), whole = list.join(" "), parts = Math.ceil(whole.length / (lang === "en" ? 330 : 260)), out = [[]];
+    for (const [i, p] of list.entries()) { out.at(-1).push(p); if (i < list.length - 1 && out.length < parts && /[.!?।]$/.test(p) && out.flat().join(" ").length >= whole.length * out.length / parts * .88) out.push([]); }
+    return out.map(x => x.join(" "));
+  }
   // Written answers contain signs and short forms that voices stumble over.
   function aloud(text, lang = "en") {
     const hi = /[\u0900-\u097f]/.test(text), to = hi ? " से " : lang === "hinglish" ? " se " : " to ";
@@ -379,7 +385,7 @@
     }
     const soon = (work, ms) => new Promise((done, fail) => { setTimeout(() => fail(Error("Too slow")), ms); work.then(done, fail); });
     // own: use Arc's recorded voice where there is one. mute: this device has no voice for the language.
-    function say(text, { lang, speech, voice, rate = 1, own = false, mute = false, onPiece = () => {}, onEnd = () => {}, onError = () => {} }) {
+    function say(text, { lang, speech, voice, rate = 1, own = false, mute = false, onPiece = () => {}, onProgress = () => {}, onEnd = () => {}, onError = () => {} }) {
       const busy = tts.speaking || tts.pending;
       stop();
       if (busy) tts.cancel();
@@ -405,7 +411,7 @@
         const length = (sound.levels?.length * STEP || list.join(" ").length * .075), marks = captions(list, sound, length);
         let shown = 0; onPiece(list[0]);
         const over = () => { clearInterval(r.follow); clearTimeout(r.timer); };
-        r.follow = setInterval(() => { if (run !== r) return clearInterval(r.follow); const t = player.time(); while (marks[shown + 1] && t >= marks[shown + 1].at) onPiece(marks[++shown].piece); }, 80);
+        r.follow = setInterval(() => { if (run !== r) return clearInterval(r.follow); const t = player.time(); while (marks[shown + 1] && t >= marks[shown + 1].at) onPiece(marks[++shown].piece); const from = marks[shown].at, to = marks[shown + 1]?.at ?? length; onProgress(Math.min(1, (t - from) / Math.max(.1, to - from))); }, 60);
         r.timer = setTimeout(() => { if (run === r) { over(); player.stop(); after("", 0); } }, 5000 + length * 1000 / rate);
         player.play(sound, rate, { onEnd: () => { if (run === r) { over(); after("", list.join("").length < 30 ? 170 : 330); } }, onError: () => { if (run === r) { over(); spokenFrom(shown); } } });
       }
@@ -424,8 +430,11 @@
         u.lang = voice?.lang || lang; u.rate = rate;
         if (voice) u.voice = voice;
         const broken = () => { if (run === r && r.utterance === u) { stop(); onError(); } };
-        u.onstart = () => { r.heard = true; };
-        u.onend = () => { if (run === r && r.utterance === u) { r.heard = true; clearTimeout(r.timer); after(piece, 130); } };
+        // Some voices report each word. The others are followed by the clock.
+        const began = () => { r.heard = true; const from = performance.now(), all = 300 + piece.length * 68 / rate; clearInterval(r.follow); r.follow = setInterval(() => run === r ? onProgress(Math.min(1, (performance.now() - from) / all)) : clearInterval(r.follow), 60); };
+        u.onstart = began;
+        u.onboundary = e => { if (run === r && r.utterance === u && e.charIndex > 0) { clearInterval(r.follow); onProgress(Math.min(1, e.charIndex / u.text.length + .03)); } };
+        u.onend = () => { if (run === r && r.utterance === u) { r.heard = true; clearTimeout(r.timer); clearInterval(r.follow); onProgress(1); after(piece, 130); } };
         u.onerror = broken;
         // If the browser forgets to report the end, carry on anyway.
         r.timer = setTimeout(() => {
@@ -444,7 +453,7 @@
     return { say, stop, ready() { player?.wake(); player?.open(); }, level: () => player?.level() ?? null, get active() { return !!run; } };
   }
 
-  const api = { createCapture, createEar, createMouth, createPlayer, clipKey, merge, join, polish, endDelay, pieces, steady, aloud, pickVoice };
+  const api = { createCapture, createEar, createMouth, createPlayer, clipKey, merge, join, polish, endDelay, pieces, passages, steady, aloud, pickVoice };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else window.ArcVoice = api;
 })();

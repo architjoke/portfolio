@@ -113,6 +113,12 @@ document.querySelector("button").onclick = async function () {
     let r = await turn("Hi everyone how are you"); check(/doing very well/.test(r.text), "small talk: " + r.text);
     r = await turn("Archit ne kaunse projects banaye hain?");
     check(/hain|chahenge/.test(r.text) && !/[\u0900-\u097f]/.test(r.text), "Hinglish question, Hinglish answer: " + r.text.slice(0, 80));
+    { r = await turn("how many projects did he work on what were the projects and in which did he face difficulty and what kind of bugs did he face and how did he solve that");
+      check(/one by one.*Six featured.*last question.*pothole.*fixed it/s.test(r.text), "a long question gets every answer: " + r.text.slice(0, 200));
+      r = await turn("where does he live what are his skills and how does he handle pressure and when can he join");
+      check(/Rohtak.*next question.*Python.*next question.*last question.*7 to 14/s.test(r.text), "four questions, four answers: " + r.text.slice(0, 200)); }
+    { const box = q("#talk-caption"); lab.slow = 700; const tall = new Set(); lab.say("tell me about CarbonX"); q("#talk-orb").click(); await until(() => state() === "speaking", "caption"); for (let i = 0; i < 25; i++) { tall.add(box.offsetHeight + "/" + Math.round(q("#talk-orb").getBoundingClientRect().height)); await rest(60); }
+      check(tall.size === 1, "the caption and orb never change size: " + [...tall]); check(box.querySelector(".said") && box.querySelector("span:not(.said)"), "words light up as they are spoken"); lab.slow = 60; await listening(); }
     r = await turn("Hindi mein baat karo"); check(r.lang === "hi-IN" && q("#talk-language").value === "hi-IN", "switches to Hindi by voice");
     r = await turn("अर्चित कितने दिनों में काम शुरू कर सकते हैं?"); check(r.lang === "hi-IN" && /7 से 14/.test(r.text) && /[\u0900-\u097f]/.test(r.text), "Hindi question, Hindi answer: " + r.text.slice(0, 80));
     check(lab.sessions.at(-1).lang === "hi-IN", "listens in Hindi");

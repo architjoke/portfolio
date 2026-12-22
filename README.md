@@ -40,14 +40,14 @@ The microphone button dictates into the text box. **Talk with Arc** turns the wh
 
 - `arc-voice.js` listens and speaks. A turn ends after a real silence: sooner after a complete question, later after an introduction or an unfinished sentence. A ring closes around the orb first, and speaking again reopens it.
 - Speech services don't know the name Archit and write "touching", "our chitwa" or "architect" instead. `polish()` repairs these where a person's name belongs, using mistakes recorded from Chrome.
-- `arc-converse.js` handles greetings and small talk, repairs typing mistakes and answers questions with two parts. Corrections are shown as "Read as …".
+- `arc-converse.js` handles greetings and small talk, repairs typing mistakes and answers up to four questions asked in one breath, in order. Corrections are shown as "Read as …".
 - `arc-orb.js` draws the orb. Without WebGL a still orb is shown.
 - The microphone is off while Arc speaks, and released when the chat closes, is muted or the tab is hidden.
 - Saying “Hindi mein bolo” or “speak in English” switches the language.
 - Voice chat needs Chrome, Edge or Safari. Firefox has no speech recognition.
-- Arc's voice is recorded. `assets/audio/arc/` holds one small MP3 per sentence, named after its text, and only the sentences being spoken are downloaded. Sentences without a recording, a slow connection or another voice picked in Arc's settings use the browser's voice.
+- Arc's voice is recorded. `assets/audio/arc/` holds one small MP3 per answer, named after its text, and only what is being said is downloaded. Text without a recording, a slow connection or another voice picked in Arc's settings use the browser's voice.
 
-After editing an answer, record the new sentences. This runs offline with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) and skips what already exists:
+After editing an answer, record it again. This runs offline with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) and skips what already exists:
 
 ```
 pip install kokoro-onnx lameenc
