@@ -188,12 +188,13 @@
         dx+=(px-dx)*.24;dy+=(py-dy)*.24;
         cursor.style.translate=dx+"px "+dy+"px";
       }
-      if(now-last<32&&!dirty)return;
+      if((now-last<32||(window.modelTurning&&now-last<120))&&!dirty)return;
       time+=Math.min(.09,(now-last)*.001);
     }else if(!dirty)return;
+    const paint=dirty||!window.modelTurning; // the backdrop holds still while the model is in the hand
     last=now;dirty=false;
     angle.textContent=$("#stack").getAttribute("aria-valuenow").padStart(3,"0")+"°";
-    render();
+    if(paint)render();
   }
   requestAnimationFrame(animate);
   const observer=new IntersectionObserver(entries=>{

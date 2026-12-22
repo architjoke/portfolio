@@ -138,3 +138,38 @@ dialog#assistant.arc::backdrop{background:#02040acc;backdrop-filter:blur(3px)}
 .arc-share span{flex:1 1 220px}
 .arc-share button{padding:6px 12px;border-radius:99px;border:1px solid #68f4db;color:#68f4db;font-size:12.5px;cursor:pointer}
 .arc-share button:first-of-type{background:#68f4db;color:#04070e}
+
+/* voice chat */
+.arc .arc-talk[hidden]{display:none}
+.arc.talking :is(.arc-form,.arc-chips,.arc-legal,.arc-activity){display:none}
+.arc .arc-talk{width:100%;max-width:none;margin:0 0 8px;padding:14px;border-radius:18px;border:1px solid #68f4db3d;background:radial-gradient(120% 140% at 50% 0,#68f4db1a,#7c3aed14 55%,#0b1422)}
+.arc-talk-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.arc-talk-top b{font:600 14px/1.3 Inter,sans-serif;color:#fff}
+.arc-talk-top b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#68f4db}
+.arc-talk[data-state=speaking] b::before{background:#a78bfa}
+.arc-talk:is([data-state=paused],[data-state=connecting]) b::before{background:#fbbf24}
+.arc-talk select{min-height:36px;padding:6px 8px;border-radius:10px;border:1px solid #ffffff26;background:#0d1626;color:#fff;font:500 12.5px Inter,sans-serif;max-width:58%}
+.arc-wave{display:flex;align-items:center;justify-content:center;gap:4px;height:58px;margin:8px 0 4px}
+.arc-wave i{flex:0 1 5px;height:100%;border-radius:5px;background:linear-gradient(#a78bfa,#68f4db);transform:scaleY(.08);transition:transform .09s linear;opacity:.9}
+.arc-talk:not([data-state=listening],[data-state=speaking]) .arc-wave i{transform:scaleY(.08)!important}
+.arc-talk[data-state=speaking] .arc-wave i{animation:arc-voice .62s ease-in-out infinite alternate;background:linear-gradient(#68f4db,#8b5cf6)}
+.arc-talk[data-state=speaking] .arc-wave i:nth-child(3n){animation-duration:.47s;animation-delay:-.2s}
+.arc-talk[data-state=speaking] .arc-wave i:nth-child(4n+1){animation-duration:.8s;animation-delay:-.5s}
+.arc-talk[data-state=speaking] .arc-wave i:nth-child(5n+2){animation-duration:.55s;animation-delay:-.35s}
+.arc-talk[data-state=thinking] .arc-wave i{animation:arc-blink 1s ease-in-out infinite}
+.arc-talk[data-state=paused] .arc-wave i{opacity:.35}
+@keyframes arc-voice{from{transform:scaleY(.1)}to{transform:scaleY(.72)}}
+#talk-caption{min-height:44px;max-height:88px;overflow-y:auto;margin:0 0 12px;text-align:center;font-size:14.5px;line-height:1.5;color:#dce7f3;overflow-wrap:anywhere}
+.arc-talk-buttons{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px}
+.arc-talk-buttons button{min-height:44px;padding:8px;border-radius:13px;border:1px solid #ffffff26;background:#ffffff0d;color:#e8eef6;font:600 13.5px Inter,sans-serif;transition:background .2s,filter .2s}
+.arc-talk-buttons button:hover:not(:disabled){background:#ffffff1c}
+.arc-talk-buttons button:disabled{opacity:.45}
+.arc-talk-buttons #talk-main{border-color:transparent;background:var(--hot);color:#04131a}
+.arc-talk-buttons #talk-main:hover:not(:disabled){background:var(--hot);filter:brightness(1.1)}
+.arc-talk-buttons #talk-end{color:#ffb4b4;border-color:#ff8a8a4d}
+.arc-talk-cta{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:14px;padding:13px 16px;text-align:left;border-radius:14px;border:1px solid #68f4db52;background:linear-gradient(100deg,#68f4db21,#7c3aed26);color:#fff;transition:border-color .25s,filter .25s}
+.arc-talk-cta:hover{border-color:var(--hot);filter:brightness(1.12)}
+.arc-talk-cta svg{width:26px;height:26px;color:var(--hot);flex:none}
+.arc-talk-cta b,.arc-talk-cta small{display:block}
+.arc-talk-cta b{font:600 15px/1.3 Inter,sans-serif}
+.arc-talk-cta small{margin-top:2px;font:400 12.5px/1.4 Inter,sans-serif;color:#b5c8df}

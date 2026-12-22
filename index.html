@@ -18,25 +18,27 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/img/favicon.svg">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=28">
-  <link rel="stylesheet" href="assets/css/arc.css?v=26">
+  <link rel="stylesheet" href="assets/css/style.css?v=31">
+  <link rel="stylesheet" href="assets/css/arc.css?v=29">
   <link rel="stylesheet" href="assets/css/lab.css?v=27">
   <link rel="stylesheet" href="assets/css/refinements.css?v=23">
   <link rel="stylesheet" href="assets/css/work.css?v=28">
-  <script defer src="assets/js/main.js?v=28"></script>
-  <script defer src="assets/js/scene.js?v=23"></script>
-  <script defer src="assets/js/motion.js?v=26"></script>
-  <script defer src="assets/js/covers.js?v=28"></script>
+  <script defer src="assets/js/main.js?v=29"></script>
+  <script defer src="assets/js/hero-gl.js?v=30"></script>
+  <script defer src="assets/js/scene.js?v=32"></script>
+  <script defer src="assets/js/motion.js?v=31"></script>
+  <script defer src="assets/js/covers.js?v=30"></script>
   <script defer src="assets/js/lab.js?v=27"></script>
-  <script type="module" src="assets/js/world.js?v=23"></script>
+  <script type="module" src="assets/js/world.js?v=30"></script>
   <script defer src="assets/js/ppap.js?v=23"></script>
   <script defer src="assets/js/resumes.js?v=23"></script>
-  <script defer src="assets/js/knowledge.js?v=28"></script>
-  <script defer src="assets/js/arc-extra.js?v=25"></script>
-  <script defer src="assets/js/arc-hinglish.js?v=28"></script>
+  <script defer src="assets/js/knowledge.js?v=29"></script>
+  <script defer src="assets/js/arc-extra.js?v=29"></script>
+  <script defer src="assets/js/arc-hinglish.js?v=29"></script>
   <script defer src="assets/js/arc-brain.js?v=25"></script>
   <script defer src="assets/js/arc-inbox.js?v=23"></script>
-  <script defer src="assets/js/arc.js?v=26"></script>
+  <script defer src="assets/js/arc-voice.js?v=29"></script>
+  <script defer src="assets/js/arc.js?v=29"></script>
   <script defer src="assets/js/inspector.js?v=23"></script>
 </head>
 <body id="top">
@@ -529,6 +531,7 @@
         <label>Speech input<select id="language"><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="hi-IN">हिन्दी</option></select></label>
         <label>Reading voice<select id="voice"><option value="">Automatic</option></select></label>
         <label>Speed<select id="speed"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label>
+        <label>Wait for pauses<select id="pause"><option value="1600">Short</option><option value="2600" selected>Natural</option><option value="4500">Long</option></select></label>
         <label class="arc-switch">Send after speaking<input type="checkbox" id="converse"></label>
         <label class="arc-switch">Read replies aloud<input type="checkbox" id="auto-read"></label>
         <label class="arc-switch">Show how Arc understood each answer<input type="checkbox" id="arc-explain" checked></label>
@@ -540,10 +543,18 @@
       <footer class="arc-foot">
         <div class="arc-chips" aria-label="Suggested questions"></div>
         <div class="activity arc-activity" role="status"></div>
+        <section id="talk" class="arc-talk" aria-label="Voice chat with Arc" data-state="off" hidden>
+          <div class="arc-talk-top"><b id="talk-state" role="status">Connecting…</b>
+            <select id="talk-language" aria-label="Language you’ll speak"><option value="en-IN">English / Hinglish</option><option value="en-US">English (US)</option><option value="hi-IN">हिन्दी</option></select></div>
+          <div id="talk-wave" class="arc-wave" aria-hidden="true"></div>
+          <p id="talk-caption"></p>
+          <div class="arc-talk-buttons"><button type="button" id="talk-pause">Pause</button><button type="button" id="talk-main">Send now</button><button type="button" id="talk-end">End</button></div>
+        </section>
         <p class="mic-notice" id="mic-notice">Voice uses your browser’s speech service, which may process audio remotely.</p>
         <form id="question" class="arc-form">
           <button type="button" class="arc-icon" id="listen" aria-describedby="mic-notice" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
           <textarea id="query" rows="1" aria-label="Ask about Archit" placeholder="Ask about Archit…" spellcheck="false" maxlength="450" autocomplete="off"></textarea>
+          <button type="button" class="arc-icon" id="talk-start" aria-describedby="mic-notice" aria-label="Start voice chat" title="Voice chat"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></button>
           <button class="arc-send" aria-label="Send question"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
         </form>
         <p class="arc-legal mono">Enter to send · Shift+Enter for a new line · answers come from Archit's public profile</p>

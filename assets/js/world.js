@@ -143,11 +143,28 @@ function start() {
 
   const clock = new THREE.Clock();
   let t = 0;
-  function frame() {
+  // This is a backdrop, so it gives way when the device can't keep up. Every step down draws
+  // fewer pixels or fewer frames, and leaves the time to whatever the visitor is looking at.
+  const steps = [[pixel, 1], [Math.min(pixel, 1), 2], [0.7, 3], [0.6, 4]];
+  let step = 0, seen = 0, late = 0, before = 0, tick = 0;
+  function pace(now) {
+    const gap = now - before; before = now;
+    if (now < 3000 || gap > 250 || step === steps.length - 1) return;
+    seen++; if (gap > 21) late++;
+    if (seen < 60) return;
+    if (late > 24) {
+      const ratio = steps[++step][0];
+      renderer.setPixelRatio(ratio); u.uPixel.value = ratio; resize();
+    }
+    seen = late = 0;
+  }
+  function frame(now = 0) {
     requestAnimationFrame(frame);
     if (document.hidden || document.querySelector("dialog[open]")) return;
+    pace(now);
+    if (window.modelTurning || ++tick % steps[step][1]) return;
     const still = typeof reduced !== "undefined" && reduced;
-    const dt = Math.min(clock.getDelta(), 0.05);
+    const dt = Math.min(clock.getDelta(), 0.1);
     if (!still) t += dt;
     u.uTime.value = t;
     // morph toward the chapter; reduced motion snaps instead of travelling

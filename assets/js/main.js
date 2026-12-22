@@ -192,7 +192,8 @@ $("#study").addEventListener("close", () => {
     $("#work").scrollIntoView({behavior:"instant"});
   }
 });
-addEventListener("hashchange", syncStudy);
+// A late event for an address we have already left must not reopen a closed study.
+addEventListener("hashchange", e => { if (e.newURL === location.href) syncStudy(); });
 if (location.hash.startsWith("#project/")) syncStudy();
 
 function terminal() {

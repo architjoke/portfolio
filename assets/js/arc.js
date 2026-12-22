@@ -28,7 +28,7 @@ const STARTERS = {
     ["How does he take feedback?", "feedback"], ["A deadline he missed", "deadlines"]
   ]
 };
-let hiringConversation = false, previous = "", generation = 0, speaking, recognition, brain, modelPromise, modelState = "idle", indexSize = 0, modelMB, brainPromise, replyLang = "en";
+let hiringConversation = false, previous = "", generation = 0, speaking, brain, modelPromise, modelState = "idle", indexSize = 0, modelMB, brainPromise, replyLang = "en";
 
 /* ---------------------------------------------------------------- model */
 function setStatus(state, text, pct) {
@@ -132,13 +132,14 @@ function userBubble(text) {
   log.append(m);
 }
 function thinking() {
+  talk.think();
   const m = el("div", "arc-msg arc-bot arc-thinking");
   m.innerHTML = `<span class="arc-dot"></span><span class="arc-dot"></span><span class="arc-dot"></span><em>${modelState === "ready" ? `Understanding your question · comparing with ${indexSize} examples` : "Thinking…"}</em>`;
   log.append(m); scrollChat();
   return m;
 }
 async function typeInto(node, text, turn) {
-  if (reduced) { node.textContent = text; return; }
+  if (reduced || talk.on) { node.textContent = text; return; } // spoken replies start at once
   const words = text.split(/(\s+)/);
   node.textContent = "";
   for (let i = 0; i < words.length; i++) {
@@ -252,7 +253,8 @@ async function botMessage(text, { source = "about", topic, r = {}, id, turn, opt
     m.append(alt);
   }
   scrollChat();
-  if (tts && $("#auto-read").checked) speak(text, tools.querySelector("button"));
+  if (talk.on) talk.answer(text, options);
+  else if (tts && $("#auto-read").checked) speak(text, tools.querySelector("button"));
 }
 const META_TEXT = lang => {
   const model = "MiniLM L12 · " + (modelMB || "") + " MB";
@@ -271,13 +273,13 @@ const META_TEXT = lang => {
 /* ---------------------------------------------------------------- personality */
 const sassTurn = {};
 function sass(r) {
-  const list = (window.ARC_SASS || {})[r.sass] || ["That’s outside my world. I only know about Archit, but I know him really well. Ask me about his work?"];
+  const list = (window.ARC_SASS || {})[r.sass] || ["That’s outside what I can help with. I know Archit’s work well."];
   const i = (sassTurn[r.sass] = ((sassTurn[r.sass] ?? Math.floor(Math.random() * list.length)) + 1) % list.length);
   const x = r.subject && r.sass === "celebrity" ? r.subject : "That person";
   const en = list[i].replace(/\{x\}/g, () => x).replace("{contributions}", $("[data-stat=contributions]")?.textContent || "190+");
   if (r.lang === "hinglish" && window.ARC_SASS_HL) return (ARC_SASS_HL[r.sass] || ARC_SASS_HL.general) + ARC_HL_UI.sassTail;
-  return ArcBrain.localize(r.lang, en.replace(/(?<=[.!]) [^.!?]*\?$/, "") + " What did you want to ask about Archit?",
-    (ARC_SASS_HI[r.sass] || ARC_SASS_HI.general) + " अर्चित के बारे में क्या पूछना चाहते थे?");
+  return ArcBrain.localize(r.lang, en.replace(/(?<=[.!]) [^.!?]*\?$/, "") + " What would you like to know about Archit?",
+    (ARC_SASS_HI[r.sass] || ARC_SASS_HI.general) + " अर्चित के बारे में क्या जानना चाहेंगे?");
 }
 
 /* ---------------------------------------------------------------- ask */
@@ -287,7 +289,8 @@ function shareQuestion(text, meta) {
 }
 let offerShare = null; // an unanswered question the visitor may choose to share
 let pending = null; // last question Arc wasn’t sure about; a follow-up pick teaches it
-async function ask(question, direct) {
+// heardIn: the language a voice visitor spoke, when the words alone don’t show it.
+async function ask(question, direct, heardIn) {
   const input = question.trim();
   if (!input) return;
   endMic(); speakStop();
@@ -306,7 +309,7 @@ async function ask(question, direct) {
   userBubble(input);
   const wait = thinking();
   let r;
-  const lang = direct ? replyLang : ArcBrain.language(input);
+  const lang = heardIn || (direct ? replyLang : ArcBrain.language(input));
   try { r = direct ? { id: direct, via: "context", lang } : await (await getBrain()).route(input, previous); }
   catch { r = { kind: "unsure", text: ArcBrain.localize(lang, "Please try rephrasing.", "सवाल दूसरे तरीके से पूछिए।"), suggest: ["intro","projects"], lang }; }
   if (turn !== generation) return;
@@ -370,36 +373,79 @@ async function ask(question, direct) {
 
 
 
-/* ---------------------------------------------------------------- voice (from v4, unchanged behaviour) */
+/* ---------------------------------------------------------------- voice */
+// The listening and speaking engines live in arc-voice.js.
+const SPEAKER_ICON = '<svg viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9H5zM17 9a4 4 0 0 1 0 6"/></svg>';
+const MIC_FAIL = {
+  "not-allowed": "Microphone permission denied.", "service-not-allowed": "Voice input is blocked here.",
+  network: "Speech service unavailable.", "no-speech": "No speech detected.", "audio-capture": "No microphone found.",
+  "language-not-supported": "This browser can’t listen in that language."
+};
+const mouth = tts && ArcVoice.createMouth({ tts, Utterance: window.SpeechSynthesisUtterance });
+// Phones allow one microphone user at a time, so the clean-up stage is for desktop Chrome and Edge.
+const canClean = !!(navigator.userAgentData && !navigator.userAgentData.mobile && navigator.mediaDevices?.getUserMedia && window.AudioContext);
+const capture = canClean ? ArcVoice.createCapture({
+  media: navigator.mediaDevices, Context: window.AudioContext,
+  onLevel: (level, voiced) => { ear?.voice(voiced); talk.level(level); }
+}) : null;
+const ear = Recognition ? ArcVoice.createEar({ Recognition, getTrack: () => capture?.track }) : null;
+if (/^hi\b/i.test(navigator.language || "")) locale.value = "hi-IN";
+const patience = () => Number($("#pause").value);
+let micTurn = 0;
+// Resolves to a failure code, or "" when listening can start.
+async function openMic() {
+  if (!capture) return "";
+  try { await capture.open(); return ""; }
+  catch (e) { return e.name === "NotAllowedError" ? "not-allowed" : e.name === "NotFoundError" ? "audio-capture" : ""; }
+}
 function speakStop() {
+  mouth?.stop();
   if (!speaking) return;
-  const cur = speaking; speaking = null; tts.cancel();
-  cur.button.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9H5zM17 9a4 4 0 0 1 0 6"/></svg>';
+  speaking.innerHTML = SPEAKER_ICON; speaking = null;
   chatBox.classList.remove("active"); activity.textContent = "";
 }
 function endMic() {
-  if (!recognition) return;
-  const s = recognition; recognition = null; s.abort();
+  micTurn++;
+  talk.hold();
+  ear?.cancel();
+  if (!talk.on) capture?.close();
+  if (mic.getAttribute("aria-pressed") !== "true") return;
   mic.setAttribute("aria-pressed", "false"); mic.setAttribute("aria-label", "Start voice input");
   chatBox.classList.remove("active"); activity.textContent = "";
 }
+// Arc answers in the language of the question. Speech services write English words said by a
+// Hindi speaker in Latin letters, and English sentences in Devanagari, so check for both.
+const SPOKEN_ENGLISH = /(?:^|\s)(व्हाट|वॉट|हाउ|व्हेयर|वेयर|व्हेन|वेन|व्हाई|वाई|हू|इज|इज़|आर|डज|डज़|डू|डिड|हैज|हैज़|कैन|हिज|हिज़|ही|यू|टेल|मी|अबाउट|द|ऑफ|शुड|वी)(?=\s|$)/g;
+function heardIn(said) {
+  const lang = ArcBrain.language(said);
+  if (locale.value !== "hi-IN") return lang;
+  if (lang === "hi") {
+    const words = said.split(/\s+/).length, english = (said.match(SPOKEN_ENGLISH) || []).length;
+    return english >= 2 && english / words >= .4 ? "en" : "hi";
+  }
+  return lang === "en" && said.split(/\s+/).length <= 3 ? "hi" : lang;
+}
+function voiceFor(text) {
+  const hindi = isHindi(text), hinglish = !hindi && replyLang === "hinglish";
+  const all = tts.getVoices(), found = ArcVoice.pickVoice(all, { hindi, hinglish, locale: locale.value, chosen: voice.value });
+  return {
+    voice: found, rate: Number($("#speed").value),
+    lang: hindi ? "hi-IN" : locale.value === "en-US" ? "en-US" : "en-IN",
+    missing: hindi && all.length > 0 && !found
+  };
+}
 function speak(text, button) {
-  endMic();
-  const same = speaking?.button === button;
-  speakStop();
-  if (same || !tts) return;
-  const audio = new SpeechSynthesisUtterance(text);
-  audio.lang = isHindi(text) ? "hi-IN" : locale.value === "en-US" ? "en-US" : "en-IN";
-  audio.rate = Number($("#speed").value);
-  const v = tts.getVoices().find((x) => x.voiceURI === voice.value);
-  if (v) { audio.voice = v; audio.lang = v.lang; }
-  speaking = { button, audio };
-  audio.onend = () => { if (speaking?.audio === audio) speakStop(); };
-  audio.onerror = () => { if (speaking?.audio !== audio) return; speakStop(); activity.textContent = "Couldn’t play this voice. Try another one in settings."; };
+  if (talk.on) { talk.say(text); return; }
+  const same = speaking === button;
+  endMic(); speakStop();
+  if (same || !mouth) return;
+  const how = voiceFor(text);
+  if (how.missing) { activity.textContent = "This device has no Hindi voice installed."; return; }
+  speaking = button;
   button.textContent = "■";
   chatBox.classList.add("active");
   activity.textContent = "Reading aloud · tap ■ to stop";
-  tts.speak(audio);
+  mouth.say(text, { ...how, onEnd: speakStop, onError: () => { speakStop(); activity.textContent = "Couldn’t play this voice. Try another one in settings."; } });
 }
 if (tts) {
   const listVoices = () => {
@@ -409,31 +455,203 @@ if (tts) {
     for (const v of tts.getVoices().filter((x) => /^(en|hi)[-_]/i.test(x.lang))) voice.add(new Option(v.name + " · " + v.lang, v.voiceURI));
     if ([...voice.options].some((o) => o.value === saved)) voice.value = saved;
   };
-  listVoices(); tts.addEventListener("voiceschanged", listVoices);
+  listVoices(); tts.addEventListener?.("voiceschanged", listVoices);
 } else for (const c of [voice, $("#speed"), $("#auto-read")]) c.parentElement.hidden = true;
+
+// Mic button: dictate into the text box. Pauses are fine, tapping again finishes.
 if (!Recognition) { $("#mic-notice").hidden = true; mic.disabled = true; mic.title = "Voice input isn’t available in this browser."; }
-mic.onclick = () => {
-  if (recognition) { endMic(); query.focus(); return; }
-  speakStop();
-  const s = new Recognition();
-  recognition = s; s.lang = locale.value; s.interimResults = true; s.continuous = false;
+mic.onclick = async () => {
+  if (mic.getAttribute("aria-pressed") === "true") {
+    if (ear.active) { activity.textContent = "Finishing…"; ear.finish(); } else endMic();
+    return;
+  }
+  endMic(); speakStop();
+  const mine = micTurn, send = $("#converse").checked, typed = query.value.trim();
+  const put = (said) => { query.value = (typed ? typed + " " : "").concat(said).slice(0, query.maxLength); autosize(); };
   mic.setAttribute("aria-pressed", "true"); mic.setAttribute("aria-label", "Stop voice input");
-  chatBox.classList.add("active"); activity.textContent = "Listening… tap the mic to stop.";
-  let transcript = "", failure = "";
-  s.onresult = (e) => { if (s !== recognition) return; transcript = Array.from(e.results, (x) => x[0].transcript).join("").trim(); query.value = transcript.slice(0, query.maxLength); autosize(); };
-  s.onerror = (e) => { failure = ({ "not-allowed": "Microphone permission denied.", "service-not-allowed": "Voice input is blocked here.", network: "Speech service unavailable.", "no-speech": "No speech detected.", "audio-capture": "No microphone found." })[e.error] || "Couldn’t hear that."; };
-  s.onend = () => {
-    if (recognition !== s) return;
-    endMic();
-    if (failure || !transcript) activity.textContent = (failure || "No speech detected.") + " Try again or type your question.";
-    else if ($("#converse").checked) ask(query.value);
-    else { activity.textContent = "Review your question and press Enter."; query.focus(); }
-  };
-  try { s.start(); } catch { endMic(); activity.textContent = "Voice input unavailable. Please type your question."; }
+  chatBox.classList.add("active"); activity.textContent = "Starting the microphone…";
+  const failed = (why) => { endMic(); activity.textContent = (MIC_FAIL[why] || "Voice input unavailable.") + " Try again or type your question."; };
+  const blocked = await openMic();
+  if (mine !== micTurn) return;
+  if (blocked) return failed(blocked);
+  activity.textContent = "Listening… take your time. Tap the mic when you’re done.";
+  ear.start({
+    lang: locale.value, wait: 15000,
+    patience: send ? patience() : Math.max(6000, patience() * 2),
+    onText: put,
+    onDone: (said) => {
+      endMic();
+      if (!said) return failed("no-speech");
+      put(said);
+      if (send) ask(query.value, undefined, typed ? undefined : heardIn(said));
+      else { activity.textContent = "Review your question and press Enter."; query.focus(); }
+    },
+    onFail: (why, said) => { if (said) put(said); failed(why); }
+  });
 };
-$("#converse").parentElement.hidden = !Recognition;
+$("#converse").parentElement.hidden = $("#pause").parentElement.hidden = !Recognition;
 $("#converse").onchange = () => { if ($("#converse").checked && tts) $("#auto-read").checked = true; };
 $("#auto-read").onchange = () => { if (!$("#auto-read").checked) speakStop(); };
+
+/* ---------------------------------------------------------------- voice chat */
+// Hands-free: listen → think → speak → listen. The microphone is off while Arc talks, so it never hears itself.
+function createTalk() {
+  const dock = $("#talk"), label = $("#talk-state"), caption = $("#talk-caption"), wave = $("#talk-wave");
+  const main = $("#talk-main"), pauseBtn = $("#talk-pause"), lang = $("#talk-language");
+  const bars = Array.from({ length: 32 }, () => el("i"));
+  wave.append(...bars);
+  const levels = bars.map(() => 0);
+  const ORDER = [["first", "1st", "one", "pehla", "pehli", "पहला", "पहली"], ["second", "2nd", "two", "doosra", "dusra", "दूसरा", "दूसरी"], ["third", "3rd", "three", "teesra", "तीसरा", "तीसरी"], ["fourth", "4th", "four", "chautha", "चौथा", "चौथी"]];
+  const END = /^(?:arc )?(?:stop|end|exit|bye|bye bye|goodbye|end (?:the )?(?:chat|call|conversation)|stop (?:the )?(?:chat|voice chat|listening)|that'?s (?:all|it)|bas|band karo|alvida|बस|बंद करो|अलविदा)(?: thanks?| thank you)?$/i;
+  const AGAIN = /^(?:please )?(?:repeat(?: that| it)?|say (?:that|it) again|come again|phir se bolo|dobara bolo|फिर से बोलो|दोबारा बोलो|फिर से)(?: please)?$/i;
+  const TO_HINDI = /^(?:please )?(?:(?:speak|talk|answer|reply|continue|switch|chat)(?: to me)?(?: to| in)? hindi|hindi(?: please)?|(?:kya (?:aap|hum) )?hindi (?:me|mein|main)(?: (?:baat|bolo|boliye|baat karo|baat kijiye|baat karein|jawab do|jawab dijiye|bol sakte ho|bol sakte hain|baat kar sakte hain))?)(?: please)?$|^(?:कृपया )?(?:हिंदी|हिन्दी) (?:में|मे)(?: (?:बोलो|बोलिए|बात करो|बात कीजिए|बात करें|जवाब दो|जवाब दीजिए))?$/i;
+  const TO_ENGLISH = /^(?:please )?(?:(?:speak|talk|answer|reply|continue|switch|chat)(?: to me)?(?: to| in)? english|english(?: please)?|english (?:me|mein|main)(?: (?:baat karo|bolo|boliye|baat kijiye|baat karein|jawab do|jawab dijiye))?)(?: please)?$|^(?:कृपया )?(?:अंग्रेज़ी|अंग्रेजी|इंग्लिश) (?:में|मे)(?: (?:बोलो|बोलिए|बात करो|बात कीजिए|बात करें|जवाब दो|जवाब दीजिए))?$|^स्पीक (?:इन )?इंग्लिश$/i;
+  let on = false, state = "off", timer, last = "", choices = null, turn = 0;
+  const TEXT = {
+    connecting: ["Connecting…", "Cancel"], listening: ["Listening", "Send now"], thinking: ["Thinking", "Please wait"],
+    speaking: ["Arc is speaking", "Interrupt"], paused: ["Paused", "Continue"]
+  };
+  function show(next, words, title) {
+    state = dock.dataset.state = next;
+    label.textContent = title || TEXT[next][0];
+    main.textContent = TEXT[next][1];
+    main.disabled = next === "thinking";
+    pauseBtn.disabled = next === "paused" || next === "connecting";
+    if (words != null) caption.textContent = words;
+    chatBox.classList.toggle("active", next === "listening" || next === "speaking");
+  }
+  const hint = () => locale.value === "hi-IN" ? "बोलिए, मैं सुन रहा हूँ। आराम से, बीच में रुक सकते हैं।" : "Go ahead. It’s fine to pause and think.";
+  function hold() { clearTimeout(timer); turn++; }
+  function use(value) { locale.value = lang.value = value; replyLang = value === "hi-IN" ? "hi" : "en"; }
+  function pause(title, words) {
+    if (!on) return;
+    hold(); ear.cancel(); mouth.stop(); capture?.close();
+    show("paused", words ?? "Tap Continue when you’re ready.", title);
+  }
+  async function listen() {
+    if (!on) return;
+    hold();
+    const mine = turn;
+    if (capture && !capture.on) show("connecting", "Allow the microphone if your browser asks.");
+    const blocked = await openMic();
+    if (!on || mine !== turn) return;
+    if (blocked) return lost(blocked);
+    show("listening", hint());
+    ear.start({
+      lang: locale.value, patience: patience(), wait: 25000,
+      onText: (said) => { caption.textContent = said; if (!capture?.on) level(.45 + Math.random() * .5); },
+      onDone: heard,
+      onFail: (why, said) => said ? heard(said) : lost(why)
+    });
+  }
+  function lost(why) {
+    if (why === "no-speech") pause("Still there?", "I didn’t hear anything. Tap Continue to keep talking.");
+    else pause("Microphone problem", (MIC_FAIL[why] || "Voice input unavailable.") + " Check it and tap Continue, or end voice chat and type.");
+  }
+  function chosen(said) {
+    if (!choices) return null;
+    const words = said.toLowerCase().replace(/[.,!?।]/g, "").trim();
+    return choices.find((id) => profileTopics[id][0].toLowerCase() === words) ||
+      choices.find((_, i) => ORDER[i]?.some((w) => new RegExp("^(?:the |number |option )?" + w + "(?: one| option| wala| wali| वाला| वाली)?$", "i").test(words))) || null;
+  }
+  async function heard(said) {
+    if (!on) return;
+    const plain = said.replace(/[.,!?।]/g, "").trim();
+    if (!plain) return listen();
+    if (END.test(plain)) return stop();
+    if (AGAIN.test(plain) && last) return say(last);
+    if (TO_HINDI.test(plain)) { use("hi-IN"); return say("ज़रूर, अब हम हिंदी में बात करेंगे। अर्चित के बारे में क्या जानना चाहेंगे?"); }
+    if (TO_ENGLISH.test(plain)) { use(locale.value === "en-US" ? "en-US" : "en-IN"); return say("Certainly, we’ll continue in English. What would you like to know about Archit?"); }
+    const spoke = heardIn(said);
+    if (spoke === "en" && locale.value === "hi-IN") { // follow the visitor into English
+      use("en-IN");
+      // English written in Devanagari can’t be matched reliably, so hear it again in English.
+      if (isHindi(said)) return say("I’ve switched to English for you. Could you please say that once more?");
+    }
+    const pick = chosen(said);
+    const choiceLang = replyLang; // naming an option in English doesn’t change the conversation’s language
+    choices = null;
+    caption.textContent = said;
+    try {
+      if (pick) { if (pending && brain) brain.learn(pending, pick); pending = null; await ask(profileTopics[pick][0], pick, choiceLang); }
+      else await ask(said.slice(0, query.maxLength), undefined, spoke);
+    } catch (e) {
+      console.warn("Voice turn failed:", e);
+      if (on && state === "thinking") say(ArcBrain.localize(spoke, "I’m sorry, something went wrong. Could you please ask me again?", "क्षमा कीजिए, कुछ गड़बड़ हो गई। कृपया फिर से पूछिए।"));
+    }
+  }
+  function say(text) {
+    if (!on) return;
+    hold(); ear.cancel(); mouth.stop();
+    last = text;
+    const mine = turn, how = voiceFor(text);
+    const then = (ms) => { if (on && mine === turn) timer = setTimeout(listen, ms); };
+    if (how.missing) { show("speaking", text, "No Hindi voice on this device"); then(Math.min(9000, 1500 + text.length * 45)); return; }
+    show("speaking", "");
+    mouth.say(text, {
+      ...how,
+      onPiece: (piece) => { caption.textContent = piece; },
+      onEnd: () => then(300), // let the room go quiet first
+      onError: () => { show("speaking", text, "Couldn’t play the voice"); then(Math.min(9000, 1500 + text.length * 45)); }
+    });
+  }
+  function answer(text, options) {
+    choices = options || null;
+    say(options ? text + " " + options.map((id) => profileTopics[id][0]).join(", ") + "." : text);
+  }
+  function level(value) {
+    if (!on || state !== "listening") return;
+    levels.push(value); levels.shift();
+    // Newest sound in the middle, older sound moves outwards.
+    bars.forEach((bar, i) => { bar.style.transform = `scaleY(${(.08 + .92 * levels[levels.length - 1 - Math.floor(Math.abs(i - 15.5))]).toFixed(2)})`; });
+  }
+  async function start() {
+    if (on) return;
+    endMic(); speakStop();
+    generation++; log.querySelectorAll(".arc-thinking").forEach((n) => n.remove());
+    on = true; last = ""; choices = null; levels.fill(0);
+    bars.forEach((bar) => { bar.style.transform = ""; });
+    lang.value = locale.value;
+    $("#settings").hidden = true; $("#arc-settings-btn").setAttribute("aria-expanded", "false");
+    activity.textContent = "";
+    dock.hidden = false; chatBox.classList.add("talking");
+    log.setAttribute("aria-live", "off"); // Arc already reads its replies aloud
+    main.focus({ preventScroll: true });
+    if (!capture) return greet();
+    hold();
+    const mine = turn;
+    show("connecting", "Allow the microphone if your browser asks.");
+    const blocked = await openMic();
+    if (!on || mine !== turn) return;
+    if (blocked) lost(blocked); else greet();
+  }
+  const greet = () => say(locale.value === "hi-IN" ? "नमस्ते, मैं आर्क हूँ, अर्चित का सहायक। आपका स्वागत है। उनके बारे में क्या जानना चाहेंगे?" : "Hello and welcome. I’m Arc, Archit’s assistant. What would you like to know about him?");
+  function stop() {
+    if (!on) return;
+    on = false; state = "off"; hold(); choices = null;
+    ear.cancel(); mouth.stop(); capture?.close();
+    dock.hidden = true; chatBox.classList.remove("talking", "active");
+    log.setAttribute("aria-live", "polite");
+    if (chatBox.open && innerWidth > 700) query.focus({ preventScroll: true });
+  }
+  main.onclick = () => {
+    if (state === "listening") { if (caption.textContent !== hint()) ear.finish(); else caption.textContent = "I’m listening. Say your question first."; }
+    else if (state === "connecting") stop();
+    else if (state === "speaking" || state === "paused") { mouth.stop(); listen(); }
+  };
+  pauseBtn.onclick = () => { if (state === "thinking") generation++, log.querySelectorAll(".arc-thinking").forEach((n) => n.remove()); pause(); };
+  $("#talk-end").onclick = stop;
+  lang.onchange = () => { use(lang.value); if (state === "listening") listen(); };
+  return {
+    get on() { return on; }, get state() { return state; },
+    start, stop, pause, say, answer, level, hold,
+    think() { if (on) show("thinking"); }
+  };
+}
+const talk = createTalk();
+const canTalk = !!(Recognition && tts);
+if (!canTalk) { $("#talk-start").disabled = true; $("#talk-start").title = "Voice chat isn’t available in this browser. Chrome, Edge and Safari support it."; }
+$("#talk-start").onclick = talk.start;
 
 /* ---------------------------------------------------------------- shell */
 function autosize() { query.style.height = "auto"; query.style.height = Math.min(query.scrollHeight, 120) + "px"; }
@@ -441,7 +659,7 @@ function resetAssistant() {
   hiringConversation = false;
   replyLang = "en"; offerShare = pending = null;
   $("#arc-settings-btn").setAttribute("aria-expanded", "false");
-  generation++; endMic(); speakStop(); previous = ""; query.value = ""; autosize();
+  generation++; talk.stop(); endMic(); speakStop(); previous = ""; query.value = ""; autosize();
   chatBox.classList.remove("has-chat");
   const w = el("div", "arc-welcome");
   w.innerHTML = `<h2>Meet <span>Archit.</span></h2>
@@ -469,6 +687,12 @@ function resetAssistant() {
     groups.append(button);
   }
   choose("Overview");
+  if (canTalk) {
+    const call = el("button", "arc-talk-cta");
+    call.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg><span><b>Talk with Arc</b><small>Voice chat: you speak, Arc answers aloud</small></span>';
+    call.onclick = talk.start;
+    w.append(call);
+  }
   w.append(groups);
   w.append(grid, el("p", "arc-private mono", window.arcInbox?.on ? "🔒 Runs on your device · you chose to share questions I can’t answer" : window.arcInbox?.available ? "🔒 Runs on your device · nothing is shared unless you tap Send" : "🔒 Runs on your device · nothing you type is sent anywhere"));
   log.replaceChildren(w);
@@ -495,8 +719,13 @@ $("#question").onsubmit = (e) => { e.preventDefault(); ask(query.value); };
 query.addEventListener("input", autosize);
 query.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(query.value); } });
 chatBox.addEventListener("click", (e) => { if (e.target === chatBox) chatBox.close(); });
-chatBox.onclose = () => { log.querySelectorAll(".arc-thinking").forEach(n => n.remove()); generation++; endMic(); speakStop(); activity.textContent = ""; };
-document.addEventListener("visibilitychange", () => { if (document.hidden) { endMic(); speakStop(); } });
+function hush() { log.querySelectorAll(".arc-thinking").forEach(n => n.remove()); generation++; talk.stop(); endMic(); speakStop(); activity.textContent = ""; }
+chatBox.onclose = hush;
+// Browsers can delay the close event, and the microphone must not wait for it.
+const closeBox = chatBox.close.bind(chatBox);
+chatBox.close = (value) => { hush(); closeBox(value); };
+chatBox.addEventListener("cancel", hush);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) return; if (talk.on) talk.pause("Paused", "You left the page, so I stopped listening. Tap Continue to go on."); else { endMic(); speakStop(); } });
 setStatus("idle", "On-device AI · semantic search", 0);
 resetAssistant();
 

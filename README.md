@@ -9,7 +9,7 @@ An interactive portfolio that introduces my work by letting you use it: a 3D wor
 | Feature | What it does | Built with |
 |---|---|---|
 | **3D world** | ~6,500 particles in WebGL that take a new shape per chapter: an embedding sphere, two sets joined by a union, a timeline helix, a terrain, a neural network, a knot of skills and a portal. Follows the cursor; falls back to a 2D canvas without WebGL. | Three.js, custom GLSL shaders |
-| **Arc, the AI assistant** | Understands paraphrases semantically, not by keywords. Shows its reasoning (“How Arc understood this”), its confidence, and asks when a question is ambiguous. Off-topic questions get a sarcastic answer in my voice, then a way back to my work. English, Hindi and Hinglish supported. | Transformers.js, fine-tuned multilingual MiniLM-L12 (quantized ONNX) running in the browser via WebAssembly |
+| **Arc, the AI assistant** | Understands paraphrases semantically, not by keywords. Shows its reasoning (“How Arc understood this”), its confidence, and asks when a question is ambiguous. Off-topic questions get a courteous reply that leads back to my work. English, Hindi and Hinglish supported, by typing or in a hands-free voice chat. | Transformers.js, fine-tuned multilingual MiniLM-L12 (quantized ONNX) running in the browser via WebAssembly |
 | **The Lab** | Four simulations cover road repairs, student enquiries, earthquake impact and GAN training. Inside Arc shows the actual local routing decision, embedding and topic probabilities when the model runs. | Canvas, SVG |
 | **Live stats** | Contributions (including private), LeetCode, the 26-week activity chart and repository activity in each case study come from my profile repo’s stats bot, refreshed every 6 hours by GitHub Actions. | [architjoke/architjoke](https://github.com/architjoke/architjoke) `data/cache.json` |
 | **Selected work** | Six 3D models, one per project, built from what each repository does: photo registration, lead scoring, single-submission grading, quake depth, credit verification and a 28 × 28 generator output. Cards load a still, come alive on hover and can be rotated in the case study. `tools/render-work.html` renders the stills. | Three.js |
@@ -34,6 +34,18 @@ Opening chat or explicitly running the Inside Arc inspector loads the local mode
 
 Unanswered questions stay on the device unless a visitor taps Send or enables automatic sharing. Do Not Track disables sharing. Voice input uses the browser’s speech service.
 
+### Voice
+
+The microphone button dictates into the text box. **Talk with Arc** starts a hands-free conversation: Arc greets, listens, answers aloud in the language of the question, then listens again.
+
+- `assets/js/arc-voice.js` holds the engines. Listening continues through short pauses and browser cut-offs, and a turn ends only after a real silence (adjustable in settings).
+- In desktop Chrome and Edge the microphone signal is cleaned first: echo and noise reduction, an 80 Hz rumble filter, a small lift around 2.8 kHz for consonants and gentle levelling. Other browsers use their own microphone handling.
+- The microphone is off while Arc speaks, and released when the chat closes, pauses or the tab is hidden.
+- Saying “Hindi mein bolo” or “speak in English” switches the language.
+- Voice chat needs Chrome, Edge or Safari. Firefox has no speech recognition.
+
+Run `node tests/arc-voice.test.cjs` for the listening and speaking engines, and open `tests/voice.html` over localhost for the full conversation with a simulated microphone.
+
 Edit approved answers in `assets/js/knowledge.js`. See [training and evaluation](training/README.md) to teach Arc new phrasings.
 
 ## Update the résumés
@@ -52,7 +64,8 @@ It writes the four PDFs to `assets/resume/` and shrinks the type until each fits
 - `assets/css/`: `style.css` (site), `arc.css` (assistant), `lab.css` (Lab, live stats, résumé picker, 3D layer), `refinements.css` (responsive layout and inspector)
 - `assets/js/`
   - `main.js`: navigation, terminal, live stats
-  - `scene.js`: processor hero
+  - `scene.js`: processor hero behaviour and 2D fallback
+  - `hero-gl.js`: draws the hero on the graphics card
   - `motion.js`: chapters, HUD, 2D fallback field
   - `world.js`: WebGL world
   - `covers.js`: project reel

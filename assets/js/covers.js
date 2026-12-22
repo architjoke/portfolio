@@ -56,14 +56,40 @@
       const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
       box.style.setProperty("--x",x*100+"%");
       box.style.setProperty("--y",y*100+"%");
-      const amount=5;
+      const amount=box.matches(".pass")?12:5;
       box.style.transform="perspective(1000px) rotateY("+((x-.5)*amount)+"deg) rotateX("+((.5-y)*amount)+"deg)";
     });
     el.onpointerleave=()=>{box.style.transform=""};
     addEventListener("motionchange",()=>{box.style.transform=""});
   }
   const pass=$(".pass");
+  // The card's light effects rest while it is off screen, so they cost nothing elsewhere on the page.
+  if(pass)new IntersectionObserver(([e])=>pass.classList.toggle("away",!e.isIntersecting),{rootMargin:"80px"}).observe(pass);
+  // The turn: the card lifts off the page, light crosses it and a ring of sparks opens behind.
+  function flourish(){
+    if(reduced||!pass.animate)return;
+    const holder=$(".pass-holder"), ease="cubic-bezier(.2,.7,.2,1)";
+    $(".pass-card").animate([{scale:1,translate:"0 0"},{scale:1.07,translate:"0 -16px",offset:.4},{scale:1,translate:"0 0"}],{duration:1050,easing:"ease-in-out"});
+    $$(".pass-side").forEach(side=>side.animate([{"--shine":"-60%"},{"--shine":"160%"}],{duration:1050,easing:"ease-in-out",pseudoElement:"::after"}));
+    const burst=document.createElement("span");
+    burst.className="pass-burst";burst.setAttribute("aria-hidden","true");
+    for(let i=0;i<2;i++){
+      const ring=document.createElement("b");burst.append(ring);
+      ring.animate([{scale:.45,opacity:0},{opacity:.75,offset:.25},{scale:1.25+i*.2,opacity:0}],{duration:1100,delay:i*140,easing:ease,fill:"both"});
+    }
+    const reach=holder.clientWidth;
+    for(let i=0;i<18;i++){
+      const spark=document.createElement("i"), a=(i+Math.random()*.6)/18*Math.PI*2, r=reach*(.4+Math.random()*.16);
+      const at=k=>Math.cos(a)*r*k+"px "+Math.sin(a)*r*k*1.12+"px";
+      burst.append(spark);
+      spark.animate([{translate:at(.45),scale:.3,opacity:0},{translate:at(.8),scale:1,opacity:1,offset:.35},{translate:at(1),scale:.2,opacity:0}],{duration:950+Math.random()*350,delay:120,easing:ease,fill:"both"});
+    }
+    $(".pass-burst")?.remove();
+    holder.prepend(burst);
+    setTimeout(()=>burst.remove(),1500);
+  }
   pass.onclick=()=>{
+    flourish();
     const flipped=pass.getAttribute("aria-pressed")!=="true";
     pass.setAttribute("aria-pressed",flipped);
     $$(".pass-side").forEach((s,i)=>s.setAttribute("aria-hidden",Boolean(i)!==flipped));

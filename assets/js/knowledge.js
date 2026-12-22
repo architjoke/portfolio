@@ -4,23 +4,23 @@
 const profileTopics = {
   intro: ["Meet Archit", "about",
     "who is archit gupta|tell me about him|introduce yourself|about archit|summary|background|profile|bio|overview|introduction|full name|who are you|who is he|elevator pitch|अर्चित कौन है|परिचय|अपने बारे में बताओ",
-    "Archit Gupta is an AI engineer and product builder based in Rohtak, India. He’s building inspection software at MSG Technologies while studying computer science at Jaypee University. His favourite part of a project is turning a real problem into something people can try.",
-    "अर्चित गुप्ता रोहतक के एआई इंजीनियर और प्रोडक्ट बिल्डर हैं। वे जयपी विश्वविद्यालय में कंप्यूटर साइंस की पढ़ाई के साथ MSG Technologies में निरीक्षण सॉफ्टवेयर बना रहे हैं। उन्हें किसी की समस्या समझकर उसका चलने वाला समाधान बनाना पसंद है।",
+    "Archit Gupta is an AI engineer and product builder based in Rohtak, India. He builds inspection software at MSG Technologies while completing his computer science degree at Jaypee University. What sets him apart is range: he can take a real problem from the first sketch to a product people can use.",
+    "अर्चित गुप्ता रोहतक के एआई इंजीनियर और प्रोडक्ट बिल्डर हैं। वे जयपी विश्वविद्यालय में कंप्यूटर साइंस की पढ़ाई के साथ MSG Technologies में निरीक्षण सॉफ्टवेयर बना रहे हैं। उनकी खासियत यह है कि वे किसी असली समस्या को समझकर उसे काम करने वाले प्रोडक्ट तक पहुँचाते हैं।",
     "shipped home journey goals"],
   personality: ["His approach", "about",
     "personality|what type of person|what kind of person|describe him|character|mindset|adaptability|adaptable|new technology|new stack|quick learner|curiosity|soft skills|स्वभाव",
-    "Quick to adapt, quick with a joke. Archit wants to know who needs a product and what would make them switch. Then he’ll learn the stack to ship it. His idea of taking a break from building products is talking about how other people built theirs.",
-    "अर्चित नई चीज़ें जल्दी सीखते हैं और उन्हें हँसी-मज़ाक भी पसंद है। उन्होंने हैकाथॉन में नई तकनीक आज़माई, जयपी में छात्रों के सवालों पर काम किया और अब मॉडल और बैकएंड दोनों बनाते हैं।",
+    "Archit is curious, adaptable and easy to work with. He starts by asking who needs a product and what would make them choose it, then learns whatever technology it takes to deliver it. You get an engineer who thinks about the customer as well as the code.",
+    "अर्चित जिज्ञासु हैं, जल्दी सीखते हैं और उनके साथ काम करना आसान है। वे पहले समझते हैं कि प्रोडक्ट किसके लिए है और लोग उसे क्यों चुनेंगे। फिर उसे बनाने के लिए ज़रूरी तकनीक सीखते हैं। यानी आपको ऐसा इंजीनियर मिलता है जो कोड के साथ ग्राहक के बारे में भी सोचता है।",
     "journey interests workflow"],
   journey: ["His journey", "experience",
     "his journey|career path|how did he start|how did archit get into ai|his story|where did he begin|career timeline|how he got started|what shaped him|professional growth|सफर|शुरुआत|करियर",
-    "Archit wandered into tech by accident. The part where he stayed up learning how to build an entire product was entirely voluntary. At Infosys Springboard he trained models to estimate earthquake damage. Now at MSG Technologies he builds the software around AI, from database design to the reports people actually use.",
-    "अर्चित संयोग से टेक में आए। अपनी कल्पना को खुद एक प्रोडक्ट में बदलने की आज़ादी उन्हें सबसे ज़्यादा पसंद आई। Infosys Springboard में मॉडल बनाने के बाद अब वे MSG Technologies में प्रोडक्ट बनाते हैं।",
+    "Archit discovered technology almost by chance and stayed because he loved building complete products. At Infosys Springboard he trained models that estimate earthquake damage. Today, at MSG Technologies, he builds the software around AI, from database design to the reports people actually use.",
+    "अर्चित संयोग से टेक में आए और पूरा प्रोडक्ट खुद बनाने की खुशी ने उन्हें यहीं रोक लिया। Infosys Springboard में उन्होंने भूकंप के नुकसान का अनुमान लगाने वाले मॉडल बनाए। आज MSG Technologies में वे डेटाबेस डिज़ाइन से लेकर अंतिम रिपोर्ट तक, एआई से जुड़ा सॉफ्टवेयर बनाते हैं।",
     "msg interests founder"],
   interests: ["His interests", "about",
     "what are his interests|passions|what excites him|what does he enjoy|curious|what motivates archit|inspiration|likes|what does he do for fun|what is he passionate about|what does he love building|why ai|रुचि|दिलचस्पी|प्रेरणा|पसंद",
-    "Startups motivate him. He likes working out why a business exists, who it serves and where the market opportunity is. That’s also why product roles appeal to him. He gets to understand the problem first, then learn whatever technology the solution needs.",
-    "अर्चित को स्टार्टअप और बिज़नेस की कहानियाँ समझना पसंद है। वे जानना चाहते हैं कि ग्राहक कौन हैं, उन्हें क्या समस्या है और बाज़ार में कहाँ अवसर है।",
+    "Archit is motivated by startups and the problems behind them: why a business exists, whom it serves and where the opportunity lies. That curiosity makes him a stronger engineer, because he understands the problem before he chooses the technology.",
+    "अर्चित को स्टार्टअप और उनके पीछे की समस्याएँ समझना पसंद है: ग्राहक कौन हैं, उन्हें क्या चाहिए और बाज़ार में अवसर कहाँ है। यही आदत उन्हें बेहतर इंजीनियर बनाती है, क्योंकि वे तकनीक चुनने से पहले समस्या समझते हैं।",
     "hobbies founder goals"],
   education: ["Education", "about",
     "where does he study|education|college|jaypee university|degree|graduation year|qualifications|highest qualification|academic background|cgpa|gpa|btech cse|student|coursework|grades|major|schooling|पढ़ाई|कॉलेज|शिक्षा|डिग्री|विश्वविद्यालय",
@@ -29,18 +29,18 @@ const profileTopics = {
     "awards journey skills"],
   hobbies: ["Outside coding", "about",
     "hobbies|outside coding|free time|what does he do for fun|outside work|business ideas|discussing business|market opportunities|शौक|खाली समय|बिज़नेस",
-    "Ask Archit about a startup over coffee and there’s a good chance the coffee goes cold. He loves figuring out who the first customers were, why they paid and where the next opportunity might be.",
-    "कोडिंग के अलावा उन्हें स्टार्टअप और बिज़नेस पर चर्चा पसंद है। वे समझना चाहते हैं कि कंपनी कैसे बनी, ग्राहक क्यों जुड़े और बाज़ार में आगे क्या मौके हैं।",
+    "Outside work, Archit enjoys studying startups: who the first customers were, why they paid and where the next opportunity might be. It’s a hobby that feeds directly into how he builds. If you enjoy talking about products, you’ll have a lot to discuss.",
+    "काम के अलावा अर्चित को स्टार्टअप और बिज़नेस को समझना पसंद है: पहले ग्राहक कौन थे, वे क्यों जुड़े और आगे कहाँ मौका है। यह शौक उनके काम में भी झलकता है। अगर आपको भी प्रोडक्ट पर बात करना पसंद है, तो उनसे अच्छी चर्चा होगी।",
     "founder interests goals"],
   founder: ["Startup ambitions", "about",
     "dream|future vision|own startup|startups|entrepreneurship|founder|long term|ambition|where does he see himself|business|स्टार्टअप|सपना",
-    "Archit wants to found his own startup. He’s working toward being able to take a thought, check whether it solves a real problem and ship the first version himself. He’s already building a personal product, but hasn’t shared what it does.",
-    "अर्चित अपना स्टार्टअप बनाना चाहते हैं। उनका लक्ष्य विचार से लेकर पहला काम करने वाला प्रोडक्ट खुद बनाने तक की पूरी प्रक्रिया सीखना है। वे अपने निजी प्रोडक्ट की जानकारी अभी साझा नहीं कर रहे हैं।",
+    "Archit hopes to found his own startup, and he’s preparing for it seriously. He is learning to take an idea, test whether it solves a real problem and ship the first version himself. For a team, that means someone who already thinks like an owner. His own product is under way and remains private for now.",
+    "अर्चित अपना स्टार्टअप बनाना चाहते हैं और इसकी तैयारी गंभीरता से कर रहे हैं। वे सीख रहे हैं कि किसी विचार को परखकर उसका पहला काम करने वाला प्रोडक्ट खुद कैसे बनाया जाए। किसी टीम के लिए इसका मतलब है ऐसा साथी जो काम को अपना मानता है। उनके अपने प्रोडक्ट की जानकारी अभी निजी है।",
     "hobbies goals leadership"],
   personal: ["Personal product", "about",
     "personal product|own product|secret product|side project now|currently building|current projects|stealth|building now|अपना प्रोडक्ट|खुद का प्रोडक्ट",
-    "His own product is still private. The work he can show you is the PPAP workflow at MSG Technologies, where a drawing becomes a report an engineer can review.",
-    "उनका अपना प्रोडक्ट अभी निजी है। MSG Technologies में वे PPAP पर काम कर रहे हैं। इसमें ड्रॉइंग से ऐसी रिपोर्ट बनती है जिसे इंजीनियर जाँच सकता है।",
+    "Archit is building a product of his own, and its details are private for now. What I can gladly show you is his PPAP work at MSG Technologies, where an engineering drawing becomes a report an engineer can review.",
+    "अर्चित अपना एक प्रोडक्ट बना रहे हैं, जिसकी जानकारी अभी निजी है। मैं आपको MSG Technologies में उनका PPAP काम ज़रूर दिखा सकता हूँ, जिसमें इंजीनियरिंग ड्रॉइंग से ऐसी रिपोर्ट बनती है जिसे इंजीनियर जाँच सकता है।",
     "ppap shipped founder"],
   leadership: ["Leading a team", "about",
     "team lead|team leader|leadership|what did he learn|lessons|failure|setback|challenge he faced|hackathon story|struggle|weakness|नेतृत्व|सीख|चुनौती",
@@ -54,8 +54,8 @@ const profileTopics = {
     "workmode interview contact"],
   humor: ["Roast Archit", "about",
     "roast archit|roast him|tell me a joke about archit|his humour|sense of humor|fun fact|funny story|make me laugh|joke about him|humour|मज़ाक|चुटकुला",
-    "Archit’s idea of a relaxing weekend is leading a hackathon team, picking a stack he’s never used and finding out the deadline is tomorrow. Somehow, that plan got CarbonX into the top 200 out of 2,600+ teams.",
-    "अर्चित का वीकेंड प्लान? नई टेक्नोलॉजी, अपनी टीम और सिर्फ़ 24 घंटे की डेडलाइन। इसी प्लान से CarbonX ने 2,600 से ज़्यादा टीमों में टॉप 200 में जगह बनाई।",
+    "Here’s a true and rather cheerful one. Archit’s idea of a relaxing weekend is leading a hackathon team with a new stack and a 24-hour deadline. That weekend took CarbonX into the top 200 of 2,600+ teams.",
+    "एक सच्ची और मज़ेदार बात बताता हूँ। अर्चित के लिए आराम वाला वीकेंड मतलब नई तकनीक, अपनी टीम और 24 घंटे की डेडलाइन। ऐसे ही एक वीकेंड ने CarbonX को 2,600 से ज़्यादा टीमों में टॉप 200 तक पहुँचाया।",
     "leadership hobbies founder"],
   home: ["Home base", "about",
     "where does he live|where is he from|hometown|location|based|city|rohtak|haryana|india|timezone|where is archit based|कहाँ रहते|कहां से|शहर|रोहतक",
@@ -80,12 +80,12 @@ const profileTopics = {
   ppap: ["Drawing automation", "experience",
     "ppap automation|engineering drawing|inspection documents|pdf extraction|gd&t|iso tolerance|ballooning|manufacturing|modules|ड्रॉइंग|रिपोर्ट|पीडीएफ",
     "His PPAP platform reads dimensions, tolerances and notes from vector PDFs, numbers each feature and prepares Excel or PDF reports. He designed a modular FastAPI backend with 15+ business modules, PostgreSQL row-level security, audit logs, S3 storage and a background job queue.",
-    "उनका PPAP प्लेटफ़ॉर्म PDF ड्रॉइंग से माप और टॉलरेंस पढ़ता है, फीचर को नंबर देता है और Excel या PDF रिपोर्ट बनाता है। इसमें FastAPI, PostgreSQL और S3 हैं।",
+    "उनका PPAP प्लेटफ़ॉर्म वेक्टर PDF ड्रॉइंग से माप, टॉलरेंस और नोट्स पढ़ता है, हर फीचर को नंबर देता है और Excel या PDF रिपोर्ट तैयार करता है। उन्होंने 15 से ज़्यादा बिज़नेस मॉड्यूल वाला FastAPI बैकएंड डिज़ाइन किया, जिसमें PostgreSQL सुरक्षा, ऑडिट लॉग, S3 स्टोरेज और जॉब क्यू हैं।",
     "backend msg skills"],
   infosys: ["Infosys internship", "experience",
     "infosys springboard internship|first ai internship|previous internship|virtual internship|इन्फोसिस",
     "During his 2025 Infosys Springboard internship, Archit built ImpactSense. He cleaned seismic records, engineered features and compared Random Forest, XGBoost and Decision Tree models for estimating damage.",
-    "2025 में Infosys Springboard में अर्चित ने ImpactSense बनाया। उन्होंने भूकंप का डेटा साफ़ किया और नुकसान के अनुमान के लिए तीन मॉडल की तुलना की।",
+    "2025 में Infosys Springboard की इंटर्नशिप में अर्चित ने ImpactSense बनाया। उन्होंने भूकंप का डेटा साफ़ किया, ज़रूरी फीचर तैयार किए और नुकसान के अनुमान के लिए Random Forest, XGBoost और Decision Tree मॉडल की तुलना की।",
     "quake journey msg"],
   skills: ["Technical skills", "skills",
     "skills|tech stack|toolkit|technologies|programming languages|tools|coding languages|proficient|what does he know|technical expertise|technical strengths|languages used|what can he build|python|typescript|javascript|c++|स्किल्स|कौशल|तकनीक|टेक स्टैक|प्रोग्रामिंग",
@@ -114,8 +114,8 @@ const profileTopics = {
     "road intent exam"],
   side: ["Side projects", "work",
     "other builds|side projects|video platform|personal experiments|smaller projects|learning projects",
-    "Beyond the main builds, Archit wrote a video platform backend with Express, MongoDB and Cloudinary to learn backend engineering properly. A few other ideas are still in the lab, and he’ll show them when they’re ready.",
-    "मुख्य प्रोजेक्ट्स के अलावा उन्होंने बैकएंड सीखने के लिए Express और MongoDB से एक वीडियो प्लेटफ़ॉर्म बैकएंड बनाया है। कुछ और आइडिया अभी तैयार हो रहे हैं।",
+    "Beyond his main projects, Archit wrote a video platform backend with Express, MongoDB and Cloudinary to learn backend engineering thoroughly. He has a few more ideas in progress and will share them when they’re ready.",
+    "मुख्य प्रोजेक्ट्स के अलावा उन्होंने बैकएंड अच्छी तरह सीखने के लिए Express, MongoDB और Cloudinary से एक वीडियो प्लेटफ़ॉर्म बैकएंड बनाया है। कुछ और विचारों पर काम चल रहा है, जिन्हें वे तैयार होने पर साझा करेंगे।",
     "interests projects workflow"],
   hackathons: ["Hackathons", "experience",
     "hackathons|ridehack|unstoppable|competitions|challenges|lnmiit|jaipur|iit madras|amazon ml challenge|हैकाथॉन|प्रतियोगिता",
@@ -144,8 +144,8 @@ const profileTopics = {
     "intent ppap culture goals"],
   skillgap: ["Skills he doesn’t list", "skills",
     "does he know rust|does he know java|golang|kotlin|flutter|swift|php|angular|vue|c sharp|.net",
-    "I can’t confirm experience with that tool. His documented languages include Python, TypeScript, JavaScript, C++ and SQL. A useful example of how he learns is CarbonX, where he picked up Solidity during a 24-hour hackathon.",
-    "उस तकनीक का अनुभव मैं पक्का नहीं कह सकता। वे Python, TypeScript, JavaScript, C++ और SQL इस्तेमाल करते हैं। CarbonX के लिए उन्होंने 24 घंटे के हैकथॉन में Solidity सीखी।",
+    "I can’t confirm experience with that particular tool, and I’d rather be accurate. His documented languages include Python, TypeScript, JavaScript, C++ and SQL. He also learns quickly: for CarbonX, he picked up Solidity during a 24-hour hackathon.",
+    "उस तकनीक का अनुभव मैं पक्का नहीं कह सकता, और आपको सही जानकारी देना ज़रूरी है। वे Python, TypeScript, JavaScript, C++ और SQL इस्तेमाल करते हैं। वे जल्दी सीखते भी हैं: CarbonX के लिए उन्होंने 24 घंटे के हैकथॉन में Solidity सीखी।",
     "skills adaptability interview"],
   shipped: ["Shipped product", "exam",
     "product you built and shipped|shipped product|what has he shipped|something live|live product|deployed project|product in production|koi product live|live hai",
@@ -154,18 +154,18 @@ const profileTopics = {
     "exam testing tradeoffs"],
   hire: ["Why hire him?", "experience",
     "why should i hire him|why archit|good fit|stand out|strengths|recruiter|what makes him different|unique|why hire archit|क्यों चुनें",
-    "Archit learns the technology a problem calls for and takes responsibility for the result. At MSG Technologies, he built a project from scratch on his own that helped the team win a client. He’s equally willing to fix the small bugs people run into on a live product.",
-    "अर्चित समस्या की ज़रूरत के हिसाब से तकनीक सीखते हैं और काम की ज़िम्मेदारी लेते हैं। MSG Technologies में उन्होंने अकेले शुरुआत से एक प्रोजेक्ट बनाया जिससे टीम को नया क्लाइंट मिला। उन्होंने चल रहे प्रोडक्ट की छोटी दिक्कतें भी ठीक कीं।",
+    "Because Archit combines technical range with ownership. At MSG Technologies, he built a project from scratch on his own that helped the team win a client. He learns the technology a problem calls for, takes responsibility for the result, and gives the same care to small bugs on a live product.",
+    "क्योंकि अर्चित तकनीकी क्षमता के साथ काम की पूरी ज़िम्मेदारी भी लेते हैं। MSG Technologies में उन्होंने अकेले शुरुआत से एक प्रोजेक्ट बनाया, जिससे टीम को नया क्लाइंट जीतने में मदद मिली। वे ज़रूरत के हिसाब से नई तकनीक सीखते हैं और लाइव प्रोडक्ट की छोटी दिक्कतों पर भी उतना ही ध्यान देते हैं।",
     "ownership adaptability productexp interview"],
   contact: ["Get in touch", "contact",
     "how do i contact archit|reach him|email|mail|collaborate|connect|schedule call|interview|contact details|संपर्क|ईमेल|बात करना",
-    "Email Archit at architgupta147@gmail.com or connect with him on LinkedIn. A short note about the role or idea is a good starting point.",
-    "अर्चित से architgupta147@gmail.com पर या LinkedIn के ज़रिए संपर्क करें।",
+    "You’re welcome to email Archit at architgupta147@gmail.com or connect with him on LinkedIn. A short note about the role or idea is a good starting point.",
+    "आप अर्चित से architgupta147@gmail.com पर या LinkedIn के ज़रिए संपर्क कर सकते हैं। भूमिका या विचार के बारे में एक छोटा संदेश अच्छी शुरुआत होगी।",
     "linkedin github resume"],
   resume: ["Résumé", "resume.pdf",
     "resume|résumé|cv|download resume|curriculum vitae|रिज्यूमे|सीवी",
-    "He keeps four one-page résumés, each written for a role: AI Engineer (also forward-deployed and LLM roles), Software Engineer (SDE, backend, AI full-stack), AI Product (product intern, APM) and ML Engineer. Tell me the role you’re hiring for and I’ll hand you the right one, or pick below.",
-    "उनके पास चार एक-पेज रिज़्यूमे हैं: AI Engineer, Software Engineer, AI Product और ML Engineer। आप किस रोल के लिए हायर कर रहे हैं? नीचे से चुनें।",
+    "Archit keeps four one-page résumés, each written for a specific role: AI Engineer (also forward-deployed and LLM roles), Software Engineer (SDE, backend, AI full-stack), AI Product (product intern, APM) and ML Engineer. Please tell me the role you’re hiring for and I’ll share the right one, or pick below.",
+    "उनके पास चार एक-पेज रिज़्यूमे हैं: AI Engineer, Software Engineer, AI Product और ML Engineer। कृपया बताइए कि आप किस भूमिका के लिए हायर कर रहे हैं, या नीचे से चुनिए।",
     "experience goals contact"],
   activity: ["GitHub activity", "https://github.com/architjoke/architjoke",
     "contributions|how active|github activity|skyline|contribution graph|github stats|how many commits|pull requests|गिटहब गतिविधि",
@@ -185,7 +185,7 @@ const profileTopics = {
   github: ["GitHub", "https://github.com/architjoke",
     "github|repos|repositories|architjoke|source code|contributions|open source|गिटहब",
     "He’s @architjoke on GitHub. He pinned six builds. Start with University-Living-MVP for applied AI, Road-Inspection for vision and Quiz-Module for backend design. The other three are ImpactSense, DCGAN and CarbonX.",
-    "GitHub पर उनका यूज़रनेम @architjoke है। उनके प्रोजेक्ट में Road-Inspection, University-Living-MVP, Quiz-Module, DCGAN और CarbonX हैं।",
+    "GitHub पर उनका यूज़रनेम @architjoke है और वहाँ छह प्रोजेक्ट पिन हैं। एआई के लिए University-Living-MVP, कंप्यूटर विज़न के लिए Road-Inspection और बैकएंड के लिए Quiz-Module से शुरुआत कीजिए। बाकी तीन ImpactSense, DCGAN और CarbonX हैं।",
     "activity projects video"],
   linkedin: ["LinkedIn", "https://www.linkedin.com/in/archit-gupta-41379b293/",
     "linkedin|linked in|professional profile|लिंक्डइन",
@@ -193,16 +193,16 @@ const profileTopics = {
     "अर्चित LinkedIn पर अपनी इंजीनियरिंग यात्रा और एआई के प्रयोग साझा करते हैं।",
     "journey github contact"],
   road: ["Road inspection","road","road inspection|potholes|cracks|computer vision|yolo|opencv|postgis|repair verification|सड़क|गड्ढे","On the municipal inspection team, Archit connected YOLOv8 damage detection with GPS-tagged reports and PostGIS maps. Before comparing a repair with the original photo, OpenCV aligns the frames so a change in camera angle is less likely to mislead the reviewer.","सड़क निरीक्षण में अर्चित ने YOLOv8 से क्षति पहचानने, GPS रिपोर्ट और PostGIS मैप पर काम किया। मरम्मत जाँचने के लिए OpenCV पहले दोनों फ़ोटो को एक कोण पर मिलाता है।","msg ml intent"],
-  intent: ["University Living","intent","university living|lead intent|housing|sales|whisper|gemini|lightgbm|crm|लीड|यूनिवर्सिटी लिविंग","Archit built a four-service prototype to help student housing advisors prioritise leads. Whisper transcribes calls, Gemini interprets conversations including Hinglish, and a separate LightGBM model helps evaluate scoring. Advisors get a reason and a suggested reply.","University Living में अर्चित ने छात्र आवास के लिए लीड स्कोरिंग का प्रोटोटाइप बनाया। इसमें Whisper, Gemini और LightGBM का इस्तेमाल हुआ।","workflow projects backend"],
-  exam: ["CMA engine","exam","cma|assessment engine|quiz|exam|mock tests|idempotent submissions|race condition|सीएमए|परीक्षा","For US CMA exam prep, Archit worked on question banks, practice sessions, timed mocks and scoring. Answer keys stay on the server, and PostgreSQL advisory locks keep a retry from scoring the same test twice.","अर्चित ने US CMA की तैयारी के लिए प्रश्न बैंक और मॉक टेस्ट पर काम किया। PostgreSQL लॉक से एक ही परीक्षा को दोबारा स्कोर होने से रोका जाता है।","backend msg ppap"],
+  intent: ["University Living","intent","university living|lead intent|housing|sales|whisper|gemini|lightgbm|crm|लीड|यूनिवर्सिटी लिविंग","Archit built a four-service prototype to help student housing advisors prioritise leads. Whisper transcribes calls, Gemini interprets conversations including Hinglish, and a separate LightGBM model helps evaluate scoring. Advisors get a reason and a suggested reply.","University Living में अर्चित ने छात्र आवास सलाहकारों के लिए ऐसा प्रोटोटाइप बनाया जो बताता है कि पहले किस छात्र से बात करनी चाहिए। Whisper कॉल को टेक्स्ट में बदलता है, Gemini हिंग्लिश समेत बातचीत समझता है और LightGBM स्कोरिंग परखने में मदद करता है। सलाहकार को कारण और सुझाया हुआ जवाब भी मिलता है।","workflow projects backend"],
+  exam: ["CMA engine","exam","cma|assessment engine|quiz|exam|mock tests|idempotent submissions|race condition|सीएमए|परीक्षा","For US CMA exam prep, Archit worked on question banks, practice sessions, timed mocks and scoring. Answer keys stay on the server, and PostgreSQL advisory locks keep a retry from scoring the same test twice.","US CMA परीक्षा की तैयारी के लिए अर्चित ने प्रश्न बैंक, अभ्यास, समयबद्ध मॉक टेस्ट और स्कोरिंग पर काम किया। उत्तर कुंजी सर्वर पर रहती है और PostgreSQL लॉक एक ही परीक्षा को दो बार स्कोर होने से रोकते हैं।","backend msg ppap"],
   quake: ["ImpactSense","quake","impactsense|impact sense|earthquakes|seismic|damage prediction|usgs|shap|xgboost|भूकंप","ImpactSense estimates earthquake damage from seismic data, including depth and soil type. Archit compared tree-based models and used SHAP explanations in a Streamlit app to make the estimates easier to interpret.","ImpactSense भूकंप से नुकसान का अनुमान लगाता है। अर्चित ने अलग-अलग मॉडल की तुलना की और नतीजे समझाने के लिए SHAP और Streamlit का उपयोग किया।","infosys ml gan"],
-  carbon: ["CarbonX","carbon","carbonx|carbon credits|blockchain|web3|polygon|solidity|कार्बन","His team built CarbonX in 24 hours at Unstoppable. The prototype scores sample evidence through a FastAPI service before minting ERC-1155 tokens on a Polygon test network. It earned a top-200 finish among 2,600+ teams.","अर्चित की टीम ने 24 घंटे में CarbonX बनाया। यह Polygon पर कार्बन क्रेडिट बनाने से पहले प्रमाण की जाँच करता है।","hackathons interests projects"],
-  gan: ["DCGAN","gan","dcgan|fashion generator|fashion mnist|gan|keras|discriminator|फैशन","Archit wrote a TensorFlow and Keras DCGAN that turns noise into Fashion-MNIST clothing images. He built the generator and discriminator, wrote the training loop and assembled sample grids into a GIF to inspect progress.","अर्चित ने TensorFlow और Keras से एक DCGAN बनाया जो नॉइज़ से कपड़ों की तस्वीरें बनाता है। हर चरण के नतीजों से उन्होंने एक GIF बनाई।","ml quake projects"],
+  carbon: ["CarbonX","carbon","carbonx|carbon credits|blockchain|web3|polygon|solidity|कार्बन","His team built CarbonX in 24 hours at Unstoppable. The prototype scores sample evidence through a FastAPI service before minting ERC-1155 tokens on a Polygon test network. It earned a top-200 finish among 2,600+ teams.","अर्चित की टीम ने Unstoppable हैकथॉन में 24 घंटे में CarbonX बनाया। यह प्रोटोटाइप पहले नमूना प्रमाण को स्कोर करता है, फिर Polygon टेस्ट नेटवर्क पर टोकन बनाता है। 2,600 से ज़्यादा टीमों में यह टॉप 200 में रहा।","hackathons interests projects"],
+  gan: ["DCGAN","gan","dcgan|fashion generator|fashion mnist|gan|keras|discriminator|फैशन","Archit wrote a TensorFlow and Keras DCGAN that turns noise into Fashion-MNIST clothing images. He built the generator and discriminator, wrote the training loop and assembled sample grids into a GIF to inspect progress.","अर्चित ने TensorFlow और Keras से एक DCGAN बनाया जो नॉइज़ से Fashion-MNIST जैसे कपड़ों की तस्वीरें बनाता है। उन्होंने जनरेटर, डिस्क्रिमिनेटर और ट्रेनिंग लूप खुद लिखे और प्रगति दिखाने के लिए नतीजों की GIF बनाई।","ml quake projects"],
   // ---- interview questions ----
   whyai: ["Why AI","about",
     "why ai|why artificial intelligence|why machine learning|what got him into ai|interest in ai|why ai engineering|passion for ai|एआई क्यों",
-    "Because it’s the fastest way to turn an idea into a working product. With models doing the heavy lifting and AI tools speeding up the code, one person can now take an idea from a sketch to something people use. That’s exactly the kind of building he wants to do.",
-    "क्योंकि AI किसी आइडिया को सबसे तेज़ी से काम करने वाले प्रोडक्ट में बदलने का तरीका है।",
+    "Because AI is the fastest way he has found to turn an idea into a working product. With capable models and AI-assisted coding, one person can take an idea from a sketch to something people use. That is exactly the kind of building Archit wants to do.",
+    "क्योंकि एआई किसी विचार को काम करने वाले प्रोडक्ट में बदलने का सबसे तेज़ तरीका है। अच्छे मॉडल और एआई टूल्स की मदद से एक व्यक्ति भी स्केच से ऐसा प्रोडक्ट बना सकता है जिसे लोग इस्तेमाल करें। अर्चित यही करना चाहते हैं।",
     "founder workflow learning"],
   deadlines: ["Working to a deadline", "about",
     "deadline|tight deadline|under pressure|pressure|stress|time pressure|crunch|urgent|fast delivery|डेडलाइन",
@@ -226,13 +226,13 @@ const profileTopics = {
     }],
   proud: ["Proudest achievement","about",
     "proudest achievement|biggest achievement|greatest accomplishment|what is he proud of|best achievement|accomplishment|उपलब्धि",
-    "So far: reaching the top 50 pan-India at RIDEhack in both 2024 and 2025 and the top 200 of 2,600+ teams at Unstoppable. But he’ll tell you the real one hasn’t happened yet: shipping his own product end to end.",
-    "अब तक: RIDEhack में दो बार टॉप 50 और Unstoppable में 2,600+ टीमों में टॉप 200। पर सबसे बड़ी उपलब्धि होगी अपना प्रोडक्ट पूरा बनाना।",
+    "Archit is proud of reaching the top 50 across India at RIDEhack in both 2024 and 2025, and the top 200 of 2,600+ teams at Unstoppable. The milestone he’s working toward now is shipping his own product end to end.",
+    "अर्चित को RIDEhack में 2024 और 2025, दोनों बार पूरे भारत में टॉप 50 और Unstoppable में 2,600 से ज़्यादा टीमों में टॉप 200 तक पहुँचने पर गर्व है। अब उनका अगला लक्ष्य अपना प्रोडक्ट शुरू से अंत तक खुद बनाकर लॉन्च करना है।",
     "hackathons favorite founder"],
   learning: ["Learning right now","about",
     "learning right now|currently learning|what is he learning|upskilling|what new skill|self learning|keeping up with ai|सीख रहे",
-    "LLM agents and retrieval-augmented generation (RAG): how agents use tools, how retrieval keeps answers grounded in real data, and how to evaluate whether either actually works.",
-    "अभी वे LLM एजेंट्स और RAG सीख रहे हैं: टूल इस्तेमाल करने वाले एजेंट, रिट्रीवल और उनका मूल्यांकन।",
+    "Archit is currently studying LLM agents and retrieval-augmented generation (RAG): how agents use tools, how retrieval keeps answers grounded in real data, and how to evaluate whether either actually works.",
+    "अर्चित अभी LLM एजेंट्स और RAG सीख रहे हैं: एजेंट टूल कैसे इस्तेमाल करते हैं, रिट्रीवल जवाबों को असली डेटा से कैसे जोड़े रखता है और दोनों का सही मूल्यांकन कैसे किया जाए।",
     "ml workflow favorite"],
   culture: ["The team he wants", "contact",
     "ideal company|ideal team|company culture|what kind of company|work environment|what does he look for in a job|startup or mnc|big company or startup|motivation at work|growth|कंपनी",
@@ -241,23 +241,23 @@ const profileTopics = {
     "teamwork goals productexp"],
   stackpref: ["Favourite stack","skills",
     "favourite language|favorite language|favourite stack|preferred stack|best programming language|python or javascript|which language does he like|favourite framework|पसंदीदा भाषा",
-    "Whatever fits the problem. Python and FastAPI when the work is AI-heavy, TypeScript and Node when it’s a product backend, PyTorch or scikit-learn when a model is the point. He’d rather pick the right tool than defend a favourite.",
-    "जो समस्या के हिसाब से सही हो: AI काम के लिए Python और FastAPI, प्रोडक्ट बैकएंड के लिए TypeScript और Node।",
+    "Archit chooses what fits the problem: Python and FastAPI for AI-heavy work, TypeScript and Node for product backends, and PyTorch or scikit-learn when the model is central. You get the right tool for the job rather than a personal favourite.",
+    "अर्चित समस्या के हिसाब से तकनीक चुनते हैं: एआई काम के लिए Python और FastAPI, प्रोडक्ट बैकएंड के लिए TypeScript और Node, और मॉडल मुख्य हो तो PyTorch या scikit-learn। उनके लिए पसंद से ज़्यादा सही चुनाव मायने रखता है।",
     "skills backend ml"],
   favorite: ["What excites him most","about",
     "favourite project|favorite project|project he enjoyed most|most exciting project|project that excites him|proudest project|best project|which project does he love|most interesting build|project he is passionate about|पसंदीदा प्रोजेक्ट",
-    "Building his own product. Archit is working on one right now: it’s private and close to launch, so even I’m sworn to secrecy. Owning every decision, from the problem to the last edge case, is what excites him most. Until it launches, the PPAP platform at MSG and University Living are the best public look at how he builds.",
-    "अपना खुद का प्रोडक्ट बनाना। Archit अभी एक प्रोडक्ट पर काम कर रहे हैं जो निजी है और जल्द लॉन्च होगा। तब तक MSG का PPAP प्लेटफ़ॉर्म और University Living उनके काम को सबसे अच्छे से दिखाते हैं।",
+    "Building his own product. Archit is working on one now that is private and close to launch. Owning every decision, from the problem to the last edge case, is what excites him most. Until then, the PPAP platform at MSG and University Living are the best public examples of how he builds.",
+    "अपना खुद का प्रोडक्ट बनाना। अर्चित अभी एक प्रोडक्ट पर काम कर रहे हैं जो निजी है और लॉन्च के करीब है। समस्या से लेकर आखिरी बारीकी तक हर फैसला खुद लेना उन्हें सबसे ज़्यादा उत्साहित करता है। तब तक MSG का PPAP प्लेटफ़ॉर्म और University Living उनके काम के सबसे अच्छे उदाहरण हैं।",
     "personal ppap intent"],
   challenge: ["A hard problem he solved","work",
     "hardest bug|toughest bug|difficult problem|biggest technical challenge|hard problem he solved|bug he struggled with|tricky bug|debugging story|problem that took long to fix|technical challenge|मुश्किल बग",
     "On AI Road Inspection, the repair check had to compare a “before” photo of a pothole with an “after” photo. Field workers never stand in exactly the same spot, so a pixel-by-pixel comparison said everything had changed. Archit fixed it by matching keypoints in both photos with OpenCV ORB, estimating the transform with RANSAC so outliers like passing cars are ignored, warping the after photo onto the before photo, and only then scoring the difference with SSIM. His takeaway: real-world data is never as tidy as the demo.",
-    "AI Road Inspection में पहले और बाद की फ़ोटो की तुलना करनी थी, पर फ़ोटो कभी एक ही जगह से नहीं ली जातीं। Archit ने OpenCV ORB से मिलते पॉइंट ढूंढे, RANSAC से ट्रांसफ़ॉर्म निकाला, फ़ोटो को एलाइन किया और फिर SSIM से तुलना की।",
+    "AI Road Inspection में गड्ढे की पहले और बाद की फ़ोटो की तुलना करनी थी, पर फ़ोटो कभी बिल्कुल एक ही जगह से नहीं ली जातीं। इसलिए सीधी तुलना में सब कुछ बदला हुआ लगता था। अर्चित ने OpenCV ORB से मिलते हुए पॉइंट ढूँढे, RANSAC से गलत मिलान हटाए, दोनों फ़ोटो को एक कोण पर लाए और फिर SSIM से अंतर मापा। उनकी सीख: असली दुनिया का डेटा डेमो जितना साफ़ नहीं होता।",
     "road ml workflow"],
   weakness: ["His weakness","about",
     "weakness|weaknesses|biggest weakness|area of improvement|what is he bad at|what does he struggle with|flaws|what would he improve about himself|कमज़ोरी",
-    "He says yes too often. Interesting problems are hard for him to turn down, so he has had weeks with too much in flight. He now weighs what a new task would push back and prioritises by impact before agreeing.",
-    "वे बहुत जल्दी हाँ कह देते हैं। दिलचस्प काम को मना करना उनके लिए मुश्किल है, इसलिए अब वे पहले असर के हिसाब से प्राथमिकता तय करते हैं।",
+    "Archit has been candid about this one: he finds it hard to turn down interesting problems, so he has had weeks with too much in progress. He now considers what a new task would delay and prioritises by impact before agreeing.",
+    "अर्चित इस बारे में खुलकर बताते हैं: दिलचस्प काम को मना करना उनके लिए मुश्किल रहा है, इसलिए कुछ हफ़्तों में काम ज़्यादा हो गया। अब हाँ कहने से पहले वे देखते हैं कि नया काम किस चीज़ को पीछे करेगा और असर के हिसाब से प्राथमिकता तय करते हैं।",
     "strengths personality workflow"],
   failure: ["A failure he learned from", "about",
     "failure|biggest failure|time he failed|mistake|something that went wrong|regret|setback|what did he learn from failing|project that failed|नाकामी",
@@ -271,8 +271,8 @@ const profileTopics = {
     }],
   strengths: ["His strengths", "about",
     "strengths|greatest strength|what is he good at|best qualities|what makes him stand out|superpower|key skills|ताकत",
-    "He’s good at going from a blank page to a working product. He learns a new stack when the problem demands it and asks how the product will help the business. At MSG, a project he built independently helped the team win a client.",
-    "अर्चित शुरू से काम करने वाला प्रोडक्ट बना सकते हैं। वे ज़रूरत पड़ने पर नई तकनीक सीखते हैं और देखते हैं कि उससे बिज़नेस को कैसे मदद मिलेगी। MSG में उनके अकेले बनाए प्रोजेक्ट ने टीम को क्लाइंट दिलाने में मदद की।",
+    "Archit’s greatest strength is taking a blank page to a working product. He learns a new stack when the problem demands it and always asks how the product will help the business. The proof: at MSG, a project he built independently helped the team win a client.",
+    "अर्चित की सबसे बड़ी ताकत है शून्य से काम करने वाला प्रोडक्ट बनाना। वे ज़रूरत पड़ने पर नई तकनीक सीखते हैं और हमेशा सोचते हैं कि प्रोडक्ट से बिज़नेस को क्या लाभ होगा। इसका प्रमाण: MSG में उनके अकेले बनाए प्रोजेक्ट ने टीम को क्लाइंट दिलाने में मदद की।",
     "ownership adaptability productexp"],
   workmode: ["Location and work mode", "contact",
     "relocate|relocation|remote|hybrid|on-site|onsite|work from office|willing to move|bangalore|bengaluru|hyderabad|pune|delhi ncr|travel|work authorization|visa|रिलोकेट",
@@ -281,8 +281,8 @@ const profileTopics = {
     "availability home interview"],
   salary: ["Compensation","contact",
     "salary|expected salary|ctc|expected ctc|compensation|pay|stipend|package|how much does he charge|सैलरी",
-    "That’s a conversation he’d rather have with you directly, since it depends on the role and the team. Send him a note with the role and he’ll reply quickly.",
-    "यह बात वे रोल के हिसाब से सीधे आपसे करना चाहेंगे। ईमेल पर रोल बताइए।",
+    "Archit prefers to discuss compensation with you directly, since it depends on the role and the team. Please send him a short note about the role to begin the conversation.",
+    "वेतन की बात अर्चित सीधे आपसे करना पसंद करेंगे, क्योंकि यह भूमिका और टीम पर निर्भर करती है। कृपया ईमेल में भूमिका के बारे में बताकर बातचीत शुरू कीजिए।",
     "contact availability resume"],
   tradeoffs: ["A design decision", "work",
     "design decision|architecture decision|trade-off|tradeoff|system design|why monolith|microservices or monolith|technical decision|how does he design systems|scalability|आर्किटेक्चर",
@@ -292,7 +292,7 @@ const profileTopics = {
   testing: ["How he tests","work",
     "testing|tests|unit tests|test coverage|quality|code review|how does he ensure quality|end to end tests|integration tests|टेस्टिंग",
     "He tests the risky paths first. University Living has 400+ automated tests, the PPAP extraction pipeline is covered by integration and end-to-end tests, and in the CMA engine he made submissions idempotent so a retry can’t score an attempt twice. Code written with AI tools gets the same treatment: he reads every diff before it ships.",
-    "वे पहले जोखिम वाले हिस्सों का टेस्ट करते हैं: University Living में 400+ टेस्ट, PPAP में इंटीग्रेशन और एंड-टू-एंड टेस्ट।",
+    "अर्चित पहले सबसे जोखिम वाले हिस्सों का टेस्ट करते हैं। University Living में 400 से ज़्यादा ऑटोमेटेड टेस्ट हैं और PPAP में इंटीग्रेशन व एंड-टू-एंड टेस्ट। CMA इंजन में दोबारा भेजा गया उत्तर दो बार स्कोर नहीं होता। एआई टूल से लिखे कोड का हर बदलाव भी वे खुद पढ़ते हैं।",
     "workflow tradeoffs exam"],
   proof: ["Is his work real?", "work",
     "is he a fraud|is his resume fake|is this real|did he copy his projects|is he lying|is he exaggerating|is his experience real|did chatgpt do his work|why should i not hire him|red flags|is he legit|can i verify his work",
@@ -374,10 +374,10 @@ function trainRouter(topics) {
     }
   }
   const detours=[
-    "I know one person in impressive detail. You’ve just found the edge of my universe. What did you mean to ask about Archit?",
-    "I’m Archit’s portfolio assistant. My promotion to search engine is still pending. What did you mean to ask about him?",
-    "That took a scenic route around my entire job description. What were you hoping to find out about Archit?",
-    "I asked my knowledge base. It said, ‘Sir, this is a portfolio.’ What did you mean to ask about Archit?"
+    "That’s outside what I can help with, though I know Archit’s work very well. What would you like to know about him?",
+    "I’m Archit’s portfolio assistant, so I focus on his work. What would you like to know about him?",
+    "I don’t have information on that. I’d be glad to share Archit’s projects or experience. Which would you prefer?",
+    "That isn’t something I can answer well. May I tell you about Archit’s projects instead?"
   ];
   let detour=0, celebrity=0;
   function route(input,previous=""){
@@ -389,12 +389,12 @@ function trainRouter(topics) {
     const reject=(personal=false)=>{
       const text=personal
         ? (hi?"अर्चित ने यह जानकारी सार्वजनिक नहीं की है। क्या आप उनके काम या रुचियों के बारे में पूछना चाहते थे?":"Archit hasn’t shared that publicly. What did you mean to ask about him? I can help with his interests or work.")
-        : (hi?"मेरा सर्च इंजन वाला प्रमोशन अभी बाकी है। आप अर्चित के बारे में क्या पूछना चाहते थे?":detours[detour++%detours.length]);
+        : (hi?"इस विषय में मैं मदद नहीं कर पाऊँगा। अर्चित के काम के बारे में क्या जानना चाहेंगे?":detours[detour++%detours.length]);
       return {text,link:personal?"contact":"about",suggest:["journey","interests","skills"]};
     };
     const clarify=(options)=>{
       const [a,b]=options.map(id=>topics[id][0].toLowerCase());
-      return {text:hi?"आपका मतलब किस विषय से था? नीचे एक विकल्प चुनें या सवाल दूसरे तरीके से पूछें।":"I can read code, but I’m still working on minds. Did you mean "+a+" or "+b+"? You can also rephrase it.",suggest:options};
+      return {text:hi?"आपका मतलब किस विषय से था? नीचे एक विकल्प चुनें या सवाल दूसरे तरीके से पूछें।":"I’d like to be sure I understood. Did you mean "+a+" or "+b+"? You can also rephrase it.",suggest:options};
     };
     if(/^(his |archit s |your )?(work|work details|job|role|career)$/.test(q))return clarify(["experience","projects","goals"]);
     if(/^(his |archit s |your )?(product|product details|idea|product idea)$/.test(q))return clarify(["personal","ppap","goals"]);
@@ -403,16 +403,16 @@ function trainRouter(topics) {
     if(/\b(roast (him|archit)|joke about (him|archit)|humou?r|fun fact|funny)\b/.test(q))return {id:"humor"};
     if(/^(?:who is|who s|who was) (?:the )?(?:guy|man|person|developer|engineer) (?:behind|on) (?:the |this )?(site|portfolio|website)$/.test(q))return {id:"intro"};
     if(/^(what|who|why|huh|more|tell me|what about him|what do you mean|what else|details|something|about what)$/.test(q) && !previous)return clarify(["journey","interests","skills"]);
-    if(/\b(weather|forecast|temperature|rain today)\b/.test(q)&& !hi)return {text:"My forecast is a 100% chance of Archit talking about startups. What did you mean to ask about him? His location or his interests?",suggest:["home","interests"]};
+    if(/\b(weather|forecast|temperature|rain today)\b/.test(q)&& !hi)return {text:"I don’t have weather information. Would you like to know where Archit is based or what interests him?",suggest:["home","interests"]};
     if(/\b(elon|musk|elonmusk|elon mask|elon mus[kc])\b|एलन मस्क|इलॉन मस्क/.test(q)){
       const quips=[
-        "You had the entire internet to look up Elon Musk and chose Archit Gupta’s portfolio. Bold research strategy. What did you mean to ask about Archit?",
-        "I checked twice. Still no Elon Musk in Archit’s résumé. Should I be concerned about the hiring process? What did you mean to ask about Archit?",
-        "I’ll put Elon on the waitlist for a portfolio cameo. In the meantime, what did you mean to ask about Archit? His startup plans, maybe?"
+        "I don’t have information about Elon Musk, but I know Archit’s work well. What would you like to know about him?",
+        "Elon Musk is outside this portfolio. May I tell you about Archit’s projects instead?",
+        "I can’t speak about Elon Musk, though I can share Archit’s own startup plans. Would you like to hear them?"
       ];
-      return {text:hi?"एलन मस्क को खोजने के लिए पूरा इंटरनेट था, और आपने अर्चित का पोर्टफोलियो चुना। रिसर्च का तरीका कमाल है! अर्चित के बारे में क्या पूछना चाहते थे?":quips[celebrity++%quips.length],suggest:["founder","personal","humor"]};
+      return {text:hi?"मेरे पास एलन मस्क की जानकारी नहीं है, पर अर्चित के काम के बारे में ज़रूर बता सकता हूँ। क्या जानना चाहेंगे?":quips[celebrity++%quips.length],suggest:["founder","personal","humor"]};
     }
-    if(/^(who (is|are|was|s)|tell me about) (?!he\b|this\b|him\b|archit\b|you\b|his\b|your\b|yourself\b|the\b|my\b)/.test(q) && !q.startsWith("tell me about "))return {text:"There’s one name in giant letters at the top of this page. Somehow we’ve missed it. What did you mean to ask about Archit?",suggest:["intro","journey","interests"]};
+    if(/^(who (is|are|was|s)|tell me about) (?!he\b|this\b|him\b|archit\b|you\b|his\b|your\b|yourself\b|the\b|my\b)/.test(q) && !q.startsWith("tell me about "))return {text:"I don’t have information about that person, but I know Archit’s work well. What would you like to know about him?",suggest:["intro","journey","interests"]};
     if(!q)return reject();
     if(/^(who s|who is|who are) (archit( gupta)?|he|this|you)$/.test(q))return {id:"intro"};
     if(/\b(what is|what s|tell me about) (his |archit s |your )?(startup|own startup|startup idea|secret project|private project|undisclosed product)\b/.test(q))return {id:"personal"};
