@@ -145,7 +145,7 @@ function start() {
   let t = 0;
   function frame() {
     requestAnimationFrame(frame);
-    if (document.hidden) return;
+    if (document.hidden || document.querySelector("dialog[open]")) return;
     const still = typeof reduced !== "undefined" && reduced;
     const dt = Math.min(clock.getDelta(), 0.05);
     if (!still) t += dt;

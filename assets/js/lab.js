@@ -5,7 +5,6 @@
   const root = document.getElementById("lab");
   if (!root) return;
   const q = (s, r = root) => r.querySelector(s), qa = (s, r = root) => [...r.querySelectorAll(s)];
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const rnd = (seed) => () => ((seed = Math.imul(seed, 1664525) + 1013904223 >>> 0) / 4294967296);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
@@ -29,18 +28,27 @@
       t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
     });
-    if (focus) tab.focus();
+    if (focus) tab.focus({preventScroll:true});
+    if (focus || tab === document.activeElement) {
+      const r = tab.getBoundingClientRect();
+      if (r.top < document.querySelector(".header").offsetHeight || r.bottom > innerHeight)
+        tab.scrollIntoView({block: "center"});
+    }
     const id = tab.getAttribute("aria-controls");
-    if (!inits[id]) { inits[id] = true; ({ "lab-vision": vision, "lab-leads": leads, "lab-quake": quake, "lab-gan": gan, "lab-explain": explain })[id](); }
+    if (id !== "lab-arc" && !inits[id]) { inits[id] = true; ({ "lab-vision": vision, "lab-leads": explain, "lab-quake": quake, "lab-gan": gan })[id](); }
   }
   tabs.forEach((t, i) => {
+    t.tabIndex = i ? -1 : 0;
     t.onclick = () => show(t);
     t.onkeydown = (e) => {
+      if (e.key === "Home" || e.key === "End") {
+        e.preventDefault(); show(e.key === "Home" ? tabs[0] : tabs.at(-1), true); return;
+      }
       const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
       if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
     };
   });
-  new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { if (!Object.keys(inits).length) show(tabs[0]); ob.disconnect(); } }, { rootMargin: "300px" }).observe(root);
+  new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { show(tabs.find(t => t.getAttribute("aria-selected") === "true")); ob.disconnect(); } }, { rootMargin: "300px" }).observe(root);
 
   /* ------------------------------------------------------------ 01 vision */
   function vision() {
@@ -131,7 +139,7 @@
     function run() {
       if (running) return; running = true; road.found = []; light(1);
       const todo = [...road.items].sort((a, b) => a.box[1] - b.box[1]);
-      const t0 = performance.now(), dur = reduce ? 1 : 1500;
+      const t0 = performance.now(), dur = reduced ? 1 : 1500;
       (function step(now) {
         const p = Math.min(1, (now - t0) / dur), scan = p * (H + 60);
         while (todo.length && todo[0].box[1] + todo[0].box[3] / 2 < scan) road.found.push(todo.shift());
@@ -145,44 +153,6 @@
     q("[data-run-road]").onclick = run;
     q("[data-new-road]").onclick = () => { if (!running) make(); };
     make();
-  }
-
-  /* ------------------------------------------------------------ 02 lead scoring */
-  function leads() {
-    const S = [
-      ["viewed", "Viewed 3+ listings this week", 0.9, true],
-      ["price", "Asked about rent on WhatsApp", 1.1, true],
-      ["date", "Shared a move-in date", 1.5, false],
-      ["call", "Picked up the advisor’s call", 0.8, false],
-      ["budget", "Budget matches the listing", 1.0, false],
-      ["parent", "A parent joined the chat", 0.6, false],
-      ["ghost", "No reply for 5+ days", -1.7, false],
-    ];
-    const BIAS = -2.4;
-    const host = q("[data-signals]");
-    host.innerHTML = S.map(([k, label, , on]) => `<label class="sig"><input type="checkbox" data-k="${k}" ${on ? "checked" : ""}><span>${label}</span></label>`).join("");
-    const gauge = q("[data-gauge]"), L = gauge.getTotalLength();
-    gauge.style.strokeDasharray = L;
-    const NEXT = {
-      High: "Call within the hour. Lead with a single room near campus and hold it for 24 hours.",
-      Medium: "Send the price sheet on WhatsApp in Hinglish and offer a call slot today.",
-      Potential: "Share two matching listings and ask for a move-in month.",
-      Low: "Add to the weekly nurture message. Don’t call yet.",
-    };
-    function update() {
-      const on = qa("input", host).filter((i) => i.checked).map((i) => i.dataset.k);
-      const parts = S.filter((s) => on.includes(s[0])).map((s) => [s[1].replace(/ this week| on WhatsApp| the listing| the advisor’s/g, ""), s[2]]);
-      const z = BIAS + parts.reduce((a, p) => a + p[1], 0), score = Math.round(100 / (1 + Math.exp(-z)));
-      const tier = score >= 75 ? "High" : score >= 55 ? "Medium" : score >= 35 ? "Potential" : "Low";
-      q("[data-lead-score]").textContent = score;
-      q("[data-lead-tier]").textContent = tier + " intent";
-      q("[data-lead-tier]").className = "mono tier-" + tier;
-      gauge.style.strokeDashoffset = L * (1 - score / 100);
-      q("[data-lead-next]").textContent = NEXT[tier];
-      bars(q("[data-lead-why]"), parts.length ? parts.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])) : [["No signals yet", 0]]);
-    }
-    host.addEventListener("change", update);
-    update();
   }
 
   /* ------------------------------------------------------------ 03 impact model */
@@ -218,7 +188,7 @@
       q("[data-quake-tier]").className = "mono qt-" + tier;
       bars(q("[data-quake-why]"), parts);
       st = { ...v, soil, I, R };
-      if (reduce) requestAnimationFrame(draw);
+      if (reduced) refresh();
     }
     function draw(now = performance.now()) {
       const t = Math.max(0, now - t0) / 1000, { mag = 6.2, depth = 35, dist = 30, soil = 1, I = 6, R = 46 } = st;
@@ -237,7 +207,7 @@
         c.beginPath(); c.arc(ex, ey, r, 0, 7); c.fill(); c.stroke();
         c.fillStyle = rc; c.font = "600 12px Jet, monospace"; c.fillText("MMI " + ROMAN[lvl], ex + r * 0.7 + 4, ey - r * 0.7 - 4);
       });
-      if (!reduce) for (let k = 0; k < 3; k++) { // wavefronts travelling out from the epicentre
+      if (!reduced) for (let k = 0; k < 3; k++) { // wavefronts travelling out from the epicentre
         const p = (t * 0.45 + k / 3) % 1; c.strokeStyle = `rgba(251,146,60,${(1 - p) * 0.5})`; c.lineWidth = 2;
         c.beginPath(); c.arc(ex, ey, p * W * 0.9, 0, 7); c.stroke();
       }
@@ -247,7 +217,7 @@
       c.strokeStyle = "#ffffff55"; c.setLineDash([5, 6]); c.beginPath(); c.moveTo(ex + 10, ey); c.lineTo(cx - 40, ey); c.stroke(); c.setLineDash([]);
       c.fillStyle = "#cbd5e1"; c.fillText(dist + " km", (ex + cx) / 2 - 22, ey + 22);
       // city: buildings sway with the intensity that reaches them
-      const sway = reduce ? 0 : Math.max(0, I - 3) * 1.3 * Math.sin(t * 14), hs = [34, 52, 42, 64, 30, 46];
+      const sway = reduced ? 0 : Math.max(0, I - 3) * 1.3 * Math.sin(t * 14), hs = [34, 52, 42, 64, 30, 46];
       hs.forEach((h, i) => {
         const bx = cx - 30 + i * 11, by = ey + 4, tilt = sway * (h / 64);
         c.save(); c.translate(bx, by); c.transform(1, 0, tilt / h, 1, 0, 0);
@@ -267,15 +237,26 @@
       const hy = dy(depth);
       c.strokeStyle = "#ffffff44"; c.setLineDash([3, 5]); c.beginPath(); c.moveTo(ex, gy); c.lineTo(ex, hy); c.stroke(); c.setLineDash([]);
       c.strokeStyle = col + "cc"; c.lineWidth = 2; c.beginPath(); c.moveTo(ex, hy); c.lineTo(cx, gy); c.stroke();
-      if (!reduce) for (let k = 0; k < 3; k++) { const p = (t * 0.45 + k / 3) % 1; c.strokeStyle = `rgba(251,146,60,${(1 - p) * 0.55})`; c.beginPath(); c.arc(ex, hy, p * 420, Math.PI, 2 * Math.PI); c.stroke(); }
+      if (!reduced) for (let k = 0; k < 3; k++) { const p = (t * 0.45 + k / 3) % 1; c.strokeStyle = `rgba(251,146,60,${(1 - p) * 0.55})`; c.beginPath(); c.arc(ex, hy, p * 420, Math.PI, 2 * Math.PI); c.stroke(); }
       c.fillStyle = "#fb923c"; c.beginPath(); c.arc(ex, hy, 6, 0, 7); c.fill();
       c.fillStyle = "#fde2c8"; c.fillText("HYPOCENTRE · " + depth + " km deep", ex + 12, hy + 4);
       c.fillStyle = "#cbd5e1"; c.fillText("Waves travel " + Math.round(R) + " km to reach the city", W - 330, mapH + 22);
       c.fillStyle = "#273449"; hs.forEach((h, i) => c.fillRect(cx - 30 + i * 11, gy - h * 0.4, 9, h * 0.4));
-      if (!reduce) requestAnimationFrame(draw);
+      if (visible && !reduced) frame = requestAnimationFrame(draw);
     }
+    let visible = false, frame = 0;
+    function refresh() {
+      cancelAnimationFrame(frame);
+      if (visible && !document.hidden) frame = requestAnimationFrame(draw);
+    }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      refresh();
+    }).observe(cv);
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("motionchange", refresh);
     ctl.addEventListener("input", model);
-    model(); requestAnimationFrame(draw);
+    model();
   }
 
   /* ------------------------------------------------------------ 04 GAN */
@@ -329,25 +310,31 @@
       // losses
       const LW = lc.width, LH = lc.height;
       l.fillStyle = "#0a1220"; l.fillRect(0, 0, LW, LH);
-      const r = rnd(42);
-      const curve = (fn, col) => { l.strokeStyle = col; l.lineWidth = 2; l.beginPath(); for (let x = 0; x <= LW * p; x += 2) { const s = x / LW, y = fn(s) + (r() - 0.5) * 0.08; l.lineTo(x, LH - 14 - y * (LH - 30)); } l.stroke(); };
+      const curve = (fn, col) => { const r = rnd(col === "#68f4db" ? 42 : 75); l.strokeStyle = col; l.lineWidth = 2; l.beginPath(); for (let x = 0; x <= LW * p; x += 2) { const s = x / LW, y = fn(s) + (r() - 0.5) * 0.08; l.lineTo(x, LH - 14 - y * (LH - 30)); } l.stroke(); };
       curve((s) => 0.85 - 0.45 * (1 - Math.exp(-s * 5)) + 0.08 * Math.sin(s * 40), "#68f4db");
       curve((s) => 0.2 + 0.45 * (1 - Math.exp(-s * 4)) + 0.1 * Math.sin(s * 33 + 1), "#f472b6");
       l.font = "600 12px Jet, monospace"; l.fillStyle = "#68f4db"; l.fillText("generator loss", 10, 18); l.fillStyle = "#f472b6"; l.fillText("discriminator loss", 130, 18);
     }
     let anim = 0;
+    const stop = () => {
+      cancelAnimationFrame(anim); anim = 0;
+      play.textContent = "▶ Play simulation";
+    };
+    new IntersectionObserver(([entry]) => { if (!entry.isIntersecting && anim) stop(); }).observe(cv);
+    document.addEventListener("visibilitychange", () => { if (document.hidden && anim) stop(); });
+    window.addEventListener("motionchange", () => { if (reduced && anim) stop(); });
     play.onclick = () => {
-      if (anim) { cancelAnimationFrame(anim); anim = 0; play.textContent = "▶ Train"; return; }
+      if (anim) return stop();
       if (+range.value >= 10000) range.value = 0;
       play.textContent = "❚❚ Pause";
       const start = performance.now(), from = +range.value;
       (function f(now) {
         range.value = Math.min(10000, from + (now - start) * 2.2); render();
-        if (+range.value < 10000) anim = requestAnimationFrame(f); else { anim = 0; play.textContent = "▶ Train again"; }
+        if (+range.value < 10000) anim = requestAnimationFrame(f); else { anim = 0; play.textContent = "▶ Replay"; }
       })(start);
     };
     q("[data-gan-z]").onclick = () => { newZ(); render(); };
-    range.oninput = render;
+    range.oninput = () => { stop(); render(); };
     newZ(); render();
   }
 
@@ -388,7 +375,16 @@
       q("[data-score]").textContent = score;
       q("[data-mobile-score]").textContent = score + " / 100";
       q(".explain-dial").style.setProperty("--score", score + "%");
-      q("[data-priority]").textContent = score >= 70 ? "Call first" : score >= 40 ? "Follow up" : "Check the fit";
+      const priority = !dateValid ? "Check date" : +fields.tone.value < 0 ? "Resolve concern" :
+        amount < rent ? "Check budget" : days > 60 ? "Follow up later" : score >= 70 ? "Call first" : "Follow up";
+      q("[data-priority]").textContent = q("[data-mobile-priority]").textContent = priority;
+      q("[data-enquiry]").textContent = "Priya S.  ·  “Can I find a room in " + city + " for £" + amount + " a month?”";
+      q("[data-lead-next]").textContent = !dateValid ? "Confirm a valid move-in date before arranging a viewing."
+        : +fields.tone.value < 0 ? "Ask what went wrong on the last call before suggesting a viewing."
+        : amount < rent ? "Look for a cheaper room. The sample listing is £" + (rent - amount) + " over budget."
+        : days > 60 ? "Send a shortlist and schedule a follow-up closer to the move."
+        : score >= 70 ? "Call Priya to confirm availability and offer a viewing."
+        : "Send matching rooms and ask which one she would like to see.";
       const lead = order[0];
       q("[data-reason]").textContent = dateValid ?
         (factors[lead] ? labels[lead] + " has the largest impact (" + signed(factors[lead]) + "). " : "All signals are neutral. ") +

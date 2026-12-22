@@ -2,7 +2,7 @@
 
 **Live:** [architjoke.github.io/portfolio](https://architjoke.github.io/portfolio/)
 
-An interactive portfolio that introduces my work by letting you use it: a 3D world that reshapes as you scroll, an on-device AI assistant that understands what you mean, five live ML demos, and stats that update themselves from GitHub. It is a static site: no server, no API keys, no build step to view it.
+An interactive portfolio that introduces my work by letting you use it: a 3D world that reshapes as you scroll, an on-device AI assistant that understands what you mean, four simulations and a live Arc inspector, and stats that update themselves from GitHub. It is a static site: no server, no API keys, no build step to view it.
 
 ## What’s inside
 
@@ -10,7 +10,7 @@ An interactive portfolio that introduces my work by letting you use it: a 3D wor
 |---|---|---|
 | **3D world** | ~6,500 particles in WebGL that take a new shape per chapter: an embedding sphere, two sets joined by a union, a timeline helix, a terrain, a neural network, a knot of skills and a portal. Follows the cursor; falls back to a 2D canvas without WebGL. | Three.js, custom GLSL shaders |
 | **Arc, the AI assistant** | Understands paraphrases semantically, not by keywords. Shows its reasoning (“How Arc understood this”), its confidence, and asks when a question is ambiguous. Off-topic questions get a sarcastic answer in my voice, then a way back to my work. English, Hindi and Hinglish supported. | Transformers.js, fine-tuned multilingual MiniLM-L12 (quantized ONNX) running in the browser via WebAssembly |
-| **The Lab** | Five interactive demos: road-damage detection with repair cost, lead scoring with feature contributions, an earthquake impact model, a GAN training visualiser and an interactive breakdown of a student lead score. Each is labelled as a simulation and links to the real project. | Canvas, SVG |
+| **The Lab** | Four simulations cover road repairs, student enquiries, earthquake impact and GAN training. Inside Arc shows the actual local routing decision, embedding and topic probabilities when the model runs. | Canvas, SVG |
 | **Live stats** | Contributions (including private), LeetCode, the 26-week activity chart and per-project “N commits · updated X ago” tags come from my profile repo’s stats bot, refreshed every 6 hours by GitHub Actions. | [architjoke/architjoke](https://github.com/architjoke/architjoke) `data/cache.json` |
 | **Résumé picker** | Four one-page, ATS-friendly résumés (AI Engineer, Software Engineer, AI Product, ML Engineer). Arc hands over the right one when you name the role. | Generated with Playwright |
 | **Extras** | 3D processor hero, flip ID card, project reel, case studies, a terminal (press <kbd>`</kbd>), keyboard shortcuts, a pause control and full reduced-motion support. | Vanilla JS |
@@ -27,7 +27,9 @@ Then open `http://localhost:8051/`. Paths are relative, so it works unchanged un
 
 Arc checks privacy, safety and follow-ups before routing questions. A fine-tuned multilingual MiniLM encoder runs in the browser. A classifier, nearest examples and spelling matches select an approved answer or ask for clarification. Replies follow the question’s language.
 
-Opening Arc loads the local model, classifier and index (29.4 MB combined), plus the WebAssembly runtime. Data saver, 2G and 3G connections use Light mode. The same keyword fallback works if loading fails.
+The chat offers introductory, hiring, technical and behavioural questions. The current version matches questions to 91 labels using 4,806 examples. It answers from the public profile and directs scheduling requests to Gmail. It cannot book meetings or see Archit’s calendar.
+
+Opening chat or explicitly running the Inside Arc inspector loads the local model, classifier and index (29.9 MB combined), plus the WebAssembly runtime. Data saver, 2G and 3G connections use Light mode. The same keyword fallback works if loading fails.
 
 Unanswered questions stay on the device unless a visitor taps Send or enables automatic sharing. Do Not Track disables sharing. Voice input uses the browser’s speech service.
 
@@ -46,16 +48,16 @@ It writes the four PDFs to `assets/resume/` and shrinks the type until each fits
 ## Files
 
 - `index.html`: content, case studies, the Lab, dialogs
-- `assets/css/`: `style.css` (site), `arc.css` (assistant), `lab.css` (Lab, live stats, résumé picker, 3D layer)
+- `assets/css/`: `style.css` (site), `arc.css` (assistant), `lab.css` (Lab, live stats, résumé picker, 3D layer), `refinements.css` (responsive layout and inspector)
 - `assets/js/`
   - `main.js`: navigation, terminal, live stats
   - `scene.js`: processor hero
   - `motion.js`: chapters, HUD, 2D fallback field
   - `world.js`: WebGL world
   - `covers.js`: project reel
-  - `lab.js`: demos
+  - `lab.js`, `ppap.js` and `inspector.js` run the simulations and live Arc view
   - `resumes.js`: résumé picker
   - `knowledge.js`, `arc-extra.js`, `arc-brain.js`, `arc.js`: the assistant
 - `assets/models/`, `assets/vendor/transformers/`: on-device model and runtime
 - `assets/resume/`: role résumés; `resume.pdf` is the general copy
-- `tools/`, `tests/`: index and résumé builders, assistant tests
+- `tools/`, `tests/`: index and résumé builders, assistant tests and the [local browser checklist](training/README.md#browser-and-conversation-tests)

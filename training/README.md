@@ -12,6 +12,8 @@ python training/retrain.py
 
 The first run downloads [multilingual MiniLM L12](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) at the revision pinned in train.py. For offline use set ARC_BASE to a local snapshot with the tokenizer, configs and safetensors file. TRANSFORMERS_PATH can point to a file URL for transformers.node.mjs.
 
+For conversation updates, run `python training/retrain.py --reuse-encoder`. This uses the existing fine-tuned encoder, regenerates the question index, fits the classifier and runs the acceptance checks. The full command above also trains a new encoder and can produce different scores.
+
 ## Using the question inbox
 
 Manually review the private spreadsheet. Discard identifiers, private facts, links and anything unsuitable for a public repo. Rewrite questions as generic public examples. Training text and indexed questions become public. Never copy the whole sheet. Create the ignored UTF-8 file `training/data/inbox_labeled.csv` with this format.
@@ -26,18 +28,24 @@ Use the exact labels in voices.txt. Check that the current approved answer reall
 
 ## Pipeline
 
-* build_dataset.py combines the catalogue, extra phrasings, off-topic examples and three sets of original questions. It corrects stale labels, filters near matches to the appendix by normalized edit similarity, deduplicates within each intent/language by character n-gram cosine and bounds class counts. It reserves 425 unaugmented examples before adding typos, casual spellings, name variants and Roman Hindi. validation.json lists those reserved rows, which are excluded from training, pruning and the index.
+* build_dataset.py combines the catalogue, extra phrasings, off-topic examples and three sets of original questions. It corrects stale labels, filters near matches to the appendix by normalized edit similarity, deduplicates within each intent/language by character n-gram cosine and bounds class counts. It reserves 455 unaugmented examples before adding typos, casual spellings, name variants and Roman Hindi. It then adds natural language variants from conversation.txt after screening against validation and holdout prompts. validation.json lists the reserved rows, which are excluded from training, pruning and the index.
 * train.py prunes the vocabulary to training tokens, special tokens, common Latin and Devanagari subwords and characters. It caches eight frozen blocks and fine-tunes four blocks with supervised contrastive loss on positive pairs and in-batch negatives using sentence-transformers cosine similarity. export_onnx.py quantizes the encoder to int8 and stops if the model folder exceeds 30,000,000 bytes.
 * tools/build-arc-index.mjs runs the quantized encoder with Transformers.js. Index fields include model, dim, count, topics, ids, texts and vectors. The last field is base64 row-major signed int8 at scale 127. Off-topic labels start with off::. Texts support local character and word matching. Never ship a new index without its matching head.
 * calibrate.py fits multinomial logistic regression to the training vectors. Validation log loss fits temperature and weights for example similarity, character overlap, word frequency and distinctive terms. A validation grid selects decision thresholds. The browser applies a softmax to the combined logits. Confidence estimates are approximate.
-* evaluate.py runs the actual JavaScript router without the inbox and reports scores and mistakes. Clarification with a correct option earns half a point. Latency is a warm desktop proxy, excluding model startup. Raw results are in the ignored .work/report.json. The retraining command stages assets and copies them only after both suites and acceptance checks pass. Update the asset cache versions when publishing.
+* evaluate.py runs the actual JavaScript router without the inbox and reports scores and mistakes. Clarification with a correct option earns half a point. Latency is a warm desktop proxy, excluding model startup. Raw results are in the ignored .work/report.json. The retraining command stages assets and copies them only after all suites and acceptance checks pass. Update the asset cache versions when publishing.
+
+## Browser and conversation tests
+
+Start a local server with `python -m http.server 8051 --bind 127.0.0.1` from the portfolio root. In a fresh browser profile open `http://127.0.0.1:8051/tests/portfolio.html` and select Run local checks. The full model path needs a regular connection without data saver. This page exercises the actual UI under its own origin, including the simulated workflows, project links and interview conversations. The privacy suite mocks all sends. No test needs microphone access.
+
+The interview questions in the semantic tests cover recruiter, technical and behavioural prompts in addition to the original checks. Tests check the public facts against approved answers. A real interviewer must still confirm dates, compensation, references and other non-public details directly with Archit.
 
 ## Local benchmark
 
 | Language | Baseline from brief | Updated router |
 |---|---:|---:|
-| English | 43/54 | 52/54 |
+| English | 43/54 | 54/54 |
 | Hindi | 14/44 | 44/44 |
-| Hinglish | 44/53 | 51/53 |
+| Hinglish | 44/53 | 52.5/53 |
 
-The supplied appendix was used as a development benchmark over multiple iterations. These are end-to-end scores including guards and clarification credit. The unguarded classifier scored 65.2% top-1 on the broader 425-question calibration split. For an independent estimate, collect a fresh unseen test set. The ten off-topic appendix cases produced zero portfolio answers. This small sample cannot establish a population error rate.
+The supplied appendix was used as a development benchmark over multiple iterations. These are end-to-end scores including guards and clarification credit. The unguarded classifier scored 66.81% top-1 on the broader 455-question calibration split. For an independent estimate, collect a fresh unseen test set. The ten off-topic appendix cases produced zero portfolio answers. This small sample cannot establish a population error rate.

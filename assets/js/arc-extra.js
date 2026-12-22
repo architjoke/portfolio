@@ -86,7 +86,7 @@
   const ARC_SASS = {
     celebrity: [
       "{x}? My celebrity database has exactly one entry, and you’re on his website.",
-      "I checked the credits. {x} didn’t make this portfolio. Archit did.",
+      "You found the one corner of the internet where {x} gets second billing. Archit built it.",
     ],
     weather: [
       "Forecast for this page: 100% chance of Archit talking about AI, with scattered startups. For real weather, try a window.",
@@ -135,11 +135,10 @@
       "Comparing me to ChatGPT is like comparing a specialist to a search engine. I only know one person, but I know him properly.",
     ],
     general: [
-      "I’m flattered you think I know everything, but my entire brain is about one person. Fortunately, he’s worth it. Ask me about Archit?",
-      "That’s a great question for a search engine. I’m more of an Archit engine. Want to see what he’s built?",
-      "Archit trained me on exactly one subject, and it’s him. Bit self-centred, I know, but the material’s good.",
-      "Interesting question. Completely wrong website, but interesting. I only know about Archit, and frankly that’s been working out for me.",
-      "If I answered that, I’d be making it up, and Archit built me not to. That’s the kind of engineer he is, by the way.",
+      "I took one subject and somehow made a whole career of it. Archit Gupta.",
+      "That’s outside my syllabus. It’s a very short syllabus.",
+      "I checked my entire database of one person. No luck.",
+      "My search radius ends at this portfolio. Very convenient for my commute.",
     ],
     chitchat: [
       "Doing great, thanks for asking. I’ve answered questions about Archit all day and he’s still interesting. Want to see why?",
@@ -178,76 +177,9 @@
     ],
     news: [
       "Breaking: local engineer Archit Gupta still open to SDE and AI roles. More at 11. Want the details?",
-      "Today’s headline: Archit shipped something. It’s almost always true. Ask me what.",
+      "My newsroom covers one engineer in Rohtak. Very local journalism.",
       "I don’t read the news. I am the news, on this page, and the headline is always Archit.",
     ],
-  };
-  // One-line openers in Archit's voice, shown above the factual answer. Personality on
-  // top, facts underneath: these never add claims the answer doesn't support.
-  const ARC_KICKERS = {
-    proof: ["Skepticism welcome. Here’s how to check."],
-    compare: ["Careful, you’re asking his biggest fan."],
-    intro: ["Short version: he builds the thing, then the thing around the thing.", "Main character of this website. Fair warning, he knows it."],
-    personality: ["Equal parts curious and sarcastic. You’re talking to the evidence.", "Learns fast, jokes faster."],
-    journey: ["Origin story incoming. No radioactive spiders, just a lot of late nights.", "Tech found him by accident. He stayed on purpose."],
-    interests: ["Warning: do not mention startups unless you have an hour free.", "Startups are his hobby, his homework and his long-term plan."],
-    education: ["Yes, he studies too. Apparently sleep is optional.", "Student by day, shipping engineer by night."],
-    hobbies: ["His idea of fun will sound suspiciously like work.", "Define 'outside work'. He’s still figuring that out."],
-    founder: ["Big plans. The kind that start with 'what if' and end with a company.", "Hire him now, before he’s busy hiring you."],
-    personal: ["Top secret. Even I don’t have access, and I live here.", "Something’s cooking after hours. The menu is still private."],
-    leadership: ["He leads from the front, usually holding a keyboard.", "Team captain energy, with merge rights."],
-    availability: ["Short answer: yes, and he’s quick.", "Good news for your hiring pipeline."],
-    humor: ["You asked for it.", "Permission to roast granted. He signed off on this."],
-    home: ["Rohtak-based, remote-ready.", "Location: India. Timezone: IST. Commute: one browser tab."],
-    speech: ["Fluent in English, Hindi, Python and sarcasm.", "Multilingual, in both senses."],
-    experience: ["Real jobs, real code in production. Here’s the timeline.", "He’s past the tutorial stage. Way past."],
-
-
-    infosys: ["Where he first taught a model to think about earthquakes.", "Internship number one, and he made it count."],
-    skills: ["Brace yourself, it’s a long list.", "Full-stack, plus the AI bits most full-stack devs skip."],
-    backend: ["The unglamorous part that keeps everything alive. He likes it there.", "APIs, databases, queues. The plumbing of good products."],
-    ml: ["Models that actually leave the notebook.", "Vision, tabular, generative. He doesn’t pick favourites."],
-    workflow: ["AI does the typing. He does the thinking, the testing and the reviewing.", "Uses AI like a power tool, not a crutch."],
-    projects: ["Grab a coffee. There’s a lot to show.", "The highlight reel, curated."],
-    side: ["The B-sides. Still bangers.", "Smaller builds, same energy."],
-    hackathons: ["Built under pressure, delivered on time.", "Give him 24 hours and a deadline. He’ll bring a prototype."],
-    awards: ["Some receipts, for the sceptics.", "Paper trail included."],
-    coding: ["Yes, he grinds problems too.", "DSA: done, and still doing."],
-    skillgap: ["Honest answer, no résumé padding.", "Not every language. The right ones, learned fast."],
-    shipped: ["Live, deployed, and you can click it right now.", "Not a slide deck. A URL."],
-    productexp: ["Product sense, shown in shipped work rather than claimed.", "Less roadmap theatre, more “who is this for?”."],
-    goals: ["What he’s looking for, so you can stop guessing.", "Product-minded engineer seeks interesting problems."],
-    whyai: ["Because waiting is overrated.", "The honest answer is a productivity one."],
-    deadlines: ["Deadlines? He treats them like hackathons.", "Pressure, meet process."],
-    feedback: ["He took this one on the chin.", "Lesson learned in front of judges."],
-    proud: ["The trophy shelf, briefly.", "He’s proud. He’s also not done."],
-    learning: ["Always something new on the go.", "Currently in his reading list:"],
-    culture: ["Here’s how to keep him happy.", "What he’s looking for in you."],
-    stackpref: ["Diplomatic answer incoming.", "He refuses to pick a favourite child."],
-    favorite: ["Ah, the one thing I’m not allowed to show you.", "Careful, he could talk about this for hours."],
-    challenge: ["Pull up a chair, this one’s a good story.", "Every engineer has one. Here’s his."],
-    weakness: ["An honest one, not “I work too hard”.", "Fine, I’ll spill one."],
-    failure: ["He asked me to tell this one straight.", "Not every story ends with a trophy."],
-    strengths: ["Where do I start?", "The short list, I promise."],
-    workmode: ["Flexible is an understatement.", "Short answer: yes, he’ll come to you."],
-    salary: ["Nice try. That one’s above my pay grade.", "I’m a portfolio assistant, not his agent."],
-    tradeoffs: ["Interview mode on. Here’s a real decision.", "The boring choice, made on purpose."],
-    testing: ["Trust, but verify. Then verify again.", "He likes green checkmarks."],
-    teamwork: ["He plays well with others. Mostly with deadlines.", "Team player, team captain, depends on the day."],
-    hire: ["Oh, I’ve been waiting for this one.", "Let me make this easy for you."],
-    contact: ["Finally, the good part.", "Smart move. Here’s how to reach him."],
-    resume: ["The one-page version, for the busy.", "Everything above, but printable."],
-    activity: ["Numbers don’t lie, and these update themselves.", "He automated his own bragging. Efficient."],
-    video: ["Where he learned backend engineering the hard way.", "A learning project that grew teeth."],
-    adaptability: ["New stack? He calls that a weekend.", "Unfamiliar territory is his favourite place."],
-    github: ["Where the receipts live.", "Go on, check the commits."],
-    linkedin: ["The professional version. Slightly fewer jokes.", "Same guy, more formal font."],
-    road: ["Potholes, meet computer vision.", "AI that cares about your car’s suspension."],
-    intent: ["AI that tells a sales team who to call first. And why.", "Mind-reading for student housing, with explanations."],
-    exam: ["Timed mocks that don’t lose your answers when the Wi-Fi does.", "Built for exam stress, minus the system crashes."],
-    quake: ["Machine learning for the scariest kind of data.", "Estimating earthquake damage, with receipts from SHAP."],
-    carbon: ["24 hours, an unfamiliar stack and a top 8% finish.", "Blockchain, but make it useful."],
-    gan: ["Teaching a neural network to draw clothes from pure noise.", "Generative AI before it was everyone’s LinkedIn headline."],
   };
   const ARC_SASS_HI = {
     celebrity: "मेरी मशहूर लोगों की सूची में एक ही नाम है। आप उन्हीं की वेबसाइट पर हैं।",
@@ -273,7 +205,7 @@
     shopping: "मेरी दुकान में सिर्फ एक इंजीनियर की प्रोफाइल है।",
     news: "मेरे न्यूज़ रूम में सिर्फ अर्चित की खबरें आती हैं।"
   };
-  const api = { ARC_SASS_HI, ARC_EXTRA, ARC_OFFTOPIC, ARC_SASS, ARC_KICKERS };
+  const api = { ARC_SASS_HI, ARC_EXTRA, ARC_OFFTOPIC, ARC_SASS };
   if (typeof module !== "undefined") module.exports = api;
   else Object.assign(root, api);
 })(typeof window !== "undefined" ? window : globalThis);

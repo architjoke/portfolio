@@ -36,7 +36,7 @@ document.addEventListener("keydown", e => {
 });
 const links = $$("nav a");
 function activeLink() {
-  $(".launch").classList.toggle("compact",scrollY>innerHeight*.52 || innerWidth<=700);
+  $(".launch").classList.toggle("compact",scrollY>innerHeight*.52 || innerWidth<=1100);
   $(".progress").style.transform = "scaleX("+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+")";
   const last = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
   const current = last ? links.at(-1) : links.filter(a => $(a.hash).getBoundingClientRect().top < innerHeight * .35).at(-1);
@@ -72,7 +72,7 @@ if (location.protocol !== "file:") {
         return d < 1 ? "today" : d < 2 ? "yesterday" : d < 14 ? Math.round(d) + " days ago" : d < 60 ? Math.round(d / 7) + " weeks ago" : d < 365 ? Math.round(d / 30) + " months ago" : "over a year ago";
       };
       for (const a of projects) {
-        const m = a.href.match(/github\.com\/(architjoke\/[^/?#]+)/i), p = m && stats.projects && stats.projects[m[1]];
+        const m = (a.dataset.repo || a.href).match(/github\.com\/(architjoke\/[^/?#]+)/i), p = m && stats.projects && stats.projects[m[1]];
         if (!p || !p.pushed) continue;
         const tag = document.createElement("span");
         tag.className = "live-repo mono";
@@ -105,7 +105,12 @@ for (const dialog of $$("dialog")) {
     if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
   });
 }
-function study(link) {
+// A project can be shared independently of its position in Grid or Reel.
+function study(link, fromHistory = false) {
+  const hash = "#project/" + link.parentElement.id;
+  if (!fromHistory && location.hash !== hash) {
+    history.pushState({caseStudy:true}, "", hash);
+  }
   const dialog = $("#study");
   $(".study-content").replaceChildren(link.nextElementSibling.content.cloneNode(true));
   const image = link.querySelector("img").cloneNode();
@@ -122,11 +127,15 @@ function study(link) {
     dialog.close();
     openAssistant("Tell me about " + link.querySelector("h3").textContent.trim());
   };
-  dialog.showModal();
+  dialog.dataset.project = hash;
+  if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
 }
 for(const link of projects) {
   link.setAttribute("aria-haspopup","dialog");
+  link.dataset.repo = link.href;
+  link.href = "#project/" + link.parentElement.id;
+  link.setAttribute("aria-label", "Explore " + link.querySelector("h3").textContent.trim());
   link.onclick = e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
@@ -134,6 +143,22 @@ for(const link of projects) {
   };
 }
 
+
+function syncStudy() {
+  const item = projects.find(a => a.hash === location.hash);
+  if (item) study(item, true);
+  else if ($("#study").open) $("#study").close();
+}
+$("#study").addEventListener("close", () => {
+  if (location.hash !== $("#study").dataset.project) return;
+  if (history.state?.caseStudy) history.back();
+  else {
+    history.replaceState(null, "", "#work");
+    $("#work").scrollIntoView({behavior:"instant"});
+  }
+});
+addEventListener("hashchange", syncStudy);
+if (location.hash.startsWith("#project/")) syncStudy();
 
 function terminal() {
   const box = $("#terminal"), log = $("#terminal pre"), input = $("#cmd");
@@ -147,7 +172,7 @@ function terminal() {
     open: arg => {
       const i = names.findIndex((s,j)=>arg && (s.startsWith(arg) || projects[j].parentElement.id===arg));
       if (i<0) return "Try open road-inspection";
-      window.open(projects[i].href,"_blank","noopener");
+      window.open(projects[i].dataset.repo,"_blank","noopener");
     },
     ask: arg=>{box.close();openAssistant(arg);},
     stack: ()=> $$("dd").map(el=>el.textContent).join("\n"),
@@ -270,7 +295,7 @@ function tagSphere() {
   function rot(now) {
     requestAnimationFrame(rot);
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0); last = now;
-    if (!visible) return;
+    if (!visible || document.hidden || document.querySelector("dialog[open]")) return;
     if (reduced && !drag) { vx = vy = 0; }
     else {
       if (!drag) { tx += (IDLE_X - tx) * (1 - Math.exp(-dt * 1.2)); ty += (IDLE_Y - ty) * (1 - Math.exp(-dt * 1.2)); }

@@ -10,13 +10,25 @@ const isHindi = (s) => /[\u0900-\u097f]/.test(s);
 const projectFor = (id) => projects.find((a) => a.parentElement.id === id);
 const SITE = (p) => new URL(p, document.baseURI).href;
 const MODEL = "arc-multilingual";
-const STARTERS = [
-  ["Is he available to join?", "availability"],
-  ["What has he built?", "projects"],
-  ["Why should we hire him?", "hire"],
-  ["How does he use AI to code?", "workflow"],
-];
-let previous = "", generation = 0, speaking, recognition, brain, modelPromise, modelState = "idle", indexSize = 0, modelMB, brainPromise, replyLang = "en";
+const STARTERS = {
+  Overview: [
+    ["Introduce Archit", "intro"], ["Where is he based?", "home"],
+    ["What has he shipped?", "shipped"], ["Why hire him?", "hire"]
+  ],
+  Hiring: [
+    ["Which role comes first?", "goals"], ["Can he relocate?", "workmode"],
+    ["How soon can he join?", "availability"], ["Arrange an interview", "interview"]
+  ],
+  Technical: [
+    ["What did he own?", "ownership"], ["A hard problem he solved", "challenge"],
+    ["Explain a design trade-off", "tradeoffs"], ["How does he test?", "testing"]
+  ],
+  Behavioural: [
+    ["How does he handle conflict?", "teamwork"], ["A mistake he learned from", "failure"],
+    ["How does he take feedback?", "feedback"], ["A deadline he missed", "deadlines"]
+  ]
+};
+let hiringConversation = false, previous = "", generation = 0, speaking, recognition, brain, modelPromise, modelState = "idle", indexSize = 0, modelMB, brainPromise, replyLang = "en";
 
 /* ---------------------------------------------------------------- model */
 function setStatus(state, text, pct) {
@@ -35,6 +47,8 @@ function loadModel() {
     const T = await import(SITE("assets/vendor/transformers/transformers.min.js"));
     T.env.allowRemoteModels = false;
     T.env.allowLocalModels = true;
+    // Let HTTP revalidate the local encoder when its tokenizer and weights change.
+    T.env.useBrowserCache = false;
     T.env.localModelPath = SITE("assets/models/");
     T.env.backends.onnx.wasm.wasmPaths = SITE("assets/vendor/transformers/");
     T.env.backends.onnx.wasm.numThreads = 1;
@@ -53,7 +67,7 @@ function loadModel() {
     return fe;
   })().catch((e) => {
     console.warn("Arc model unavailable, using rules:", e);
-    setStatus("rules", "Quick mode · rule-based matching");
+    setStatus("rules", "Light mode · keyword matching");
     throw Object.assign(new Error("model"), { permanent: true });
   });
   return modelPromise;
@@ -76,7 +90,7 @@ function getBrain() {
     if (!slowNet()) {
       try {
         [index, head] = await Promise.all(["arc-index", "arc-head"].map(async name => {
-          const res = await fetch(SITE("assets/data/" + name + ".json?v=11"));
+          const res = await fetch(SITE("assets/data/" + name + ".json?v=25"));
           if (!res.ok) throw Error(name);
           return res.json();
         }));
@@ -124,7 +138,7 @@ function thinking() {
   return m;
 }
 async function typeInto(node, text, turn) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { node.textContent = text; return; }
+  if (reduced) { node.textContent = text; return; }
   const words = text.split(/(\s+)/);
   node.textContent = "";
   for (let i = 0; i < words.length; i++) {
@@ -136,7 +150,12 @@ async function typeInto(node, text, turn) {
 function linkFor(source, topic) {
   const project = projectFor(source);
   const a = el("a", "arc-src");
-  if (project) {
+  if (source === "interview") {
+    a.href = $(".cta-mail").href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = "Email Archit in Gmail";
+  } else if (project) {
     a.textContent = "Open case study"; a.href = project.href;
     a.onclick = (e) => { e.preventDefault(); chatBox.close(); study(project); };
   } else if (source === "resume.pdf") { // opens the role picker (resumes.js)
@@ -145,7 +164,7 @@ function linkFor(source, topic) {
     a.textContent = source.endsWith(".pdf") ? "Open " + (topic?.[0] || "résumé") : (topic?.[0] || "Open link");
     a.href = source; a.target = "_blank"; a.rel = "noopener";
   } else {
-    a.textContent = ({ about: "About", experience: "Experience", contact: "Contact", work: "Projects", skills: "Stack" })[source] || "See section";
+    a.textContent = ({ about: "About", experience: "Experience", contact: "Contact", "ppap-demo": "Explore PPAP", work: "Projects", skills: "Stack" })[source] || "See section";
     a.href = "#" + source; a.onclick = () => chatBox.close();
   }
   a.insertAdjacentHTML("beforeend", ' <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>');
@@ -160,26 +179,27 @@ function explainPanel(r, id) {
   rows.push(["Not about Archit", r.trace.off, r.kind === "offtopic"]);
   for (const [name, s, hit] of rows) {
     const row = el("div", "arc-bar" + (hit ? " hit" : ""));
-    row.innerHTML = `<span>${name}</span><i><b style="width:${Math.max(4, Math.round(Math.max(0, s) * 100))}%"></b></i><em>${Math.max(0, s).toFixed(2)}</em>`;
+    row.innerHTML = `<span>${name}</span><i><b style="width:${Math.round(Math.max(0, s) * 100)}%"></b></i><em>${Math.max(0, s).toFixed(2)}</em>`;
     list.append(row);
   }
-  d.append(list, el("p", "arc-why-note", `Arc compares your question with ${indexSize} examples using a fine-tuned multilingual MiniLM model. A classifier combines meaning and spelling matches. The bars show estimated probabilities. Archit wrote the answers.`));
+  d.append(list, el("p", "arc-why-note", `Arc compares your question with ${indexSize} examples using a fine-tuned multilingual MiniLM model. A classifier combines meaning and spelling matches. The bars show estimated probabilities. Answers come from the public portfolio.`));
   return d;
 }
-async function botMessage(text, { source = "about", topic, r = {}, id, turn, options, kicker } = {}) {
+async function botMessage(text, { source = "about", topic, r = {}, id, turn, options } = {}) {
   const m = el("div", "arc-msg arc-bot");
   if (r.note) m.append(el("span", "arc-note", r.note));
-  if (kicker) m.append(el("strong", "arc-kicker", kicker));
   const p = el("p");
-  p.lang = isHindi(text) ? "hi" : "en";
+  p.lang = isHindi(text) ? "hi" : r.lang === "hinglish" ? "hi-Latn" : "en";
   m.append(p);
   log.append(m);
   await typeInto(p, text, turn);
+  if (turn !== generation) return;
   if (options) {
     const opts = el("div", "arc-options");
+    const clarification = pending;
     for (const o of options) {
       const b = el("button", null, profileTopics[o][0]);
-      b.onclick = () => { if (pending && brain) brain.learn(pending, o); pending = null; ask(profileTopics[o][0], o); };
+      b.onclick = () => { if (clarification && brain) brain.learn(clarification, o); pending = null; ask(profileTopics[o][0], o); };
       opts.append(b);
     }
     m.append(opts);
@@ -187,8 +207,8 @@ async function botMessage(text, { source = "about", topic, r = {}, id, turn, opt
   const tools = el("div", "arc-tools");
   if (source && !options) tools.append(linkFor(source, topic));
   if (r.confidence != null && id) {
-    const c = el("span", "arc-conf", `${profileTopics[id][0]} · ${r.via === "semantic" ? (r.confidence >= 45 ? "strong match" : r.confidence >= 25 ? "good match" : "best guess") : r.via === "context" ? "follow-up" : "exact match"}`);
-    c.title = r.via === "semantic" ? `Model confidence ${r.confidence}% across ${Object.keys(profileTopics).length} topics` : "Matched by Arc's guard rules";
+    const c = el("span", "arc-conf", `${profileTopics[id][0]} · ${r.via === "semantic" ? (r.confidence >= 45 ? "strong match" : r.confidence >= 25 ? "good match" : "best guess") : r.via === "context" ? "follow-up" : r.via === "rules" ? "keyword match" : r.via === "learned" ? "local match" : "direct match"}`);
+    c.title = r.via === "semantic" ? `Model confidence ${r.confidence}% across ${Object.keys(profileTopics).length} topics` : "Selected by Arc on this device";
     tools.append(c);
   }
   if (tts) {
@@ -209,9 +229,14 @@ async function botMessage(text, { source = "about", topic, r = {}, id, turn, opt
   if (offerShare) {
     const { input: q, meta } = offerShare; offerShare = null;
     const box = el("div", "arc-share");
-    box.append(el("span", null, meta.lang === "en" ? "I couldn’t answer that well. Send this question to Archit anonymously so he can teach me?" : "Main iska achha jawab nahi de paaya. Kya yeh sawaal Archit ko bina naam ke bhej doon, taaki woh mujhe sikha sake?"));
+    box.append(el("span", null, meta.lang === "en" ? "I couldn’t answer that well. Send this question to Archit anonymously so he can teach me?" : meta.lang === "hi" ? "क्या यह सवाल बिना नाम के अर्चित को भेजें?" : "Main iska achha jawab nahi de paaya. Kya yeh sawaal Archit ko bina naam ke bhej doon, taaki woh mujhe sikha sake?"));
     const yes = el("button", null, "Send"), no = el("button", null, "No thanks");
-    yes.onclick = () => { box.replaceChildren(el("span", null, shareQuestion(q, { ...meta, consent: true }) ? "Sent, thank you. Only the question went, with emails and numbers removed." : "Couldn’t send it right now.")); };
+    yes.onclick = () => {
+      const status = el("span", null, "Sending…");
+      box.replaceChildren(status);
+      const onResult = ok => { status.textContent = ok ? "Submitted. Delivery can’t be verified." : "Couldn’t send it right now."; };
+      if (!shareQuestion(q, { ...meta, consent: true, onResult })) onResult(false);
+    };
     no.onclick = () => box.remove();
     box.append(yes, no);
     m.append(box);
@@ -232,36 +257,33 @@ async function botMessage(text, { source = "about", topic, r = {}, id, turn, opt
 const META_TEXT = lang => {
   const model = "MiniLM L12 · " + (modelMB || "") + " MB";
   if (lang === "hinglish") return "Main Arc hoon, Archit ka portfolio assistant. " + (brain?.ready ?
-    `Main aapke browser mein ek fine-tuned multilingual ${model} model chalata hoon. Aapka sawaal ${indexSize} examples se match karke Archit ke likhe ${Object.keys(profileTopics).length} answers mein se sahi wala chunta hoon.` :
+    `Main aapke browser mein ek fine-tuned multilingual ${model} model chalata hoon. Aapka sawaal ${indexSize} examples se match karke profile ke ${Object.keys(profileTopics).length} answers mein se sahi wala chunta hoon.` :
     "Abhi Light mode mein hoon, aapke device pe keywords match kar raha hoon.") + " Jo sawaal main answer na kar paun, use share karna aapki marzi hai.";
   return ArcBrain.localize(lang,
     "I’m Arc, Archit’s portfolio assistant. " + (brain?.ready ?
-      `I run a fine-tuned multilingual ${model} model in your browser. I compare your question with ${indexSize} examples and pick from ${Object.keys(profileTopics).length} answers written by Archit.` :
+      `I run a fine-tuned multilingual ${model} model in your browser. I compare your question with ${indexSize} examples and pick from ${Object.keys(profileTopics).length} public portfolio answers.` :
       "I’m using Light mode and matching keywords on your device.") + " Sharing unanswered questions is optional.",
     "मैं आर्क हूँ, अर्चित का सहायक। " + (brain?.ready ?
-      `आपके ब्राउज़र में मेरा बहुभाषी ${model} मॉडल सवाल को ${indexSize} उदाहरणों से मिलाकर अर्चित का लिखा जवाब चुनता है।` :
+      `आपके ब्राउज़र में मेरा बहुभाषी ${model} मॉडल सवाल को ${indexSize} उदाहरणों से मिलाकर प्रोफ़ाइल का जवाब चुनता है।` :
       "लाइट मोड में मैं आपके डिवाइस पर शब्द मिलाता हूँ।") + " सवाल साझा करना आपकी मर्जी है।");
 };
 
 /* ---------------------------------------------------------------- personality */
-const sassTurn = {}, kickTurn = {};
+const sassTurn = {};
 function sass(r) {
   const list = (window.ARC_SASS || {})[r.sass] || ["That’s outside my world. I only know about Archit, but I know him really well. Ask me about his work?"];
   const i = (sassTurn[r.sass] = ((sassTurn[r.sass] ?? Math.floor(Math.random() * list.length)) + 1) % list.length);
-  const x = r.subject && r.sass === "celebrity" ? r.subject : "That";
+  const x = r.subject && r.sass === "celebrity" ? r.subject : "That person";
   const en = list[i].replace(/\{x\}/g, () => x).replace("{contributions}", $("[data-stat=contributions]")?.textContent || "190+");
   if (r.lang === "hinglish" && window.ARC_SASS_HL) return (ARC_SASS_HL[r.sass] || ARC_SASS_HL.general) + ARC_HL_UI.sassTail;
-  return ArcBrain.localize(r.lang, en + (en.endsWith("?") ? "" : " What did you mean to ask about Archit?"),
+  return ArcBrain.localize(r.lang, en.replace(/(?<=[.!]) [^.!?]*\?$/, "") + " What did you want to ask about Archit?",
     (ARC_SASS_HI[r.sass] || ARC_SASS_HI.general) + " अर्चित के बारे में क्या पूछना चाहते थे?");
 }
 
 /* ---------------------------------------------------------------- ask */
 // Also strip short numbers, bare URLs and Unicode digits before either consent path.
 function shareQuestion(text, meta) {
-  const clean = text.replace(/\S+@\S+/gu, "[email]")
-    .replace(/(?:https?:\/\/|www\.)\S+|\b[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?:\/\S*)?/giu, "[link]")
-    .replace(/[\p{N}]+(?:[\s().+-]*\p{N}+)*/gu, "[number]");
-  return arcInbox.send(clean, meta);
+  return arcInbox.send(text, meta);
 }
 let offerShare = null; // an unanswered question the visitor may choose to share
 let pending = null; // last question Arc wasn’t sure about; a follow-up pick teaches it
@@ -270,20 +292,27 @@ async function ask(question, direct) {
   if (!input) return;
   endMic(); speakStop();
   const turn = ++generation;
+  offerShare = null;
+  chips.replaceChildren();
+  log.querySelectorAll(".arc-thinking").forEach(n => n.remove());
+  log.querySelector(".arc-welcome")?.remove();
+  if (["hire","availability","interview","salary","workmode","ownership","resume"].includes(direct) ||
+      /\b(hr|talent|recruit\w*|interview\w*|hiring|hire|candidate|job|offer|ctc|salary|notice period|shortlist\w*|resume|cv|bharti|naukri)\b|भर्ती|नौकरी|इंटरव्यू|साक्षात्कार|वेतन/i.test(input)) hiringConversation = true;
   query.value = ""; autosize();
   $("#settings").hidden = true;
+  $("#arc-settings-btn").setAttribute("aria-expanded","false");
   activity.textContent = "";
   chatBox.classList.add("has-chat");
   userBubble(input);
   const wait = thinking();
-  const b = await getBrain();
   let r;
   const lang = direct ? replyLang : ArcBrain.language(input);
-  try { r = direct ? { id: direct, confidence: 100, via: "context", lang } : await b.route(input, previous); }
+  try { r = direct ? { id: direct, via: "context", lang } : await (await getBrain()).route(input, previous); }
   catch { r = { kind: "unsure", text: ArcBrain.localize(lang, "Please try rephrasing.", "सवाल दूसरे तरीके से पूछिए।"), suggest: ["intro","projects"], lang }; }
   if (turn !== generation) return;
   replyLang = lang;
   wait.remove();
+  if (["interview","hire","availability","workmode","salary","resume","goals","culture","ownership","teamwork","deadlines","feedback","failure"].includes(r.id)) hiringConversation = true;
   if (!direct && window.arcInbox) {
 
     const why = r.kind === "unsure" ? "unsure" : r.kind === "clarify" ? "clarify"
@@ -295,22 +324,26 @@ async function ask(question, direct) {
   pending = null;
   if (r.kind === "meta") {
     await botMessage(META_TEXT(lang), { source: "about", r: { ...r, confidence: null }, turn });
-    return setChips(["intro", "projects", "workflow"]);
+    if (turn === generation) setChips(["intro", "projects", "workflow"]);
+    return;
   }
   pending = r.kind === "clarify" || r.kind === "unsure" ? input : null;
   if (r.kind === "clarify") {
     await botMessage(ArcBrain.localize(lang, "Which of these did you mean?", "आप इनमें से किसके बारे में पूछ रहे थे?"), { r, turn, options: r.options, source: null });
-    return setChips(r.options);
+    if (turn === generation) setChips(r.options);
+    return;
   }
   if (r.kind === "offtopic") {
-    const response = /\b(msg|recruiter|recruiting|hiring|client)\b|एमएसजी|भर्ती/i.test(input) ? ArcBrain.localize(lang, "What would you like to know about Archit’s work or availability?", "अर्चित के काम या उपलब्धता के बारे में क्या पूछना चाहते हैं?") : sass(r);
+    const response = hiringConversation || r.sass === "insult" || /\b(msg|client)\b|एमएसजी/i.test(input) ? ArcBrain.localize(lang, "What would you like to know about Archit’s work or availability?", "अर्चित के काम या उपलब्धता के बारे में क्या पूछना चाहते हैं?") : sass(r);
     await botMessage(response, { source: null, r, turn });
-    return setChips(r.suggest);
+    if (turn === generation) setChips(hiringConversation ? ["ownership","availability","interview"] : r.suggest);
+    return;
   }
   const topic = profileTopics[r.id];
   if (!topic) {
     await botMessage(r.text || "I’m not sure I understood. Try rephrasing, or pick one of these:", { source: r.link || null, r, turn });
-    return setChips(r.suggest || ["intro", "projects", "availability"]);
+    if (turn === generation) setChips(r.suggest || ["intro", "projects", "availability"]);
+    return;
   }
   previous = r.id;
   const project = projectFor(r.id);
@@ -328,13 +361,11 @@ async function ask(question, direct) {
   if (hinglish && r.stack && project) text = ARC_HL_UI.stack(topic[0], project.nextElementSibling.content.querySelector(".tools").textContent.trim());
   else if (hinglish && r.repo && project) text = ARC_HL_UI.repo(topic[0]);
   else if (hinglish && !hl) text = ArcBrain.toRoman(text);
-  const kicks = !hindi && !r.repo && !r.stack && !["salary","hire","compare","proof"].includes(r.id) && (window.ARC_KICKERS || {})[r.id];
-  const kicker = kicks ? kicks[(kickTurn[r.id] = ((kickTurn[r.id] ?? -1) + 1) % kicks.length)] : null;
   // Résumé: if the visitor named a role, hand over that résumé directly.
-  const cv = r.id === "resume" && !hindi && window.resumeFor ? window.resumeFor(input) : null;
-  if (cv) text = `For a ${cv.name} role, this is the one to read: his ${cv.name} résumé, one page and written for exactly that. The other three are a tap away if you need them.`;
-  await botMessage(text, { source: cv ? cv.href : r.repo && project ? project.href : topic[1], topic: cv ? [cv.name + " résumé"] : r.repo ? ["View on GitHub"] : topic, r, id: r.id, turn, kicker });
-  setChips(topic[5].split(" "), "Follow-up topics");
+  const cv = r.id === "resume" && window.resumeFor ? window.resumeFor(input) : null;
+  if (cv && !hindi) text = `For a ${cv.name} role, this is the one to read: his ${cv.name} résumé, one page and written for exactly that. The other three are a tap away if you need them.`;
+  await botMessage(text, { source: r.id === "interview" ? "interview" : cv ? cv.href : r.repo && project ? project.dataset.repo : topic[1], topic: cv ? [cv.name + " résumé"] : r.repo ? ["View on GitHub"] : topic, r, id: r.id, turn });
+  if (turn === generation) setChips(topic[5].split(" "), "Follow-up topics");
 }
 
 
@@ -380,7 +411,7 @@ if (tts) {
   };
   listVoices(); tts.addEventListener("voiceschanged", listVoices);
 } else for (const c of [voice, $("#speed"), $("#auto-read")]) c.parentElement.hidden = true;
-if (!Recognition) { mic.disabled = true; mic.title = "Voice input isn’t available in this browser."; }
+if (!Recognition) { $("#mic-notice").hidden = true; mic.disabled = true; mic.title = "Voice input isn’t available in this browser."; }
 mic.onclick = () => {
   if (recognition) { endMic(); query.focus(); return; }
   speakStop();
@@ -407,20 +438,39 @@ $("#auto-read").onchange = () => { if (!$("#auto-read").checked) speakStop(); };
 /* ---------------------------------------------------------------- shell */
 function autosize() { query.style.height = "auto"; query.style.height = Math.min(query.scrollHeight, 120) + "px"; }
 function resetAssistant() {
+  hiringConversation = false;
   replyLang = "en"; offerShare = pending = null;
+  $("#arc-settings-btn").setAttribute("aria-expanded", "false");
   generation++; endMic(); speakStop(); previous = ""; query.value = ""; autosize();
   chatBox.classList.remove("has-chat");
   const w = el("div", "arc-welcome");
   w.innerHTML = `<div class="arc-hero-orb" aria-hidden="true"><i></i><i></i><i></i></div>
-    <h2>Ask me anything<br><span>about Archit.</span></h2>
-    <p>I understand meaning, not just keywords, so ask the way you’d ask a person. English, Hindi or Hinglish.</p>`;
+    <h2>Meet <span>Archit.</span></h2>
+    <p>Pick a question or ask your own in English, Hindi or Hinglish.</p>`;
   const grid = el("div", "arc-starters");
-  for (const [q, id] of STARTERS) {
-    const b = el("button", null, q);
-    b.onclick = () => ask(q);
-    b.dataset.topic = id;
-    grid.append(b);
+  const groups = el("div", "arc-groups");
+  groups.setAttribute("role","group");
+  groups.setAttribute("aria-label","Interview topics");
+  function choose(name) {
+    for (const option of groups.children) option.setAttribute("aria-pressed", option.textContent === name);
+    grid.replaceChildren(...STARTERS[name].map(([q,id]) => {
+      const b = el("button", null, q);
+      b.dataset.topic = id;
+      b.onclick = () => {
+        if (name !== "Overview") hiringConversation = true;
+        ask(q, id);
+        query.focus({preventScroll:true});
+      };
+      return b;
+    }));
   }
+  for (const name of Object.keys(STARTERS)) {
+    const button = el("button", null, name);
+    button.onclick = () => choose(name);
+    groups.append(button);
+  }
+  choose("Overview");
+  w.append(groups);
   w.append(grid, el("p", "arc-private mono", window.arcInbox?.on ? "🔒 Runs on your device · you chose to share questions I can’t answer" : window.arcInbox?.available ? "🔒 Runs on your device · nothing is shared unless you tap Send" : "🔒 Runs on your device · nothing you type is sent anywhere"));
   log.replaceChildren(w);
   chips.replaceChildren();
@@ -429,6 +479,7 @@ function resetAssistant() {
 }
 function openAssistant(initial) {
   if (!chatBox.open) chatBox.showModal();
+  autosize();
   warm();
   if (initial) ask(initial);
   if (innerWidth > 700) query.focus();
@@ -445,21 +496,24 @@ $("#question").onsubmit = (e) => { e.preventDefault(); ask(query.value); };
 query.addEventListener("input", autosize);
 query.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(query.value); } });
 chatBox.addEventListener("click", (e) => { if (e.target === chatBox) chatBox.close(); });
-chatBox.onclose = () => { generation++; endMic(); speakStop(); activity.textContent = ""; };
+chatBox.onclose = () => { log.querySelectorAll(".arc-thinking").forEach(n => n.remove()); generation++; endMic(); speakStop(); activity.textContent = ""; };
 document.addEventListener("visibilitychange", () => { if (document.hidden) { endMic(); speakStop(); } });
 setStatus("idle", "On-device AI · semantic search", 0);
 resetAssistant();
 
 /* Inbox opt-in toggle: only shown when the inbox is configured. */
 (() => {
-  const box = $("#arc-share"), row = box && box.closest("label"), note = $("#settings p");
+  const box = $("#arc-share"), row = box && box.closest("label"), note = $("#settings .sharing-state");
   if (!box || !window.arcInbox?.available) { if (row) row.hidden = true; return; }
   // Opt-in only: off by default.
   row.hidden = false;
   box.checked = arcInbox.on;
-  const say = () => { if (note) note.textContent = arcInbox.on
-    ? "On: questions Arc can’t answer are sent to Archit automatically, with emails and numbers removed. Nothing else leaves your device. Voice input uses your browser’s speech service."
-    : "Off: Arc asks before sending any question to Archit, and sends nothing unless you tap Send. Voice input uses your browser’s speech service."; };
-  box.onchange = () => { arcInbox.on = box.checked; say(); };
+  const say = () => {
+    const notice = $(".arc-private");
+    if (notice) notice.textContent = box.checked ? "On device · unanswered questions may be shared automatically" : "On device · sharing is optional";
+    if (note) note.textContent = arcInbox.on
+    ? "On: questions Arc can’t answer are sent to Archit automatically, with emails and numbers removed. Your browser handles voice input."
+    : "Sharing is off. You can choose Send on individual unanswered questions."; };
+  box.onchange = () => { arcInbox.on = box.checked; box.checked = arcInbox.on; say(); };
   say();
 })();

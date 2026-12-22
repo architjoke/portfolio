@@ -31,6 +31,24 @@ for(const [id,topic] of Object.entries(profileTopics)){
   assert.equal(route(topic[0]).id,id);
   for(const next of topic[5].split(" ")) assert.ok(profileTopics[next],next);
 }
+const { ARC_HINGLISH } = require("../assets/js/arc-hinglish.js");
+const answers = id => [profileTopics[id][3],profileTopics[id][4],ARC_HINGLISH[id]];
+for (const answer of answers("goals")) assert.match(answer,/AI Engineer/);
+for (const answer of answers("availability")) assert.match(answer,/7–14/);
+for (const answer of answers("workmode")) {
+  assert.match(answer,/hybrid|हाइब्रिड/);
+  assert.match(answer,/on-site|ऑफिस/);
+  assert.match(answer,/only for remote|सिर्फ़ भारत से रिमोट|sirf India se remote/);
+}
+for (const answer of answers("deadlines")) {
+  assert.match(answer,/24/);
+  assert.match(answer,/bug|बग/);
+}
+assert.match(profileTopics.ownership[3],/independently/);
+assert.match(profileTopics.ownership[3],/opportunities for follow-on work/);
+assert.match(profileTopics.culture[3],/regardless of seniority/);
+assert.match(profileTopics.failure[3],/rate limits/);
+assert.match(profileTopics.redesign[3],/far fewer model calls/);
 console.log("Passed profile topics, follow-ups, off-topic redirects and privacy checks.");
 
 

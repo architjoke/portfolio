@@ -244,7 +244,7 @@
   }
   function frame(now){
     requestAnimationFrame(frame);
-    if(!inView || (reduced && !dirty) || (!dirty && now-last<25))return;
+    if(document.hidden || document.querySelector("dialog[open]") || !inView || (reduced && !dirty) || (!dirty && now-last<25))return;
     const dt=Math.min((now-last)/1000,.06);last=now;
     if(!reduced){
       clock+=dt;
@@ -258,8 +258,13 @@
     draw();dirty=false;
   }
   new ResizeObserver(()=>{
-    const d=Math.min(2,devicePixelRatio||1);
-    canvas.width=Math.round(canvas.clientWidth*d);canvas.height=Math.round(canvas.clientHeight*d);
+    // Changing a canvas backing size clears it. Paint the same frame
+    // synchronously, even if the page is paused or switching breakpoints.
+    const d=Math.min(innerWidth < 900 ? 1.5 : 2,devicePixelRatio||1);
+    const w=Math.round(canvas.clientWidth*d), h=Math.round(canvas.clientHeight*d);
+    if(!w || !h || (canvas.width===w && canvas.height===h))return;
+    canvas.width=w;canvas.height=h;
+    if(art.getBoundingClientRect().bottom > 0) draw();
     dirty=true;
   }).observe(canvas);
   new IntersectionObserver(([e])=>{inView=e.isIntersecting;dirty=true}).observe(art);

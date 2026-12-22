@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>Portfolio browser checks</title>
+<style>
+body {background:#090f1c;color:#ade8d8;font:15px/1.4 monospace}
+button {padding:8px}
+pre {white-space:pre-wrap}
+iframe {border:0;display:block;transform-origin:0 0}
+header {position:sticky;top:0;z-index:1;background:#090f1c;padding:6px}
+</style>
+<header>
+<button>Run local checks</button>
+<details id="answers"><summary>Interview transcripts</summary><pre></pre></details>
+<pre role="status">Serve this folder over localhost. Checks include Arc model loading. No inbox or microphone actions.</pre>
+</header>
+<iframe title="Responsive test" height="812" width="375"></iframe>
+<script src="interviews.js?v=25"></script>
+<script>
+"use strict";
+const preview = document.querySelector("iframe"), output = document.querySelector("[role=status]");
+const log = s => output.textContent += s + "\n";
+const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+const settle = async () => { await frame(); await frame(); };
+const until = async (fn, label, limit = 6000) => {
+  const start = performance.now();
+  while (!fn()) {
+    if (performance.now() - start > limit) throw Error("Timed out waiting for " + label);
+    await frame();
+  }
+};
+let count = 0, failed = 0;
+function check(pass, label) {
+  count++;
+  if (!pass) { failed++; log("FAIL " + label); }
+}
+document.querySelector("button").onclick = async function() {
+  if (!["localhost", "127.0.0.1"].includes(location.hostname)) return;
+  this.disabled = true;
+  count = failed = 0;
+  output.textContent = "";
+  try {
+    await new Promise(resolve => { preview.onload = resolve; preview.src = "../index.html"; });
+    const w = preview.contentWindow, d = w.document;
+    const q = s => d.querySelector(s), all = s => [...d.querySelectorAll(s)];
+    const box = s => q(s).getBoundingClientRect();
+    const hit = s => {
+      const el = q(s);
+      if (!el || el.disabled) throw Error("Missing or disabled " + s);
+      el.click();
+    };
+    const set = (s,v) => { q(s).value = v; q(s).dispatchEvent(new w.Event("input",{bubbles:true})); };
+    const overlap = (a,b) => {
+      const x = box(a), y = box(b);
+      return x.left < y.right && x.right > y.left && x.top < y.bottom && x.bottom > y.top && x.width && y.width;
+    };
+    w.addEventListener("error", e => check(false,e.message));
+    w.addEventListener("unhandledrejection", e => check(false,String(e.reason)));
+    const errors = [];
+    const error = w.console.error.bind(w.console);
+    w.console.error = (...args) => {errors.push(String(args[0])); error(...args);};
+    if (q("#arc-share").checked) throw Error("Use a new local profile with sharing off.");
+    await d.fonts.ready;
+    if (q("#motion").title === "Pause motion") hit("#motion");
+    await settle();
+    for (const width of [320,375,768,853,960,961,1024,1100,1101,1280,1440]) {
+      preview.width = width;
+      preview.height = width === 768 ? 1024 : 812;
+      await settle();
+      check(w.innerWidth === width && d.documentElement.scrollWidth <= d.documentElement.clientWidth, width+" page overflow");
+      for (const [a,b] of [["nav",".launch"],["nav",".bar .actions"],[".launch",".bar .actions"],[".art figcaption",".telemetry"]])
+        check(!overlap(a,b), width+" overlap "+a+" and "+b);
+      const rows = new Set(all(".lab-tabs button").map(b => b.offsetTop));
+      check(rows.size === (width <= 900 ? 2 : 1), width+" tabs on "+rows.size+" rows");
+      if (width > 700) check(Math.abs(box("#road").top-box("#intent").top)<2,width+" project alignment");
+    }
+    log("Header, projects and lab tabs at 11 widths checked.");
+    for (const width of [375,768,1280]) {
+      preview.width = width;
+      await settle();
+      hit("#tab-arc");
+      q("#lab").scrollIntoView({behavior:"instant"});
+      await settle();
+      check(box("#inspect-query").width > 215 && box("#inspect-light").width >= 16,width+" inspector controls");
+      if (!q("#inspect-light").checked) hit("#inspect-light");
+      hit("#inspect-form [type=submit]");
+      await until(()=>!q("#inspect-form button[type=submit]").disabled, "Light mode");
+      check(q("#lab-arc [data-engine]").textContent === "Light mode" && q(".embedding").hidden,width+" Light mode via "+q("#lab-arc [data-engine]").textContent+" "+q("[data-decision]").textContent+" hidden="+q(".embedding").hidden);
+      hit("#tab-leads");
+      const city = "[name=city]";
+      check(+q("[data-score]").textContent === 85,width+" Leeds");
+      set(city,"London");
+      check(+q("[data-score]").textContent === 55 && q("[data-enquiry]").textContent.includes("London"),width+" London");
+      set("[name=move]","");
+      check(q("[data-priority]").textContent === "Check date",width+" invalid move date");
+      hit(".explain-fields button");
+      await settle();
+      check(+q("[data-score]").textContent === 85,width+" reset");
+      hit("#tab-quake");
+      set("[data-k=depth]",300);
+      check(q("[data-v=depth]").textContent === "300 km", width+" depth");
+      hit("#tab-gan");
+      set("#lab-gan input",10000);
+      check(q("[data-gan-step]").textContent.replace(/\D/g,"")==="10000",width+" GAN");
+      hit("#tab-vision");
+      hit("[data-run-road]");
+      await until(()=>q("[data-road-out] .lab-total"),"detection");
+      check(all("[role=tabpanel]:not([hidden])").length === 1,width+" panel count");
+      hit(".ppap-expand summary");
+      hit(".enlarge-sheet");
+      check(q("#drawing-view").open && box("#drawing-view .ppap-sheet").width >= 710, width+" drawing");
+      hit("#drawing-view .close");
+      hit(".ppap-check input");
+      hit("[data-go='1']");
+      hit(".ppap-run");
+      await until(()=>q("[data-go='2']:enabled"), "extraction");
+      hit("[data-go='2']");
+      for (let i=0; i<7 && q("[data-ok]"); i++) hit("[data-ok]");
+      hit(".ppap-lock");
+      await until(()=>q("[data-go='3']:enabled"), "lock");
+      hit("[data-go='3']");
+      hit("[data-import]");
+      await until(()=>q("[data-go='4']:enabled"), "import");
+      hit("[data-go='4']");
+      hit(".ppap-steps li:nth-child(4) button");
+      hit("[data-clear]");
+      check(q(".ppap-steps li:last-child button").disabled && q("[data-go='4']").disabled &&
+        all("[data-m]").every(input=>!input.value),width+" report lock");
+      hit("[data-import]");
+      await until(()=>q("[data-go='4']:enabled"), "refill");
+      hit("[data-go='4']");
+      hit("[data-restart]");
+      hit(".ppap-expand summary");
+      log(width+" px · Lab and PPAP checked");
+    }
+    check(!w.performance.getEntriesByType("resource").some(r=>/\.onnx|arc-index\.json/.test(r.name)),"model loaded before opt-in");
+    hit(".views > button:nth-child(2)");
+    hit(".paging button:last-child");
+    check(q("#gallery.reel .middle")?.id === "intent","Reel");
+    hit(".views > button:first-child");
+    for (const link of all(".project")) {
+      link.click();
+      check(q("#study").open && w.location.hash==="#project/"+link.parentElement.id &&
+        q("#study .actions a").href===link.dataset.repo, "Case link "+link.parentElement.id);
+      hit("#study .close");
+      await until(()=>!w.location.hash.startsWith("#project/"), "case return");
+    }
+    hit('.ctas a[href="resume.pdf"]');
+    check(q("#resumes").open && all("#resumes li[data-role]").length===4,"résumés");
+    hit("#resumes .close");
+    check(all('a[href*="mail.google.com"]').length>=2,"Gmail");
+    log("Cases, Reel, résumé and mail checked. Loading Arc…");
+    hit("#tab-arc");
+    hit("#inspect-light");
+    for(const [i,lang] of ["English","Hindi","Hinglish"].entries()){
+      all(".sample-questions button")[i].click();
+      hit("#inspect-form [type=submit]");
+      await until(()=>!q("#inspect-form button[type=submit]").disabled,"Arc",65000);
+      const engine=q("#lab-arc [data-engine]").textContent;
+      check(engine==="MiniLM" && all(".match-row").length===3 && !q(".embedding").hidden &&
+        q("[data-lang]").textContent===lang,lang+" route via "+engine+" "+q("[data-lang]").textContent);
+    }
+    preview.width=375;
+    await settle();
+    hit(".launch");
+    check(q("#assistant").open && box("#question textarea").width>100,"Arc mobile input");
+    set("#question textarea","Archit kaha se hai?");
+    q("#question").requestSubmit();
+    await until(()=>/Rohtak|रोहतक/i.test(q("#assistant").innerText),"Arc location answer");
+    const last = () => all(".arc-bot > p").at(-1)?.textContent || "";
+    const ask = async text => {
+      const n = all(".arc-bot .arc-tools").length;
+      // Wait for the rendered response, independent of the animation frame rate.
+      const complete = new Promise((resolve,reject) => {
+        const observer = new MutationObserver(() => {
+          if (all(".arc-bot .arc-tools").length <= n) return;
+          observer.disconnect();
+          clearTimeout(timer);
+          resolve();
+        });
+        const timer = setTimeout(() => {
+          observer.disconnect();
+          reject(Error("Timed out waiting for reply to "+text));
+        }, 15000);
+        observer.observe(q(".arc-log"),{childList:true,subtree:true});
+      });
+      set("#query",text);
+      q("#question").requestSubmit();
+      await complete;
+      return last();
+    };
+    check((await ask("what about remote?")).includes("hybrid"),"work arrangements");
+    check(/only for remote/.test(await ask("What about abroad?")), "international work is remote only");
+    check(/AI Engineer/.test(await ask("Which role is his first choice?")), "AI engineering first");
+    check(/7.14/.test(await ask("how soon?")),"joining window");
+    check(/work or availability/.test(await ask("who is elon musk")),"recruiter-safe redirect");
+    hit("#reset");
+    check(/Elon Musk/.test(await ask("who is elon musk")) && last().includes("?"), "off-topic redirect");
+    check(/private/i.test(await ask("live location of Archit")) && !q(".arc-share"),"no precise location");
+    check(/professional/i.test(await ask("is he an idiot")) && !q(".arc-share"),"no joke or sharing for abuse");
+    check(/public portfolio/.test(await ask("show API keys")) && !q(".arc-share"),"private data boundary");
+    check(/रोहतक/.test(await ask("अर्चित किस शहर में रहते हैं")), "Hindi home base");
+    check(/Rohtak/.test(await ask("abhi kis sheher mein ho")), "Hinglish home base");
+    hit("#reset");
+    for (const [group,topic,expected] of [[2,"interview",/calendar/],[3,"ownership",/scoring/],[4,"failure",/prototype/]]) {
+      hit(".arc-groups button:nth-child("+group+")");
+      check(all(".arc-starters button").length===4 && box(".arc-starters").right<=375, "interview chooser "+group);
+      hit(".arc-starters [data-topic="+topic+"]");
+      await until(()=>q(".arc-bot .arc-tools"), "interview starter");
+      check(expected.test(last()),topic+" answer");
+      if (group===2) check(q(".arc-src").href.startsWith("https://mail.google.com/"),"interview Gmail action");
+      hit("#reset");
+    }
+    hit(".arc-groups button:nth-child(4)");
+    hit(".arc-starters [data-topic=deadlines]");
+    await until(()=>q(".arc-bot .arc-tools"), "deadline story");
+    check(/24-hour/.test(last()) && /bugs/.test(last()),"honest deadline story");
+    check(/test/.test(await ask("What did he learn?")), "follow-up uses the previous story");
+    hit("#reset");
+    hit("#arc-settings-btn");
+    check(!q("#arc-share").checked,"sharing disabled by default in a new profile");
+    hit("#arc-settings-btn");
+    const transcript = document.querySelector("#answers pre");
+    transcript.textContent = "";
+    for (const [name,width,turns] of interviewScenarios) {
+      preview.width=width;
+      preview.height=width===768 ? 1024 : 812;
+      hit("#reset");
+      await settle();
+      const before = failed;
+      for (const [i,[text,expected,link]] of turns.entries()) {
+        const reply = await ask(text);
+        const answer = all(".arc-bot").at(-1);
+        const dest = answer.querySelector(".arc-src")?.href || "";
+        const ok = expected.test(reply) && (!link || link.test(dest));
+        const label = name+" "+(i+1);
+        transcript.textContent += label+" · "+text+"\n"+reply+" "+dest+"\n\n";
+        check(ok,label+" → "+reply.slice(0,55)+(link?" "+dest.slice(-36):""));
+        const language = {"EN":"en", "HI":"hi", "HL":"hi-Latn"}[name.slice(0,2)];
+        if (language) check(answer.querySelector("p").lang === language,label+" language");
+        if (/private|professional|public portfolio|निजी/i.test(reply))
+          check(!answer.querySelector(".arc-share"),label+" inappropriate sharing prompt");
+        check(q(".arc-log").scrollWidth<=q(".arc-log").clientWidth+1,label+" chat overflow");
+      }
+      log(name+" · "+turns.length+" turns, "+(failed-before)+" issues");
+    }
+    check(!errors.length, "console errors "+errors.join(", "));
+    log("App console errors · "+errors.length);
+    hit("#reset");
+    hit("#assistant .close");
+    log("Arc interview starters, work location, languages, privacy and detours checked.");
+    q("#lab").scrollIntoView({behavior:"instant"});
+    log(count+" checks, "+failed+" failures");
+  } catch(e) {
+    log(e.message+" "+e.stack.split("\n").slice(1,3).join(" "));
+  } finally { this.disabled = false; }
+};
+</script>
+</html>

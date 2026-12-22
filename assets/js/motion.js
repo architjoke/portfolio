@@ -185,6 +185,7 @@
   }
   function animate(now){
     requestAnimationFrame(animate);
+    if(document.hidden || document.querySelector("dialog[open]")) { frames=0;start=now;return; }
     if(!reduced){
       frames++;
       if(now-start>700){

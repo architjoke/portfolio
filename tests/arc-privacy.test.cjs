@@ -36,6 +36,12 @@ navigator.doNotTrack = "0";
 for (let i = 0; i < 4; i++) assert.equal(shareQuestion("another question", {}), true);
 assert.equal(shareQuestion("one too many", {consent:true}), false);
 assert.equal(sent.length, 5);
+const blocked = { getItem() { throw Error("blocked"); }, setItem() { throw Error("blocked"); } };
+context.localStorage = context.sessionStorage = blocked;
+arcInbox.on = true;
+assert.equal(arcInbox.on, false);
+assert.equal(shareQuestion("private browsing", {consent:true}), false);
+assert.equal(sent.length, 5);
 
 async function checkLoading(connection) {
   const requests = [];

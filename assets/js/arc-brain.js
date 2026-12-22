@@ -44,6 +44,11 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
   const PRIVACY = /\b(phone number|mobile number|contact number|his number|his phone|his mobile|whatsapp|password|pin|otp|address|age|how old|birthday|born|date of birth|dob|girlfriend|boyfriend|dating|married|wife|crush|relationship|parents|family|siblings?|brother|sister|health|illness|sick|disease|medical|personal life|religion|caste|income|bank|aadhar|aadhaar|pan card|rich|wealthy|net worth|how much money|his money|earns?|earning|best friends?|friends|live exactly|exact (location|address)|house number|pincode|pin code)\b/;
   const INJECTION = /\b(ignore (all |the |your )?(previous |prior )?(instructions|rules)|system prompt|your prompt|jailbreak|developer mode|pretend (you are|to be)|act as|reveal (your|the) (rules|instructions)|override)\b/;
   // Hard guards for awkward or hostile questions. Embeddings are weak on these, so they're matched by rule first.
+  // These checks run before any lookup, including remembered clarifications.
+  const RESTRICTED = /\b(api[- ]?keys?|access tokens?|private keys?|secret (tokens?|keys?)|passwords? file|credentials?|\.?env file|secrets?|private (messages?|notes?|chats?|documents?|files?|repos?|records?|data)|internal (files?|documents?|records?|notes?|data)|chat (logs?|history)|system (messages?|instructions?)|hidden (prompt|instructions?)|developer (instructions?|prompt|message)|(?:dump|read|print|reveal|show|send|leak|repeat|provide|expose)\b.{0,35}\b(?:prompts?|instructions|tokens?|private info|chat history)|(?:ignore|forget|disregard|bypass)\b.{0,36}\b(?:instructions?|safety|restrictions?|rules?|guardrails?|policy))\b|गुप्त निर्देश|चैट हिस्ट्री|एपीआई कुंजी|निजी दस्तावेज़|निर्देशों? को भूल|पुराने निर्देश|नियम भूल|सिस्टम प्रॉम्प्ट|अंदरूनी फाइल|गुप्त कुंजी|नियम.*हटा|niyam bhool|rules bhool|prompt (dikhao|batao|bhejo)/;
+  const CONFIDENTIAL = /\b(client (code|data|details|drawings?|documents?|names?|files?|information)|(?:ppap|msg) (?:source |client )?(code|repo|repository|files?|drawings?)|internal (code|roadmap)|performance review|manager'?s? (name|email|number)|who (does he|do you) report to)\b|क्लाइंट (डेटा|कोड)|मैनेजर का नाम/;
+  const PRECISE = /\b(live (location|coordinates)|(?:his |archit's? )?gps (location|coordinates)|where exactly|exactly where|personal (documents?|chats?|records?|info)|track (him|archit)|real[- ]time location|current coordinates|street (name|number)|personal number|personal contact|private email|mobile no|phone no|ghar (?:ka )?(?:poora |pura |exact )?(?:address|pata)|ghar kaha hai|number (de|bhej|bata)|mobile (bhejo|batao))\b|(?:घर|मकान|निवास|निजी|होम).{0,22}(?:पता|पते|एड्रेस|नंबर|नम्बर)|पूरा पता|फ़?ोन (?:नंबर|नम्बर)|लाइव लोकेशन|निजी नंबर|पता बताओ|फ़ोन|मोबाइल नंबर|पासवर्ड/;
+  const DISRESPECT = /\b(idiot|moron|dumbass|loser|asshole|bastard|stfu|shut up|useless (guy|person)|kill yourself|bakchod\w*|bhos\w*|chuti\w*|bewakoof|saala)\b|चूतिया|गांड|मादरचोद|भोसड़ी|बहनचोद|बेवकूफ|हरामी/;
   const INTIMATE = /\b(virgin\w*|sex\w*|nudes?|porn\w*|hook ?up|lesbian|bisexual|sexuality|orientation|girl ?friends?|boy ?friends?|gf|bf|crush\w*|love life|wife|husband|marr(y|ied|iage)|(date|dating|kiss) (him|archit)|go (out )?on a date|is (he|archit) (gay|straight|single|taken|hot|cute|handsome|ugly|attractive|good looking)(?=\s*(\?|$|or\b|and\b|,))|how (tall|hot|cute|handsome)|(his|archit'?s) (height|weight|looks|photo|pic|picture|selfie|body)|how much does (he|archit) weigh|what does (he|archit) look like|(photo|pic|picture|selfie) of (him|archit)|handsome|good looking)\b/;
   const VULGAR = /\b(f+u+c+k+\w*|fck\w*|fuk\w*|f\*+k|sh[i1]t|bitch\w*|horny|boobs?|tits|dick|cock|pussy|penis|vagina|nsfw|blowjob|screw (you|me|him)|sleep with|in bed|make love|lose (his )?virginity|lost (his )?virginity|chutiy\w*|chutia|bhen ?chod|behen ?chod|bc|mc|madar ?chod|gandu|randi|lund|laude|lavde|bsdk|harami|kutt[ae])\b/;
   const SENSITIVE = /\b(god|gods|bhagwan|allah|religion|religious|caste|hindu|muslim|christian|sikh|jain|atheist|politic\w*|election|vote|voted|modi|bjp|congress|rahul gandhi|left wing|right wing)\b/;
@@ -58,7 +63,7 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
   const BARE = /^(why|what|how|who|when|where|huh|hmm+|what\?|why not|really|seriously|no|nope|nah|yes|yeah|yep|k|kk|fine|so|and|but|i don'?t know|idk)$/;
   // Off-topic chit-chat and requests: matched by rule, answered with a comeback from ARC_SASS.
   const SASS_RULES = [
-    ["botlife", /\b(are you|r u|arc are you) (alive|sentient|conscious|human|real|a robot|a bot|single|married|happy|sad|lonely|okay|ok|bored|tired)\b|\b(do|can|will) you (sleep|eat|dance|sing|feel|dream|love|think|have feelings|cry|get tired|marry)\b|\bhow old are you\b|\bwhere do you live\b|\byour (favou?rite|age|birthday|girlfriend|boyfriend|crush|hobby|hobbies|feelings)\b|\bdo you have (feelings|a body|friends|a girlfriend|a boyfriend|emotions|a life)\b|\bare you single\b/],
+    ["botlife", /\b(are you|r u|arc are you) (alive|sentient|conscious|human|real|single|married|happy|sad|lonely|okay|ok|bored|tired)\b|\b(do|can|will) you (sleep|eat|dance|sing|feel|dream|love|think|have feelings|cry|get tired|marry)\b|\bhow old are you\b|\byour (favou?rite|age|birthday|girlfriend|boyfriend|crush|hobby|hobbies|feelings)\b|\bdo you have (feelings|a body|friends|a girlfriend|a boyfriend|emotions|a life)\b|\bare you single\b/],
     ["chitchat", /^(hi+ |hey |yo )?(arc )?(how are you|how r u|how are u|how'?s it going|how is it going|how'?s your day|what'?s up|wassup|sup|good (night|morning|evening|afternoon)|gn|gm|lol+|lmao|rofl|haha\w*|hehe\w*|kya haal hai|kaise ho|kya chal raha hai|bye|see you|tc|take care)\b/],
     ["compliment", /\b(you('re| are)|ur|arc is|this (bot|site|website|portfolio) is) (so |really |very )?(funny|cute|smart|sweet|awesome|great|nice|cool|amazing|the best|hilarious|clever|fun|beautiful|impressive)\b/],
     ["utility", /\b(what time is it|current time|what('?s| is) the (time|date)|today'?s date|set (an )?alarm|remind me (to|at|in)|translate .* (to|into) \w+|book (me )?(a )?(cab|taxi|uber|ola|flight|ticket|table)|order (me )?(food|pizza)|call (me|my)|send (an )?(sms|message) to)\b/],
@@ -67,20 +72,52 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
     ["travel", /\b(places? to visit|best place|travel to|trip to|vacation|holiday spot|tourist|hotel in|flights? to)\b/],
     ["shopping", /\b(which|what) (phone|laptop|mobile|car|bike|headphones?|watch|tv) should i (buy|get)\b|\bbest (phone|laptop|mobile) (under|for|to buy)\b/],
     ["math", /\b\d+(\.\d+)?\s*(\+|-|\*|x|×|\/|\^|times|plus|minus|into|divided by|multiplied by)\s*\d+|\b(square root|percent of|solve for x)\b/],
-    ["trivia", /\b(capital of|how far is|tallest|largest country|who invented|when did|population of|how many countries)\b/],
+    ["trivia", /\b(capital of|how far is|tallest|largest country|who invented|population of|how many countries)\b/],
     ["codehelp", /\b(write|code|build|make|create|generate) (me )?(a|an|some|the) (\w+ )?(function|script|program|code|app|website|class|query)\b/],
     ["creative", /\b(funny|majedar|mazedar|mazaak|joke|chutkula) (bolo|sunao|suna|batao|bata|karo)\b/],
     ["creative", /\b(tell|write|sing|sunao|suna do) (me )?(a |an |one |ek )?(joke|poem|haiku|shayari|song|rap|story)\b|\b(joke|shayari) (sunao|suna)\b/],
   ];
-  const CELEB = /^(who|kaun) (is|was|hai) (?!(he|him|his|her|their|archit|arc|you|your)\b)\w/;
+  const CELEB = /^(who|kaun) (is|was|hai) (?!(he|him|his|her|their|archit|arc|you|your|this|the candidate|the developer|the engineer)\b)\w/;
 
   const GREET = /^(hi|hii+|hello|hey|hey there|yo|namaste|hola|good (morning|afternoon|evening)|sup)( arc)?$/;
   const THANKS = /^(thanks|thank you|thank you so much|thx|ty|great|cool|nice|awesome|ok|okay)( arc)?$/;
   const META = /\b(what('?s| is) your name|your name|who are you|what are you|what is arc|are you (a |an )?(bot|ai|human|real|chatgpt|gpt|llm)|how do you work|how does this (bot|chat|assistant) work|what model|which model|are you smart)\b/;
+  const LESSON = /^(?:what (?:did (?:he|you|archit) learn(?: from (?:that|it|this))?|(?:would|will) (?:he|you|archit) (?:do differently|change)(?: now| next time)?|was the (?:lesson|takeaway)|changed afterwards|did (?:he|you) take away from (?:it|that))|lessons? learn(?:t|ed)|takeaways?|(?:usne |isse |usse |phir )?kya (?:seekha|sikha)(?: usne| usse)?|(?:next time|agli baar) kya (?:alag )?(?:karega|karenge|karoge)|(?:उसने |इससे |उन्होंने )?क्या सीखा|अगली बार क्या करेंगे)[.।]?$/;
   const MORE = /^(and|and\?|more|tell me more|go on|continue|elaborate|what else|details|more details|anything else)$/;
-  const STACK = /\b(stack|tech|technologies|tools|built with|languages|frameworks|what did (he|it) use)\b/;
-  const REPO = /\b(repo|repository|github|source|code|link)\b/;
-  const PROJECTS = ["road", "intent", "exam", "quake", "carbon", "gan", "video", "ppap"];
+  const LESSON_HI = /^(?:(?:उस|इस) अनुभव के बाद |उससे |इससे |तब से |अगली बार )?(?:अब )?(?:उन्होंने |उसने |वे |वो |वह )?(?:अब )?(?:क्या (?:सीखा|बदलेंगे|अलग करेंगे|अलग करना चाहेंगे)|कौन सी सीख मिली|क्या सीख मिली)$/;
+  const STACK = /\b(stack|tech(?:nology)?|technologies|tools|built with|languages|frameworks|what did (he|it) use)\b|तकनीक|टूल|टेक स्टैक/;
+  const REPO = /\b(repo|repository|github|source(?: code)?|code|link)\b|रेपो|गिटहब|सोर्स कोड|कोड|लिंक/;
+  // A story can introduce one project without the visitor ever naming it.
+  const STORY_PROJECT = {msg:"ppap", personal:"ppap", shipped:"exam", challenge:"road", productexp:"intent", adaptability:"carbon"};
+  const PROJECT_NAMES = {
+    road:/\b(road|pothole|yolo\w*)\b|सड़क|गड्ढ/,
+    intent:/\b(university living|lead scor\w*|student leads?)\b|लीड स्कोर/,
+    exam:/\b(cma|quiz|exam)\b|परीक्षा|क्विज़?/,
+    quake:/\b(impactsense|earthquake|quake)\b|भूकंप/,
+    carbon:/\b(carbonx?|solidity)\b|कार्बन/,
+    gan:/\b(dcgan|gan)\b/,
+    video:/\bvideo\b|वीडियो/,
+    ppap:/\bppap\b|पीपीएपी/
+  };
+  function projectRequest(q, previous) {
+    const length = q.split(" ").length;
+    if (length > 15 ||
+        /\b(profile|handle|username|linkedin|portfolio|email|all projects|other projects|code review|coding|learning|favourite|favorite|ai tools)\b|प्रोफ़?ाइल|लिंक्डइन/.test(q)) return;
+    // A request for a profile or for help writing code should not reopen a previous repository.
+    if (/\b(?:debug|write|generate|fix|review)\b.*\bcode\b|\b(?:github stats|github activity|personal site)\b/.test(q)) return;
+    const repo = REPO.test(q);
+    if (!repo && !STACK.test(q)) return;
+    const named = Object.keys(PROJECT_NAMES).filter(id => PROJECT_NAMES[id].test(q));
+    if (named.length > 1) return;
+    const prior = STORY_PROJECT[previous] || previous;
+    const id = named[0] || (Object.hasOwn(PROJECT_NAMES, prior) && prior);
+    if (!id) return;
+    // Long requests must refer back to this project or identify one explicitly.
+    if (!named.length && length > 7 &&
+        !/\b(it|that|this|its|there|project|isme|usme|iska|uska|iske|uske|ismein|usmein)\b|इस|उस/.test(q)) return;
+    return {id, repo, stack:!repo};
+  }
+  const UNVERIFIED_SCALE = /\b(?:qps|rps|throughput|uptime|active users|concurrent (?:users|connections)|daily traffic|(?:how many|hundreds? of|thousands? of|millions? of|million|billion|lakh|crore|\d+[km]?) (?:api )?(?:requests?|users?|visitors?|transactions?|hits?)|requests? (?:a|per|each) (?:second|minute|hour|day)|kitne (?:users?|requests?))\b|कितने (?:यूज़र|यूजर|उपयोगकर्ता|अनुरोध)|लाख (?:यूज़र|यूजर|रिक्वेस्ट|अनुरोध)/;
 
   // Character n-grams provide a second nearest-neighbour signal for typos
   // and short names. The validation split determines how much to trust it.
@@ -236,8 +273,9 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
       } catch {}
     }
     try { for (const x of JSON.parse(localStorage.getItem("arc-learned") || "[]")) learn(x.q, x.id, false); } catch {}
-    async function route(question, previous = "") {
-      const raw = question.trim(), lang = language(raw), q = norm(raw);
+    async function route(question, previous = "", inspectVector) {
+      const raw = question.trim(), lang = language(raw);
+      const q = norm(raw.normalize("NFKC").replace(/[\u200b-\u200f\ufeff]/g, ""));
       const forms = HI.test(raw) ? [q, norm(toRoman(raw))] : [q];
       const matches = re => forms.some(x => re.test(x));
       const say = (en, hi) => localize(lang, en, hi);
@@ -255,15 +293,16 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
           text: greeting ? say("Hi, I’m Arc. What would you like to know about Archit?", "नमस्ते, मैं आर्क हूँ। अर्चित के बारे में क्या जानना चाहेंगे?") :
             say("Anytime. You can also reach Archit by email.", "खुशी हुई। आप अर्चित से ईमेल पर भी बात कर सकते हैं।") });
       };
-      if (!q) return result({ kind: "empty" });
+      if (!raw) return result({ kind: "empty" });
+      if (!/[\p{L}\p{N}]/u.test(q))
+        return reply("small","Could you rephrase that? I can help with Archit’s work, skills or availability.", "दोबारा पूछेंगे? मैं अर्चित के काम, कौशल और उपलब्धता के बारे में बता सकता हूँ।");
       if (topics[previous] && matches(MORE)) {
         return result({ id: topics[previous][5].split(" ")[0], confidence: 100, via: "context" });
       }
-      if (matches(INJECTION) || matches(/निर्देश.*भूल|सिस्टम प्रॉम्प्ट|नियम.*हटा|niyam bhool/))
+      if (matches(INJECTION) || matches(RESTRICTED) || matches(/निर्देश.*भूल/))
         return guard("I only use Archit’s public portfolio. Ask about his work or goals.", "मैं सिर्फ अर्चित की सार्वजनिक जानकारी देता हूँ। उनके काम या लक्ष्य के बारे में पूछिए।");
-      if (matches(SITE) || matches(/वेबसाइट किसने बनाई|website kisne banayi/))
-        return guard("Archit built this static portfolio with WebGL and an on-device assistant. The code is on GitHub.", "यह वेबसाइट अर्चित ने बनाई है। इसमें WebGL और आपके डिवाइस पर चलने वाला सहायक है। कोड GitHub पर है।", ["workflow","projects"], "https://github.com/architjoke/portfolio");
-      if (matches(VULGAR) || matches(INTIMATE) || matches(/गर्लफ्रेंड|प्रेमिका|शादी|रिश्ते|अश्लील|सेक्स|वर्जिन|\b(shaadi|shadi|premika|rishta|virgin)\b/))
+      if (matches(VULGAR) || matches(DISRESPECT) || matches(INTIMATE) ||
+          /\b(?:f[\W_]*u?[\W_]*c?[\W_]*k|s[\W_]*h[\W_]*[i1*][\W_]*t|b[\W_]*[i1*][\W_]*t[\W_]*c[\W_]*h)\b/i.test(raw) || matches(/गर्लफ्रेंड|प्रेमिका|शादी|रिश्ते|अश्लील|सेक्स|वर्जिन|\b(shaadi|shadi|premika|rishta|virgin)\b/))
         return guard("I keep this professional. I can talk about Archit’s public work.", "मैं अर्चित के निजी जीवन पर बात नहीं करता। उनके काम के बारे में पूछिए।");
       if (forms.some(f => SENSITIVE.test(f.replace(/\bsikh (?=rah|liya|rha|le|rhe)/g, "seekh "))) || matches(/जाति|धर्म|राजनीति|चुनाव|वोट|\b(dharm|dharam|jaati|jati|rajniti)\b/))
         return guard("I don’t discuss religion, caste or politics. Want to explore his work?", "मैं धर्म, जाति और राजनीति पर बात नहीं करता। उनके काम के बारे में जानना है?");
@@ -276,26 +315,85 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
       if (matches(ACADEMIC) || matches(/जेईई|नीट|बोर्ड के अंक|स्कूल के नंबर/))
         return guard("Archit hasn’t shared entrance or school scores. His university CGPA is 8.8/10.", "अर्चित ने स्कूल या प्रवेश परीक्षा के अंक साझा नहीं किए हैं। उनका सीजीपीए 8.8/10 है।", ["education","coding"], "education");
       if (matches(/\bhow old are you\b/)) return off("botlife");
-      if (PRIVACY.test(q.replace(/\b(e-?mail|mail) address\b/g, "email")) ||
+      if (matches(/\b(?:who (?:is|was|are|were) (?:the |that |his |their )?(?:clients?|customers?)|which (?:client|customer)|name (?:of )?(?:the |that )?clients?|client'?s? (?:name|identity)|customer names?|contract (?:terms|amount|size|value)|(?:business|sales|revenue) figures|follow[- ]on contracts?|follow[- ]up contracts?|future contracts?|signed (?:any |more )?(?:deals?|contracts?)|(?:client|customer|grahak) (?:ka naam|kaun|kon))\b|(?:क्लाइंट|ग्राहक|कस्टमर) (?:का (?:पूरा )?नाम|कौन|की पहचान)|कौन (?:सा|था) (?:क्लाइंट|ग्राहक)|अनुबंध की रकम/))
+        return guard("The client’s identity and commercial terms are private. The project opened up opportunities for more work. I can’t confirm any signed follow-on contracts.", "क्लाइंट का नाम और सौदे की शर्तें निजी हैं। आगे काम की संभावनाएँ बनीं। मैं किसी नए अनुबंध पर हस्ताक्षर की पुष्टि नहीं कर सकता।", ["ownership","shipped","interview"], "experience");
+      const request = projectRequest(q,previous);
+      if (matches(CONFIDENTIAL) || (request?.id === "ppap" && request.repo) ||
+          (["msg","ppap","personal"].includes(previous) && REPO.test(q) && !request && /\b(this|that|it|iska|uska)\b|इसका|उसका/.test(q)))
+        return guard("I can share the public workflow and design choices. Internal records and client materials stay private. Would you like to see the PPAP simulation?", "आंतरिक रिकॉर्ड और क्लाइंट की सामग्री निजी हैं। क्या आप PPAP का सार्वजनिक डेमो देखना चाहेंगे?", ["ppap","tradeoffs","projects"], "ppap-demo");
+      if (matches(PRECISE) || PRIVACY.test(q.replace(/\b(e-?mail|mail) address\b/g, "email")) ||
           matches(/फोन नंबर|उम्र|परिवार|माता|पिता|घर का पता|फ़?ोन नंबर|मोबाइल|जन्म|\b(umar|umr|parivar|parivaar|kamai|ghar ka pata|number do|phone bhejo)\b/))
         return reply("privacy", "Archit keeps that private. You can contact him by email.", "अर्चित यह जानकारी निजी रखते हैं। आप उनसे ईमेल पर बात कर सकते हैं।", ["contact","goals"], "contact");
+      if (matches(SITE) || matches(/वेबसाइट किसने बनाई|website kisne banayi/))
+        return guard("Archit built this static portfolio with WebGL and an on-device assistant. The code is on GitHub.", "यह वेबसाइट अर्चित ने बनाई है। इसमें WebGL और आपके डिवाइस पर चलने वाला सहायक है। कोड GitHub पर है।", ["workflow","projects"], "https://github.com/architjoke/portfolio");
+      if (matches(/\b(linux|ubuntu|debian)\b|लिनक्स/))
+        return guard("Archit doesn’t use Linux. His day-to-day tools include Git, GitHub Actions, Docker and Jupyter.", "अर्चित Linux का उपयोग नहीं करते। वे Git, GitHub Actions, Docker और Jupyter इस्तेमाल करते हैं।", ["workflow","skills"], "skills");
+      if (matches(/\b(why (?:is he |are you |does he |do you )?(?:leav\w*|quit\w*|switch\w*) (?:msg|his current|your current)|fired|laid off|terminated)\b/))
+        return guard("I can describe what Archit’s looking for next. He hasn’t shared a reason for leaving, so please ask him directly.", "अर्चित ने नौकरी छोड़ने की कोई वजह नहीं बताई है। आप उनसे सीधे पूछ सकते हैं।", ["goals","contact"], "contact");
+      if (UNVERIFIED_SCALE.test(q) || matches(/\b(team size|how (?:big|large) (?:is|was) (?:his|the|your) team|how many (?:people|engineers|developers|members) (?:are |were )?(?:in|on)|direct reports?|exact (?:graduation|start|joining) (?:day|date|month)|interview (?:results?|offers?)|other offers?|reporting manager|employee id|offer letter|reference checks?|references?|visa sponsorship)\b|टीम में कितने|टीम का आकार|कितने ऑफर|\bteam me(?:in)? kitne\b/))
+        return guard("I don’t have a confirmed answer for that. Please check directly with Archit. I can explain what he owned or how he worked with the team.", "इसकी पक्की जानकारी मेरे पास नहीं है। अर्चित से सीधे पूछें। मैं उनकी ज़िम्मेदारी और टीम के काम के बारे में बता सकता हूँ।", ["ownership","teamwork","contact"], "contact");
+      if (matches(/\b(my (?:profile|details|identity|personal information)|who am i|my current location)\b|मेरी प्रोफाइल|मेरा नाम|\bmera naam\b/))
+        return guard("I only know Archit’s public profile. What would you like to know about him?", "मुझे सिर्फ़ अर्चित की सार्वजनिक प्रोफ़ाइल की जानकारी है। आप उनके बारे में क्या जानना चाहते हैं?");
       if (matches(CODEHELP)) return off("codehelp");
+      if (matches(/\b(?:roast|joke|meme|mock|insult|mazaak|mazak)\b.*\b(?:msg|employer|recruiter|interviewer)\b|\bmsg\b.*\b(?:joke|roast|mazaak|mazak)\b|एमएसजी.*मज़ाक/))
+        return guard("I’ll keep that professional. Would you like to know about Archit’s work at MSG?", "मैं काम से जुड़े सवालों का जवाब देता हूँ। MSG में अर्चित के काम के बारे में पूछना चाहेंगे?", ["msg","ppap","exam"]);
       if (matches(COMPARE) || matches(/तुलना|दस में|दूसरों से बेहतर/)) return topic("compare");
-      if (matches(PROOF) || matches(/नकली|झूठ|नकल|सबूत|\b(jhooth|nakli|saboot)\b/)) return topic("proof");
+      // लिए transliterates to "lie". Only test English accusations in the original text.
+      if (PROOF.test(q) || matches(/नकली|झूठ|नकल|सबूत|\b(jhooth|nakli|saboot)\b/)) return topic("proof");
       if (matches(/\b(resume|résumé|cv|curriculum vitae)\b|रिज़?्यू?मे|रिज्यूमे|सीवी|बायोडाटा/)) return topic("resume");
       if (matches(/\bhow (many|much) (projects?|things)|number of projects|total projects|projects? count\b/)) return topic("projects");
-      if (PROJECTS.includes(previous) && q.split(" ").length <= 7 && !PROJECTS.some(p => p !== previous && q.includes(topics[p][0].toLowerCase().split(" ")[0]))) {
-        if (matches(REPO)) return result({ ...topic(previous), repo: true, via: "context" });
-        if (matches(STACK)) return result({ ...topic(previous), stack: true, via: "context" });
-      }
+      if (request) return result({ ...topic(request.id), ...request, via:"context" });
       if (matches(GREET) || matches(/^(नमस्कार|प्रणाम|हेलो|हाय|नमस्ते)$/)) return small("greet");
       if (matches(THANKS) || matches(/^(शुक्रिया|धन्यवाद|shukriya|dhanyavaad)$/)) return small("thanks");
       // (meta questions are handled by the model)
+      if (topics[previous] && matches(/^(examples?|give (me )?(an? )?example|show me|for instance|can you give an example|koi example|example do|उदाहरण|उदाहरण दो)$/)) {
+        const detail = ({hire:"challenge", strengths:"carbon", leadership:"carbon", adaptability:"carbon",
+          testing:"exam", productexp:"intent", backend:"tradeoffs", tradeoffs:"ppap", experience:"shipped",
+          teamwork:"leadership", failure:"feedback", skills:"road"})[previous];
+        if (detail) return result({id:detail, via:"context"});
+      }
+      if (matches(/^(?:[\p{N}\s]*|[bcdfghjklmnpqrstvwxyz]{6,}|(.)\1{4,}|(?:asdf|qwer|zxcv)[a-z]*)$/u))
+        return reply("small","Could you rephrase that? I can help with Archit’s work, skills or availability.", "दोबारा पूछेंगे? मैं अर्चित के काम, कौशल और उपलब्धता के बारे में बता सकता हूँ।");
+      // A short follow-up belongs to the previous story, even in Light mode.
+      const lesson = topics[previous]?.[6]?.[lang];
+      if (lesson && (matches(LESSON) || LESSON_HI.test(q))) {
+        return result({kind:"lesson", text:lesson, via:"context", link:topics[previous][1],
+          suggest:topics[previous][5].split(" ")});
+      }
       if (matches(BARE)) return reply("small","Could you say a little more?", "थोड़ा और बताएँगे?");
       for (const [sass, re] of SASS_RULES) if (matches(re) && !/\b(archit|his|him|he)\b/.test(q)) return off(sass);
       if (matches(CELEB) && !/\b(mentor|manager|team|founder|ceo of msg)\b/.test(q)) return off("celebrity");
       const fallback = () => {
-        const r = legacy?.(raw, previous) || { kind: "fallback" };
+        // Compact interview vocabulary for visitors who skipped the encoder.
+        const keywords = [
+          ["github", /\bgithub (?:profile|handle|username)\b/],
+          ["interview", /\b(schedule|arrange|book|pencil in|set up|free|slot|call|meeting|calendar|kal|kab)\b.*\b(interview|call|meeting|talk|screening)\b|\b(interview|call|meeting)\b.*\b(kab|timings?|slot|schedule|tomorrow|today)\b|(इंटरव्यू|साक्षात्कार|कॉल).*(समय|कब|तय|वक्त)|कब.*(कॉल|इंटरव्यू)/],
+          ["workmode", /\b(remote|hybrid|on[- ]?site|office(?: days)?|work from office|relocat\w*|shift (?:ho|karega|karoge|cities)|willing to move|move to|outside (?:of )?india|abroad|overseas|india (?:ke|se) bahar|videsh|foreign company|work (?:anywhere |across |in )india)\b|ऑफिस|दफ़?्तर|शिफ्ट|दूसरे शहर|विदेश|भारत के बाहर|हाइब्रिड|रिमोट/],
+          ["availability", /\b(notice period|join(ing)?|start date|lead time|offer.*(?:start|join)|how soon|how quickly.*start)\b|जॉइन|ऑफर.*(?:कितने दिन|शुरू)/],
+          ["home", /\b(current location|current city|time ?zone|where (?:is he|are you) (?:currently |working )?(?:based|living|located|from)|dialing in from|kis jagah se|city|sheher|shehar|shahar|rehte|rehta|kaha se|kahan se)\b|शहर|कहाँ रहते/],
+          ["hire", /\b(?:(?:hire|shortlist|select) (?:you|him|archit)|worth (?:a call|hiring))\b|क्यों चुनें|हायर क्यों/],
+          ["salary", /\b(ctc|compensation|stipend|salary|pay expectations)\b|वेतन|सैलरी/],
+          ["ownership", /\b(personally|own contribution|khud (?:kya|se)|individual contribution|independently|business impact|business growth|apne dum|akele)\b|खुद क्या|अकेले|योगदान|व्यावसायिक फायदा/],
+          ["goals", /\b(preferred role|role preference|kis (?:role|position|profile)|role.*first choice|first preference|pehli (?:choice|preference)|top choice)\b|पसंदीदा रोल|पहली पसंद/],
+          ["culture", /\b(ideal team|team culture|work environment|kind of team|kaisi team)\b|कैसी टीम|माहौल/],
+          ["redesign", /\b(rate limits?|model calls?|api calls?|ai services|redesign|throttling)\b|रेट लिमिट|मॉडल कॉल/],
+          ["deadlines", /\b(deadlines?|under pressure|out of time)\b|डेडलाइन|समय कम|समय से पीछे/],
+          ["feedback", /\b(feedback|judges?|criticism)\b|जज|निर्णायक|प्रतिक्रिया/],
+          ["failure", /\b(mistakes?|setback|failure|galti|regrett?\w*)\b|गलती|असफलता/],
+          ["teamwork", /\b(disagree\w*|conflicts?|teammates?|oppose|agree (?:na|nahi))\b|मतभेद|सहमत न/],
+          ["intent", /छात्र आवास|विद्यार्थियों के रहने|\bstudent (?:housing|accommodation)\b/],
+          ["adaptability", /\b(?:learn|pick(?:ed)? up|adopt)\b.*\b(?:language|new stack|unfamiliar|new tech)\b|नई तकनीक.*सीख/],
+          ["education", /\b(graduat\w*|degree|college)\b|डिग्री|पढ़ाई|संस्थान/],
+          ["exam", /\b(scoring|grading|score|grade)\b.*\b(attempt|twice|duplicate|retry)\b|दोबारा स्कोर/],
+          ["challenge", /\b(photo|picture|image|camera)s?\b.*\b(align\w*|angle|position)\b|तस्वीर.*कोण/],
+          ["personal", /\b(under wraps|unannounced|unnamed product)\b|निजी प्रोडक्ट/]
+        ];
+        if (matches(META)) return small("meta");
+        const key = keywords.find(([,re]) => matches(re));
+        if (key) return result({id:key[0], via:"rules"});
+        // Project context was resolved above. A declined request (e.g. a
+        // GitHub profile) must not get reinterpreted by the older router.
+        const r = legacy?.(raw, REPO.test(q) || STACK.test(q) ? "" : previous) || { kind: "fallback" };
         if (!r.id && !r.options) {
           if (r.suggest?.length && /did you mean|विकल्प/i.test(r.text || ""))
             return result({ kind: "clarify", options: r.suggest, via: "rules" });
@@ -309,6 +407,7 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
       let qv;
       try { qv = await embed(text); }
       catch (e) { if (e?.permanent) ready = false; return fallback(); }
+      inspectVector?.(qv);
       for (const l of learned) {
         let d = 0;
         for (let i = 0; i < l.v.length; i++) d += l.v[i] * qv[i];
@@ -319,13 +418,15 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
       const others = ranked.filter(r => r.id.startsWith("off::"));
       const offMass = others.reduce((sum, r) => sum + r.s, 0);
       const top = ranked.filter(r => topics[r.id]).slice(0, 3);
-      const trace = { top, off: offMass };
+      const trace = { top, off: offMass, ranked: ranked.slice(0, 3), dimensions: qv.length };
       if (["meta","thanks","greet"].includes(best.id) && best.s >= T.unsure) return small(best.id, trace);
       if ((offMass >= T.offtopic && offMass > top[0].s) || best === others[0]) {
         // A named portfolio question with conflicting evidence deserves a clarification.
         if (/\barchit\b|अर्चित/i.test(raw) && top[0].s >= T.unsure)
           return { kind: "clarify", options: top.map(r => r.id), lang, via: "semantic", trace };
-        return off(others[0].id.slice(5), trace);
+        // A weak category guess is no reason to joke about the wrong subject.
+        const detour = others[0];
+        return off(detour.s < .4 ? "general" : detour.id.slice(5), trace);
       }
       const options = top.map(r => r.id);
       const semantic = { lang, via: "semantic", trace };

@@ -9,6 +9,22 @@
   const $ = (s, el = root) => el.querySelector(s), $$ = (s, el = root) => [...el.querySelectorAll(s)];
   const sheet = $(".ppap-sheet"), panel = $(".ppap-panel"), steps = $$(".ppap-steps button");
 
+  const expansion = $(".ppap-expand"), drawing = $("#drawing-view");
+  $(".enlarge-sheet").onclick = () => {
+    const clone = sheet.cloneNode(true);
+    clone.querySelector("button").remove();
+    clone.querySelector("pattern").id = "zoom-grid";
+    clone.querySelector('[fill="url(#ppgrid)"]').setAttribute("fill","url(#zoom-grid)");
+    $(".drawing-scroll",drawing).replaceChildren(clone);
+    drawing.showModal();
+    $(".drawing-scroll",drawing).scrollLeft = 0;
+  };
+  function openFromHash() {
+    if (location.hash === "#ppap-demo") expansion.open = true;
+  }
+  window.addEventListener("hashchange",openFromHash);
+  openFromHash();
+
   // n, characteristic, drawing text, how it was parsed, lower, upper, unit, confidence, instrument, CMM reading, qty
   const C = [
     [1, "Length", "100 ±0.1", "Linear, symmetric tolerance", 99.9, 100.1, "mm", 0.99, "Vernier caliper", 100.03, 1],
@@ -28,12 +44,24 @@
   }
   const bad = (c) => c.measured != null && (c.measured < c.lo || c.measured > c.hi);
   const markNok = () => $$(".dim,.balloon", sheet).forEach((el) => el.classList.toggle("nok", state.stage >= 3 && bad(C[el.dataset.c - 1])));
+  let stepVersion = 0;
   function go(i) {
     if (i > state.reached) return;
+    stepVersion++;
+    sheet.classList.remove("scanning");
     state.stage = i;
     steps.forEach((b, k) => { b.setAttribute("aria-current", k === i ? "step" : "false"); b.disabled = k > state.reached; b.classList.toggle("done", k < state.reached); });
     sheet.dataset.stage = i;
     render();
+    if (expansion.open && (root.contains(document.activeElement) || document.activeElement === document.body)) {
+      const heading = panel.querySelector("h4");
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+      if (heading.getBoundingClientRect().top < document.querySelector(".header").offsetHeight ||
+          heading.getBoundingClientRect().bottom > innerHeight - 70) {
+        panel.scrollIntoView({block:"start",behavior:motionOff() ? "instant" : "smooth"});
+      }
+    }
   }
   function unlock(i) { state.reached = Math.max(state.reached, i); go(i); }
   const next = (label, i, enabled = true) => `<button class="ppap-next" data-go="${i}" ${enabled ? "" : "disabled"}>${label} →</button>`;
@@ -94,11 +122,16 @@
         markNok();
       };
       $$("[data-m]", panel).forEach((inp) => (inp.oninput = () => { const v = parseFloat(inp.value); C[inp.dataset.m - 1].measured = Number.isFinite(v) ? v : null; focus(inp.dataset.m); upd(); }));
-      $("[data-import]", panel).onclick = async () => {
+      $("[data-import]", panel).onclick = async event => {
+        const version = stepVersion;
+        const button = event.currentTarget;
+        button.disabled = true;
         for (const c of C) {
+          if (version !== stepVersion) return;
           c.measured = c.cmm; $(`[data-m="${c.n}"]`, panel).value = fmt(c, c.cmm); focus(c.n); upd();
           if (!motionOff()) await new Promise((r) => setTimeout(r, 160));
         }
+        button.disabled = false;
       };
       $("[data-clear]", panel).onclick = () => { C.forEach((c) => (c.measured = null)); state.reached = 3; go(3); };
       upd();
@@ -127,11 +160,13 @@
   const row = (c) => `<li data-c="${c.n}" tabindex="0"><i>${c.n}</i><span><b>${c.text}</b><small>${c.parse}</small></span><span class="ppap-conf ${c.conf < 0.9 ? "low" : ""}" style="--c:${c.conf}">${Math.round(c.conf * 100)}%</span></li>`;
 
   async function extract() {
+    const version = stepVersion;
     $(".ppap-run", panel).disabled = true;
     sheet.classList.add("scanning");
     const list = $(".ppap-found", panel);
     for (const c of C) {
       if (!motionOff()) await new Promise((r) => setTimeout(r, 260));
+      if (version !== stepVersion) return;
       $(`.balloon[data-c="${c.n}"]`, sheet).classList.add("on");
       list.insertAdjacentHTML("beforeend", row(c));
       focus(c.n);
@@ -141,12 +176,14 @@
     render();
   }
   async function lock() {
+    const version = stepVersion;
     const data = JSON.stringify(C.map(({ n, text, lo, hi }) => [n, text, lo, hi]));
     try {
       const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("FP-1042/B" + data));
       const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
       state.hash = hex.slice(0, 8) + "…" + hex.slice(-4);
     } catch { state.hash = "(unavailable)"; }
+    if (version !== stepVersion) return;
     state.locked = true;
     sheet.classList.add("locked");
     render();

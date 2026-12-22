@@ -144,6 +144,18 @@ for label, by_lang in voices.items():
             accept(augment(sources[i % len(sources)], lang))
         assert len(kept) >= target, (label, lang, len(kept))
 
+# Additional natural speech and typo examples. Keep the original validation split
+# fixed and subject these examples to both raw and normalized overlap checks.
+for line in (DATA / "conversation.txt").read_text("utf8").splitlines():
+    label, *groups = line.split("|")
+    assert label in voices
+    for lang, phrases in zip(("en", "hinglish", "hi"), groups, strict=True):
+        for text in phrases.split(";"):
+            k = key(text)
+            if k and k not in seen and not process.extractOne(k, hold + list(map(key, validation)), scorer=fuzz.ratio, score_cutoff=86):
+                rows.append(dict(text=text, intent=label, lang=lang))
+                seen.add(k)
+
 # Normalization can collapse distinct source strings ("Archit" and "he").
 # Check the exact input the encoder will see, including validation rows.
 blocked = convert([q for group in read(DATA / "eval_holdout.json").values() for q in group])

@@ -114,7 +114,7 @@ dialog#assistant.arc::backdrop{background:#02040acc;backdrop-filter:blur(3px)}
 .arc-send{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;border:0;background:var(--hot);color:#04131a;flex:none;transition:transform .2s,filter .2s}
 .arc-send:hover{transform:translateY(-1px);filter:brightness(1.1)}
 .arc-send svg{stroke-width:2.4}
-.arc-legal{margin:9px 2px 0;font-size:10.5px;color:#66768b}
+.arc-legal{margin:9px 2px 0;font-size:11px;color:#66768b}
 
 @media (max-width:700px){
   dialog#assistant.arc{width:100vw;border-left:0}
@@ -123,11 +123,18 @@ dialog#assistant.arc::backdrop{background:#02040acc;backdrop-filter:blur(3px)}
   .arc-welcome h2{font-size:30px}
 }
 @media (prefers-reduced-motion:reduce){.arc *,dialog#assistant.arc{animation:none!important}}
-.arc-kicker{display:block;font:600 15px/1.35 Space,sans-serif;letter-spacing:-.01em;color:#fff;margin:0 0 6px}
+.arc-groups{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px;width:100%;padding:4px;border-radius:14px;border:1px solid #b7d7ff24;background:#040b15}
+.arc-groups button{flex:1 1 auto;font:500 12px/1.4 Inter,sans-serif;padding:10px 6px;color:#c3d4ec;border-radius:10px}
+.arc-groups button:hover{color:white;background:#9bbcff12}
+.arc-groups button[aria-pressed=true]{color:#84ffe2;background:#68f4db19;box-shadow:inset 0 0 0 1px #68f4db3d}
+.arc-welcome .arc-private{color:#b5c8df}
+.arc-starters button{min-width:0;overflow-wrap:anywhere}
+@media(max-width:410px){.arc-groups{display:grid;grid-template-columns:1fr 1fr}.arc-groups button{padding:8px}.arc-welcome{padding-top:5px}.arc-hero-orb{margin:6px 0 16px 8px;width:45px;height:45px}.arc-welcome>p{margin-bottom:14px}.arc-starters button{padding:10px 12px 23px}}
+@media(max-width:700px){dialog#assistant.arc{max-width:100vw;max-height:100dvh;height:100dvh}}
 .arc .arc-form{width:100%;margin:0;position:static}
 .arc .mono,.arc .arc-private,.arc .arc-legal{text-transform:none;letter-spacing:.01em;font-family:Jet,monospace}
 .arc .arc-private{font-size:11px;line-height:1.5;margin-top:16px}
-.arc .arc-legal{font-size:10.5px;line-height:1.4}
+.arc .arc-legal{font-size:11px;line-height:1.4}
 .arc-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding:10px 12px;border:1px dashed #68f4db55;border-radius:10px;font-size:13px;color:#b9c5d3}
 .arc-share span{flex:1 1 220px}
 .arc-share button{padding:6px 12px;border-radius:99px;border:1px solid #68f4db;color:#68f4db;font-size:12.5px;cursor:pointer}
