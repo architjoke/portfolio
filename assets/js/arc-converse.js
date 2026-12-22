@@ -1,0 +1,270 @@
+"use strict";
+// Arc's manners and hearing aid: greetings, small talk, typing mistakes and long questions
+// with several parts. No page elements in here, so tests can run it directly.
+(() => {
+  /* ---------------------------------------------------------------- typing mistakes */
+  // Everyday words that must never be "corrected" into a word from the portfolio.
+  const ENGLISH = ("a about above after again against all almost along already also although always am an and another any anyone anything are around as ask asked at away back bad be became because become been before began behind being believe below best better between big bit book both bring but buy by call came can cannot care case change child children city clear close cold come company could country course cut date dark day days dear deep did didn different do does doesn doing don done door down draw drive during each early easy eat either else end enough even ever every everyone everything example eye face fact fall family far fast father feel few find fine fire first five follow food foot for form found four free friend from full game gave get girl give given go goes going gold gone good got great green group grow guy had half hand happen happy hard has have he head hear heard heart heat hello help her here hers hi high him his hold home hope horse hot hour house how human hundred i idea if important in inside instead into is isn it its job just keep kept key kid kind king knew know known land large last late later laugh law lead learn least leave left less let letter level lie life light like line list listen little live lives long look lost lot love loves low made main make man many mark may me mean meet men met might mind mine minute miss money month more morning most mother move movie much music must my name near need never new news next nice night nine no none north not note nothing now number of off office often oh okay old on once one only open or order other our out outside over own page paper part party pass past pay people per person phone pick place plan play please point poor power price put question quick quite rain ran rate read ready real really red rest rich ride right road room round run said same sat save saw say school sea second see seem seen sell send sent serious set seven shall she ship short should show shut side since sing sister sit six sleep slow small so some someone something song soon sorry sort sound south space speak spend spoke stand start state stay step still stop story street strong study such sun sure table take taken talk tall taste teach team tell ten test than thank thanks that the their them then there these they thing things think third this those though thought three through time times to today together told tomorrow tonight too took top touch town travel tree true try turn two type under until up upon us use used using usually very visit voice wait walk wall want wanted war warm was wash watch water way we weather week weekend well went were what when where whether which while white who whole whom why wide wife will win wind window wish with within without woman women wonder word words work world worry would write wrong wrote year years yes yesterday yet you young your yourself " +
+    "add address age ago agree air animal animals army arrive art baby ball band bank bar base battle bear beat beautiful bed bird birds blood blow board boat body bone born bottom bowl box brain branch bread break bright broken brown build burn bus busy cake camera camp cap card cars cat catch cause cell chair chance chart chat cheap check chess chief choose church circle class clean climb clock cloth clothes cloud coach coast coat coffee coin collect color cook cool copy corn corner cost couple cover cow cream cross crowd cry cup current dance danger deal death decide desk detail dinner dish doctor dog dogs doubt dress drink drop dry dust duty earth east edge egg eight empty enemy engine enter equal evening event exact except expect fair farm fat fear feed feet field fight fill film final finger finish fish fit flat floor flow flower fly forest forget forward fruit fun garden gas gate gather glass goat goldfish grass guess guest guide gun hair hall hat hate hill hit hole hospital hotel hurt husband ice inch iron island join joke judge jump juice keys kill kiss kitchen lake lamp lane laptop leader leaf leg lend lift lip liquid load local loud lunch machine magic mail map march market marry match matter mayor meal measure meat meeting melt metal middle milk mix model moon mountain mouse mouth music nation nature neck nerve noise nose object ocean offer oil opinion orange pack paint pair pan parent park path pattern peace pencil perfect pet picture piece pilot plane plant plate player pocket poem police pool post pot pound practice prepare president press pretty print prize produce protect proud pull push queen race radio rail raise reach reason record rent repeat reply report result return rice rise river rock roll roof rope row rule sad safe sail salt sand scale score screen search season seat secret shape share sharp sheet shine shirt shoe shoes shop shoulder shout sick sign silver singer size skin sky smell smile smooth snow soap soft soil soldier son spot spread spring square stage star steal steam steel stick stone store storm stream stretch string sugar suit summer supper surprise sweet swim system tail tea tears teeth temple tent thick thin throat throw ticket tie tiger tiny tip tired title toaster tone tongue tool tooth touch tower toy track trade train trip trouble truck trust turned twice uncle understand unit value view village voice vote wage wave wear wheel whole wild win wing winner winter wire wise wolf wood wool worst yard yellow zero gear black fully khan request requests intro repo repos predict ignore promise colleague fridge shot dial invent trace rank smoke suck limit context align alignment homework topic const scope fixture shortlist bypass pushback fallback keyword someday breakdown feature bridge critical crisis debate decline define deliver demand depend deploy deserve device digital direct discover display document domain driven effort email emerge enable enjoy ensure essay estimate evidence evolve excellent exist expand expense explore express extra factor failure feedback flexible focus formal format forward function further global gradual growth guarantee handover headline honest ideal impact improve include income indeed industry initial inspire intend invest invite involve issue journey keen label launch layer legal likely logic loyal major manual mature medium member mention mentor merge method metric minor missing mobile modern monitor moral motion motive multiple mutual narrow native neutral notion notice numerous object obtain obvious occur official option organic original outcome overall partner patience payment percent permit phase physical policy popular portion positive potential precise prefer premium pressure prevent previous primary principle priority private proceed profit progress promote prompt proof proper propose prospect provide public purpose quality quarter random rapid rational react recall recent refer reflect refuse regard regular reject relate release relevant rely remain remote remove replace require rescue resist resolve resource respond restore retain reveal review revise reward rigid robust role root routine salary sample satisfy schedule scheme sector secure select senior sense sequence series session severe shift signal similar single site slight smart social solid solve source specific spoken stable staff standard static status stock strategy stress strict structure submit succeed sudden suggest supply support surface survey switch symbol target task technique tempo term theory threat title total tough trend trial trigger typical unique unusual update urgent usage useful usual valid value variety vary vendor version via victim video virtual vital volume warning weak welcome wonder worth").split(" ");
+  const HINGLISH = ("aap aapka aapke aata aati accha acha achha aise apna apne aur baad baat bahut batao bata bhi bolo chahiye dikhao din diya gaya haan hain hai hoga hoon hota iska iske isme jab jaise jo kab kaam kaha kahan kahin kaise kar karke karna karo karta karte karti kaun kaunsa kaunse ke ki kis kitna kitne kitni kiya ko koi kuch kya kyu kyun lekin liye log main matlab mein mera mere milega mujhe naam nahi nahin namaste padhai pata pehle phir raha rahe rahi sab sahi sakta sakte sakti shukriya suno tak tha the theek toh tum tumhara unka unke unki unhone usaka uska uske uski usne wahan wala wale wali woh yaar yahan yeh").split(" ");
+  const COMMON = new Set([...ENGLISH, ...HINGLISH]), ROMAN = new Set(HINGLISH);
+  const SHORT = { u: "you", ur: "your", wat: "what", wht: "what", wt: "what", wats: "what is", whts: "what is", hw: "how", hws: "how is", hes: "he is", shes: "she is", abt: "about", abut: "about", bout: "about", pls: "please", plz: "please", plss: "please", tel: "tell", tll: "tell", thx: "thanks", thnx: "thanks", thanx: "thanks", ty: "thank you", wrk: "work", wrks: "works", wrkd: "worked", hv: "have", dnt: "don't", knw: "know", kno: "know", frm: "from", wth: "with", wid: "with", bcoz: "because", bcz: "because", cuz: "because", shd: "should", cud: "could", wud: "would", thr: "there", thru: "through", ppl: "people", smthng: "something", exp: "experience", edu: "education", skillz: "skills", proj: "project", projs: "projects", teh: "the", hte: "the", si: "is", adn: "and", nad: "and", hsi: "his", ihs: "his", hwo: "how", waht: "what", whta: "what", whos: "who is", whr: "where", wher: "where", whn: "when", wich: "which", whch: "which", helo: "hello", hllo: "hello", hlo: "hello", heloo: "hello", gud: "good", gd: "good", mrng: "morning", r: "are" };
+  // Distance in single slips: a wrong, missing, extra or swapped letter.
+  function slips(a, b, most) {
+    if (Math.abs(a.length - b.length) > most) return most + 1;
+    let two = null, one = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const row = [i]; let low = i;
+      for (let j = 1; j <= b.length; j++) {
+        let v = Math.min(one[j] + 1, row[j - 1] + 1, one[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (two && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, two[j - 2] + 1);
+        row.push(v); low = Math.min(low, v);
+      }
+      if (low > most) return most + 1;
+      two = one; one = row;
+    }
+    return one[b.length];
+  }
+  const FUNCTION = new Set("tell me what is his him he about the who can does how to for my of in and do did has are you why when where a i".split(" "));
+  // "timers" and "dialing" are known if "timer" and "dial" are.
+  const stems = w => [w.replace(/s$/, ""), w.replace(/es$/, ""), w.replace(/ies$/, "y"), w.replace(/e?d$/, ""), w.replace(/ed$/, "e"), w.replace(/ing$/, ""), w.replace(/ing$/, "e"), w.replace(/(.)\1(?:ing|ed|er)$/, "$1"), w.replace(/e?rs?$/, ""), w.replace(/ers?$/, "e"), w.replace(/ly$/, ""), w.replace(/ally$/, "al")].filter(x => x !== w && x.length > 2);
+  const bones = w => w.replace(/ph/g, "f").replace(/ck|c(?=[aou])|q/g, "k").replace(/z/g, "s").replace(/(.)\1+/g, "$1").replace(/(?!^)[aeiouy]/g, "");
+  // Words Arc knows, with how often each appears in its example questions.
+  function vocabulary(clean, examples = []) {
+    const words = new Map(), sure = new Set();
+    const split = s => s.toLowerCase().match(/[a-z]+/g) || [];
+    for (const s of clean) for (const w of split(s)) { sure.add(w); words.set(w, (words.get(w) || 0) + 2); }
+    const seen = new Map();
+    for (const s of examples) for (const w of split(s)) seen.set(w, (seen.get(w) || 0) + 1);
+    // The examples contain deliberate misspellings, so a rare word there proves nothing.
+    for (const [w, n] of seen) if (sure.has(w) || n >= 5) words.set(w, (words.get(w) || 0) + n);
+    return words;
+  }
+  function fixWord(w, words, strict) {
+    const known = x => words.has(x) || COMMON.has(x);
+    if (w.length < (strict ? 6 : 4) || known(w)) return w;
+    if (/^a/.test(w) && w.length >= 5 && w.length <= 8 && slips(w, "archit", 2) <= 2 && /[ck]/.test(w)) return "archit";
+    if (stems(w).some(known)) return w;
+    const most = strict ? 1 : w.length >= 7 ? 2 : 1, frame = bones(w);
+    let best = null, score = Infinity;
+    const consider = (v, n) => {
+      if (v.length < 4 || (!strict && ROMAN.has(v)) || Math.abs(v.length - w.length) > most) return;
+      const d = slips(w, v, most);
+      if (d > most) return;
+      const alike = bones(v) === frame;
+      if (d === 2 && !alike && (w.length < 9 || v[0] !== w[0])) return;
+      if (strict && (ROMAN.has(v) || n < 12 || (!alike && w.length < 8))) return;
+      if (w.length === 4 && !alike && [...w].sort().join() !== [...v].sort().join() && v.length <= 4) return;
+      const s = d * 10 + (v[0] === w[0] ? 0 : 7) - (alike ? 5 : 0) - Math.min(6, Math.log2(n + 1));
+      if (s < score) { score = s; best = v; }
+    };
+    for (const [v, n] of words) consider(v, n);
+    if (!strict) for (const v of COMMON) if (!words.has(v)) consider(v, 3);
+    if (best) return best;
+    // Two words typed without the space.
+    if (w.length >= 6 && !strict) for (let i = 2; i <= w.length - 2; i++) {
+      const a = w.slice(0, i), b = w.slice(i), ok = x => FUNCTION.has(x);
+      if (ok(a) && ok(b)) return a + " " + b;
+    }
+    return w;
+  }
+  function repair(text, words, lang = "en") {
+    if (!words?.size || /[\u0900-\u097f]/.test(text)) return text;
+    let index = 0;
+    return text.replace(/https?:\S+|\S+@\S+|[A-Za-z]+(?:['’][A-Za-z]+)?/g, (token, at) => {
+      const first = !index++;
+      if (/[:@'’]/.test(token)) return token;
+      const w = token.toLowerCase();
+      if (/^[A-Z]{2,}$/.test(token) && token.length < 6 && text !== text.toUpperCase()) return token; // an abbreviation
+      if (lang === "en" && Object.hasOwn(SHORT, w)) {
+        if (w === "r" && !/^\s+(?:u|you|his|the|there|these|they|we)\b/i.test(text.slice(at + 1))) return token; // the R language
+        return SHORT[w];
+      }
+      if (!first && /^[A-Z][a-z]+$/.test(token) && text !== text.toLowerCase() && slips(w, "archit", 2) > 2) return token; // someone's name
+      const out = fixWord(w, words, lang !== "en");
+      return out === w ? token : out;
+    });
+  }
+
+  /* ---------------------------------------------------------------- small talk */
+  const END = "(?=$|[\\s,.!?।])";
+  const re = s => new RegExp(s, "iu");
+  const FOLKS = "(?:\\s+(?:there|everyone|every one|everybody|all|guys|team|folks|again|arc|ark|art|sir|ma'?am|madam|ji|जी|friend|buddy|bro|dear))*";
+  const HELLO = re(`^(hi+|(?:hello+ )*hello+|hey+|hiya|yo|namaste|namaskar|pranam|greetings|good (?:morning|afternoon|evening)|नमस्ते|नमस्कार|प्रणाम|हेलो|हैलो|हाय|गुड मॉर्निंग)${END}${FOLKS}${END}`);
+  const HOW = re("^(?:how (?:are|r) (?:you|u|things)(?: all| guys)?(?: doing| feeling)?(?: today| now| this (?:morning|evening))?|how(?:'?s| is| has) (?:it going|everything|life|your day(?: going| been)?)(?: today)?|how do you do|what(?:'?s| is) up|hope you(?:'re| are) (?:doing )?(?:well|good|fine)|(?:aap |tum )?kais[ei] (?:ho|hain|hai)(?: aap| tum)?|kya haal(?: chaal)?(?: hai| hain)?|(?:आप |तुम )?कैसे (?:हैं|हो)(?: आप)?|क्या हाल(?:चाल)?(?: है| हैं)?)" + END + "(?!\\s+(?:different|better|built|trained|made|able|sure|related|using|so|going))");
+  const FINE = re("^(?:(?:i'?m|i am|we'?re|we are|main|mai|मैं)\\s+(?:also |doing |feeling |all |very |pretty |bhi |भी )*(?:good|fine|great|well|okay|ok|alright|theek|thik|badhiya|accha|बढ़िया|ठीक|अच्छा)(?: hoon| hun| hu| हूँ| हूं)?|(?:all good|not bad|doing (?:well|good|great|fine)))(?: too| as well)?" + END + "(?:[\\s,]*(?:thanks|thank you|shukriya|धन्यवाद))?(?:[\\s,.]*(?:and |how about |what about |aur )?(?:you|yourself|aap|आप)(?=$|[?.!]))?");
+  const ROLE = "recruit(?:er|or|ing|ment)?(?: manager| lead| head)?|h ?r(?: manager| executive| head| team)?|talent (?:acquisition|partner|manager)(?: \\w+)?|hiring (?:manager|lead|team)|interviewer|(?:engineering |product |project )?manager|(?:co-?)?founder|ceo|cto|investor|client|(?:software |ai |ml |data )?(?:engineer|developer|scientist)|student|professor|teacher|designer|रिक्रूटर|एचआर";
+  const WHO = re("^(?:(?:actually|basically|well)\\s+)?(?:i am|i'?m|this is|myself|we are|main|मैं)\\s+(?:(?:the|a|an|one of the|ek|एक)\\s+)?(?:from\\s+)?(?:(?:senior|technical|tech|lead|it|campus)\\s+)?(" + ROLE + ")" + END +
+    "(?:\\s+(?:in|at|from|of|with|for|se|में|से)\\s+(?:(?:the|a|an|my|our|this|one|some)\\s+)?(?!(?:and|to|looking|i)\\b)[\\p{L}\\p{M}\\d&.-]+(?:\\s+(?:technologies|solutions|systems|company|india|labs|limited|ltd|inc|corp|university|college|startup|firm|agency|कंपनी))?)?(?:\\s+(?:here|hoon|hun|hu|हूँ|हूं))?" + END);
+  const NAME = re("^(?:my name is|my name'?s|mera naam|मेरा नाम)\\s+([\\p{L}\\p{M}]{2,16})(?:\\s+(?:hai|है))?" + END);
+  // "I'm Rahul, a recruiter from TCS" and "this is Sneha from HR"
+  const CALLED = re("^(?:i am|i'?m|this is|myself)\\s+([\\p{L}]{3,16}),?\\s+(?:here,?\\s+)?(?=(?:a|an|the|from|and i'?m|and i am|working|calling)\\s)");
+  const NICE = re("^(?:it'?s |it is )?(?:so |very |really )?(?:nice|good|great|lovely|glad|happy|a pleasure|pleasure) (?:to (?:meet|see|talk to|talk with|speak to|speak with) (?:you|u)|meeting (?:you|u))(?: too)?(?: arc| ark)?" + END);
+  const JOIN = re("^(?:[\\s,.!?।]+|(?:and|so|but|then|okay|ok|well|now|aur|toh|और|तो)(?=[\\s,]))+");
+  const ALL = s => re("^(?:" + s + ")(?: arc| please| ji| जी)?$");
+  const THERE = ALL("(?:hello )*(?:can you hear me|do you hear me|are you (?:there|listening|hearing me)|you there|is (?:anyone|anybody|someone) there|am i audible|(?:mic|mike|testing|test) (?:check|testing|test)(?: \\w+)?|(?:kya )?(?:aap )?(?:sun|suna?i) (?:rahe|rahi|pa rahe|de raha) (?:ho|hain|hai|hoon)|(?:क्या )?(?:आप )?सुन (?:रहे|पा रहे) (?:हैं|हो))");
+  const AGAIN = ALL("(?:sorry|pardon|huh|what|kya|क्या)(?: (?:what|sorry|kya))?|(?:huh |sorry |oh )?i (?:didn'?t|did not|don'?t) (?:get|understand|follow|catch) (?:you|that|it)|(?:samajh|samjh) (?:nahi|nahin) (?:aaya|aya)|समझ नहीं आया");
+  const HELP = ALL("(?:so )?(?:what (?:all )?(?:can|do) (?:you|u) (?:do|help(?: me)?(?: with)?|tell me|answer|know)|what (?:can|should|could) i ask(?: you)?|how (?:can|do|does|will) (?:you|this|it) (?:help|work for me|be helpful)(?: me)?|(?:can|could|will) you (?:please )?help(?: me)?|help(?: me)?|i need (?:some |your )?help|(?:aap |tum )?(?:kya|meri kya) (?:kar sakte|madad kar sakte|bata sakte) (?:ho|hain)|(?:आप )?क्या (?:कर|बता) सकते (?:हैं|हो))");
+  const THANKS = ALL("(?:(?:ok|okay|great|alright|perfect|cool|nice|good|wow|oh)[ ,]+)*(?:thanks|thank you|thank u|many thanks|shukriya|dhanyavaad|dhanyavad|शुक्रिया|धन्यवाद)(?: (?:so|very) much| a lot| a ton| again| bahut)?(?: for [\\p{L}\\p{M} ]{2,40})?");
+  const BYE = ALL("(?:(?:ok|okay|alright|thanks|thank you)[ ,]+)*(?:bye(?: bye)?|good ?bye|see (?:you|ya)(?: later| soon)?|take care|talk (?:to you )?later|good night|alvida|phir milenge|अलविदा|फिर मिलेंगे|शुभ रात्रि)(?: for now)?");
+  const WAIT = ALL("(?:ok |okay )?(?:wait|hold on|hang on|one (?:second|minute|moment|sec|min)|(?:wait |just )(?:a |one )?(?:second|minute|moment|sec|min)|give me (?:a|one) (?:second|minute|moment|sec|min)|let me think|ek (?:minute|second)|ruko|rukiye|रुको|रुकिए|एक (?:मिनट|सेकंड))");
+  const PRAISE = ALL("(?:(?:you(?:'re| are)|that(?:'s| is| was| sounds)|this is|it(?:'s| is)|sounds|very|so|really|oh|wow|ok|okay|its)\\s+)*(?:good|nice|great|amazing|awesome|impressive|helpful|wonderful|interesting|cool|excellent|perfect|fantastic|brilliant|smart|wow|bahut accha|bahut badhiya|बहुत अच्छा|बढ़िया|बहुत बढ़िया)(?: (?:work|job|answer|one|to hear|to know|bot|assistant))?");
+  const NOTHING = ALL("(?:no|nope|nah|nahi|नहीं)?[ ,]*(?:nothing(?: else)?(?: for now)?|that(?:'?s| is| will be) (?:all|it)(?: for now)?|i(?:'m| am) (?:done|good)|bas|kuch nahi|बस|कुछ नहीं)");
+
+  const LINES = {
+    hello: ["Hello, and welcome!", "नमस्ते, आपका स्वागत है!", "Namaste, aapka swagat hai!"],
+    how: ["I’m doing very well, thank you for asking.", "मैं बहुत अच्छा हूँ, पूछने के लिए धन्यवाद।", "Main bahut accha hoon, poochne ke liye shukriya."],
+    wish: ["I hope your day is going well too.", "आशा है आपका दिन भी अच्छा जा रहा है।", "Umeed hai aapka din bhi accha ja raha hai."],
+    fine: ["I’m glad to hear that.", "यह सुनकर अच्छा लगा।", "Yeh sunkar accha laga."],
+    recruiter: ["It’s a pleasure to meet you, and thank you for considering Archit.", "आपसे मिलकर खुशी हुई। अर्चित में रुचि लेने के लिए धन्यवाद।", "Aapse milkar khushi hui. Archit mein interest lene ke liye shukriya."],
+    guest: ["It’s a pleasure to meet you.", "आपसे मिलकर खुशी हुई।", "Aapse milkar khushi hui."],
+    nice: ["It’s a pleasure to meet you too.", "मुझे भी आपसे मिलकर खुशी हुई।", "Mujhe bhi aapse milkar khushi hui."],
+    arc: ["I’m Arc, Archit’s assistant.", "मैं आर्क हूँ, अर्चित का सहायक।", "Main Arc hoon, Archit ka assistant."],
+    ask: ["What would you like to know about Archit?", "अर्चित के बारे में क्या जानना चाहेंगे?", "Archit ke baare mein kya jaanna chahenge?"],
+    start: ["Shall I start with his experience, his projects or his availability?", "उनके अनुभव, प्रोजेक्ट या उपलब्धता में से किससे शुरू करें?", "Unke experience, projects ya availability mein se kisse shuru karein?"],
+    there: ["Yes, I’m here and I can follow you clearly. Please go ahead.", "जी, मैं यहीं हूँ और आपकी बात समझ रहा हूँ। बताइए।", "Ji, main yahin hoon aur aapki baat samajh raha hoon. Bataiye."],
+    again: ["I’m sorry, let me try that again. You can ask me about Archit’s projects, his experience or how soon he can join.", "माफ़ कीजिए, फिर से कोशिश करते हैं। आप अर्चित के प्रोजेक्ट, अनुभव या उपलब्धता के बारे में पूछ सकते हैं।", "Maaf kijiye, phir se koshish karte hain. Aap Archit ke projects, experience ya availability ke baare mein pooch sakte hain."],
+    help: ["I can tell you about Archit’s projects, his work at MSG Technologies, his skills and how soon he can join. I can also help you choose a résumé or arrange an interview. Where would you like to start?", "मैं अर्चित के प्रोजेक्ट, MSG Technologies में उनके काम, उनके कौशल और वे कब जुड़ सकते हैं, यह सब बता सकता हूँ। रिज़्यूमे चुनने या इंटरव्यू तय करने में भी मदद कर सकता हूँ। कहाँ से शुरू करें?", "Main Archit ke projects, MSG Technologies mein unka kaam, unki skills aur woh kab join kar sakte hain, yeh sab bata sakta hoon. Résumé chunne ya interview arrange karne mein bhi madad kar sakta hoon. Kahan se shuru karein?"],
+    thanks: ["You’re most welcome. Is there anything else you’d like to know about Archit?", "आपका स्वागत है। अर्चित के बारे में कुछ और जानना चाहेंगे?", "Aapka swagat hai. Archit ke baare mein kuch aur jaanna chahenge?"],
+    bye: ["Thank you for stopping by. Archit would be glad to hear from you by email. Take care!", "आने के लिए धन्यवाद। अर्चित को आपके ईमेल का इंतज़ार रहेगा। अपना ध्यान रखिए!", "Aane ke liye shukriya. Archit ko aapke email ka intezaar rahega. Apna dhyan rakhiye!"],
+    wait: ["Of course, take your time. I’m listening.", "बिल्कुल, आराम से। मैं सुन रहा हूँ।", "Bilkul, aaram se. Main sun raha hoon."],
+    praise: ["Thank you, that’s kind of you. What else would you like to know about Archit?", "धन्यवाद, आपने अच्छा कहा। अर्चित के बारे में और क्या जानना चाहेंगे?", "Shukriya, aapne accha kaha. Archit ke baare mein aur kya jaanna chahenge?"],
+    other: ["Of course. What else would you like to know about Archit?", "ठीक है। अर्चित के बारे में और क्या जानना चाहेंगे?", "Theek hai. Archit ke baare mein aur kya jaanna chahenge?"],
+    done: ["Of course. If anything comes to mind later, just ask.", "ठीक है। बाद में कुछ याद आए तो ज़रूर पूछिए।", "Theek hai. Baad mein kuch yaad aaye toh zaroor poochiye."]
+  };
+  const line = (key, lang) => LINES[key][lang === "hi" ? 1 : lang === "hinglish" ? 2 : 0];
+  // A few warm words before an answer in a spoken conversation, as a person would.
+  const OPEN = { en: ["Sure!", "Good question.", "Happy to tell you.", "Of course.", "Glad you asked!"], hi: ["ज़रूर!", "अच्छा सवाल है।", "जी, बिल्कुल।", "मुझे खुशी है कि आपने पूछा।"], hinglish: ["Zaroor!", "Accha sawaal hai.", "Ji, bilkul.", "Khushi hui ki aapne poocha."] };
+  const openers = lang => OPEN[lang] || OPEN.en;
+  // How Arc offers the next topic in a spoken conversation.
+  const NEXT = {
+    projects: ["the projects he has built", "उनके बनाए प्रोजेक्ट", "unke banaye projects"], experience: ["his work experience", "उनके अनुभव", "unke work experience"],
+    msg: ["his current work at MSG Technologies", "MSG Technologies में उनके काम", "MSG Technologies mein unke kaam"], ppap: ["the PPAP platform he’s building", "उनके PPAP प्लेटफ़ॉर्म", "unke PPAP platform"],
+    skills: ["his technical skills", "उनके तकनीकी कौशल", "unki technical skills"], availability: ["how soon he can join", "वे कब जुड़ सकते हैं, इस", "woh kab join kar sakte hain, is"],
+    hire: ["what sets him apart", "उनकी खासियत", "unki khaasiyat"], challenge: ["a hard problem he solved", "एक मुश्किल समस्या जो उन्होंने सुलझाई, उस", "ek mushkil problem jo unhone solve ki, us"],
+    shipped: ["a product he has shipped", "उनके लाइव प्रोडक्ट", "unke live product"], education: ["his education", "उनकी पढ़ाई", "unki padhai"], road: ["his road inspection project", "उनके सड़क निरीक्षण प्रोजेक्ट", "unke road inspection project"],
+    exam: ["the assessment engine he built", "उनके असेसमेंट इंजन", "unke assessment engine"], intent: ["his University Living project", "उनके University Living प्रोजेक्ट", "unke University Living project"],
+    goals: ["the role he’s looking for", "वे कैसी भूमिका चाहते हैं, इस", "woh kaisa role chahte hain, is"], teamwork: ["how he works in a team", "टीम में उनके काम करने के तरीके", "team mein unke kaam karne ke tareeke"]
+  };
+  function invite(id, lang) {
+    const x = Object.hasOwn(NEXT, id) && NEXT[id];
+    return !x ? "" : lang === "hi" ? `क्या आप ${x[1]} के बारे में सुनना चाहेंगे?` : lang === "hinglish" ? `Kya aap ${x[2]} ke baare mein sunna chahenge?` : `Would you like to hear about ${x[0]}?`;
+  }
+  const YES = ALL("(?:yes|yeah|yep|yup|yes please|sure|of course|certainly|please(?: do)?|go ahead|go on|ok|okay|absolutely|definitely|why not|haan?|ji haan?|ji|bilkul|zaroor|हाँ|हां|जी|जी हाँ|जी हां|बिल्कुल|ज़रूर|जरूर)(?:[ ,]+(?:yes|please|sure|okay|go ahead|tell me(?: more| about (?:it|that))?|i would(?: like that| love to)?|that would be (?:nice|great|good)|why not|ji|bataiye|batao|sunaiye|बताइए|बताओ))*");
+  const NO = ALL("(?:no|nope|nah|not (?:now|really|right now)|nahin?|नहीं|जी नहीं)(?:[ ,]+(?:thanks|thank you|not now|it'?s (?:ok|okay|fine)|that'?s (?:ok|okay|fine)|rehne do|abhi nahin?|धन्यवाद))*");
+  const agrees = s => YES.test(s.trim()) ? true : NO.test(s.trim()) ? false : null;
+  const NOT_A_NAME = /^(?:what|not|the|a|an|is|hai|kya|archit|arc|क्या)$/i;
+  // Reads the social part off the front and hands back the question that remains.
+  function greet(text, lang = "en") {
+    let rest = text.replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
+    const say = k => line(k, lang), lead = [], had = {}, thank = () => lang === "hi" ? "अर्चित में रुचि लेने के लिए धन्यवाद।" : lang === "hinglish" ? "Archit mein interest lene ke liye shukriya." : "Thank you for considering Archit.";
+    const whole = rest.replace(/[.!?,।]+$/, "").trim();
+    for (const [key, pattern] of [["there", THERE], ["again", AGAIN], ["help", HELP], ["thanks", THANKS], ["bye", BYE], ["wait", WAIT], ["done", NOTHING], ["praise", PRAISE]])
+      if (pattern.test(whole)) return { only: key, text: say(key), rest: "", lead: "" };
+    const take = (key, pattern, words) => {
+      const m = !had[key] && rest.match(pattern);
+      if (!m) return false;
+      const words2 = words(m);
+      if (words2 === false) return false;
+      had[key] = m; if (words2) lead.push(words2);
+      rest = rest.slice(m[0].length);
+      const joined = rest.match(JOIN); if (joined) rest = rest.slice(joined[0].length);
+      return true;
+    };
+    for (let more = true, n = 0; more && rest && n < 8; n++) {
+      more = take("hello", HELLO, m => {
+        const time = lang === "en" && m[1].match(/^good (morning|afternoon|evening)/i);
+        return time ? `Good ${time[1].toLowerCase()}, and welcome!` : say("hello");
+      }) || take("how", HOW, () => say("how")) || take("fine", FINE, () => say("fine")) ||
+        take("name", NAME, m => NOT_A_NAME.test(m[1]) ? false : (lang === "hi" ? `आपसे मिलकर खुशी हुई, ${m[1]}।` : lang === "hinglish" ? `Aapse milkar khushi hui, ${cap(m[1])}.` : `It’s lovely to meet you, ${cap(m[1])}.`)) ||
+        take("name", CALLED, m => COMMON.has(m[1].toLowerCase()) || re("^(?:" + ROLE + ")$").test(m[1]) || /ing$/i.test(m[1]) ? false : (had.called = true, lang === "hi" ? `आपसे मिलकर खुशी हुई, ${m[1]}।` : lang === "hinglish" ? `Aapse milkar khushi hui, ${cap(m[1])}.` : `It’s lovely to meet you, ${cap(m[1])}.`)) ||
+        (had.name && !had.who && take("who", re("^(?:(?:and\\s+)?(?:i am|i'?m)\\s+)?(?:(?:a|an|the)\\s+)?(?:from\\s+)?(?:(?:senior|technical|tech|lead|it|campus)\\s+)?(" + ROLE + ")" + END + "(?:\\s+(?:in|at|from|of|with|for)\\s+(?!(?:and|to|looking|i|can)\\b)[\\p{L}\\d&.-]+)?" + END), m => HIRES.test(m[1]) ? thank() : "")) ||
+        take("who", WHO, m => had.name && HIRES.test(m[1]) ? thank() : HIRES.test(m[1]) ? say("recruiter") : had.name ? "" : say("guest")) ||
+        take("nice", NICE, () => say("nice")) ||
+        (n > 0 && take("again", HELLO, () => ""));
+    }
+    if (!Object.keys(had).length) return { rest: text.trim(), lead: "" };
+    const hiring = !!had.who && HIRES.test(had.who[1]);
+    if (/\p{L}/u.test(rest)) return { rest: rest.trim(), lead: lead.join(" "), hiring };
+    if (had.how) lead.push(say("wish"));
+    if (had.hello && !had.how) lead.push(say("arc"));
+    lead.push(say(hiring ? "start" : "ask"));
+    return { only: "greeting", text: lead.join(" "), rest: "", lead: "", hiring };
+  }
+  const HIRES = /recruit|h ?r\b|talent|hiring|interviewer|manager|founder|ceo|cto|रिक्रूटर|एचआर/i;
+  const cap = w => w[0].toUpperCase() + w.slice(1).toLowerCase();
+
+  /* ---------------------------------------------------------------- several questions at once */
+  const WISH = /^(?:(?:i|we)(?:'d| would| just| really)* ?(?:want|wanted|like|wish|need|am here|came|have)(?: to)? (?:to )?(?:know|ask|learn|understand|hear|find out|discuss)|(?:can|could|would) you (?:please )?(?:tell|explain to) (?:me|us)|(?:please )?(?:tell|let) (?:me|us)(?: know)?|(?:i|we) (?:have|had) (?:a|one|some|few|a few) questions?(?: about (?:him|archit))?)(?: something| anything| a bit| a little| more| in detail| details?| you)*\s+/i;
+  const ASKS = "(?:also\\s+|usually\\s+)?(?:what|what's|how|which|where|when|why|who|is|are|does|did|has|can|could|tell|kya|kaun\\S*|kab|kahan|kaise|kitn[aei]|क्या|कौन|कब|कहाँ|कैसे|कितने)(?=\\s)";
+  const HINGLISH_ASKS = "(?:woh|wo|unka|unke|unki|uska|uske|uski|वो|वे|उनका|उनकी|उनके)\\s+(?=(?:kab|kahan|kaise|kaun\\S*|kitn[aei]|kya|notice|कब|कहाँ|कैसे|कितने|क्या)\\s)";
+  const SPLIT = re(`,?\\s+(?:aur|और)\\s+(?=${HINGLISH_ASKS})|[?.!;।]+\\s+|,?\\s+(?:and|also|plus|aur|और)\\s+(?=${ASKS})|,\\s+(?=${ASKS})|\\s+(?=(?:usually|actually|basically)\\s+(?:what|how|where)\\s)`);
+  // "about his education and his hackathons" is two questions as well.
+  const PAIR = /^(.*?\babout (?:his |archit(?:'s|’s) )?)([\w ]{3,28}?) and (?:also )?(?:about )?(his [\w ]{3,28})$/i;
+  function split(text) {
+    const two = text.replace(/[.?!]+$/, "").match(PAIR);
+    if (two) return [two[1] + two[2], "tell me about " + two[3]];
+    if (text.split(/\s+/).length < 8) return [text];
+    const parts = text.split(SPLIT).map(s => s.replace(JOIN, "").trim()).filter(s => s.split(/\s+/).length >= 3);
+    return parts.length > 1 ? parts.slice(0, 5) : [text];
+  }
+  // Everyday ways of asking that sound like something else.
+  const SAME = [
+    [/^.*\bdid (?:he|archit) (?:build|make|design|code) this (?:web ?site|site|portfolio)\b.*$/i, "who made this website"], [/^.*\buses? (?:chat ?gpt|claude|cursor|copilot|ai(?: tools)?) (?:for|to|while|in) (?:cod\w*|work|program\w*|develop\w*|writ\w*)\b.*$/i, "how does he use ai tools"],
+    [/^.*\b(?:real|actual|paying) (?:users|customers)\b.*$/i, "what product has he shipped"], [/^.*\b(?:team ?mates?|colleagues?|co-?workers?|friends?) (?:say|think|describe)\b.*$/i, "what is he like to work with"],
+    [/^(?:(?:okay|ok|and|so|please|can you|could you) )*(?:tell|give) me (?:some )?more(?: (?:about|on) (?:it|that|this)| details)?[.?!]?$/i, "tell me more"]
+  ];
+  // A visitor may explain their situation before the question itself.
+  const LATE = /^.{25,}?\b(?:i (?:wanted|want|would like|just wanted) to (?:know|ask)(?: if| whether)?|(?:so )?(?:can|could) you (?:please )?tell (?:me|us)(?: if| whether)?|my question is)\s+(?=(?:\S+ ){2,}\S+)/i;
+  const core = s => { for (const [from, to] of SAME) if (from.test(s)) return to; return s.replace(LATE, ""); };
+  // "I want to know more about Archit" asks the same as "tell me about Archit".
+  const plain = s => { const m = s.match(WISH); if (!m) return s; const rest = s.slice(m[0].length); return /^about\s/i.test(rest) ? "tell me " + rest : rest || s; };
+
+  /* ---------------------------------------------------------------- putting it together */
+  const ABOUT_HIM = /\b(he|his|him|archit|you|your|uska|uske|uski|unka|unke|unki|usne|unhone)\b/i;
+  const strong = r => !!r.id && (r.via !== "semantic" || r.confidence >= 25);
+  const firm = r => ["guard", "privacy", "meta", "lesson"].includes(r.kind);
+  const sure = r => firm(r) || (!!r.id && (r.via !== "semantic" || r.confidence >= 45));
+  // Returns { r, lead, extra, fixed }: the main route, an opening courtesy, a second route and the corrected words.
+  async function understand(text, { route, previous = "", lang = "en", words }) {
+    // Corrections come first, so a greeting with a slip in it still counts as one.
+    let heard = greet(text, lang), fixed = "";
+    const mended = repair(text, words, lang);
+    if (!heard.only && mended !== text) {
+      const again = greet(mended, lang);
+      if (again.only || (again.lead && !heard.lead)) heard = again;
+    }
+    if (heard.only) return { r: { kind: "small", social: heard.only, text: heard.text, lang, via: "guard", suggest: heard.hiring ? ["experience", "projects", "availability"] : ["intro", "projects", "availability"] }, hiring: heard.hiring };
+    const one = async q => {
+      q = core(q);
+      const first = await route(q, previous);
+      const better = repair(q, words, lang);
+      if (better.toLowerCase() === q.toLowerCase() || firm(first)) return first;
+      if (first.id && first.via !== "semantic") return first; // a follow-up or an exact rule needs no second guess
+      // A question that isn't about him and still has unknown words really is about something else.
+      const strange = !first.id && !ABOUT_HIM.test(better) && (better.toLowerCase().match(/[a-z]{4,}/g) || []).some(w => !words.has(w) && !COMMON.has(w));
+      if (strange) return first;
+      const second = await route(better, previous);
+      const take = firm(second) || (sure(second) && !(first.id === second.id)) || (!first.id && (second.id || second.kind === "small")) || (second.confidence || 0) > (first.confidence || 0);
+      if (take) fixed = better;
+      return take ? second : first;
+    };
+    const parts = split(heard.rest);
+    if (parts.length === 1) return { r: await one(heard.rest), lead: heard.lead, fixed, hiring: heard.hiring };
+    const found = [];
+    for (const part of parts) {
+      const r = await one(plain(part));
+      if (firm(r)) return { r, lead: heard.lead, hiring: heard.hiring }; // privacy and safety answers stand alone
+      if (strong(r) && !found.some(x => x.id === r.id)) found.push(r);
+    }
+    fixed = "";
+    if (!found.length) return { r: await one(heard.rest), lead: heard.lead, fixed, hiring: heard.hiring };
+    // The introduction already covers his current work, so give the other part of the question its turn.
+    const extra = found.slice(1).find(x => found[0].id !== "intro" || !["msg", "experience"].includes(x.id)) || found[1];
+    return { r: found[0], extra, lead: heard.lead, hiring: heard.hiring };
+  }
+
+  const api = { understand, invite, agrees, greet, split, plain, repair, vocabulary, openers, line, keys: Object.keys(LINES) };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else window.ArcConverse = api;
+})();

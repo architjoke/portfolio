@@ -47,11 +47,11 @@ async function checkLoading(connection) {
   const requests = [];
   const ctx = vm.createContext({
     navigator: {connection}, activity: {}, profileTopics: {}, trainRouter: () => () => {},
-    ArcBrain: require("../assets/js/arc-brain.js"), embed: () => {}, setStatus() {},
+    ArcBrain: require("../assets/js/arc-brain.js"), ArcConverse: require("../assets/js/arc-converse.js"), window: {}, embed: () => {}, setStatus() {},
     SITE: p => p, fetch: async url => { requests.push(url); return {ok:false}; },
     loadModel: async () => { requests.push("model"); }
   });
-  vm.runInContext("let brain,brainPromise;\n" +
+  vm.runInContext("let brain,brainPromise,spelling;\n" +
     ui.slice(ui.indexOf("function getBrain()"),ui.indexOf("/* ---------------------------------------------------------------- rendering")), ctx);
   assert.equal(requests.length, 0);
   ctx.warm();

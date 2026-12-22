@@ -199,13 +199,15 @@ const projects = Array.from(markup.matchAll(/<article id="([^"]+)">\s*<a class="
     content:{querySelector:name=>name===".tools"?{textContent:tools}:null}
   }}));
 ok(projects.length===6,"project fixtures match the gallery");
+const ArcConverse = require(join(site,"assets/js/arc-converse.js")), extra = require(join(site,"assets/js/arc-extra.js"));
+const spelling = ArcConverse.vocabulary([...Object.values(profileTopics).flatMap(t=>[t[0],t[2],t[3]]),...Object.values(extra.ARC_EXTRA).flat(),...Object.values(extra.ARC_OFFTOPIC).flat()], index.texts);
 function conversation(router) {
   let reply, followups;
   const noop = () => {};
   const context = {
     ...require(join(site, "assets/js/arc-hinglish.js")),
     ...require(join(site, "assets/js/arc-extra.js")),
-    profileTopics, ArcBrain: require(join(site,"assets/js/arc-brain.js")),
+    profileTopics, ArcBrain: require(join(site,"assets/js/arc-brain.js")), ArcConverse, spelling,
     getBrain: async () => router,
     endMic:noop, speakStop:noop, autosize:noop, userBubble:noop,
     log:{querySelectorAll:()=>[],querySelector:()=>null}, chips:{replaceChildren:noop},

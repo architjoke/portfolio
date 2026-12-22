@@ -19,7 +19,7 @@
   <link rel="icon" href="assets/img/favicon.svg">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=31">
-  <link rel="stylesheet" href="assets/css/arc.css?v=29">
+  <link rel="stylesheet" href="assets/css/arc.css?v=30">
   <link rel="stylesheet" href="assets/css/lab.css?v=27">
   <link rel="stylesheet" href="assets/css/refinements.css?v=23">
   <link rel="stylesheet" href="assets/css/work.css?v=28">
@@ -37,8 +37,10 @@
   <script defer src="assets/js/arc-hinglish.js?v=29"></script>
   <script defer src="assets/js/arc-brain.js?v=25"></script>
   <script defer src="assets/js/arc-inbox.js?v=23"></script>
-  <script defer src="assets/js/arc-voice.js?v=29"></script>
-  <script defer src="assets/js/arc.js?v=29"></script>
+  <script defer src="assets/js/arc-voice.js?v=31"></script>
+  <script defer src="assets/js/arc-converse.js?v=31"></script>
+  <script defer src="assets/js/arc-orb.js?v=31"></script>
+  <script defer src="assets/js/arc.js?v=31"></script>
   <script defer src="assets/js/inspector.js?v=23"></script>
 </head>
 <body id="top">
@@ -529,7 +531,7 @@
       <div class="arc-progress" aria-hidden="true"><span></span></div>
       <div id="settings" class="arc-settings" hidden>
         <label>Speech input<select id="language"><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="hi-IN">हिन्दी</option></select></label>
-        <label>Reading voice<select id="voice"><option value="">Automatic</option></select></label>
+        <label>Reading voice<select id="voice"><option value="">Arc’s voice</option></select></label>
         <label>Speed<select id="speed"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label>
         <label>Wait for pauses<select id="pause"><option value="1600">Short</option><option value="2600" selected>Natural</option><option value="4500">Long</option></select></label>
         <label class="arc-switch">Send after speaking<input type="checkbox" id="converse"></label>
@@ -543,13 +545,6 @@
       <footer class="arc-foot">
         <div class="arc-chips" aria-label="Suggested questions"></div>
         <div class="activity arc-activity" role="status"></div>
-        <section id="talk" class="arc-talk" aria-label="Voice chat with Arc" data-state="off" hidden>
-          <div class="arc-talk-top"><b id="talk-state" role="status">Connecting…</b>
-            <select id="talk-language" aria-label="Language you’ll speak"><option value="en-IN">English / Hinglish</option><option value="en-US">English (US)</option><option value="hi-IN">हिन्दी</option></select></div>
-          <div id="talk-wave" class="arc-wave" aria-hidden="true"></div>
-          <p id="talk-caption"></p>
-          <div class="arc-talk-buttons"><button type="button" id="talk-pause">Pause</button><button type="button" id="talk-main">Send now</button><button type="button" id="talk-end">End</button></div>
-        </section>
         <p class="mic-notice" id="mic-notice">Voice uses your browser’s speech service, which may process audio remotely.</p>
         <form id="question" class="arc-form">
           <button type="button" class="arc-icon" id="listen" aria-describedby="mic-notice" aria-label="Start voice input" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
@@ -560,6 +555,23 @@
         <p class="arc-legal mono">Enter to send · Shift+Enter for a new line · answers come from Archit's public profile</p>
       </footer>
     </div>
+    <section id="talk" class="arc-stage" aria-label="Voice conversation with Arc" data-state="off" hidden>
+      <div class="stage-sky" aria-hidden="true"></div>
+      <header class="stage-top">
+        <span class="stage-name"><b>Arc</b> voice</span>
+        <select id="talk-language" aria-label="Language you’ll speak"><option value="en-IN">English / Hinglish</option><option value="en-US">English (US)</option><option value="hi-IN">हिन्दी</option></select>
+      </header>
+      <button type="button" id="talk-orb" aria-label="Interrupt Arc"><canvas id="talk-canvas" aria-hidden="true"></canvas></button>
+      <div class="stage-words">
+        <b id="talk-state" role="status">Connecting…</b>
+        <p id="talk-caption"></p>
+        <div id="talk-choices" class="stage-choices"></div>
+      </div>
+      <footer class="stage-controls">
+        <button type="button" id="talk-mute" aria-pressed="false" aria-label="Mute microphone" title="Mute"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="slash" d="M4 4l16 16"/></svg></button>
+        <button type="button" id="talk-end" aria-label="End voice chat" title="Back to chat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </footer>
+    </section>
   </dialog>
 </body>
 </html>

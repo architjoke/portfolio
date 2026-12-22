@@ -36,15 +36,28 @@ Unanswered questions stay on the device unless a visitor taps Send or enables au
 
 ### Voice
 
-The microphone button dictates into the text box. **Talk with Arc** starts a hands-free conversation: Arc greets, listens, answers aloud in the language of the question, then listens again.
+The microphone button dictates into the text box. **Talk with Arc** turns the whole Arc window into a conversation: it greets, listens, answers aloud in the language of the question, then listens again. There is nothing to press. Tap the orb to interrupt.
 
-- `assets/js/arc-voice.js` holds the engines. Listening continues through short pauses and browser cut-offs, and a turn ends only after a real silence (adjustable in settings).
-- In desktop Chrome and Edge the microphone signal is cleaned first: echo and noise reduction, an 80 Hz rumble filter, a small lift around 2.8 kHz for consonants and gentle levelling. Other browsers use their own microphone handling.
-- The microphone is off while Arc speaks, and released when the chat closes, pauses or the tab is hidden.
+- `arc-voice.js` listens and speaks. A turn ends after a real silence: sooner after a complete question, later after an introduction or an unfinished sentence. A ring closes around the orb first, and speaking again reopens it.
+- Speech services don't know the name Archit and write "touching", "our chitwa" or "architect" instead. `polish()` repairs these where a person's name belongs, using mistakes recorded from Chrome.
+- `arc-converse.js` handles greetings and small talk, repairs typing mistakes and answers questions with two parts. Corrections are shown as "Read as …".
+- `arc-orb.js` draws the orb. Without WebGL a still orb is shown.
+- The microphone is off while Arc speaks, and released when the chat closes, is muted or the tab is hidden.
 - Saying “Hindi mein bolo” or “speak in English” switches the language.
 - Voice chat needs Chrome, Edge or Safari. Firefox has no speech recognition.
+- Arc's voice is recorded. `assets/audio/arc/` holds one small MP3 per sentence, named after its text, and only the sentences being spoken are downloaded. Sentences without a recording, a slow connection or another voice picked in Arc's settings use the browser's voice.
 
-Run `node tests/arc-voice.test.cjs` for the listening and speaking engines, and open `tests/voice.html` over localhost for the full conversation with a simulated microphone.
+After editing an answer, record the new sentences. This runs offline with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) and skips what already exists:
+
+```
+pip install kokoro-onnx lameenc
+python tools/voice/record.py <folder with kokoro-v1.0.onnx and voices-v1.0.bin>
+node tests/arc-recordings.test.cjs
+```
+
+`tools/voice/lines.cjs` lists the sentences and `tools/voice/hinglish.txt` gives the Hindi spelling of Hinglish words, so they are pronounced properly.
+
+Run `node tests/arc-voice.test.cjs`, `node tests/arc-converse.test.cjs` and `node tests/arc-recordings.test.cjs`, and open `tests/voice.html` over localhost for the full conversation with a simulated microphone.
 
 Edit approved answers in `assets/js/knowledge.js`. See [training and evaluation](training/README.md) to teach Arc new phrasings.
 
@@ -71,7 +84,7 @@ It writes the four PDFs to `assets/resume/` and shrinks the type until each fits
   - `covers.js`: project reel
   - `lab.js`, `ppap.js` and `inspector.js` run the simulations and live Arc view
   - `resumes.js`: résumé picker
-  - `knowledge.js`, `arc-extra.js`, `arc-brain.js`, `arc.js`: the assistant
+  - `knowledge.js`, `arc-extra.js`, `arc-brain.js`, `arc-converse.js`, `arc-voice.js`, `arc-orb.js`, `arc.js`: the assistant
 - `assets/models/`, `assets/vendor/transformers/`: on-device model and runtime
 - `assets/resume/`: role résumés; `resume.pdf` is the general copy
 - `tools/`, `tests/`: index and résumé builders, assistant tests and the [local browser checklist](training/README.md#browser-and-conversation-tests)

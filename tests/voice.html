@@ -35,6 +35,11 @@ function simulate() {
     speak(u) { current = u; lab.speaking = true; lab.spoken.push({ text: u.text, lang: u.lang }); if (lab.sessions.some(s => s.on)) lab.overlap = true;
       setTimeout(() => { if (current !== u) return; lab.speaking = false; u.onstart?.(); u.onend?.(); }, lab.slow); }
   } });
+  // Recordings are switched off at first, so the browser voice is tested too.
+  lab.clips = []; lab.played = 0; const get = window.fetch;
+  window.fetch = (url, ...rest) => { url = String(url.url || url); if (!url.includes("audio/arc/")) return get(url, ...rest); if (!lab.recorded) return Promise.resolve(new Response("", { status: 404 })); lab.clips.push(url.split("audio/arc/")[1]); return get(url, ...rest); };
+  window.Audio = class { play() { if (this.src.startsWith("data:")) return Promise.resolve(); lab.played++; lab.playing = this; this.from = performance.now(); if (lab.sessions.some(s => s.on)) lab.overlap = true; setTimeout(() => { if (lab.playing === this) { lab.playing = null; this.onended?.(); } }, lab.slow); return Promise.resolve(); }
+    pause() { if (lab.playing === this) lab.playing = null; } get currentTime() { return (performance.now() - this.from) / 1000; } };
   window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
   Object.defineProperty(navigator, "mediaDevices", { value: { async getUserMedia() {
     if (lab.deny) throw new DOMException("no", "NotAllowedError");
@@ -68,8 +73,8 @@ document.querySelector("button").onclick = async function () {
     const errors = []; w.addEventListener("error", e => errors.push(e.message)); w.addEventListener("unhandledrejection", e => errors.push(String(e.reason)));
     const state = () => q("#talk").dataset.state, listening = () => until(() => state() === "listening", "listening again");
     const replies = () => [...d.querySelectorAll(".arc-bot > p")].map(p => p.textContent);
-    const turn = async words => { await listening(); const n = lab.spoken.length; lab.say(words); q("#talk-main").click(); await until(() => lab.spoken.length > n, "a reply to " + words); const reply = { text: "", lang: lab.spoken[n].lang }; await listening(); reply.text = lab.spoken.slice(n).map(s => s.text).join(" "); return reply; };
-    const fits = label => { for (const s of ["#talk", "#talk-end", "#talk-main", "#talk-language"]) { const b = q(s).getBoundingClientRect(); check(b.width && b.left >= 0 && b.right <= w.innerWidth + 1 && b.bottom <= w.innerHeight + 1, label + " " + s + " fits"); } };
+    const turn = async words => { await listening(); const n = lab.spoken.length; lab.say(words); q("#talk-orb").click(); await until(() => lab.spoken.length > n, "a reply to " + words); const reply = { text: "", lang: lab.spoken[n].lang }; await listening(); reply.text = lab.spoken.slice(n).map(s => s.text).join(" "); return reply; };
+    const fits = label => { for (const s of ["#talk", "#talk-end", "#talk-mute", "#talk-orb", "#talk-state", "#talk-caption", "#talk-language"]) { const b = q(s).getBoundingClientRect(); check(b.width && b.left >= 0 && b.right <= w.innerWidth + 1 && b.bottom <= w.innerHeight + 1, label + " " + s + " fits"); } };
 
     const calm = d.createElement("style"); calm.textContent = "dialog#assistant.arc{animation:none!important}"; d.head.append(calm);
     w.openAssistant(); await rest(300);
@@ -88,17 +93,28 @@ document.querySelector("button").onclick = async function () {
     check(lab.micOpen === 0 && !replies().length, "dictation releases the microphone and doesn't send");
 
     // Voice chat
-    q("#talk-start").click(); await listening();
-    check(/^Hello and welcome/.test(lab.spoken[0].text), "Arc greets first"); fits("375");
+    q("#talk-start").click(); await rest(120);
+    check(q(".arc").classList.contains("talking") && q(".arc-shell").inert, "the chat steps aside");
+    check(q("#talk").getAnimations().length || w.matchMedia("(prefers-reduced-motion:reduce)").matches, "the window transforms");
+    await listening(); await rest(1100);
+    check(/^Hello, I’m Arc/.test(lab.spoken[0].text), "Arc greets first"); fits("375");
+    { const a = q("#talk").getBoundingClientRect(), b = q("#assistant").getBoundingClientRect(); check(Math.abs(a.width - b.width) < 3 && Math.abs(a.height - b.height) < 3, "voice mode fills Arc’s window"); }
+    check(![...q("#talk").querySelectorAll("button")].some(b => /send/i.test(b.textContent + b.ariaLabel)), "there is nothing to send");
     lab.say("what is his"); await rest(1200); lab.say("notice period");
     const before = lab.spoken.length;
     await until(() => lab.spoken.length > before, "hands-free reply"); await listening();
     check(/7–14 days/.test(replies().at(-1)), "answers after a natural pause: " + replies().at(-1));
+    check(/7 to 14 days/.test(lab.spoken.slice(before).map(s => s.text).join(" ")), "numbers are read naturally");
     check(lab.spoken.slice(before).every(s => s.lang === "en-IN"), "English is read by an English voice");
-    let r = await turn("Archit ne kaunse projects banaye hain?");
-    check(/hain/.test(r.text) && !/[\u0900-\u097f]/.test(r.text), "Hinglish question, Hinglish answer: " + r.text.slice(0, 80));
+    { // A recruiter who pauses while introducing themselves is not interrupted.
+      const n = lab.spoken.length; lab.say("hi so I am the recruiter in the company"); await rest(2300); check(lab.spoken.length === n, "waits through an introduction");
+      lab.say("and I want to know more about touching and what type of budget architect made"); await until(() => lab.spoken.length > n, "reply to the recruiter"); await listening();
+      const said = lab.spoken.slice(n).map(s => s.text).join(" "); check(/welcome.*pleasure to meet you.*AI engineer.*Road Inspection/s.test(said), "greets and answers both parts: " + said.slice(0, 160)); }
+    let r = await turn("Hi everyone how are you"); check(/doing very well/.test(r.text), "small talk: " + r.text);
+    r = await turn("Archit ne kaunse projects banaye hain?");
+    check(/hain|chahenge/.test(r.text) && !/[\u0900-\u097f]/.test(r.text), "Hinglish question, Hinglish answer: " + r.text.slice(0, 80));
     r = await turn("Hindi mein baat karo"); check(r.lang === "hi-IN" && q("#talk-language").value === "hi-IN", "switches to Hindi by voice");
-    r = await turn("अर्चित कितने दिनों में काम शुरू कर सकते हैं?"); check(r.lang === "hi-IN" && /7–14/.test(r.text) && /[\u0900-\u097f]/.test(r.text), "Hindi question, Hindi answer: " + r.text.slice(0, 80));
+    r = await turn("अर्चित कितने दिनों में काम शुरू कर सकते हैं?"); check(r.lang === "hi-IN" && /7 से 14/.test(r.text) && /[\u0900-\u097f]/.test(r.text), "Hindi question, Hindi answer: " + r.text.slice(0, 80));
     check(lab.sessions.at(-1).lang === "hi-IN", "listens in Hindi");
     r = await turn("व्हाट इज हिज एजुकेशन"); check(r.lang === "en-IN" && q("#talk-language").value === "en-IN", "follows the visitor into English: " + r.text.slice(0, 80));
     r = await turn("What is his education?"); check(r.lang === "en-IN" && /Jaypee/.test(r.text), "answers the repeated question");
@@ -106,19 +122,33 @@ document.querySelector("button").onclick = async function () {
     const last = r.text; r = await turn("say that again"); check(r.text === last, "repeats on request");
 
     // Interrupt, pause, denied microphone
-    lab.slow = 4000; lab.say("tell me about CarbonX"); q("#talk-main").click(); await until(() => state() === "speaking", "speaking");
+    lab.slow = 4000; lab.say("tell me about CarbonX"); q("#talk-orb").click(); await until(() => state() === "speaking", "speaking");
     check(!lab.sessions.at(-1).on, "never listens while speaking");
-    q("#talk-main").click(); await until(() => state() === "listening", "interrupt", 1500); check(!lab.speaking, "interrupting stops the voice"); lab.slow = 60;
-    q("#talk-pause").click(); check(state() === "paused" && lab.micOpen === 0 && !lab.sessions.at(-1).on, "pause releases the microphone");
-    lab.deny = true; q("#talk-main").click(); await until(() => /permission/.test(q("#talk-caption").textContent), "denied message"); check(state() === "paused", "a denied microphone can be retried");
-    lab.deny = false; q("#talk-main").click(); await listening();
-    lab.say("tell me about his skills"); q("#talk-main").click(); await until(() => state() === "thinking" || state() === "speaking", "thinking"); q("#talk-pause").click(); await rest(1500);
-    check(state() === "paused" && !lab.speaking, "pausing while Arc thinks stays paused"); q("#talk-main").click(); await listening();
-    for (const [width, height] of [[320, 640], [768, 1024], [1440, 900], [844, 390], [375, 812]]) { frame.width = width; frame.height = height; await rest(150); fits(String(width)); check(q(".arc-shell").scrollWidth <= q(".arc-shell").clientWidth, width + " no sideways scroll"); }
-    lab.say("goodbye"); q("#talk-main").click(); await until(() => q("#talk").hidden, "spoken goodbye");
-    check(lab.micOpen === 0 && !q(".arc").classList.contains("talking"), "ending releases everything");
+    q("#talk-orb").click(); await until(() => state() === "listening", "interrupt", 1500); check(!lab.speaking, "interrupting stops the voice"); lab.slow = 60;
+    q("#talk-mute").click(); check(state() === "paused" && lab.micOpen === 0 && !lab.sessions.at(-1).on, "muting releases the microphone");
+    lab.deny = true; q("#talk-mute").click(); await until(() => /permission/.test(q("#talk-caption").textContent), "denied message"); check(state() === "paused", "a denied microphone can be retried");
+    lab.deny = false; q("#talk-orb").click(); await listening();
+    lab.say("tell me about his skills"); q("#talk-orb").click(); await until(() => state() === "thinking" || state() === "speaking", "thinking"); q("#talk-mute").click(); await rest(1500);
+    check(state() === "paused" && !lab.speaking, "pausing while Arc thinks stays paused"); q("#talk-orb").click(); await listening();
+    for (const [width, height] of [[320, 640], [768, 1024], [1440, 900], [844, 390], [375, 812]]) { frame.width = width; frame.height = height; await rest(150); fits(String(width)); check(q("#talk").scrollWidth <= q("#talk").clientWidth, width + " no sideways scroll"); }
+    lab.say("goodbye"); q("#talk-orb").click(); await until(() => q("#talk").hidden, "spoken goodbye");
+    check(lab.micOpen === 0 && !q(".arc").classList.contains("talking") && !q(".arc-shell").inert, "ending releases everything and brings the chat back");
     q("#talk-start").click(); await listening(); q("#assistant .close").click(); await rest(300);
     check(lab.micOpen === 0 && !lab.sessions.at(-1).on && !lab.speaking, "closing Arc ends the conversation");
+    q("#assistant").open || w.openAssistant(); q("#reset").click(); const typed = async text => { const n = replies().length; q("#query").value = text; q(".arc-send").click(); await until(() => d.querySelectorAll(".arc-bot > .arc-tools").length > n, "typed reply", 8000); return [...d.querySelectorAll(".arc-bot")].at(-1).textContent; };
+    let t = await typed("wat is his notce peroid"); check(/7–14 days/.test(t) && /Read as “what is his notice period”/.test(t), "typing mistakes: " + t.slice(0, 120));
+    t = await typed("hello how are you"); check(/doing very well/.test(t), "typed small talk: " + t.slice(0, 100));
+    // Arc's recorded voice
+    lab.recorded = true; { const n = lab.spoken.length;
+      q("#talk-start").click(); await listening(); check(lab.played === 1 && lab.spoken.length === n, "the greeting is a recording: " + lab.played);
+      lab.slow = 500; lab.say("my name is Priya and what is his education"); q("#talk-orb").click(); await until(() => state() === "speaking" && lab.playing, "a recorded answer"); await rest(200);
+      check(w.eval("mouth.level()") !== null, "the orb follows the recording");
+      check(/Priya/.test(q("#talk-caption").textContent), "the caption keeps the name: " + q("#talk-caption").textContent); lab.slow = 60; await listening();
+      for (const words of ["Archit ne kaunse projects banaye hain?", "how many leetcode problems has he solved", "who are you", "who is Elon Musk", "Hindi mein baat karo", "अर्चित कितने दिनों में काम शुरू कर सकते हैं?", "speak in English"]) { const p = lab.played; lab.say(words); q("#talk-orb").click(); await until(() => lab.played > p, "a recording for " + words); await listening(); }
+      check(lab.spoken.length === n, "no browser voice needed: " + lab.spoken.slice(n).map(s => s.text).join(" | "));
+      check(new Set(lab.clips).size > 10 && lab.clips.every(c => /^index|^(en|hi|hinglish)\/[0-9a-f]{8}\.mp3$/.test(c)), "only the sentences spoken are downloaded");
+      lab.slow = 4000; lab.say("tell me about CarbonX"); q("#talk-orb").click(); await until(() => lab.playing, "speaking"); q("#talk-orb").click(); check(!lab.playing, "interrupting stops the recording"); lab.slow = 60;
+      await listening(); q("#talk-end").click(); await rest(700); check(!lab.playing && lab.micOpen === 0, "ending stops everything"); }
     check(!lab.overlap, "Arc never listens to itself"); check(!errors.length, "page errors: " + errors.join("; "));
     log(`${count - failed}/${count} voice checks passed`);
   } catch (e) { failed++; log("STOPPED " + e.message); }
