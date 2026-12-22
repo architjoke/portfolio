@@ -14,7 +14,7 @@ function simulate() {
   Object.defineProperty(navigator, "connection", { value: undefined }); // test the full model, whatever this network
   const lab = window.lab = { sessions: [], spoken: [], micOpen: 0, deny: false, slow: 60 };
   class Service {
-    start() { if (lab.sessions.some(s => s.on)) throw Error("two sessions"); this.on = true; this.list = []; lab.sessions.push(this); if (lab.speaking) lab.overlap = true; }
+    start() { const other = lab.sessions.find(s => s.on); if (other?.lang === this.lang) throw Error("two sessions"); this.on = true; this.list = []; if (other) { lab.twin = this; return; } lab.sessions.push(this); if (lab.speaking) lab.overlap = true; }
     stop() { setTimeout(() => this.end(), 30); }
     abort() { this.on = false; }
     end() { if (this.on) { this.on = false; this.onend(); } }
@@ -27,6 +27,7 @@ function simulate() {
     s.list.push(Object.assign([{ transcript: words, confidence: .9 }], { isFinal: final }));
     s.onresult({ results: s.list });
   };
+  lab.sayBoth = (en, hi) => { lab.twin.onresult({ results: [Object.assign([{ transcript: hi, confidence: 0 }], { isFinal: true })] }); lab.say(en); };
   const voices = [["Test English", "en-IN"], ["Test Hindi", "hi-IN"]].map(([name, lang]) => ({ name, lang, voiceURI: name }));
   let current;
   Object.defineProperty(window, "speechSynthesis", { value: {
@@ -119,6 +120,13 @@ document.querySelector("button").onclick = async function () {
       check(/Rohtak.*next question.*Python.*next question.*last question.*7 to 14/s.test(r.text), "four questions, four answers: " + r.text.slice(0, 200)); }
     { const box = q("#talk-caption"); lab.slow = 700; const tall = new Set(); lab.say("tell me about CarbonX"); q("#talk-orb").click(); await until(() => state() === "speaking", "caption"); for (let i = 0; i < 25; i++) { tall.add(box.offsetHeight + "/" + Math.round(q("#talk-orb").getBoundingClientRect().height)); await rest(60); }
       check(tall.size === 1, "the caption and orb never change size: " + [...tall]); check(box.querySelector(".said") && box.querySelector("span:not(.said)"), "words light up as they are spoken"); lab.slow = 60; await listening(); }
+    { // The language is recognised from the speech itself, with nothing to choose.
+      const both = async (en, hi) => { await listening(); await until(() => lab.twin?.on, "the second ear"); const n = lab.spoken.length; lab.sayBoth(en, hi); q("#talk-orb").click(); await until(() => lab.spoken.length > n, "a reply to " + en); await listening(); return lab.spoken.slice(n).map(s => s.text).join(" "); };
+      let a = await both("Archit ka notice period kitna hai", "अर्चित का नोटिस पीरियड कितना है"); check(/7 se 14/.test(a) && !/[\u0900-\u097f]/.test(a), "Hinglish speech, Hinglish answer: " + a.slice(0, 90));
+      a = await both("what is his education", "व्हाट इस हिज एजुकेशन"); check(/Jaypee/.test(a) && /computer science/i.test(a) && !/ hai\b/.test(a), "English speech, English answer: " + a.slice(0, 90));
+      a = await both("uski Pahadi Kahan Se Hui Hai", "उसकी पढ़ाई कहां से हुई है"); check(/[\u0900-\u097f]/.test(a) && /विश्वविद्यालय|यूनिवर्सिटी/.test(a), "Hindi speech, Hindi answer: " + a.slice(0, 90));
+      a = await both("vah kab join kar sakta hai", "वह कब ज्वाइन कर सकता है"); check(/7 se 14/.test(a), "back to Hinglish: " + a.slice(0, 90));
+      check(q("#talk-language").value === "en-IN", "no setting was changed"); await turn("tell me about his skills"); }
     r = await turn("Hindi mein baat karo"); check(r.lang === "hi-IN" && q("#talk-language").value === "hi-IN", "switches to Hindi by voice");
     r = await turn("अर्चित कितने दिनों में काम शुरू कर सकते हैं?"); check(r.lang === "hi-IN" && /7 से 14/.test(r.text) && /[\u0900-\u097f]/.test(r.text), "Hindi question, Hindi answer: " + r.text.slice(0, 80));
     check(lab.sessions.at(-1).lang === "hi-IN", "listens in Hindi");

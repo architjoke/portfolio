@@ -33,6 +33,7 @@ const index = { model, dim, count, topics, ids: train.map(x => topics.indexOf(x.
   texts: texts.slice(0, count), vectors: Buffer.from(bytes.buffer).toString("base64") };
 mkdirSync(join(assets, "data"), { recursive: true });
 writeFileSync(join(assets, "data/arc-index.json"), JSON.stringify(index));
+writeFileSync(join(assets, "data/arc-phrases.json"), JSON.stringify({ topics, count, ids: index.ids, texts: index.texts })); // for Light mode, without the model
 mkdirSync(join(folder, ".work"), { recursive: true });
 writeFileSync(join(folder, ".work/features.bin"), Buffer.from(vectors.buffer));
 console.log(`Indexed ${count} examples, ${topics.length} labels. Reserved ${calibration.length} for calibration.`);

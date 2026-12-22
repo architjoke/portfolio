@@ -156,7 +156,7 @@
   // phrases: take one phrase at a time. Chrome's continuous mode silently drops whole phrases of
   // clear speech, while the same sound phrase by phrase is transcribed almost completely.
   function createEar({ Recognition, getTrack = () => null, phrases = false, capture = null }) {
-    let run = null, trackWorks = true;
+    let run = null, trackWorks = true, twinWorks = true;
     const now = () => performance.now();
     const text = r => (phrases ? join : merge)(r.base, r.live);
     function drop(r) {
@@ -164,8 +164,30 @@
       if (run === r) run = null;
       const s = r.session; r.session = null;
       if (s) try { s.abort(); } catch {}
+      if (r.twin) try { r.twin.abort(); } catch {}
+      r.twin = null;
     }
-    function complete(r) { if (run !== r) return; const said = polish(text(r)); drop(r); r.onDone(said); }
+    const otherText = r => polish(r.other.reduce((a, b) => join(a, b), ""));
+    function complete(r) {
+      if (run !== r) return;
+      // The second language may still owe its last words.
+      if (r.twin && !r.waited) { r.waited = true; clearTimeout(r.last); r.last = setTimeout(() => complete(r), 700); return; }
+      const said = polish(text(r)), other = otherText(r);
+      drop(r); r.onDone(said, other);
+    }
+    // The same sound also goes to a second recogniser in the other language. Whoever speaks Hindi
+    // or English is understood without choosing a language first.
+    function listenToo(r, track) {
+      if (!r.also || !twinWorks || !track || !phrases) return;
+      if (r.twin) try { r.twin.stop(); } catch {}
+      const s = r.twin = new Recognition(), slot = r.other.push("") - 1;
+      s.lang = r.also; s.continuous = false; s.interimResults = true; s.maxAlternatives = 1;
+      s.onresult = e => { let all = ""; for (const x of e.results) all = merge(all, x[0].transcript); r.other[slot] = all; twinHeard = true; };
+      s.onerror = e => { if (!twinHeard && !/no-speech|aborted/.test(e.error)) twinWorks = false; };
+      s.onend = () => { if (r.twin !== s) return; r.twin = null; if (r.waited) complete(r); };
+      try { s.start(track.clone?.() || track); } catch { r.twin = null; twinWorks = false; }
+    }
+    let twinHeard = false;
     function fail(r, why) { if (run !== r) return; drop(r); r.onFail(why, polish(text(r))); }
     function finish() {
       const r = run;
@@ -175,6 +197,7 @@
       if (!r.session) return complete(r);
       // stop() still delivers the last words, abort() would lose them.
       r.last = setTimeout(() => complete(r), 1200);
+      try { r.twin?.stop(); } catch {}
       try { r.session.stop(); } catch { complete(r); }
     }
     function listen(r) {
@@ -214,17 +237,17 @@
         if (phrases && r.usingTrack) capture?.away();
         r.again = setTimeout(() => listen(r), r.quick ? 250 * r.quick : phrases ? 0 : 80);
       };
-      try { if (track) s.start(track); else s.start(); }
+      try { if (track) s.start(track); else s.start(); listenToo(r, track); }
       catch {
         r.session = null;
         if (track) { trackWorks = false; return listen(r); }
         fail(r, "start");
       }
     }
-    function start({ lang, patience = 2500, wait = 12000, limit = 450, onText = () => {}, onWait = () => {}, onDone, onFail }) {
+    function start({ lang, also = "", patience = 2500, wait = 12000, limit = 450, onText = () => {}, onWait = () => {}, onDone, onFail }) {
       if (run) drop(run);
       const t = now();
-      const r = run = { lang, patience, wait, limit, onText, onWait, onDone, onFail, base: "", live: "", began: t, changed: 0, voiced: 0, voicedFor: 0, errors: 0, quick: 0 };
+      const r = run = { lang, also, other: [], patience, wait, limit, onText, onWait, onDone, onFail, base: "", live: "", began: t, changed: 0, voiced: 0, voicedFor: 0, errors: 0, quick: 0 };
       capture?.fresh();
       r.timer = setInterval(() => {
         const t = now(), said = text(r);

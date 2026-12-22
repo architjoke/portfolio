@@ -208,7 +208,7 @@ function conversation(router) {
     ...require(join(site, "assets/js/arc-hinglish.js")),
     ...require(join(site, "assets/js/arc-extra.js")),
     profileTopics, ArcBrain: require(join(site,"assets/js/arc-brain.js")), ArcConverse, spelling,
-    getBrain: async () => router,
+    getBrain: async () => router, brainNow: async () => router, isHindi: text => /[\u0900-\u097f]/.test(text),
     endMic:noop, speakStop:noop, autosize:noop, userBubble:noop,
     log:{querySelectorAll:()=>[],querySelector:()=>null}, chips:{replaceChildren:noop},
     query:{}, activity:{}, chatBox:{classList:{add:noop}}, projects,
@@ -237,7 +237,9 @@ for (const [group, items] of Object.entries(guided.starters)) {
     ok(r.text === profileTopics[id][3] && r.followups.every(k=>profileTopics[k]),group+" starter "+id);
   }
 }
-for (const router of [brain,light]) {
+// The example questions alone, as used until the model has downloaded.
+const early = createBrain({topics:profileTopics,phrases:JSON.parse(readFileSync(join(assets,"data/arc-phrases.json"),"utf8")),legacy:trainRouter(profileTopics)});
+for (const router of [brain,light,early]) {
   const hiring=conversation(router);
   const preference=await hiring.say("Which role is his first choice?");
   ok(preference.text.startsWith("AI Engineer"),"role preference reaches the recruiter");

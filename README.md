@@ -30,7 +30,7 @@ Arc checks privacy, safety and follow-ups before routing questions. A fine-tuned
 
 The chat offers introductory, hiring, technical and behavioural questions. The current version matches questions to 91 labels using 4,806 examples. It answers from the public profile and directs scheduling requests to Gmail. It cannot book meetings or see Archit’s calendar.
 
-Opening chat or explicitly running the Inside Arc inspector loads the local model, classifier and index (29.9 MB combined), plus the WebAssembly runtime. Data saver, 2G and 3G connections use Light mode. The same keyword fallback works if loading fails.
+Opening chat or explicitly running the Inside Arc inspector loads the local model, classifier and index (29.9 MB combined), plus the WebAssembly runtime. Data saver, 2G and 3G connections use Light mode, which compares words and spelling with the example questions in `arc-phrases.json` (43 KB compressed). Everyone starts with it while the model downloads, and it takes over if loading fails.
 
 Unanswered questions stay on the device unless a visitor taps Send or enables automatic sharing. Do Not Track disables sharing. Voice input uses the browser’s speech service.
 
@@ -43,6 +43,7 @@ The microphone button dictates into the text box. **Talk with Arc** turns the wh
 - `arc-converse.js` handles greetings and small talk, repairs typing mistakes and answers up to four questions asked in one breath, in order. Corrections are shown as "Read as …".
 - `arc-orb.js` draws the orb. Without WebGL a still orb is shown.
 - The microphone is off while Arc speaks, and released when the chat closes, is muted or the tab is hidden.
+- Arc recognises English, Hindi and Hinglish by itself and replies in the same language. In Chrome on a computer it listens in both languages at once. Other browsers use the language chosen in the menu.
 - Saying “Hindi mein bolo” or “speak in English” switches the language.
 - Voice chat needs Chrome, Edge or Safari. Firefox has no speech recognition.
 - Arc's voice is recorded. `assets/audio/arc/` holds one small MP3 per answer, named after its text, and only what is being said is downloaded. Text without a recording, a slow connection or another voice picked in Arc's settings use the browser's voice.

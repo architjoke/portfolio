@@ -225,7 +225,7 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
   const language = s => HI.test(s) ? "hi" : HINGLISH.test(norm(s)) ? "hinglish" : "en";
   const localize = (lang, en, hi) => lang === "en" ? en : lang === "hi" ? hi : ((root.ARC_HL_TEXT || {})[en] || toRoman(hi));
 
-  function createBrain({ topics, index, head, embed, legacy }) {
+  function createBrain({ topics, index, head, embed, legacy, phrases = index }) {
     let ready = !!(index && head && embed && head.model === index.model &&
       head.dim === index.dim && head.labels.join() === index.topics.join() && index.count === head.count);
     const vec = ready && decode(index.vectors, Int8Array);
@@ -233,6 +233,15 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
     const lexical = ready && lexicalIndex(index);
     const words = ready && wordIndex(index);
     const T = head?.thresholds;
+    // Without the language model, compare the spelling with a few thousand example questions.
+    // That is a 43 KB download, so Hinglish and Hindi work before the 26 MB model arrives.
+    let nearby = null;
+    function compare(text) {
+      if (!phrases?.texts) return [];
+      nearby ||= { spelling: lexical || lexicalIndex(phrases), words: words || wordIndex(phrases) };
+      const near = nearby.spelling(text), [associations, unique, anchors] = nearby.words(text);
+      return phrases.topics.map((id, i) => ({ id, s: near[i] + .3 * (associations[i] + unique[i] + anchors[i]) })).sort((a, b) => b.s - a.s);
+    }
     function score(q, text) {
       const { dim, ids } = index;
       const best = new Float32Array(head.labels.length).fill(-1);
@@ -366,6 +375,10 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
       const fallback = () => {
         // Compact interview vocabulary for visitors who skipped the encoder.
         const keywords = [
+          ["weakness", /\bbad at\b/],
+          ["skills", /\b(?:write|code in|know|use|good (?:at|in|with)) (?:python|javascript|sql|fastapi|docker)\b/],
+          ["msg", /\bwhat (?:did|does|is) (?:he|archit|you) (?:do|doing|work on) at\b/],
+          ["hackathons", /\bhackathons?\b|हैकाथॉन/],
           ["github", /\bgithub (?:profile|handle|username)\b/],
           ["interview", /\b(schedule|arrange|book|pencil in|set up|free|slot|call|meeting|calendar|kal|kab)\b.*\b(interview|call|meeting|talk|screening)\b|\b(interview|call|meeting)\b.*\b(kab|timings?|slot|schedule|tomorrow|today)\b|(इंटरव्यू|साक्षात्कार|कॉल).*(समय|कब|तय|वक्त)|कब.*(कॉल|इंटरव्यू)/],
           ["workmode", /\b(remote|hybrid|on[- ]?site|office(?: days)?|work from office|relocat\w*|shift (?:ho|karega|karoge|cities)|willing to move|move to|outside (?:of )?india|abroad|overseas|india (?:ke|se) bahar|videsh|foreign company|work (?:anywhere |across |in )india)\b|ऑफिस|दफ़?्तर|शिफ्ट|दूसरे शहर|विदेश|भारत के बाहर|हाइब्रिड|रिमोट/],
@@ -389,14 +402,20 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
           ["personal", /\b(under wraps|unannounced|unnamed product)\b|निजी प्रोडक्ट/]
         ];
         if (matches(META)) return small("meta");
+        const guess = compare(forEmbed(raw)), [first, next] = guess;
+        const accept = x => ["meta", "thanks", "greet"].includes(x.id) ? small(x.id) : x.id.startsWith("off::") ? (/\b(?:archit|he|his|him|usne|us(?:ka|ki|ke|ko|se)|un(?:ka|ki|ke|ko|hone))\b|अर्चित|उस(?:ने|का|की|के)|उन(?:का|की|के|्हों)/i.test(raw) ? null : off(x.id.slice(5))) : topics[x.id] ? result({ id: x.id, via: "rules" }) : null;
+        if (first?.s >= .85) { const r = accept(first); if (r) return r; }
         const key = keywords.find(([,re]) => matches(re));
         if (key) return result({id:key[0], via:"rules"});
+        if (first?.s >= .5 && first.s - next.s >= .04) { const r = accept(first); if (r) return r; }
         // Project context was resolved above. A declined request (e.g. a
         // GitHub profile) must not get reinterpreted by the older router.
         const r = legacy?.(raw, REPO.test(q) || STACK.test(q) ? "" : previous) || { kind: "fallback" };
         if (!r.id && !r.options) {
           if (r.suggest?.length && /did you mean|विकल्प/i.test(r.text || ""))
             return result({ kind: "clarify", options: r.suggest, via: "rules" });
+          const close = guess.filter(x => topics[x.id]).slice(0, 3);
+          if (close[0]?.s >= .42 && !first.id.startsWith("off::")) return result({ kind: "clarify", options: close.map(x => x.id), via: "rules" });
           return { lang, kind: "unsure", via: "rules", suggest: r.suggest,
             text: say("I couldn’t match that in Light mode. What would you like to know about Archit?", "मुझे सवाल समझ नहीं आया। अर्चित के बारे में क्या पूछना चाहते हैं?") };
         }

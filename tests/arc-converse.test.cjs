@@ -4,9 +4,11 @@ const assert = require("node:assert/strict");
 const { profileTopics, trainRouter } = require("../assets/js/knowledge.js");
 const { ARC_EXTRA, ARC_OFFTOPIC } = require("../assets/js/arc-extra.js");
 const B = require("../assets/js/arc-brain.js"), C = require("../assets/js/arc-converse.js");
-const index = require("../assets/data/arc-index.json");
+const index = require("../assets/data/arc-index.json"), phrases = require("../assets/data/arc-phrases.json");
 const words = C.vocabulary([...Object.values(profileTopics).flatMap(t => [t[0], t[2], t[3]]), ...Object.values(ARC_EXTRA).flat(), ...Object.values(ARC_OFFTOPIC).flat()], index.texts);
 const brain = B.createBrain({ topics: profileTopics, legacy: trainRouter(profileTopics) });
+// Before the language model arrives, Arc has the example questions but no meanings.
+const early = B.createBrain({ topics: profileTopics, phrases, legacy: trainRouter(profileTopics) });
 const ask = (text, previous = "") => C.understand(text, { route: brain.route, previous, lang: B.language(text), words });
 
 (async () => {
@@ -40,5 +42,16 @@ const ask = (text, previous = "") => C.understand(text, { route: brain.route, pr
   assert.match((await ask("hi I'm Rahul a recruiter from TCS what is his notice period")).lead, /lovely to meet you, Rahul/);
   assert.equal((await ask("I'm looking for his projects")).lead, "", "not every word after I'm is a name");
   for (const [text, kind] of [["hello hello can you hear me", "there"], ["sorry what", "again"], ["nice to meet you arc", "greeting"], ["my name is Sneha I'm from HR at Wipro", "greeting"]]) assert.equal((await ask(text)).r.social, kind, text);
+  // Heard in English and Hindi at once: the words show which one was spoken. Transcripts are Chrome's own.
+  for (const [en, hi, lang, id] of [["Archit ka notice period kitna hai", "अर्चित का नोटिस पीरियड कितना है", "hinglish", "availability"], ["uska CGPA kitna hai", "उसका सीजीपीए कितना है", "hinglish", "education"], ["sabse Mushkil samasya kaun si thi", "सबसे मुश्किल समस्या कौन सी थी", "hi", "challenge"], ["pepper project kya hai", "पेपर प्रोजेक्ट क्या है", "hinglish", "ppap"],
+    ["what does he do at MSG", "व्हाट दोएस हे दो एट एमएसजी", "en", "msg"], ["can he work from the office", "कैन है वर्क फ्रॉम थे ऑफिस", "en", "workmode"], ["how can I contact him", "हाउ कैन आई कॉन्टैक्ट हिम", "en", "contact"]]) {
+    const s = C.spoken({ en, hi }); assert.equal(s.lang, lang, en); const { r } = await C.either(s.text, s.alt, { route: early.route, lang, words }); assert.equal(r.id, id, en + " → " + (r.id || r.kind)); }
+  for (const text of ["the main use of his projects", "does he use react", "to be honest I like him", "who are the clients"]) assert.equal(C.spoken({ en: text }).lang, "en", text);
+  for (const key of ["topics", "count", "ids", "texts"]) assert.deepEqual(phrases[key], index[key], "arc-phrases.json is out of date: " + key);
+  for (const [text, id, more] of [["usne kaun kaun se projects banaye", "projects"], ["aur uski sabse badi kamzori kya hai", "weakness"], ["wo kab join kar sakta hai", "availability"], ["उसने कौन से प्रोजेक्ट बनाए हैं", "projects"],
+    ["accha theek hai aur hackathon mein kya kiya usne", "hackathons"], ["what is he bad at", "weakness"], ["अर्चित अभी कहां काम करता है और उसकी सबसे बड़ी कमजोरी क्या है", "msg", "weakness"], ["wo abhi kaha kaam karta hai aur uski sabse badi weakness kya hai", "msg", "weakness"]]) {
+    const s = C.spoken({ en: text }), { r, extra } = await C.either(text, s.text === text ? "" : s.text, { route: early.route, previous: "", lang: B.language(text), words });
+    assert.deepEqual([r.id, extra?.id], [id, more], text); }
+  assert.equal((await early.route("mausam kaisa hai aaj")).id, undefined);
   console.log("Passed greetings, small talk, typing mistakes and long questions.");
 })().catch(e => { console.error(e); process.exit(1); });

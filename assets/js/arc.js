@@ -72,16 +72,32 @@ function loadModel() {
   });
   return modelPromise;
 }
+let waited = false; // one longer wait for the model is enough. After that, answer promptly
 async function embed(text) {
   if (slowNet() && modelState !== "ready") { const e = new Error("light mode"); e.permanent = true; throw e; }
   const p = loadModel();
   if (modelState !== "ready") {
     // Don't make a visitor wait for a slow first download: answer with rules meanwhile.
-    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("slow")), 6000));
-    const fe = await Promise.race([p, timeout]);
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("slow")), waited ? 700 : 2500));
+    const fe = await Promise.race([p, timeout]).catch((e) => { waited = true; throw e; });
     return (await fe(text, { pooling: "mean", normalize: true })).data;
   }
   return (await (await p)(text, { pooling: "mean", normalize: true })).data;
+}
+// The small word matcher answers from the first moment. The full model takes over once it is here.
+let quickPromise, spare = null;
+const getPhrases = () => quickPromise ||= fetch(SITE("assets/data/arc-phrases.json?v=33")).then((r) => { if (!r.ok) throw Error("phrases"); return r.json(); }).catch(() => { quickPromise = null; });
+const knownWords = (texts) => ArcConverse.vocabulary([...Object.values(profileTopics).flatMap(t => [t[0], t[2], t[3]]), ...Object.values(window.ARC_EXTRA || {}).flat(), ...Object.values(window.ARC_OFFTOPIC || {}).flat()], texts);
+async function brainNow() {
+  const full = getBrain();
+  if (brain) return brain;
+  if (!spare) {
+    if (await Promise.race([full, new Promise((r) => setTimeout(r, 1200))])) return full;
+    const phrases = await getPhrases();
+    spelling ||= knownWords(phrases?.texts);
+    spare = ArcBrain.createBrain({ topics: profileTopics, phrases, embed, legacy: trainRouter(profileTopics) });
+  }
+  return brain || spare;
 }
 function getBrain() {
   if (brainPromise) return brainPromise;
@@ -99,8 +115,9 @@ function getBrain() {
       } catch { setStatus("rules", "Light mode · keyword matching"); }
     }
     // Words Arc knows, for putting typing mistakes right.
-    spelling = ArcConverse.vocabulary([...Object.values(profileTopics).flatMap(t => [t[0], t[2], t[3]]), ...Object.values(window.ARC_EXTRA || {}).flat(), ...Object.values(window.ARC_OFFTOPIC || {}).flat()], index?.texts);
-    brain = ArcBrain.createBrain({ topics: profileTopics, index, head, embed, legacy: trainRouter(profileTopics) });
+    const phrases = index || await getPhrases();
+    spelling = knownWords(phrases?.texts);
+    brain = ArcBrain.createBrain({ topics: profileTopics, index, head, embed, phrases, legacy: trainRouter(profileTopics) });
     if (!brain.ready) setStatus("rules", "Light mode · keyword matching");
     return brain;
   })();
@@ -109,7 +126,7 @@ function getBrain() {
 const slowNet = () => { const c = navigator.connection; return !!c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || "")); };
 function warm() {
   if (slowNet()) { getBrain(); activity.textContent = "Light mode: you seem to be on a slow or data-saver connection, so I’m using quick keyword matching to save data."; return; }
-  getBrain().then(b => { if (b.ready) loadModel().catch(() => {}); });
+  getPhrases(); getBrain().then(b => { if (b.ready) loadModel().catch(() => {}); });
 }
 
 /* ---------------------------------------------------------------- rendering */
@@ -307,7 +324,7 @@ function shareQuestion(text, meta) {
 let offerShare = null; // an unanswered question the visitor may choose to share
 let pending = null; // last question Arc wasn’t sure about; a follow-up pick teaches it
 // heardIn: the language a voice visitor spoke, when the words alone don’t show it.
-async function ask(question, direct, heardIn) {
+async function ask(question, direct, heardIn, alt = "") {
   const input = question.trim();
   if (!input) return;
   endMic(); speakStop();
@@ -326,12 +343,15 @@ async function ask(question, direct, heardIn) {
   userBubble(input);
   const wait = thinking();
   let r, heard = {};
-  const lang = heardIn || (direct ? replyLang : ArcBrain.language(input));
+  // Hinglish has no fixed spelling: "vah kab join karega" and "woh kab join karega" are the same.
+  const typed = heardIn || direct || isHindi(input) ? null : ArcConverse.spoken({ en: input });
+  if (typed && typed.lang === "hinglish" && typed.text !== input) alt = typed.text;
+  const lang = heardIn || (direct ? replyLang : typed?.lang === "hinglish" ? "hinglish" : ArcBrain.language(input));
   try { 
     if (direct) r = { id: direct, via: "context", lang };
     else {
-      const b = await getBrain();
-      heard = await ArcConverse.understand(input, { route: b.route, previous, lang, words: spelling });
+      const b = await brainNow();
+      heard = await ArcConverse.either(input, alt, { route: b.route, previous, lang, words: spelling });
       r = heard.fixed ? { ...heard.r, lang, note: `Read as “${heard.fixed}”` } : heard.r;
     }
   }
@@ -453,7 +473,7 @@ function voiceFor(text) {
     voice: found, rate: Number($("#speed").value), speech: hindi ? "hi" : replyLang,
     lang: hindi ? "hi-IN" : locale.value === "en-US" ? "en-US" : "en-IN",
     // Arc's recorded voice, unless the visitor picked another one or is saving data.
-    own: !voice.value && !slowNet(),
+    own: !voice.value && !(navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType || "")),
     mute: hindi && all.length > 0 && !found
   };
 }
@@ -565,7 +585,7 @@ function createTalk() {
       progress(part) { if (at >= 0) light(before[at] + Math.max(1, Math.ceil(groups[at].length * part))); }
     };
   }
-  const speech = () => locale.value === "hi-IN" ? "hi" : replyLang;
+  const speech = () => locale.value === "hi-IN" && !byPhrase ? "hi" : replyLang;
   const hint = () => met ? ArcBrain.localize(speech() === "hi" ? "hi" : "en", "I’m listening…", "मैं सुन रहा हूँ…")
     : locale.value === "hi-IN" ? "आराम से बोलिए। आपकी बात पूरी होने पर ही मैं जवाब दूँगा।" : "Speak naturally and pause whenever you like. I’ll answer once you’ve finished.";
   function hold() { clearTimeout(timer); turn++; }
@@ -585,7 +605,7 @@ function createTalk() {
     if (blocked) return lost(blocked);
     show("listening", hint());
     ear.start({
-      lang: locale.value, patience: patience(), wait,
+      lang: locale.value, also: locale.value === "hi-IN" ? "en-IN" : locale.value === "en-IN" ? "hi-IN" : "", patience: patience(), wait,
       onText: (said) => { words(said, "mine"); caption.scrollTop = caption.scrollHeight; if (!capture?.on) { level(.35 + Math.random() * .5); setTimeout(() => level(0), 260); } },
       onWait: (part) => orb?.hold(part), // a ring closes around the orb. Speaking again opens it
       onDone: heard,
@@ -603,8 +623,14 @@ function createTalk() {
     return choices.find((id) => profileTopics[id][0].toLowerCase() === text) ||
       choices.find((_, i) => ORDER[i]?.some((w) => new RegExp("^(?:the |number |option )?" + w + "(?: one| option| wala| wali| वाला| वाली)?$", "i").test(text))) || null;
   }
-  async function heard(said) {
+  async function heard(said, other = "") {
     if (!on) return;
+    let sure = null;
+    if (other) { // heard in both languages: keep the one that was spoken
+      const hindiEar = locale.value === "hi-IN";
+      sure = ArcConverse.spoken(hindiEar ? { en: other, hi: said } : { en: said, hi: other }, { setting: locale.value, before: replyLang });
+      said = sure.text;
+    }
     const plain = said.replace(/[.,!?।]/g, "").trim();
     if (!plain) return listen();
     quiet = 0; met = true; orb?.hold(0);
@@ -613,8 +639,10 @@ function createTalk() {
     if (AGAIN.test(plain) && last) return say(last);
     if (TO_HINDI.test(plain)) { use("hi-IN"); return say("ज़रूर, अब हम हिंदी में बात करेंगे। अर्चित के बारे में क्या जानना चाहेंगे?"); }
     if (TO_ENGLISH.test(plain)) { use(locale.value === "en-US" ? "en-US" : "en-IN"); return say("Certainly, we’ll continue in English. What would you like to know about Archit?"); }
-    const spoke = heardIn(said);
-    if (spoke === "en" && locale.value === "hi-IN") { // follow the visitor into English
+    // A short "yes" or "projects" doesn't change the language of the conversation.
+    const spoke = !sure ? heardIn(said) : sure.lang === "en" && plain.split(" ").length < 3 ? replyLang : sure.lang;
+    if (sure) replyLang = spoke;
+    if (!sure && spoke === "en" && locale.value === "hi-IN") { // follow the visitor into English
       use("en-IN");
       // English written in Devanagari can’t be matched reliably, so hear it again in English.
       if (isHindi(said)) return say("I’ve switched to English for you. Could you please say that once more?");
@@ -627,7 +655,7 @@ function createTalk() {
     words(said, "mine");
     try {
       if (pick) { if (!yes && pending && brain) brain.learn(pending, pick); pending = null; await ask(yes ? said : profileTopics[pick][0], pick, choiceLang); }
-      else await ask(said.slice(0, query.maxLength), undefined, spoke);
+      else await ask(said.slice(0, query.maxLength), undefined, spoke, sure?.alt);
     } catch (e) {
       console.warn("Voice turn failed:", e);
       if (on && state === "thinking") say(ArcBrain.localize(spoke, "I’m sorry, something went wrong. Could you please ask me again?", "क्षमा कीजिए, कुछ गड़बड़ हो गई। कृपया फिर से पूछिए।"));
@@ -718,7 +746,7 @@ function createTalk() {
     endMic(); speakStop(); mouth.ready();
     generation++; log.querySelectorAll(".arc-thinking").forEach((n) => n.remove());
     on = true; last = ""; choices = offer = null; answers = quiet = 0; met = false; covered.clear();
-    lang.value = locale.value;
+    lang.value = locale.value; if (locale.value === "hi-IN") replyLang = "hi";
     $("#settings").hidden = true; $("#arc-settings-btn").setAttribute("aria-expanded", "false");
     activity.textContent = "";
     show("connecting", "Please allow the microphone if your browser asks.");
@@ -726,7 +754,7 @@ function createTalk() {
     enter();
     orbBtn.focus({ preventScroll: true });
     hold();
-    getBrain().then((b) => b.route("what does he do at work")).catch(() => {}); // the first answer shouldn't wait for the model to warm up
+    brainNow().then((b) => b.route("what does he do at work")).catch(() => {}); // the first answer shouldn't wait for the model to warm up
     const mine = turn, blocked = await openMic();
     if (!on || mine !== turn) return;
     if (blocked) lost(blocked); else greet();

@@ -52,15 +52,18 @@ async function checkLoading(connection) {
     loadModel: async () => { requests.push("model"); }
   });
   vm.runInContext("let brain,brainPromise,spelling;\n" +
-    ui.slice(ui.indexOf("function getBrain()"),ui.indexOf("/* ---------------------------------------------------------------- rendering")), ctx);
+    ui.slice(ui.indexOf("let quickPromise"),ui.indexOf("/* ---------------------------------------------------------------- rendering")), ctx);
   assert.equal(requests.length, 0);
   ctx.warm();
   await ctx.getBrain();
-  assert.equal(requests.length, 0);
+  // Only the small list of example questions. Never the model or its index.
+  assert.deepEqual(requests.map(url => url.split("?")[0]), ["assets/data/arc-phrases.json"]);
 }
 (async () => {
   for (const effectiveType of ["slow-2g", "2g", "3g"]) await checkLoading({effectiveType});
   await checkLoading({effectiveType:"4g", saveData:true});
   assert.doesNotMatch(ui, /pointerenter.*warm/);
+  const { gzipSync } = require("node:zlib");
+  assert.ok(gzipSync(readFileSync(join(__dirname, "../assets/data/arc-phrases.json"))).length < 60000, "the Light mode download stays small");
   console.log("Passed consent, redaction, Do Not Track, visit cap and Light mode checks.");
 })().catch(e => { console.error(e); process.exitCode = 1; });

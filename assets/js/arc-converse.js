@@ -202,7 +202,9 @@
   const WISH = /^(?:(?:i|we)(?:'d| would| just| really)* ?(?:want|wanted|like|wish|need|am here|came|have)(?: to)? (?:to )?(?:know|ask|learn|understand|hear|find out|discuss)|(?:can|could|would) you (?:please )?(?:tell|explain to) (?:me|us)|(?:please )?(?:tell|let) (?:me|us)(?: know)?|(?:i|we) (?:have|had) (?:a|one|some|few|a few) questions?(?: about (?:him|archit))?)(?: something| anything| a bit| a little| more| in detail| details?| you)*\s+/i;
   const ASKS = "(?:also\\s+|usually\\s+)?(?:(?:in|at|on|for|from|with)\\s+(?=which|what|whom))?(?:what|what's|how|which|where|when|why|who|is|are|does|did|has|can|could|tell|kya|kaun\\S*|kab|kahan|kaise|kitn[aei]|क्या|कौन|कब|कहाँ|कैसे|कितने)(?=\\s)";
   const HINGLISH_ASKS = "(?:woh|wo|usne|unhone|sabse|unka|unke|unki|uska|uske|uski|वो|वे|उसने|उन्होंने|सबसे|उनका|उनकी|उनके|उसकी|उसका)\\s+(?=(?:mushkil|मुश्किल|kab|kahan|kaise|kaun\\S*|kitn[aei]|kya|notice|कब|कहाँ|कैसे|कितने|क्या)\\s)";
-  const SPLIT = re(`,?\\s+(?:aur|और)\\s+(?=${HINGLISH_ASKS})|[?.!;।]+\\s+|,?\\s+(?:and|also|plus|aur|और)\\s+(?=${ASKS})|,\\s+(?=${ASKS})|\\s+(?=(?:usually|actually|basically)\\s+(?:what|how|where)\\s)`);
+  // "aur uski sabse badi weakness kya hai"
+  const HIS_NEXT = "(?:uski|uska|uske|unki|unka|unke|उसकी|उसका|उसके|उनकी|उनका|उनके)\\s+\\S+\\s+\\S+";
+  const SPLIT = re(`,?\\s+(?:aur|और)\\s+(?=${HIS_NEXT})|,?\\s+(?:aur|और)\\s+(?=${HINGLISH_ASKS})|[?.!;।]+\\s+|,?\\s+(?:and|also|plus|aur|और)\\s+(?=${ASKS})|,\\s+(?=${ASKS})|\\s+(?=(?:usually|actually|basically)\\s+(?:what|how|where)\\s)`);
   // Speech has no punctuation: "where does he live what does he do" is two questions.
   const RUN_ON = /(?<=\S+ \S+ \S+)(?<!\b(?:know|me|us|ask|about|explain|see|idea|and|like|exactly|that|or))\s+(?=(?:what|where|why|how|when|which|who)\s+(?:is|are|was|were|does|did|do|has|have|should|can|one|kind|type)\s)(?!\S+ \S+ (?:that|it|this)\b)/i;
   // Notice periods and salaries are often asked for in one breath.
@@ -221,6 +223,7 @@
   }
   // Everyday ways of asking that sound like something else.
   const SAME = [
+    [/^.*\bgood (?:at|in|with) (?:machine learning|ml|ai|artificial intelligence|deep learning|computer vision)\b.*$/i, "what ai work has he done"],
     [/^.*\bdid (?:he|archit) (?:build|make|design|code) this (?:web ?site|site|portfolio)\b.*$/i, "who made this website"], [/^.*\buses? (?:chat ?gpt|claude|cursor|copilot|ai(?: tools)?) (?:for|to|while|in) (?:cod\w*|work|program\w*|develop\w*|writ\w*)\b.*$/i, "how does he use ai tools"],
     [/^(?!.*\b(?:msg|ppap|infosys|carbon ?x|this (?:site|website))\b).*\b(?:(?:difficult\w*|bugs?|problems?|challenges?|issues?|struggl\w*)\b.*\b(?:face\w*|solve\w*|fix\w*|overc[ao]me|encounter\w*|he have|he had)|(?:which|what)(?: \w+){0,4} (?:was|is|were) (?:the )?(?:hardest|toughest|most (?:difficult|challenging)))\b.*$/i, "tell me about a hard problem he solved"], [/^.*\bhow (?:did|does|has) (?:he|archit) (?:solve|fix|overcome|handle|resolve)d? (?:that|it|this|them|those)\b.*$/i, "tell me about a hard problem he solved"],
     [/^.*\b(?:sabse )?(?:mushkil|difficult|tough) (?:tha|thi|kaunsa|kya|project|problem|part)\b.*$|^.*\b(?:usne|unhone) (?:kaise|kese) (?:solve|fix|theek)\b.*$/i, "sabse mushkil problem kaunsi solve ki"], [/^.*सबसे (?:ज़्यादा |ज्यादा )?(?:मुश्किल|कठिन).*$/, "उन्होंने सबसे मुश्किल समस्या कौन सी सुलझाई"],
@@ -233,8 +236,46 @@
   // "I want to know more about Archit" asks the same as "tell me about Archit".
   const plain = s => { const m = s.match(WISH); if (!m) return s; const rest = s.slice(m[0].length); return /^about\s/i.test(rest) ? "tell me " + rest : rest || s; };
 
+  /* ---------------------------------------------------------------- which language was spoken */
+  // Chrome listens in English and Hindi at once. Spoken Hindi reaches the English side as Hindi in
+  // Latin letters, so the words themselves tell which language it was.
+  const SPOKEN_HINDI = new Set("vah woh wo yah yeh hai hain ho hoon hun tha thi ka ki ke ko ne se mein kya kyon kyun kyu kaise kaisa kaisi kab kahan kahaan kaun kaunsa kaunse kaunsi kis kisi kitna kitni kitne kar karo karke karna karne karta karti karte karen karein karega kiya kare lega legi sakta sakti sakte usne unhone uska uski uske usko use unka unki unke unko usse unse iska iski iske isko mujhe hamen humein main aap aapka aapki aapko batao bataiye bataen batana bata bare baare nahin nahi haan ji koi kuch aur ya bhi hui hua hue chahie chahiye chahta chahti dhanyvad dhanyavad shukriya theek thik accha achcha acha bahut shuru namaste wala wale wali vala vale vali bhej bhejo dikhao sunao abhi raha rahi rahe rahata rahta deta leta aata aati aate jata banaya banaye banae banai sabse kaam liye sath saath phir fir lekin agar".split(" "));
+  const BOTH = new Set("use main are the to ho se ya ne ko ji bare hue fir".split(" ")); // also English words
+  // How Google spells Hindi, and how Arc's example questions do.
+  const SPELL = { vah: "woh", yah: "yeh", kam: "kaam", kyon: "kyun", bare: "baare", sath: "saath", chahie: "chahiye", karen: "karein", achcha: "accha", naukari: "naukri", dusre: "doosre", bataen: "batao", bata: "batao", dhanyvad: "dhanyavaad", banae: "banaye", banai: "banaye", vala: "wala", vale: "wale", vali: "wali", rahata: "rehta", rahta: "rehta", kahaan: "kahan",
+    sampark: "contact", samasya: "problem", dabav: "pressure", dabaav: "pressure", takat: "strength", taakat: "strength", shauk: "hobbies", kamjori: "weakness", kamzori: "weakness", shahar: "city", sheher: "city", sadak: "road", vetan: "salary", anubhav: "experience", kaushal: "skills", uplabdh: "available", bhashaen: "languages", bhasha: "language" };
+  const latin = s => s.toLowerCase().match(/[a-z']+/g) || [];
+  // hi: 0 for English, otherwise how much of the sentence is Hindi.
+  function hindiShare(text) {
+    const list = latin(text); if (!list.length) return 0;
+    const sure = list.filter(w => SPOKEN_HINDI.has(w) && !BOTH.has(w)).length, maybe = list.filter(w => BOTH.has(w) && w !== "the" && w !== "are" && w !== "to").length;
+    return sure >= 2 || (sure && sure / list.length >= .2) ? (sure + (sure ? maybe : 0)) / list.length : 0;
+  }
+  const hinglish = text => text.replace(/\b(?:husky|asli|asali|hansi)(?= (?:\w+ )?(?:weakness|strength|skills?|technical|experience|salary|education|projects?|team)\b)/gi, "uski").replace(/\b(?:asco|isko|usko)\b/gi, "usko").replace(/\b(?:asali|asli|asni|isne) (?=(?:cons|kaun|koi|kya|kaise|kitn))/gi, "usne ").replace(/\bcons(?:e)?\b/gi, "kaunse")
+    .replace(/\bheadphones? (?=mein|me|main)/gi, "hackathon ").replace(/\blife (?=product|project)/gi, "live ").replace(/\b(?:pepper|paper|pipe|people|pay ?pal|p ?pap) project/gi, "PPAP project").replace(/\bhigher\b/gi, "hire")
+    .replace(/[A-Za-z]+/g, w => Object.hasOwn(SPELL, w.toLowerCase()) ? SPELL[w.toLowerCase()] : SPOKEN_HINDI.has(w.toLowerCase()) ? w.toLowerCase() : w);
+  const DEVA = [[/हीरे (?=क्यों|कर)/g, "हायर "], [/(?:एस्को|अस्को)/g, "उसको"], [/(?:पेपर|पेप्पर|पीपल) प्रोजेक्ट/g, "PPAP प्रोजेक्ट"], [/हेडफ़?ोन(?= में)/g, "हैकथॉन"], [/लाइफ (?=प्रोडक्ट|प्रोजेक्ट)/g, "लाइव "], [/(?:हंसी|एसी|हँसी) (?=\S*(?:स्किल|वीकनेस|टेक्निकल|कमज))/g, "उसकी "], [/असली (?=कंस|कौन|कोई)/g, "उसने "], [/कंस /g, "कौन से "]];
+  const hindi = text => DEVA.reduce((s, [a, b]) => s.replace(a, b), text);
+  // Takes both transcripts and returns the one that was really spoken, with the other as a second chance.
+  function spoken({ en = "", hi = "" }, { setting = "en-IN", before = "en" } = {}) {
+    const share = hindiShare(en);
+    if (!en) return { text: hindi(hi), lang: hi ? "hi" : "en" };
+    if (!share) return { text: en, lang: "en" };
+    const roman = hinglish(en), mixed = latin(en).some(w => w.length > 2 && !SPOKEN_HINDI.has(w) && !SPELL[w] && ENGLISH_TALK.test(w));
+    const lang = setting !== "hi-IN" && (mixed || before === "hinglish" || !hi) ? "hinglish" : "hi";
+    return lang === "hinglish" || !hi ? { text: roman, alt: hi ? hindi(hi) : "", lang } : { text: hindi(hi), alt: roman, lang };
+  }
+  const ENGLISH_TALK = /^(?:project|experience|skill|interview|join|notice|period|salary|resume|cv|hire|office|remote|team|product|live|life|work|education|college|degree|cgpa|weakness|strength|technical|language|programming|contact|email|number|hackathon|testing|test|explain|schedule|expectation|company|job|role|internship|github|linkedin|website|portfolio|backend|frontend|machine|learning|coding|code|app|built|build|database|python|java|react|thank|thanks|please|hello|sorry|problem|pressure|deadline|bug|time|start|available|availability|location|relocate|background|detail|difficult|solve|kind|type|achievement|certificate|award|startup|goal|future|carbon|software|engineer|developer|data|model|profile|call|meeting|current)/i;
+
   /* ---------------------------------------------------------------- putting it together */
   const ABOUT_HIM = /\b(he|his|him|archit|you|your|uska|uske|uski|unka|unke|unki|usne|unhone)\b/i;
+  // Hindi speech has two transcripts. The second one is used when the first makes no sense.
+  async function either(text, alt, options) {
+    const first = await understand(text, options), good = u => u.r.id ? (u.r.via === "semantic" ? u.r.confidence : 100) : u.r.kind === "small" || firm(u.r) ? 95 : u.r.kind === "clarify" ? 12 : 5;
+    if (!alt || good(first) >= 60) return first;
+    const second = await understand(alt, options);
+    return good(second) > good(first) + 5 ? second : first;
+  }
   const strong = r => !!r.id && (r.via !== "semantic" || r.confidence >= 25);
   const firm = r => ["guard", "privacy", "meta", "lesson"].includes(r.kind);
   const sure = r => firm(r) || (!!r.id && (r.via !== "semantic" || r.confidence >= 45));
@@ -281,7 +322,7 @@
     return { r: found[0], extra: extras[0], extras, lead: heard.lead, hiring: heard.hiring };
   }
 
-  const api = { understand, invite, agrees, greet, split, plain, repair, vocabulary, openers, links, inTurn, line, keys: Object.keys(LINES) };
+  const api = { understand, either, spoken, invite, agrees, greet, split, plain, repair, vocabulary, openers, links, inTurn, line, keys: Object.keys(LINES) };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else window.ArcConverse = api;
 })();
