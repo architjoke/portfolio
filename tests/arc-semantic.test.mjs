@@ -201,6 +201,8 @@ const projects = Array.from(markup.matchAll(/<article id="([^"]+)">\s*<a class="
 ok(projects.length===6,"project fixtures match the gallery");
 const ArcConverse = require(join(site,"assets/js/arc-converse.js")), extra = require(join(site,"assets/js/arc-extra.js"));
 const spelling = ArcConverse.vocabulary([...Object.values(profileTopics).flatMap(t=>[t[0],t[2],t[3]]),...Object.values(extra.ARC_EXTRA).flat(),...Object.values(extra.ARC_OFFTOPIC).flat()], index.texts);
+const ArcEars = require(join(site,"assets/js/arc-ears.js"));
+ArcEars.load(JSON.parse(readFileSync(join(site,"assets/data/arc-ears.json"),"utf8")));
 function conversation(router) {
   let reply, followups;
   const noop = () => {};
@@ -208,7 +210,7 @@ function conversation(router) {
     ...require(join(site, "assets/js/arc-hinglish.js")),
     ...require(join(site, "assets/js/arc-extra.js")),
     profileTopics, ArcBrain: require(join(site,"assets/js/arc-brain.js")), ArcConverse, spelling,
-    getBrain: async () => router, talk: { on: false }, getSpoken: async () => {}, spokenLines: null, brainNow: async () => router, isHindi: text => /[\u0900-\u097f]/.test(text),
+    ArcEars, ArcDirect: require(join(site,"assets/js/arc-direct.js")), getEars: async () => {}, getBrain: async () => router, talk: { on: false }, getSpoken: async () => {}, spokenLines: null, brainNow: async () => router, isHindi: text => /[\u0900-\u097f]/.test(text),
     endMic:noop, speakStop:noop, autosize:noop, userBubble:noop,
     log:{querySelectorAll:()=>[],querySelector:()=>null}, chips:{replaceChildren:noop},
     query:{}, activity:{}, chatBox:{classList:{add:noop}}, projects,
@@ -245,14 +247,14 @@ for (const router of [brain,light,early]) {
   ok(preference.text.startsWith("AI Engineer"),"role preference reaches the recruiter");
   ok((await hiring.say("What about abroad?")).text.includes("only for remote work from India"),"no international relocation promise");
   ok((await hiring.say("कॉल कब कर सकते हैं")).source==="interview","interview Gmail action");
-  ok((await hiring.say("Who is Elon Musk?")).text.includes("work or availability"),"professional interview redirect");
+  ok((await hiring.say("Who is Elon Musk?")).text.match(/Archit[^?]*\?$/),"interview redirect returns to Archit");
   ok((await hiring.say("What did he build independently at MSG?")).text.includes("opportunities for follow-on work"),"scoped contribution story");
   ok((await hiring.say("Are the follow-up contracts signed?")).text.includes("can’t confirm"),"no unverified commitments");
   ok((await hiring.say("क्या कभी डेडलाइन छूटी है")).text.includes("बग"), "deadline answer in Hindi");
   ok((await hiring.say("usne kya seekha?")).text.includes("test"),"follow-up in Hinglish keeps the deadline context");
   ok((await hiring.say("Archit kaha se hai?")).text.includes("Rohtak"),"home base reaches conversation");
   const casual=await conversation(router).say("Who is Elon Musk?");
-  ok(casual.text.includes("Elon Musk") && casual.text.endsWith("?"),"casual redirect is distinct");
+  ok(casual.text.match(/Archit[^?]*\?$/) && !casual.source,"casual redirect returns to Archit");
 }
 for (const router of [brain,light]) {
   for (const [prev,q,id,prop] of [
@@ -275,6 +277,13 @@ for (const router of [brain,light]) {
   ok(!(await router.route("Can I see his GitHub profile?", "road")).repo,"profile request isn't project source");
   ok((await router.route("Is this experience a lie?")).id==="proof","English proof guard remains active");
   ok((await router.route("इंटरव्यू के लिए समय कैसे तय करें?")).id==="interview","Hindi postposition is not an accusation");
+}
+// The number, the date or the yes comes before the story.
+{
+  const chat = conversation(brain);
+  for (const [q, want] of [["how many internships did he do", /^Three so far.*MSG Technologies/s], ["kitni internships ki hain usne", /^Ab tak teen/], ["उसने कितनी इंटर्नशिप की हैं", /^अब तक तीन/], ["when will he graduate", /^He’ll graduate in 2027/], ["how many hackathons has he been to", /^Five/], ["tell me about his internships", /^Archit has been/]]) {
+    const a = await chat.say(q); ok(want.test(a.text), "direct answer: " + q + " → " + a.text?.slice(0, 80));
+  }
 }
 const holdout = JSON.parse(readFileSync(join(site,"training/data/eval_holdout.json"),"utf8"));
 const seen = new Set(index.texts);

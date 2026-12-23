@@ -1,6 +1,7 @@
 """Fit the linear head on quantized features, then calibrate against validation only."""
 from common import STAGE, TARGET, WORK, read, write, js, examples, convert
 import base64
+import os
 from itertools import product
 import numpy as np
 from scipy.optimize import minimize
@@ -13,7 +14,9 @@ train, valid = examples()
 features = np.fromfile(WORK / "features.bin", "<f4").reshape(-1, dim)
 x, val = features[:len(train)], features[len(train):]
 y, truth = [np.array([labels.index(r["intent"]) for r in part]) for part in (train, valid)]
-lr = LogisticRegression(C=12, max_iter=500, tol=1e-6).fit(x, y)
+# What a recogniser wrote is less certain than what a person typed.
+trust = np.array([float(os.environ.get("ARC_HEARD", ".4")) if "at" in r else 1. for r in train])
+lr = LogisticRegression(C=12, max_iter=500, tol=1e-6).fit(x, y, sample_weight=trust)
 logits = lr.decision_function(val)
 vec = np.frombuffer(base64.b64decode(index["vectors"]), np.int8).reshape(-1, dim) / 127.
 sims = val @ vec.T
@@ -30,8 +33,11 @@ def probabilities(w):
     return log_softmax(logits*w[0] + nearest*w[1] + spelling*w[2] + words*w[3] + unique*w[4] + anchors*w[5], axis=1)
 
 
+weight = np.array([float(os.environ.get("ARC_CAL", ".3")) if "at" in r else 1. for r in valid])
+
+
 def objective(w):
-    return -probabilities(w)[np.arange(len(truth)), truth].mean()
+    return -(probabilities(w)[np.arange(len(truth)), truth] * weight).sum() / weight.sum()
 
 
 w = minimize(objective, [1, 3, 3, 5, 2, 2], bounds=[(.1, 5), (.1, 30), (0, 30), (0, 20), (1.5, 20), (.6, 10)]).x

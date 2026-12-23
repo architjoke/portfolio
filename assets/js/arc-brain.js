@@ -283,7 +283,8 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
     }
     try { for (const x of JSON.parse(localStorage.getItem("arc-learned") || "[]")) learn(x.q, x.id, false); } catch {}
     // answerIn: the language to answer in, when the visitor asked for one.
-    async function route(question, previous = "", inspectVector, answerIn = "") {
+    // other: the same sentence as the second recogniser wrote it. Both are weighed together.
+    async function route(question, previous = "", inspectVector, answerIn = "", other = "") {
       const raw = question.trim(), lang = answerIn || language(raw);
       const q = norm(raw.normalize("NFKC").replace(/[\u200b-\u200f\ufeff]/g, ""));
       const forms = HI.test(raw) ? [q, norm(toRoman(raw))] : [q];
@@ -433,7 +434,13 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
         for (let i = 0; i < l.v.length; i++) d += l.v[i] * qv[i];
         if (d > .94) return result({ id: l.id, confidence: Math.round(d * 100), via: "learned" });
       }
-      const ranked = score(qv, text);
+      let ranked = score(qv, text);
+      if (other) try {
+        const two = forEmbed(other), also = new Map(score(await embed(two), two).map(r => [r.id, r]));
+        ranked = ranked.map(r => ({ ...r, s: Math.sqrt(r.s * also.get(r.id).s), similarity: Math.max(r.similarity, also.get(r.id).similarity) }));
+        const total = ranked.reduce((n, r) => n + r.s, 0);
+        ranked.forEach(r => r.s /= total); ranked.sort((a, b) => b.s - a.s);
+      } catch {}
       const best = ranked[0];
       const others = ranked.filter(r => r.id.startsWith("off::"));
       const offMass = others.reduce((sum, r) => sum + r.s, 0);

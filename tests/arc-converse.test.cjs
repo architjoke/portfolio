@@ -13,9 +13,9 @@ const ask = (text, previous = "") => C.understand(text, { route: brain.route, pr
 
 (async () => {
   for (const [text, reply] of Object.entries({
-    "Hi everyone how are you": /welcome.*doing very well.*Archit\?$/, "helo how r u": /doing very well/, "Hello": /I’m Arc/, "good evening": /^Good evening/,
-    "what's up": /very well/, "I'm good, how about you?": /glad to hear/, "can you hear me?": /I’m here/, "what can you do": /projects.*interview/, "thanks a lot": /welcome/,
-    "aap kaise hain": /accha hoon/, "नमस्ते, आप कैसे हैं?": /अच्छा हूँ/, "hi, I am a recruiter at Infosys": /considering Archit.*availability\?$/, "wait a minute": /take your time/, "bye": /Thank you for stopping by/
+    "Hi everyone how are you": /welcome.*doing great.*Archit\?$/, "helo how r u": /doing great/, "Hello": /I’m Arc/, "good evening": /^Good evening/,
+    "what's up": /great/, "I'm good, how about you?": /glad to hear/, "can you hear me?": /I’m here/, "what can you do": /projects.*interview/, "thanks a lot": /what I’m here for/,
+    "aap kaise hain": /badhiya/, "नमस्ते, आप कैसे हैं?": /बढ़िया/, "hi, I am a recruiter at Infosys": /considering Archit.*availability\?$/, "wait a minute": /take your time/, "bye": /thank you for stopping by/
   })) { const { r } = await ask(text); assert.equal(r.kind, "small", text); assert.match(r.text, reply, text); }
   { // The greeting is answered and so is the question behind it.
     const long = await ask("Hi so I am the recruiter in the company and I want to know more about Archit usually what does he do and what type of projects Archit made and how many projects did he make");
@@ -63,7 +63,7 @@ const ask = (text, previous = "") => C.understand(text, { route: brain.route, pr
     ["hello", "हेलो", "en"], ["who is he", "हू इज ही", "en"], ["tell me about him", "टेल मी अबाउट हिम", "en"], ["what does he do at MSG", "व्हाट दोएस हे दो एट एमएसजी", "en"], ["can he work from the office", "कैन है वर्क फ्रॉम थे ऑफिस", "en"], ["how can I contact him", "हाउ कैन आई कॉन्टैक्ट हिम", "en"]]) assert.equal(C.spoken({ en, hi }).lang, lang, hi);
   // Hinglish after Hindi: the Hindi ear bends "age" into "aage", "role" into "rule" and "goal" into "gol". Transcripts are Chrome's own.
   for (const setting of ["en-IN", "hi-IN"]) for (const [en, hi, lang, want] of [["age kya hai uski", "आगे क्या है उसकी", "hinglish", "privacy"], ["uski age kitni hai", "उसकी एज कितनी है", "hinglish", "privacy"], ["", "आगे क्या है उसकी", "hi", "privacy"], ["", "उसकी एज कितनी है", "hi", "privacy"], ["age kya h uski", "", "hinglish", "privacy"], ["uska Rul kya hai", "उसका रूल क्या है", "hinglish", "msg"], ["uska roll kya hai", "उसका रोल क्या है", "hinglish", "msg"],
-    ["uska Gol kya hai", "उसका गोल क्या है", "hinglish", "goals"], ["uska college kaun sa hai", "उसका कॉलेज कौन सा है", "hinglish", "education"], ["uska phone number kya hai", "उसका फोन नंबर क्या है", "hinglish", "privacy"], ["kab join kr skta h", "", "hinglish", "availability"], ["uske project btao", "", "hinglish", "projects"], ["vah aage kya karna chahta hai", "वह आगे क्या करना चाहता है", "hi", "founder"], ["Archit kaun hai", "अर्चित कौन है", "hi", "intro"], ["HookUp join kar sakta hai", "हुकअप ज्वाइन कर सकता है", "hinglish", "availability"]]) {
+    ["uska Gol kya hai", "उसका गोल क्या है", "hinglish", "goals"], ["uska college kaun sa hai", "उसका कॉलेज कौन सा है", "hinglish", "education"], ["uska phone number kya hai", "उसका फोन नंबर क्या है", "hinglish", "privacy"], ["kab join kr skta h", "", "hinglish", "availability"], ["uske project btao", "", "hinglish", "projects"], ["vah aage kya karna chahta hai", "वह आगे क्या करना चाहता है", "hi", "goals"], ["Archit kaun hai", "अर्चित कौन है", "hi", "intro"], ["HookUp join kar sakta hai", "हुकअप ज्वाइन कर सकता है", "hinglish", "availability"]]) {
     const s = C.spoken({ en, hi }, { setting, before: "hi" }), { r } = await C.either(s.text, s.alt, { route: early.route, previous: "projects", lang: s.lang, words }); assert.deepEqual([s.lang, r.id || r.kind], [lang, want], (en || hi) + " → " + s.text); }
   // Saying hello again gets a different reply each time, in every language, and Arc introduces itself once.
   for (const [hello, lang] of [["hello", "en"], ["नमस्ते", "hi"], ["namaste", "hinglish"]]) {

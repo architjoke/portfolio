@@ -30,7 +30,7 @@ Arc checks privacy, safety and follow-ups before routing questions. A fine-tuned
 
 The chat offers introductory, hiring, technical and behavioural questions. The current version matches questions to 91 labels using 4,806 examples. It answers from the public profile and directs scheduling requests to Gmail. It cannot book meetings or see Archit’s calendar.
 
-Opening chat or explicitly running the Inside Arc inspector loads the local model, classifier and index (29.9 MB combined), plus the WebAssembly runtime. Data saver, 2G and 3G connections use Light mode, which compares words and spelling with the example questions in `arc-phrases.json` (43 KB compressed). Everyone starts with it while the model downloads, and it takes over if loading fails.
+Opening chat or explicitly running the Inside Arc inspector loads the local model, classifier and index (31.5 MB combined), plus the WebAssembly runtime. Data saver, 2G and 3G connections use Light mode, which compares words and spelling with the example questions in `arc-phrases.json` (43 KB compressed). Everyone starts with it while the model downloads, and it takes over if loading fails.
 
 Unanswered questions stay on the device unless a visitor taps Send or enables automatic sharing. Do Not Track disables sharing. Voice input uses the browser’s speech service.
 
@@ -40,7 +40,10 @@ The microphone button dictates into the text box. **Talk with Arc** turns the wh
 
 - `arc-voice.js` listens and speaks. A turn ends after a real silence: sooner after a complete question, later after an introduction or an unfinished sentence. A ring closes around the orb first, and speaking again reopens it.
 - Speech services don't know the name Archit and write "touching", "our chitwa" or "architect" instead. `polish()` repairs these where a person's name belongs, using mistakes recorded from Chrome.
-- `arc-converse.js` handles greetings and small talk, repairs typing mistakes and answers up to four questions asked in one breath, in order. Corrections are shown as "Read as …".
+- `arc-converse.js` handles greetings and small talk, repairs typing mistakes and answers up to four questions asked in one breath, in order. The model decides whether an "and" joins two questions. Corrections are shown as "Read as …".
+- `arc-ears.js` compares what the English and Hindi recognisers heard. A small trained model tells the language and whether the visitor asked how many, when, where or if there is any.
+- `arc-direct.js` gives that number, date or yes first. The details follow.
+- When speech came through badly, Arc checks what was meant instead of guessing.
 - `arc-orb.js` draws the orb. Without WebGL a still orb is shown.
 - The microphone is off while Arc speaks, and released when the chat closes, is muted or the tab is hidden.
 - Arc recognises English, Hindi and Hinglish by itself and replies in the same language. In Chrome on a computer it listens in both languages at once. Other browsers use the language chosen in the menu.
@@ -86,7 +89,7 @@ It writes the four PDFs to `assets/resume/` and shrinks the type until each fits
   - `covers.js`: project reel
   - `lab.js`, `ppap.js` and `inspector.js` run the simulations and live Arc view
   - `resumes.js`: résumé picker
-  - `knowledge.js`, `arc-extra.js`, `arc-brain.js`, `arc-converse.js`, `arc-voice.js`, `arc-orb.js`, `arc.js`: the assistant
+  - `knowledge.js`, `arc-extra.js`, `arc-brain.js`, `arc-converse.js`, `arc-ears.js`, `arc-direct.js`, `arc-voice.js`, `arc-orb.js`, `arc.js`: the assistant
 - `assets/models/`, `assets/vendor/transformers/`: on-device model and runtime
 - `assets/resume/`: role résumés; `resume.pdf` is the general copy
 - `tools/`, `tests/`: index and résumé builders, assistant tests and the [local browser checklist](training/README.md#browser-and-conversation-tests)

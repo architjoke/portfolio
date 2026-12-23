@@ -10,7 +10,7 @@ function lines() {
   const box = { console, setTimeout, clearTimeout, localStorage: { getItem: () => null, setItem() {} } };
   box.window = box.globalThis = box;
   vm.createContext(box);
-  for (const f of ["knowledge", "arc-extra", "arc-hinglish", "arc-brain", "arc-voice", "arc-converse"]) vm.runInContext(read(`assets/js/${f}.js`), box, { filename: f });
+  for (const f of ["knowledge", "arc-extra", "arc-hinglish", "arc-brain", "arc-voice", "arc-ears", "arc-direct", "arc-converse"]) vm.runInContext(read(`assets/js/${f}.js`), box, { filename: f });
   const topics = vm.runInContext("profileTopics", box);
   const { ArcBrain, ArcVoice, ArcConverse, ARC_HINGLISH, ARC_HL_UI, ARC_HL_TEXT, ARC_SASS, ARC_SASS_HI, ARC_SASS_HL } = box;
   const out = { en: new Set(), hi: new Set(), hinglish: new Set() };
@@ -27,6 +27,7 @@ function lines() {
   }
   // Voice mode has its own wording for each topic. Hindi shares the Hinglish recordings.
   for (const [en, , hinglish] of Object.values(spoken.topics)) { add("en", en); add("hinglish", hinglish); }
+  for (const lang in out) for (const s of box.ArcDirect.all(lang)) add(lang, s); // the direct answers
   // Projects: what they were built with and where the code is.
   for (const [, id, body] of page.matchAll(/data-topic="([a-z]+)"[\s\S]*?<template>([\s\S]*?)<\/template>/g)) {
     const tools = body.match(/class="tools">([^<]+)/)?.[1].trim(), name = topics[id]?.[0];
@@ -48,11 +49,12 @@ function lines() {
   for (const [, en, hi] of (code + brain).matchAll(/"([^"\\\n]{4,})",\s*"([^"\\\n]+)"/g)) if (DEVANAGARI.test(hi) && !DEVANAGARI.test(en) && /[.?!]$/.test(en.trim())) both(en.trim(), hi.trim());
   for (const [, s] of code.matchAll(/\bsay\((?:[^"()]*\? )?"([^"\n]+)"/g)) add(DEVANAGARI.test(s) ? "hi" : "en", s);
   for (const lang in out) for (const s of [...ArcConverse.variants(lang), ...ArcConverse.keys.map((k) => ArcConverse.line(k, lang))]) add(lang, s);
+  for (const [, a, b, c] of code.match(/const STEER = \[[\s\S]*?\];/)[0].matchAll(/\["([^"]+)", "([^"]+)", "([^"]+)"\]/g)) { add("en", a); add("hi", b); add("hinglish", c); }
   for (const s of Object.values(ARC_HL_UI)) if (typeof s === "string") add("hinglish", s);
   for (const [s, hl] of Object.entries(ARC_HL_TEXT)) { add("en", s); add("hinglish", hl); }
-  for (const s of Object.values(ARC_SASS).flat()) add("en", s.replace(/\{x\}/g, "That person").replace("{contributions}", count("contributions")).replace(/(?<=[.!]) [^.!?]*\?$/, ""));
-  for (const s of Object.values(ARC_SASS_HI)) add("hi", s);
-  for (const s of Object.values(ARC_SASS_HL)) add("hinglish", s);
+  for (const s of Object.values(ARC_SASS).flat()) add("en", s);
+  for (const s of Object.values(ARC_SASS_HI).flat()) add("hi", s);
+  for (const s of Object.values(ARC_SASS_HL).flat()) add("hinglish", s);
   // What Arc says about itself.
   const about = (s) => s.replace(/\$\{model\}/, "MiniLM L12 · 118 MB").replace(/\$\{[^}]+\}/g, "100");
   const meta = code.match(/const META_TEXT[\s\S]*?\n\};/)[0];

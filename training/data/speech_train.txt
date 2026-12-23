@@ -1,0 +1,140 @@
+# Spoken training questions, written the way people mix Hindi and English.
+# topic|language to answer in|what is said
+experience|hinglish|इसने internships कितनी की हैं?
+experience|hinglish|total कितने साल का experience है उसका?
+experience|hinglish|पहले किस किस company में काम कर चुका है?
+experience|hinglish|work experience के बारे में थोड़ा बताओ
+experience|hinglish|उनकी internships कहाँ कहाँ हुई थीं?
+experience|hi|उन्होंने कितनी कंपनियों में काम किया है?
+experience|en|What number of internships did he finish?
+experience|en|How many companies has he worked for so far?
+experience|en|How many years of experience does he have?
+projects|hinglish|कितने projects complete किए हैं इसने?
+projects|hinglish|number of projects बताओ उसके
+projects|hinglish|उसका main project कौन सा है और बाकी क्या हैं?
+projects|en|What's the total count of his projects?
+hackathons|hinglish|hackathon कितनी बार गया है वो?
+hackathons|hinglish|hackathons में उसकी rank क्या आई थी?
+hackathons|en|What number of hackathons has he entered?
+awards|hinglish|कितनी certifications complete की हैं?
+awards|hinglish|कौन कौन से awards जीते हैं उसने?
+coding|hinglish|DSA के कितने problems कर रखे हैं?
+coding|en|How many coding problems has he solved?
+coding|hinglish|competitive programming करता है क्या वो?
+speech|hinglish|वो कितनी languages बोल लेता है?
+speech|hi|वो कौन सी भाषाएँ बोलता है?
+resume|hinglish|उसके कितने resume हैं?
+resume|hinglish|resume का link दे दो please
+education|hinglish|वो कौन से semester में है?
+education|hinglish|passing out year क्या है उसका?
+education|hinglish|college का name क्या है और course कौन सा है?
+education|hinglish|percentage या CGPA क्या है उसकी?
+education|hi|वो किस विश्वविद्यालय में पढ़ता है?
+education|hi|वो स्नातक कब होगा?
+education|en|What year does he finish college?
+infosys|hinglish|Infosys में कितने time रहा वो?
+infosys|hinglish|Infosys Springboard में क्या किया था?
+msg|hinglish|current company का नाम क्या है?
+msg|hinglish|MSG Technologies कब join किया था?
+msg|hinglish|आजकल office में किस चीज़ पे काम चल रहा है?
+msg|en|Since when has he been at MSG?
+msg|en|What's his role at the company right now?
+availability|hinglish|joining के लिए कितना time लगेगा?
+availability|hinglish|वो immediately available है क्या?
+availability|hinglish|वो free कब है join करने के लिए?
+availability|hinglish|full time के लिए कब ready होगा?
+availability|hi|वो कब से काम शुरू कर सकते हैं?
+availability|en|When could he join us?
+home|hinglish|उसका hometown कौन सा है?
+home|hinglish|वो किस state से belong करता है?
+home|hi|उसका घर कहाँ है?
+home|en|Which city does he live in?
+salary|hinglish|उसकी salary expectation क्या है?
+salary|hinglish|CTC कितना चाहिए उसको?
+salary|hi|उसे कितनी तनख्वाह चाहिए?
+intro|hinglish|ज़रा Archit के बारे में short में बताना
+intro|hinglish|इस बंदे का background क्या है?
+intro|hi|मुझे अर्चित के बारे में जानना है
+skills|hinglish|उसकी technical skills क्या क्या हैं?
+skills|hinglish|कौन सी language में coding करता है?
+skills|hinglish|Python आती है उसे अच्छे से?
+skills|hinglish|frontend भी आता है या सिर्फ backend?
+backend|hinglish|API design का कितना experience है?
+backend|hinglish|PostgreSQL पे काम किया है उसने?
+ml|hinglish|deep learning के models train किए हैं क्या?
+ml|hinglish|AI models के साथ उसका experience कैसा है?
+skillgap|hinglish|Kubernetes पे काम किया है क्या कभी?
+skillgap|hinglish|Angular आता है उसको?
+road|hinglish|road inspection वाले project में AI का क्या use है?
+road|hinglish|सड़क के damage को detect कैसे करता है?
+quake|hinglish|ImpactSense project explain करो
+quake|hinglish|earthquake damage predict करने वाला project बताओ
+carbon|hinglish|CarbonX project किस बारे में है?
+carbon|hinglish|carbon credits वाला project explain करो ना
+intent|hinglish|sales calls को analyse करने वाला project कौन सा है?
+intent|hinglish|University Living project में उसने क्या किया?
+exam|hinglish|exam module में duplicate submit को कैसे handle किया?
+exam|hinglish|CMA assessment engine क्या है?
+gan|hinglish|fashion images generate करने वाला project बताओ
+ppap|hinglish|PPAP project क्या है थोड़ा explain करो
+ppap|hinglish|engineering drawings से data कैसे निकालता है?
+favorite|hinglish|उसका favourite project कौन सा है और क्यों?
+hire|hinglish|उसको hire करने का reason बताओ
+hire|hinglish|हमारी company को उससे क्या फायदा होगा?
+compare|hinglish|दूसरे developers से better क्यों है वो?
+weakness|hinglish|उसकी weakness क्या है सच सच बताओ
+weakness|hinglish|कौन सी चीज़ में improve करना है उसे?
+strengths|hinglish|उसकी सबसे बड़ी strength क्या है?
+strengths|hi|उसकी सबसे बड़ी ताकत क्या है?
+challenge|hinglish|सबसे difficult project या challenge कौन सा रहा?
+challenge|hinglish|कोई ऐसी problem जिसमें वो अटक गया था?
+failure|hinglish|कोई failure की story बताओ उसकी
+failure|hinglish|उससे कोई mistake हुई है क्या project में?
+deadlines|hinglish|pressure में कैसे काम करता है?
+deadlines|hinglish|time कम हो तो काम कैसे पूरा करता है?
+teamwork|hinglish|teammates के साथ conflict हो जाए तो?
+teamwork|hinglish|team में उसका role क्या रहता है?
+leadership|hinglish|कभी team lead किया है उसने?
+feedback|hinglish|code review में negative feedback मिले तो क्या करता है?
+learning|hinglish|नया framework कितनी जल्दी सीख लेता है?
+adaptability|hinglish|new environment में adjust कर लेगा?
+workmode|hinglish|work from home करेगा या office?
+workmode|hinglish|relocate करने के लिए ready है क्या?
+workmode|hinglish|hybrid चलेगा उसको?
+goals|hinglish|future में क्या बनना चाहता है?
+goals|hinglish|career का goal क्या है उसका?
+founder|hinglish|अपनी company शुरू करेगा क्या वो?
+contact|hinglish|उसकी email id बता दो
+contact|hinglish|उससे connect कैसे कर सकते हैं?
+github|hinglish|GitHub profile का link दो
+linkedin|hinglish|LinkedIn profile है क्या उसकी?
+hobbies|hinglish|coding के अलावा क्या करता है?
+interests|hinglish|उसका interest किस चीज़ में है?
+whyai|hinglish|उसने AI field क्यों choose की?
+journey|hinglish|उसकी journey कैसे start हुई?
+personality|hinglish|उसका behaviour कैसा है लोगों के साथ?
+testing|hinglish|testing कैसे करता है अपने code की?
+workflow|hinglish|coding के time AI tools use करता है?
+culture|hinglish|कैसा work culture पसंद है उसे?
+ownership|hinglish|कोई project जो अकेले handle किया हो?
+shipped|hinglish|कोई live product बनाया है जो लोग use करते हों?
+interview|hinglish|interview कब ले सकते हैं उसका?
+interview|hinglish|उसके साथ एक call schedule करनी है
+proud|hinglish|किस चीज़ पे सबसे ज़्यादा proud है वो?
+tradeoffs|hinglish|architecture choose करते time क्या सोचा था?
+video|hinglish|video platform का backend कैसा बनाया?
+side|hinglish|side projects भी हैं क्या कुछ?
+redesign|hinglish|दोबारा बनाना हो तो क्या change करेगा?
+personal|hinglish|personal product पे क्या चल रहा है?
+meta|hinglish|तुम AI हो या कोई इंसान?
+meta|hinglish|ये assistant कैसे काम करता है?
+greet|hinglish|hello भाई कैसे हो
+thanks|hinglish|thank you भाई बहुत अच्छा बताया
+off::weather|hinglish|कल बारिश होगी क्या Mumbai में?
+off::sports|hinglish|IPL का match कौन जीतेगा?
+off::entertainment|hinglish|कोई अच्छी web series बताओ
+off::food|hinglish|pizza order कर दो मेरे लिए
+off::creative|hinglish|मेरे लिए एक poem लिख दो
+off::celebrity|hinglish|Shah Rukh Khan कौन है?
+off::math|hinglish|पच्चीस into चार कितना होता है?
+off::codehelp|hinglish|मेरे code का error fix कर दो

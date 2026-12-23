@@ -4856,7 +4856,6 @@
 {"text": "how soon is he able to start", "intent": "availability", "lang": "en"}
 {"text": "when could he come aboard", "intent": "availability", "lang": "en"}
 {"text": "joining kab possible hai", "intent": "availability", "lang": "hinglish"}
-{"text": "notice period kitna hai", "intent": "availability", "lang": "hinglish"}
 {"text": "wo kab se job shuru kar sakta hai", "intent": "availability", "lang": "hinglish"}
 {"text": "kitni jaldi join kr skta hai", "intent": "availability", "lang": "hinglish"}
 {"text": "when can he join hamari team", "intent": "availability", "lang": "hinglish"}
@@ -5411,3 +5410,1307 @@
 {"text": "how did he learn a tech stack halfway through a build", "intent": "adaptability", "lang": "en"}
 {"text": "beech project mein nayi language seekhi", "intent": "adaptability", "lang": "hinglish"}
 {"text": "काम के बीच नई भाषा कैसे सीखी", "intent": "adaptability", "lang": "hi"}
+{"text": "give me the short version of who he is", "intent": "intro", "lang": "en"}
+{"text": "introduce him to me", "intent": "intro", "lang": "en"}
+{"text": "what do i need to know about this guy", "intent": "intro", "lang": "en"}
+{"text": "who am i looking at here", "intent": "intro", "lang": "en"}
+{"text": "can you describe him briefly", "intent": "intro", "lang": "en"}
+{"text": "what's his story in a nutshell", "intent": "intro", "lang": "en"}
+{"text": "kaun hai ye banda", "intent": "intro", "lang": "hinglish"}
+{"text": "thoda intro de do uska", "intent": "intro", "lang": "hinglish"}
+{"text": "isne kya kiya hai life mein thoda batao", "intent": "intro", "lang": "hinglish"}
+{"text": "ye portfolio kiska hai", "intent": "intro", "lang": "hinglish"}
+{"text": "mujhe uske baare mein janna hai", "intent": "intro", "lang": "hinglish"}
+{"text": "archit hai kaun bhai", "intent": "intro", "lang": "hinglish"}
+{"text": "pehle ye batao ki ye hai kaun", "intent": "intro", "lang": "hinglish"}
+{"text": "ये लड़का कौन है", "intent": "intro", "lang": "hi"}
+{"text": "उसके बारे में कुछ बताइए", "intent": "intro", "lang": "hi"}
+{"text": "ये किसका पोर्टफोलियो है", "intent": "intro", "lang": "hi"}
+{"text": "पहले उनका परिचय दीजिए", "intent": "intro", "lang": "hi"}
+{"text": "what sort of human is he", "intent": "personality", "lang": "en"}
+{"text": "is he a nice person", "intent": "personality", "lang": "en"}
+{"text": "what is his temperament", "intent": "personality", "lang": "en"}
+{"text": "is he an introvert or extrovert", "intent": "personality", "lang": "en"}
+{"text": "uska nature kaisa hai", "intent": "personality", "lang": "hinglish"}
+{"text": "banda kaisa hai waise", "intent": "personality", "lang": "hinglish"}
+{"text": "uski personality ke baare mein batao", "intent": "personality", "lang": "hinglish"}
+{"text": "logon se kaise baat karta hai", "intent": "personality", "lang": "hinglish"}
+{"text": "swabhav kaisa hai uska", "intent": "personality", "lang": "hinglish"}
+{"text": "kaisa insaan hai woh", "intent": "personality", "lang": "hinglish"}
+{"text": "उसका स्वभाव कैसा है", "intent": "personality", "lang": "hi"}
+{"text": "वो इंसान कैसा है", "intent": "personality", "lang": "hi"}
+{"text": "उसकी सोच कैसी है", "intent": "personality", "lang": "hi"}
+{"text": "उनके व्यक्तित्व के बारे में बताइए", "intent": "personality", "lang": "hi"}
+{"text": "what topics excite him", "intent": "interests", "lang": "en"}
+{"text": "what does he find interesting", "intent": "interests", "lang": "en"}
+{"text": "uske interests kya hain", "intent": "interests", "lang": "hinglish"}
+{"text": "kis cheez ka shauk hai", "intent": "interests", "lang": "hinglish"}
+{"text": "uski ruchi kis mein hai", "intent": "interests", "lang": "hinglish"}
+{"text": "उसकी रुचि किसमें है", "intent": "interests", "lang": "hi"}
+{"text": "उसे किन चीज़ों में दिलचस्पी है", "intent": "interests", "lang": "hi"}
+{"text": "उसका शौक किस चीज़ का है", "intent": "interests", "lang": "hi"}
+{"text": "how does he spend his weekends", "intent": "hobbies", "lang": "en"}
+{"text": "what are his hobbies", "intent": "hobbies", "lang": "en"}
+{"text": "what does he do when he isn't coding", "intent": "hobbies", "lang": "en"}
+{"text": "coding ke alawa kya karta hai", "intent": "hobbies", "lang": "hinglish"}
+{"text": "uski hobbies kya hain", "intent": "hobbies", "lang": "hinglish"}
+{"text": "timepass kaise karta hai", "intent": "hobbies", "lang": "hinglish"}
+{"text": "chhutti ke din kya karta hai", "intent": "hobbies", "lang": "hinglish"}
+{"text": "कोडिंग के अलावा क्या करता है", "intent": "hobbies", "lang": "hi"}
+{"text": "छुट्टी के दिन क्या करता है", "intent": "hobbies", "lang": "hi"}
+{"text": "खाली वक्त कैसे बिताता है", "intent": "hobbies", "lang": "hi"}
+{"text": "will he start a company", "intent": "founder", "lang": "en"}
+{"text": "is he planning to be an entrepreneur", "intent": "founder", "lang": "en"}
+{"text": "does he have startup ambitions", "intent": "founder", "lang": "en"}
+{"text": "does he want to be his own boss", "intent": "founder", "lang": "en"}
+{"text": "apni company shuru karega kya", "intent": "founder", "lang": "hinglish"}
+{"text": "startup karna chahta hai kya", "intent": "founder", "lang": "hinglish"}
+{"text": "business karne ka irada hai kya", "intent": "founder", "lang": "hinglish"}
+{"text": "entrepreneur banna chahta hai", "intent": "founder", "lang": "hinglish"}
+{"text": "क्या वो अपनी कंपनी शुरू करेगा", "intent": "founder", "lang": "hi"}
+{"text": "क्या वो अपना व्यवसाय करना चाहता है", "intent": "founder", "lang": "hi"}
+{"text": "स्टार्टअप का इरादा है क्या", "intent": "founder", "lang": "hi"}
+{"text": "what are his plans for the future", "intent": "goals", "lang": "en"}
+{"text": "what does he want to become", "intent": "goals", "lang": "en"}
+{"text": "what is his long term plan", "intent": "goals", "lang": "en"}
+{"text": "what kind of job is he after", "intent": "goals", "lang": "en"}
+{"text": "which role does he prefer", "intent": "goals", "lang": "en"}
+{"text": "future mein kya karna hai usko", "intent": "goals", "lang": "hinglish"}
+{"text": "aage ka kya plan hai", "intent": "goals", "lang": "hinglish"}
+{"text": "kya banna chahta hai woh", "intent": "goals", "lang": "hinglish"}
+{"text": "career mein kahan jaana chahta hai", "intent": "goals", "lang": "hinglish"}
+{"text": "kaunsa role chahiye usko", "intent": "goals", "lang": "hinglish"}
+{"text": "kaisi naukri dhoondh raha hai", "intent": "goals", "lang": "hinglish"}
+{"text": "uska goal kya hai", "intent": "goals", "lang": "hinglish"}
+{"text": "वो क्या बनना चाहता है", "intent": "goals", "lang": "hi"}
+{"text": "उसका लक्ष्य क्या है", "intent": "goals", "lang": "hi"}
+{"text": "आगे की क्या योजना है", "intent": "goals", "lang": "hi"}
+{"text": "उसे कैसी नौकरी चाहिए", "intent": "goals", "lang": "hi"}
+{"text": "what is he building on his own", "intent": "personal", "lang": "en"}
+{"text": "is there a secret project", "intent": "personal", "lang": "en"}
+{"text": "what's his own product about", "intent": "personal", "lang": "en"}
+{"text": "khud ka product kya bana raha hai", "intent": "personal", "lang": "hinglish"}
+{"text": "apna personal project kya hai", "intent": "personal", "lang": "hinglish"}
+{"text": "koi secret product hai kya", "intent": "personal", "lang": "hinglish"}
+{"text": "अपना खुद का प्रोडक्ट क्या बना रहा है", "intent": "personal", "lang": "hi"}
+{"text": "क्या कोई निजी प्रोजेक्ट चल रहा है", "intent": "personal", "lang": "hi"}
+{"text": "was he ever in charge of people", "intent": "leadership", "lang": "en"}
+{"text": "can he lead others", "intent": "leadership", "lang": "en"}
+{"text": "does he take the lead", "intent": "leadership", "lang": "en"}
+{"text": "team lead kiya hai kabhi", "intent": "leadership", "lang": "hinglish"}
+{"text": "leadership experience hai kya", "intent": "leadership", "lang": "hinglish"}
+{"text": "logon ko lead kar sakta hai", "intent": "leadership", "lang": "hinglish"}
+{"text": "kabhi kisi team ko sambhala hai", "intent": "leadership", "lang": "hinglish"}
+{"text": "क्या उसने कभी टीम का नेतृत्व किया है", "intent": "leadership", "lang": "hi"}
+{"text": "क्या वो टीम संभाल सकता है", "intent": "leadership", "lang": "hi"}
+{"text": "लीडरशिप का अनुभव है क्या", "intent": "leadership", "lang": "hi"}
+{"text": "when can he begin work", "intent": "availability", "lang": "en"}
+{"text": "is he available immediately", "intent": "availability", "lang": "en"}
+{"text": "how long before he can join", "intent": "availability", "lang": "en"}
+{"text": "how much notice does he need", "intent": "availability", "lang": "en"}
+{"text": "what is his joining date", "intent": "availability", "lang": "en"}
+{"text": "is he job hunting right now", "intent": "availability", "lang": "en"}
+{"text": "kab join karega", "intent": "availability", "lang": "hinglish"}
+{"text": "kab tak aa sakta hai", "intent": "availability", "lang": "hinglish"}
+{"text": "abhi available hai kya", "intent": "availability", "lang": "hinglish"}
+{"text": "join karne mein kitna time lagega", "intent": "availability", "lang": "hinglish"}
+{"text": "kitne din mein join karega", "intent": "availability", "lang": "hinglish"}
+{"text": "turant join kar sakta hai kya", "intent": "availability", "lang": "hinglish"}
+{"text": "jaldi aa sakta hai kya", "intent": "availability", "lang": "hinglish"}
+{"text": "kab se kaam start karega", "intent": "availability", "lang": "hinglish"}
+{"text": "notice period hai kya", "intent": "availability", "lang": "hinglish"}
+{"text": "कितने दिन में काम शुरू करेगा", "intent": "availability", "lang": "hi"}
+{"text": "क्या वो अभी उपलब्ध है", "intent": "availability", "lang": "hi"}
+{"text": "जॉइन करने में कितना समय लगेगा", "intent": "availability", "lang": "hi"}
+{"text": "क्या वो तुरंत आ सकता है", "intent": "availability", "lang": "hi"}
+{"text": "how much money does he want", "intent": "salary", "lang": "en"}
+{"text": "what are his salary expectations", "intent": "salary", "lang": "en"}
+{"text": "what is his expected ctc", "intent": "salary", "lang": "en"}
+{"text": "how much would he cost us", "intent": "salary", "lang": "en"}
+{"text": "what's his budget expectation", "intent": "salary", "lang": "en"}
+{"text": "kitni salary chahiye usko", "intent": "salary", "lang": "hinglish"}
+{"text": "expected ctc kya hai", "intent": "salary", "lang": "hinglish"}
+{"text": "kitna paisa lega", "intent": "salary", "lang": "hinglish"}
+{"text": "package kitna chahiye", "intent": "salary", "lang": "hinglish"}
+{"text": "salary kitni maang raha hai", "intent": "salary", "lang": "hinglish"}
+{"text": "उसे कितना वेतन चाहिए", "intent": "salary", "lang": "hi"}
+{"text": "वो कितने पैसे लेगा", "intent": "salary", "lang": "hi"}
+{"text": "उसकी सैलरी की उम्मीद क्या है", "intent": "salary", "lang": "hi"}
+{"text": "कितनी तनख्वाह मांग रहा है", "intent": "salary", "lang": "hi"}
+{"text": "does he work remotely", "intent": "workmode", "lang": "en"}
+{"text": "is he fine with hybrid", "intent": "workmode", "lang": "en"}
+{"text": "would he shift to another city", "intent": "workmode", "lang": "en"}
+{"text": "is he open to relocation", "intent": "workmode", "lang": "en"}
+{"text": "can he work from anywhere", "intent": "workmode", "lang": "en"}
+{"text": "remote kaam karega ya office aayega", "intent": "workmode", "lang": "hinglish"}
+{"text": "office aa sakta hai kya", "intent": "workmode", "lang": "hinglish"}
+{"text": "ghar se kaam karta hai kya", "intent": "workmode", "lang": "hinglish"}
+{"text": "dusre sheher shift hoga kya", "intent": "workmode", "lang": "hinglish"}
+{"text": "relocate karega kya", "intent": "workmode", "lang": "hinglish"}
+{"text": "hybrid mode chalega kya", "intent": "workmode", "lang": "hinglish"}
+{"text": "wfh chahiye kya usko", "intent": "workmode", "lang": "hinglish"}
+{"text": "क्या वो ऑफिस आ सकता है", "intent": "workmode", "lang": "hi"}
+{"text": "क्या वो दूसरे शहर में शिफ्ट होगा", "intent": "workmode", "lang": "hi"}
+{"text": "घर से काम करना है या ऑफिस से", "intent": "workmode", "lang": "hi"}
+{"text": "what's his city", "intent": "home", "lang": "en"}
+{"text": "where does he come from", "intent": "home", "lang": "en"}
+{"text": "which part of india is he from", "intent": "home", "lang": "en"}
+{"text": "kahan rehta hai woh", "intent": "home", "lang": "hinglish"}
+{"text": "kahan ka hai ye", "intent": "home", "lang": "hinglish"}
+{"text": "kis sheher mein rehta hai", "intent": "home", "lang": "hinglish"}
+{"text": "uska ghar kahan hai", "intent": "home", "lang": "hinglish"}
+{"text": "location kya hai uski", "intent": "home", "lang": "hinglish"}
+{"text": "वो कहाँ रहता है", "intent": "home", "lang": "hi"}
+{"text": "वो किस शहर में रहता है", "intent": "home", "lang": "hi"}
+{"text": "उसका घर कहाँ पर है", "intent": "home", "lang": "hi"}
+{"text": "वो कहाँ का है", "intent": "home", "lang": "hi"}
+{"text": "what did he study", "intent": "education", "lang": "en"}
+{"text": "what degree is he doing", "intent": "education", "lang": "en"}
+{"text": "what are his marks", "intent": "education", "lang": "en"}
+{"text": "what is his college", "intent": "education", "lang": "en"}
+{"text": "tell me about his studies", "intent": "education", "lang": "en"}
+{"text": "kya padhai ki hai usne", "intent": "education", "lang": "hinglish"}
+{"text": "kis college mein hai", "intent": "education", "lang": "hinglish"}
+{"text": "uske marks kaise hain", "intent": "education", "lang": "hinglish"}
+{"text": "konsi degree kar raha hai", "intent": "education", "lang": "hinglish"}
+{"text": "cgpa kya hai", "intent": "education", "lang": "hinglish"}
+{"text": "abhi padh raha hai kya", "intent": "education", "lang": "hinglish"}
+{"text": "college khatam ho gaya kya", "intent": "education", "lang": "hinglish"}
+{"text": "उसने क्या पढ़ाई की है", "intent": "education", "lang": "hi"}
+{"text": "वो किस कॉलेज में है", "intent": "education", "lang": "hi"}
+{"text": "उसके अंक कैसे हैं", "intent": "education", "lang": "hi"}
+{"text": "कौन सी डिग्री कर रहा है", "intent": "education", "lang": "hi"}
+{"text": "क्या वो अभी पढ़ रहा है", "intent": "education", "lang": "hi"}
+{"text": "how much experience does he have", "intent": "experience", "lang": "en"}
+{"text": "what jobs has he had", "intent": "experience", "lang": "en"}
+{"text": "what's his work history", "intent": "experience", "lang": "en"}
+{"text": "how many places has he worked at", "intent": "experience", "lang": "en"}
+{"text": "tell me about his previous work", "intent": "experience", "lang": "en"}
+{"text": "list his internships", "intent": "experience", "lang": "en"}
+{"text": "how many jobs has he had till now", "intent": "experience", "lang": "en"}
+{"text": "kahan kahan kaam kiya hai", "intent": "experience", "lang": "hinglish"}
+{"text": "kitni companies mein kaam kiya hai", "intent": "experience", "lang": "hinglish"}
+{"text": "pehle kya kaam karta tha", "intent": "experience", "lang": "hinglish"}
+{"text": "kitni internships ho gayi uski", "intent": "experience", "lang": "hinglish"}
+{"text": "work experience batao", "intent": "experience", "lang": "hinglish"}
+{"text": "उसको कितना अनुभव है", "intent": "experience", "lang": "hi"}
+{"text": "कहाँ कहाँ काम किया है", "intent": "experience", "lang": "hi"}
+{"text": "पहले क्या काम करता था", "intent": "experience", "lang": "hi"}
+{"text": "कितनी इंटर्नशिप की हैं", "intent": "experience", "lang": "hi"}
+{"text": "उसके काम का अनुभव बताइए", "intent": "experience", "lang": "hi"}
+{"text": "what is he doing these days at work", "intent": "msg", "lang": "en"}
+{"text": "what's his present job", "intent": "msg", "lang": "en"}
+{"text": "who does he work for now", "intent": "msg", "lang": "en"}
+{"text": "what is his designation", "intent": "msg", "lang": "en"}
+{"text": "what are his responsibilities at work", "intent": "msg", "lang": "en"}
+{"text": "abhi kya kaam kar raha hai", "intent": "msg", "lang": "hinglish"}
+{"text": "abhi kis company mein hai", "intent": "msg", "lang": "hinglish"}
+{"text": "office mein kya karta hai", "intent": "msg", "lang": "hinglish"}
+{"text": "msg mein kya kaam hai uska", "intent": "msg", "lang": "hinglish"}
+{"text": "uski abhi ki naukri kya hai", "intent": "msg", "lang": "hinglish"}
+{"text": "job pe kya karta hai", "intent": "msg", "lang": "hinglish"}
+{"text": "अभी वो क्या काम कर रहा है", "intent": "msg", "lang": "hi"}
+{"text": "दफ्तर में क्या करता है", "intent": "msg", "lang": "hi"}
+{"text": "उसकी अभी की नौकरी क्या है", "intent": "msg", "lang": "hi"}
+{"text": "tell me about the virtual internship", "intent": "infosys", "lang": "en"}
+{"text": "how was the infosys springboard internship", "intent": "infosys", "lang": "en"}
+{"text": "infosys mein kya kiya", "intent": "infosys", "lang": "hinglish"}
+{"text": "infosys wali internship ke baare mein batao", "intent": "infosys", "lang": "hinglish"}
+{"text": "springboard mein kya kaam tha", "intent": "infosys", "lang": "hinglish"}
+{"text": "virtual internship kya thi", "intent": "infosys", "lang": "hinglish"}
+{"text": "इन्फोसिस में क्या काम किया", "intent": "infosys", "lang": "hi"}
+{"text": "इन्फोसिस वाली इंटर्नशिप के बारे में बताओ", "intent": "infosys", "lang": "hi"}
+{"text": "what can he do", "intent": "skills", "lang": "en"}
+{"text": "what technologies does he know", "intent": "skills", "lang": "en"}
+{"text": "which languages does he code in", "intent": "skills", "lang": "en"}
+{"text": "what are his technical skills", "intent": "skills", "lang": "en"}
+{"text": "what tools does he use", "intent": "skills", "lang": "en"}
+{"text": "what is he skilled in", "intent": "skills", "lang": "en"}
+{"text": "kaunsi technologies aati hain", "intent": "skills", "lang": "hinglish"}
+{"text": "skills batao uski", "intent": "skills", "lang": "hinglish"}
+{"text": "konsi language mein code likhta hai", "intent": "skills", "lang": "hinglish"}
+{"text": "technical skills kya hain", "intent": "skills", "lang": "hinglish"}
+{"text": "kya kya jaanta hai woh", "intent": "skills", "lang": "hinglish"}
+{"text": "coding mein kya aata hai", "intent": "skills", "lang": "hinglish"}
+{"text": "वो कौन सी तकनीक जानता है", "intent": "skills", "lang": "hi"}
+{"text": "उसके कौशल बताओ", "intent": "skills", "lang": "hi"}
+{"text": "वो किस भाषा में कोड लिखता है", "intent": "skills", "lang": "hi"}
+{"text": "is he good at backend", "intent": "backend", "lang": "en"}
+{"text": "what databases has he worked with", "intent": "backend", "lang": "en"}
+{"text": "how good is he with servers", "intent": "backend", "lang": "en"}
+{"text": "does he know system design", "intent": "backend", "lang": "en"}
+{"text": "backend aata hai kya usko", "intent": "backend", "lang": "hinglish"}
+{"text": "database pe kaam kiya hai kya", "intent": "backend", "lang": "hinglish"}
+{"text": "server side ka kaam aata hai", "intent": "backend", "lang": "hinglish"}
+{"text": "backend ka experience batao", "intent": "backend", "lang": "hinglish"}
+{"text": "sql aati hai kya", "intent": "backend", "lang": "hinglish"}
+{"text": "क्या उसे बैकएंड आता है", "intent": "backend", "lang": "hi"}
+{"text": "डेटाबेस पर काम किया है क्या", "intent": "backend", "lang": "hi"}
+{"text": "क्या वो एपीआई बना सकता है", "intent": "backend", "lang": "hi"}
+{"text": "सर्वर का काम आता है क्या", "intent": "backend", "lang": "hi"}
+{"text": "what does he know about ai", "intent": "ml", "lang": "en"}
+{"text": "has he trained models", "intent": "ml", "lang": "en"}
+{"text": "how good is he at deep learning", "intent": "ml", "lang": "en"}
+{"text": "does he understand llms", "intent": "ml", "lang": "en"}
+{"text": "ai mein kya kaam kiya hai", "intent": "ml", "lang": "hinglish"}
+{"text": "model train kiya hai kya kabhi", "intent": "ml", "lang": "hinglish"}
+{"text": "machine learning aati hai kya", "intent": "ml", "lang": "hinglish"}
+{"text": "ml ka experience kaisa hai", "intent": "ml", "lang": "hinglish"}
+{"text": "ai ml mein kaisa hai woh", "intent": "ml", "lang": "hinglish"}
+{"text": "एआई में क्या काम किया है", "intent": "ml", "lang": "hi"}
+{"text": "क्या उसने मॉडल ट्रेन किए हैं", "intent": "ml", "lang": "hi"}
+{"text": "क्या उसे मशीन लर्निंग आती है", "intent": "ml", "lang": "hi"}
+{"text": "can he write java", "intent": "skillgap", "lang": "en"}
+{"text": "does he know aws", "intent": "skillgap", "lang": "en"}
+{"text": "any experience in golang", "intent": "skillgap", "lang": "en"}
+{"text": "can he do ios apps", "intent": "skillgap", "lang": "en"}
+{"text": "c sharp aati hai kya", "intent": "skillgap", "lang": "hinglish"}
+{"text": "php aata hai kya usko", "intent": "skillgap", "lang": "hinglish"}
+{"text": "aws pe kaam kiya hai kya", "intent": "skillgap", "lang": "hinglish"}
+{"text": "android app bana sakta hai kya", "intent": "skillgap", "lang": "hinglish"}
+{"text": "golang aati hai", "intent": "skillgap", "lang": "hinglish"}
+{"text": "devops aata hai kya usko", "intent": "skillgap", "lang": "hinglish"}
+{"text": "क्या उसे जावा आती है", "intent": "skillgap", "lang": "hi"}
+{"text": "क्या उसे पीएचपी आता है", "intent": "skillgap", "lang": "hi"}
+{"text": "क्या वो एंड्रॉइड ऐप बना सकता है", "intent": "skillgap", "lang": "hi"}
+{"text": "what has he made", "intent": "projects", "lang": "en"}
+{"text": "show me his work", "intent": "projects", "lang": "en"}
+{"text": "what projects has he worked on", "intent": "projects", "lang": "en"}
+{"text": "what are his main projects", "intent": "projects", "lang": "en"}
+{"text": "list everything he built", "intent": "projects", "lang": "en"}
+{"text": "what all has he built so far", "intent": "projects", "lang": "en"}
+{"text": "kya kya banaya hai usne", "intent": "projects", "lang": "hinglish"}
+{"text": "uske projects dikhao", "intent": "projects", "lang": "hinglish"}
+{"text": "kaun kaun se project kiye hain", "intent": "projects", "lang": "hinglish"}
+{"text": "ab tak kya banaya hai", "intent": "projects", "lang": "hinglish"}
+{"text": "projects ke baare mein batao", "intent": "projects", "lang": "hinglish"}
+{"text": "uska kaam dikhao", "intent": "projects", "lang": "hinglish"}
+{"text": "kitne projects kiye", "intent": "projects", "lang": "hinglish"}
+{"text": "उसके प्रोजेक्ट दिखाओ", "intent": "projects", "lang": "hi"}
+{"text": "कौन कौन से प्रोजेक्ट किए हैं", "intent": "projects", "lang": "hi"}
+{"text": "उसका काम दिखाइए", "intent": "projects", "lang": "hi"}
+{"text": "any small projects on the side", "intent": "side", "lang": "en"}
+{"text": "what else has he built besides the main ones", "intent": "side", "lang": "en"}
+{"text": "side project koi hai kya", "intent": "side", "lang": "hinglish"}
+{"text": "aur chhote mote projects", "intent": "side", "lang": "hinglish"}
+{"text": "main projects ke alawa kya banaya", "intent": "side", "lang": "hinglish"}
+{"text": "मुख्य प्रोजेक्ट के अलावा और क्या बनाया है", "intent": "side", "lang": "hi"}
+{"text": "which project does he like the most", "intent": "favorite", "lang": "en"}
+{"text": "which one is his favourite", "intent": "favorite", "lang": "en"}
+{"text": "what's his best work", "intent": "favorite", "lang": "en"}
+{"text": "which project should i look at first", "intent": "favorite", "lang": "en"}
+{"text": "favourite project kaunsa hai", "intent": "favorite", "lang": "hinglish"}
+{"text": "uska best kaam kaunsa hai", "intent": "favorite", "lang": "hinglish"}
+{"text": "sabse zyada kaunsa project pasand hai", "intent": "favorite", "lang": "hinglish"}
+{"text": "pehle kaunsa project dekhun", "intent": "favorite", "lang": "hinglish"}
+{"text": "उसे कौन सा प्रोजेक्ट सबसे ज़्यादा पसंद है", "intent": "favorite", "lang": "hi"}
+{"text": "मनपसंद प्रोजेक्ट कौन सा है", "intent": "favorite", "lang": "hi"}
+{"text": "what is the road inspection project", "intent": "road", "lang": "en"}
+{"text": "how does the road damage project work", "intent": "road", "lang": "en"}
+{"text": "the one that finds cracks in roads", "intent": "road", "lang": "en"}
+{"text": "how does it spot broken roads", "intent": "road", "lang": "en"}
+{"text": "road wala project batao", "intent": "road", "lang": "hinglish"}
+{"text": "gaddhe pakadne wala project", "intent": "road", "lang": "hinglish"}
+{"text": "sadak wala project kya hai", "intent": "road", "lang": "hinglish"}
+{"text": "road damage kaise pata karta hai", "intent": "road", "lang": "hinglish"}
+{"text": "tooti sadak wala", "intent": "road", "lang": "hinglish"}
+{"text": "सड़क वाला प्रोजेक्ट क्या है", "intent": "road", "lang": "hi"}
+{"text": "गड्ढे ढूंढने वाला प्रोजेक्ट बताओ", "intent": "road", "lang": "hi"}
+{"text": "सड़क की जांच कैसे करता है", "intent": "road", "lang": "hi"}
+{"text": "the project about earthquakes", "intent": "quake", "lang": "en"}
+{"text": "how does impactsense predict damage", "intent": "quake", "lang": "en"}
+{"text": "what is the seismic project", "intent": "quake", "lang": "en"}
+{"text": "earthquake wala project batao", "intent": "quake", "lang": "hinglish"}
+{"text": "bhukamp wala project kya hai", "intent": "quake", "lang": "hinglish"}
+{"text": "impactsense kya karta hai", "intent": "quake", "lang": "hinglish"}
+{"text": "bhukamp se nuksaan kaise batata hai", "intent": "quake", "lang": "hinglish"}
+{"text": "भूकंप वाला प्रोजेक्ट क्या है", "intent": "quake", "lang": "hi"}
+{"text": "भूकंप से नुकसान कैसे बताता है", "intent": "quake", "lang": "hi"}
+{"text": "what did he do with blockchain", "intent": "carbon", "lang": "en"}
+{"text": "the carbon credit project", "intent": "carbon", "lang": "en"}
+{"text": "what is carbonx", "intent": "carbon", "lang": "en"}
+{"text": "has he done web3", "intent": "carbon", "lang": "en"}
+{"text": "carbon wala project kya hai", "intent": "carbon", "lang": "hinglish"}
+{"text": "blockchain wala project batao", "intent": "carbon", "lang": "hinglish"}
+{"text": "carbonx mein kya kiya", "intent": "carbon", "lang": "hinglish"}
+{"text": "web3 mein kuch kiya hai", "intent": "carbon", "lang": "hinglish"}
+{"text": "कार्बन वाला प्रोजेक्ट क्या है", "intent": "carbon", "lang": "hi"}
+{"text": "ब्लॉकचेन पर क्या बनाया", "intent": "carbon", "lang": "hi"}
+{"text": "the project for student housing", "intent": "intent", "lang": "en"}
+{"text": "how does the lead scoring work", "intent": "intent", "lang": "en"}
+{"text": "the one that listens to sales calls", "intent": "intent", "lang": "en"}
+{"text": "university living kya hai", "intent": "intent", "lang": "hinglish"}
+{"text": "student housing wala project batao", "intent": "intent", "lang": "hinglish"}
+{"text": "leads wala project", "intent": "intent", "lang": "hinglish"}
+{"text": "sales call wala project kaise chalta hai", "intent": "intent", "lang": "hinglish"}
+{"text": "यूनिवर्सिटी लिविंग क्या है", "intent": "intent", "lang": "hi"}
+{"text": "छात्रों के रहने वाला प्रोजेक्ट", "intent": "intent", "lang": "hi"}
+{"text": "लीड वाला प्रोजेक्ट कैसे चलता है", "intent": "intent", "lang": "hi"}
+{"text": "the quiz project", "intent": "exam", "lang": "en"}
+{"text": "what is the cma engine", "intent": "exam", "lang": "en"}
+{"text": "how does the exam platform work", "intent": "exam", "lang": "en"}
+{"text": "how does it stop double scoring", "intent": "exam", "lang": "en"}
+{"text": "exam wala project kya hai", "intent": "exam", "lang": "hinglish"}
+{"text": "quiz wala kaam batao", "intent": "exam", "lang": "hinglish"}
+{"text": "cma engine kaise kaam karta hai", "intent": "exam", "lang": "hinglish"}
+{"text": "test lene wala platform", "intent": "exam", "lang": "hinglish"}
+{"text": "do baar submit ho jaye toh kya hota hai", "intent": "exam", "lang": "hinglish"}
+{"text": "परीक्षा वाला प्रोजेक्ट क्या है", "intent": "exam", "lang": "hi"}
+{"text": "क्विज़ वाला काम बताओ", "intent": "exam", "lang": "hi"}
+{"text": "सीएमए इंजन कैसे काम करता है", "intent": "exam", "lang": "hi"}
+{"text": "the fashion image generator", "intent": "gan", "lang": "en"}
+{"text": "what is the dcgan", "intent": "gan", "lang": "en"}
+{"text": "the project that makes pictures of clothes", "intent": "gan", "lang": "en"}
+{"text": "fashion wala project kya hai", "intent": "gan", "lang": "hinglish"}
+{"text": "kapdon ki photo banane wala project", "intent": "gan", "lang": "hinglish"}
+{"text": "dcgan kya karta hai", "intent": "gan", "lang": "hinglish"}
+{"text": "images generate karne wala", "intent": "gan", "lang": "hinglish"}
+{"text": "फैशन वाला प्रोजेक्ट क्या है", "intent": "gan", "lang": "hi"}
+{"text": "कपड़ों की तस्वीर बनाने वाला प्रोजेक्ट", "intent": "gan", "lang": "hi"}
+{"text": "what is ppap", "intent": "ppap", "lang": "en"}
+{"text": "how does he read engineering drawings", "intent": "ppap", "lang": "en"}
+{"text": "the inspection report software", "intent": "ppap", "lang": "en"}
+{"text": "what does the drawing tool do", "intent": "ppap", "lang": "en"}
+{"text": "ppap kya hai", "intent": "ppap", "lang": "hinglish"}
+{"text": "drawing wala project batao", "intent": "ppap", "lang": "hinglish"}
+{"text": "inspection report wala software", "intent": "ppap", "lang": "hinglish"}
+{"text": "drawing se report kaise banti hai", "intent": "ppap", "lang": "hinglish"}
+{"text": "पीपीएपी क्या है", "intent": "ppap", "lang": "hi"}
+{"text": "ड्रॉइंग वाला प्रोजेक्ट बताओ", "intent": "ppap", "lang": "hi"}
+{"text": "ड्रॉइंग से रिपोर्ट कैसे बनती है", "intent": "ppap", "lang": "hi"}
+{"text": "the youtube like backend", "intent": "video", "lang": "en"}
+{"text": "what is the video platform project", "intent": "video", "lang": "en"}
+{"text": "video wala project kya hai", "intent": "video", "lang": "hinglish"}
+{"text": "youtube jaisa backend banaya kya", "intent": "video", "lang": "hinglish"}
+{"text": "वीडियो वाला प्रोजेक्ट क्या है", "intent": "video", "lang": "hi"}
+{"text": "has any of his work gone live", "intent": "shipped", "lang": "en"}
+{"text": "do real users use his work", "intent": "shipped", "lang": "en"}
+{"text": "what has he launched", "intent": "shipped", "lang": "en"}
+{"text": "any production experience", "intent": "shipped", "lang": "en"}
+{"text": "koi live product banaya hai kya", "intent": "shipped", "lang": "hinglish"}
+{"text": "uska kaam log use karte hain kya", "intent": "shipped", "lang": "hinglish"}
+{"text": "kuch launch kiya hai kya", "intent": "shipped", "lang": "hinglish"}
+{"text": "production mein kuch gaya hai kya", "intent": "shipped", "lang": "hinglish"}
+{"text": "क्या उसका बनाया कुछ लाइव है", "intent": "shipped", "lang": "hi"}
+{"text": "क्या लोग उसका काम इस्तेमाल करते हैं", "intent": "shipped", "lang": "hi"}
+{"text": "कुछ लॉन्च किया है क्या", "intent": "shipped", "lang": "hi"}
+{"text": "which part did he do himself", "intent": "ownership", "lang": "en"}
+{"text": "did he do it alone", "intent": "ownership", "lang": "en"}
+{"text": "what was his own contribution", "intent": "ownership", "lang": "en"}
+{"text": "has he built anything by himself", "intent": "ownership", "lang": "en"}
+{"text": "khud kya kiya usme", "intent": "ownership", "lang": "hinglish"}
+{"text": "akele kiya kya sab", "intent": "ownership", "lang": "hinglish"}
+{"text": "uska apna contribution kya tha", "intent": "ownership", "lang": "hinglish"}
+{"text": "poora project khud banaya kya", "intent": "ownership", "lang": "hinglish"}
+{"text": "akele koi project banaya hai", "intent": "ownership", "lang": "hinglish"}
+{"text": "उसने खुद क्या किया", "intent": "ownership", "lang": "hi"}
+{"text": "क्या सब अकेले बनाया", "intent": "ownership", "lang": "hi"}
+{"text": "उसका अपना योगदान क्या था", "intent": "ownership", "lang": "hi"}
+{"text": "why should we take him", "intent": "hire", "lang": "en"}
+{"text": "what makes him special", "intent": "hire", "lang": "en"}
+{"text": "is he worth hiring", "intent": "hire", "lang": "en"}
+{"text": "give me one reason to hire him", "intent": "hire", "lang": "en"}
+{"text": "what will we gain by hiring him", "intent": "hire", "lang": "en"}
+{"text": "usko kyun lein", "intent": "hire", "lang": "hinglish"}
+{"text": "kyun hire karein usko", "intent": "hire", "lang": "hinglish"}
+{"text": "usme kya khaas baat hai", "intent": "hire", "lang": "hinglish"}
+{"text": "humein kya fayda hoga", "intent": "hire", "lang": "hinglish"}
+{"text": "ek reason batao hire karne ka", "intent": "hire", "lang": "hinglish"}
+{"text": "usko job kyun dein", "intent": "hire", "lang": "hinglish"}
+{"text": "हम उसे क्यों लें", "intent": "hire", "lang": "hi"}
+{"text": "उसे क्यों चुनें", "intent": "hire", "lang": "hi"}
+{"text": "उसमें क्या खास बात है", "intent": "hire", "lang": "hi"}
+{"text": "हमें क्या फायदा होगा", "intent": "hire", "lang": "hi"}
+{"text": "उसको काम क्यों दें", "intent": "hire", "lang": "hi"}
+{"text": "is he better than other developers", "intent": "compare", "lang": "en"}
+{"text": "how does he compare with other applicants", "intent": "compare", "lang": "en"}
+{"text": "what sets him apart from the crowd", "intent": "compare", "lang": "en"}
+{"text": "dusron se better kaise hai", "intent": "compare", "lang": "hinglish"}
+{"text": "baaki logon se alag kya hai usme", "intent": "compare", "lang": "hinglish"}
+{"text": "dusre developers se accha hai kya", "intent": "compare", "lang": "hinglish"}
+{"text": "दूसरों से बेहतर कैसे है", "intent": "compare", "lang": "hi"}
+{"text": "बाकी लोगों से अलग क्या है उसमें", "intent": "compare", "lang": "hi"}
+{"text": "what are his strong points", "intent": "strengths", "lang": "en"}
+{"text": "what is he really good at", "intent": "strengths", "lang": "en"}
+{"text": "what is his biggest strength", "intent": "strengths", "lang": "en"}
+{"text": "kis cheez mein accha hai", "intent": "strengths", "lang": "hinglish"}
+{"text": "uski khoobi kya hai", "intent": "strengths", "lang": "hinglish"}
+{"text": "kismein sabse strong hai", "intent": "strengths", "lang": "hinglish"}
+{"text": "uski taakat kya hai", "intent": "strengths", "lang": "hinglish"}
+{"text": "वो किस चीज़ में अच्छा है", "intent": "strengths", "lang": "hi"}
+{"text": "उसकी खूबी क्या है", "intent": "strengths", "lang": "hi"}
+{"text": "वो सबसे अच्छा क्या करता है", "intent": "strengths", "lang": "hi"}
+{"text": "what are his weak points", "intent": "weakness", "lang": "en"}
+{"text": "where does he need improvement", "intent": "weakness", "lang": "en"}
+{"text": "what can't he do well", "intent": "weakness", "lang": "en"}
+{"text": "any drawbacks", "intent": "weakness", "lang": "en"}
+{"text": "what should i be worried about", "intent": "weakness", "lang": "en"}
+{"text": "uski weakness batao", "intent": "weakness", "lang": "hinglish"}
+{"text": "kahan kamzor hai", "intent": "weakness", "lang": "hinglish"}
+{"text": "kis cheez mein kaccha hai", "intent": "weakness", "lang": "hinglish"}
+{"text": "kya improve karna chahiye usko", "intent": "weakness", "lang": "hinglish"}
+{"text": "koi drawback hai kya", "intent": "weakness", "lang": "hinglish"}
+{"text": "वो कहाँ कमज़ोर है", "intent": "weakness", "lang": "hi"}
+{"text": "उसमें क्या कमियाँ हैं", "intent": "weakness", "lang": "hi"}
+{"text": "उसे क्या सुधारना चाहिए", "intent": "weakness", "lang": "hi"}
+{"text": "what was the hardest thing he solved", "intent": "challenge", "lang": "en"}
+{"text": "describe a difficult bug he fixed", "intent": "challenge", "lang": "en"}
+{"text": "what problem took him the longest", "intent": "challenge", "lang": "en"}
+{"text": "sabse mushkil kaam kya tha", "intent": "challenge", "lang": "hinglish"}
+{"text": "sabse bada challenge kya tha", "intent": "challenge", "lang": "hinglish"}
+{"text": "koi difficult bug batao jo theek kiya", "intent": "challenge", "lang": "hinglish"}
+{"text": "kahan sabse zyada dikkat aayi", "intent": "challenge", "lang": "hinglish"}
+{"text": "hardest problem kaunsi thi", "intent": "challenge", "lang": "hinglish"}
+{"text": "सबसे मुश्किल काम क्या था", "intent": "challenge", "lang": "hi"}
+{"text": "सबसे बड़ी चुनौती क्या थी", "intent": "challenge", "lang": "hi"}
+{"text": "कहाँ सबसे ज़्यादा दिक्कत आई", "intent": "challenge", "lang": "hi"}
+{"text": "कोई कठिन समस्या बताओ जो सुलझाई", "intent": "challenge", "lang": "hi"}
+{"text": "when did things go wrong for him", "intent": "failure", "lang": "en"}
+{"text": "tell me about a mistake he made", "intent": "failure", "lang": "en"}
+{"text": "what is his biggest regret", "intent": "failure", "lang": "en"}
+{"text": "kabhi fail hua hai kya", "intent": "failure", "lang": "hinglish"}
+{"text": "koi galti batao uski", "intent": "failure", "lang": "hinglish"}
+{"text": "kaunsa project nahi chala", "intent": "failure", "lang": "hinglish"}
+{"text": "kab gadbad hui thi", "intent": "failure", "lang": "hinglish"}
+{"text": "apni galti se kya seekha", "intent": "failure", "lang": "hinglish"}
+{"text": "क्या वो कभी असफल हुआ है", "intent": "failure", "lang": "hi"}
+{"text": "उसकी कोई गलती बताओ", "intent": "failure", "lang": "hi"}
+{"text": "कौन सा काम बिगड़ गया था", "intent": "failure", "lang": "hi"}
+{"text": "अपनी गलती से क्या सीखा", "intent": "failure", "lang": "hi"}
+{"text": "what if the deadline is close", "intent": "deadlines", "lang": "en"}
+{"text": "can he deliver on time", "intent": "deadlines", "lang": "en"}
+{"text": "how does he manage his time", "intent": "deadlines", "lang": "en"}
+{"text": "pressure mein kaam kar leta hai kya", "intent": "deadlines", "lang": "hinglish"}
+{"text": "time pe kaam deta hai kya", "intent": "deadlines", "lang": "hinglish"}
+{"text": "deadline paas ho toh kya karta hai", "intent": "deadlines", "lang": "hinglish"}
+{"text": "time kam ho toh kya karega", "intent": "deadlines", "lang": "hinglish"}
+{"text": "kaam time pe khatam karta hai", "intent": "deadlines", "lang": "hinglish"}
+{"text": "दबाव में कैसे काम करता है", "intent": "deadlines", "lang": "hi"}
+{"text": "क्या समय पर काम देता है", "intent": "deadlines", "lang": "hi"}
+{"text": "समय कम हो तो क्या करता है", "intent": "deadlines", "lang": "hi"}
+{"text": "काम समय पर पूरा करता है क्या", "intent": "deadlines", "lang": "hi"}
+{"text": "how does he get along with colleagues", "intent": "teamwork", "lang": "en"}
+{"text": "what happens when teammates don't agree with him", "intent": "teamwork", "lang": "en"}
+{"text": "how does he resolve conflicts", "intent": "teamwork", "lang": "en"}
+{"text": "logon ke saath kaam kar leta hai kya", "intent": "teamwork", "lang": "hinglish"}
+{"text": "team ke saath jhagda ho toh", "intent": "teamwork", "lang": "hinglish"}
+{"text": "agar koi uski baat na maane toh", "intent": "teamwork", "lang": "hinglish"}
+{"text": "teammates ke saath kaisa hai", "intent": "teamwork", "lang": "hinglish"}
+{"text": "साथियों से मतभेद हो तो क्या करता है", "intent": "teamwork", "lang": "hi"}
+{"text": "क्या वो सबके साथ मिलकर काम करता है", "intent": "teamwork", "lang": "hi"}
+{"text": "can he handle criticism", "intent": "feedback", "lang": "en"}
+{"text": "what does he do when someone points out a mistake", "intent": "feedback", "lang": "en"}
+{"text": "how does he respond to code review", "intent": "feedback", "lang": "en"}
+{"text": "koi galti bataye toh kya karta hai", "intent": "feedback", "lang": "hinglish"}
+{"text": "feedback kaise leta hai", "intent": "feedback", "lang": "hinglish"}
+{"text": "criticism sehta hai kya", "intent": "feedback", "lang": "hinglish"}
+{"text": "review mein comments aaye toh kya karta hai", "intent": "feedback", "lang": "hinglish"}
+{"text": "कोई गलती बताए तो क्या करता है", "intent": "feedback", "lang": "hi"}
+{"text": "आलोचना को कैसे लेता है", "intent": "feedback", "lang": "hi"}
+{"text": "फीडबैक कैसे लेता है", "intent": "feedback", "lang": "hi"}
+{"text": "how does he learn new things", "intent": "learning", "lang": "en"}
+{"text": "how fast can he learn", "intent": "learning", "lang": "en"}
+{"text": "how does he stay up to date", "intent": "learning", "lang": "en"}
+{"text": "naya cheez kaise seekhta hai", "intent": "learning", "lang": "hinglish"}
+{"text": "kitni jaldi seekhta hai", "intent": "learning", "lang": "hinglish"}
+{"text": "aajkal kya seekh raha hai", "intent": "learning", "lang": "hinglish"}
+{"text": "updated kaise rehta hai", "intent": "learning", "lang": "hinglish"}
+{"text": "नई चीज़ कैसे सीखता है", "intent": "learning", "lang": "hi"}
+{"text": "कितनी जल्दी सीखता है", "intent": "learning", "lang": "hi"}
+{"text": "आजकल क्या सीख रहा है", "intent": "learning", "lang": "hi"}
+{"text": "can he adjust to a new stack", "intent": "adaptability", "lang": "en"}
+{"text": "what if he has to use something he doesn't know", "intent": "adaptability", "lang": "en"}
+{"text": "is he flexible", "intent": "adaptability", "lang": "en"}
+{"text": "naye stack pe kaam kar lega kya", "intent": "adaptability", "lang": "hinglish"}
+{"text": "jo nahi aata woh seekh lega kya", "intent": "adaptability", "lang": "hinglish"}
+{"text": "adjust kar leta hai kya", "intent": "adaptability", "lang": "hinglish"}
+{"text": "क्या वो नई तकनीक अपना लेगा", "intent": "adaptability", "lang": "hi"}
+{"text": "जो नहीं आता वो सीख लेगा क्या", "intent": "adaptability", "lang": "hi"}
+{"text": "what kind of company does he want to work in", "intent": "culture", "lang": "en"}
+{"text": "what environment suits him", "intent": "culture", "lang": "en"}
+{"text": "what is his ideal team", "intent": "culture", "lang": "en"}
+{"text": "kaisi company chahiye usko", "intent": "culture", "lang": "hinglish"}
+{"text": "kaisa mahaul pasand hai", "intent": "culture", "lang": "hinglish"}
+{"text": "kaisi team mein kaam karna chahta hai", "intent": "culture", "lang": "hinglish"}
+{"text": "ideal company kaisi honi chahiye", "intent": "culture", "lang": "hinglish"}
+{"text": "उसे कैसी कंपनी चाहिए", "intent": "culture", "lang": "hi"}
+{"text": "उसे कैसा माहौल पसंद है", "intent": "culture", "lang": "hi"}
+{"text": "कैसी टीम में काम करना चाहता है", "intent": "culture", "lang": "hi"}
+{"text": "has he won any hackathon", "intent": "hackathons", "lang": "en"}
+{"text": "which hackathons did he go to", "intent": "hackathons", "lang": "en"}
+{"text": "how did he do in competitions", "intent": "hackathons", "lang": "en"}
+{"text": "how many competitions has he entered", "intent": "hackathons", "lang": "en"}
+{"text": "hackathon jeeta hai kya", "intent": "hackathons", "lang": "hinglish"}
+{"text": "kaunse hackathon mein gaya tha", "intent": "hackathons", "lang": "hinglish"}
+{"text": "competition mein kaisa raha", "intent": "hackathons", "lang": "hinglish"}
+{"text": "hackathon ke baare mein batao", "intent": "hackathons", "lang": "hinglish"}
+{"text": "kitne hackathon kiye", "intent": "hackathons", "lang": "hinglish"}
+{"text": "क्या उसने हैकथॉन जीता है", "intent": "hackathons", "lang": "hi"}
+{"text": "कौन से हैकथॉन में गया था", "intent": "hackathons", "lang": "hi"}
+{"text": "प्रतियोगिताओं में कैसा रहा", "intent": "hackathons", "lang": "hi"}
+{"text": "what awards does he have", "intent": "awards", "lang": "en"}
+{"text": "any achievements", "intent": "awards", "lang": "en"}
+{"text": "has he received any recognition", "intent": "awards", "lang": "en"}
+{"text": "what certificates has he got", "intent": "awards", "lang": "en"}
+{"text": "is he certified", "intent": "awards", "lang": "en"}
+{"text": "koi award mila hai kya", "intent": "awards", "lang": "hinglish"}
+{"text": "achievements kya hain uski", "intent": "awards", "lang": "hinglish"}
+{"text": "kitne certificate hain", "intent": "awards", "lang": "hinglish"}
+{"text": "koi inaam jeeta hai kya", "intent": "awards", "lang": "hinglish"}
+{"text": "uski uplabdhiyan batao", "intent": "awards", "lang": "hinglish"}
+{"text": "क्या कोई पुरस्कार मिला है", "intent": "awards", "lang": "hi"}
+{"text": "उसकी उपलब्धियां क्या हैं", "intent": "awards", "lang": "hi"}
+{"text": "कितने सर्टिफिकेट हैं", "intent": "awards", "lang": "hi"}
+{"text": "कोई इनाम जीता है क्या", "intent": "awards", "lang": "hi"}
+{"text": "how good is he at coding problems", "intent": "coding", "lang": "en"}
+{"text": "does he do leetcode", "intent": "coding", "lang": "en"}
+{"text": "is his dsa strong", "intent": "coding", "lang": "en"}
+{"text": "how many questions has he solved", "intent": "coding", "lang": "en"}
+{"text": "dsa kaisa hai uska", "intent": "coding", "lang": "hinglish"}
+{"text": "leetcode karta hai kya", "intent": "coding", "lang": "hinglish"}
+{"text": "coding kaisi hai uski", "intent": "coding", "lang": "hinglish"}
+{"text": "kitne questions solve kiye hain", "intent": "coding", "lang": "hinglish"}
+{"text": "डीएसए कैसा है उसका", "intent": "coding", "lang": "hi"}
+{"text": "लीटकोड करता है क्या", "intent": "coding", "lang": "hi"}
+{"text": "कोडिंग के कितने सवाल हल किए हैं", "intent": "coding", "lang": "hi"}
+{"text": "how can i get in touch with him", "intent": "contact", "lang": "en"}
+{"text": "what's his email", "intent": "contact", "lang": "en"}
+{"text": "how do i talk to him directly", "intent": "contact", "lang": "en"}
+{"text": "i want to message him", "intent": "contact", "lang": "en"}
+{"text": "where can i write to him", "intent": "contact", "lang": "en"}
+{"text": "kaise contact karun usko", "intent": "contact", "lang": "hinglish"}
+{"text": "email kya hai uska", "intent": "contact", "lang": "hinglish"}
+{"text": "usse baat karni hai", "intent": "contact", "lang": "hinglish"}
+{"text": "message kaise bhejun usko", "intent": "contact", "lang": "hinglish"}
+{"text": "sampark kaise karein", "intent": "contact", "lang": "hinglish"}
+{"text": "उससे कैसे संपर्क करें", "intent": "contact", "lang": "hi"}
+{"text": "उसका ईमेल क्या है", "intent": "contact", "lang": "hi"}
+{"text": "उससे बात कैसे हो सकती है", "intent": "contact", "lang": "hi"}
+{"text": "उसे संदेश कैसे भेजूं", "intent": "contact", "lang": "hi"}
+{"text": "can we schedule a call with him", "intent": "interview", "lang": "en"}
+{"text": "when is he free for an interview", "intent": "interview", "lang": "en"}
+{"text": "i want to interview him", "intent": "interview", "lang": "en"}
+{"text": "let's fix a meeting", "intent": "interview", "lang": "en"}
+{"text": "interview kab ho sakta hai", "intent": "interview", "lang": "hinglish"}
+{"text": "meeting fix karni hai usse", "intent": "interview", "lang": "hinglish"}
+{"text": "call kab kar sakte hain", "intent": "interview", "lang": "hinglish"}
+{"text": "interview lena hai uska", "intent": "interview", "lang": "hinglish"}
+{"text": "ek meeting rakhni hai", "intent": "interview", "lang": "hinglish"}
+{"text": "उससे मीटिंग तय करनी है", "intent": "interview", "lang": "hi"}
+{"text": "बातचीत का समय तय करना है", "intent": "interview", "lang": "hi"}
+{"text": "इंटरव्यू लेना है उसका", "intent": "interview", "lang": "hi"}
+{"text": "i need his resume", "intent": "resume", "lang": "en"}
+{"text": "can i download his cv", "intent": "resume", "lang": "en"}
+{"text": "resume bhejo", "intent": "resume", "lang": "hinglish"}
+{"text": "cv kahan hai uska", "intent": "resume", "lang": "hinglish"}
+{"text": "cv dikhao", "intent": "resume", "lang": "hinglish"}
+{"text": "resume mil sakta hai kya", "intent": "resume", "lang": "hinglish"}
+{"text": "रिज्यूमे भेजो", "intent": "resume", "lang": "hi"}
+{"text": "उसका सीवी कहाँ है", "intent": "resume", "lang": "hi"}
+{"text": "रिज्यूमे चाहिए मुझे", "intent": "resume", "lang": "hi"}
+{"text": "सीवी दिखाइए", "intent": "resume", "lang": "hi"}
+{"text": "where is his code", "intent": "github", "lang": "en"}
+{"text": "can i see his repositories", "intent": "github", "lang": "en"}
+{"text": "code kahan milega uska", "intent": "github", "lang": "hinglish"}
+{"text": "github dikhao", "intent": "github", "lang": "hinglish"}
+{"text": "github ka link do", "intent": "github", "lang": "hinglish"}
+{"text": "uska code dekhna hai", "intent": "github", "lang": "hinglish"}
+{"text": "उसका कोड कहाँ मिलेगा", "intent": "github", "lang": "hi"}
+{"text": "गिटहब दिखाओ", "intent": "github", "lang": "hi"}
+{"text": "उसका कोड देखना है", "intent": "github", "lang": "hi"}
+{"text": "is he on linkedin", "intent": "linkedin", "lang": "en"}
+{"text": "give me his linkedin", "intent": "linkedin", "lang": "en"}
+{"text": "what is his linkedin profile", "intent": "linkedin", "lang": "en"}
+{"text": "linkedin ka link do", "intent": "linkedin", "lang": "hinglish"}
+{"text": "linkedin pe kaise milega", "intent": "linkedin", "lang": "hinglish"}
+{"text": "linkedin dikhao", "intent": "linkedin", "lang": "hinglish"}
+{"text": "लिंक्डइन का लिंक दो", "intent": "linkedin", "lang": "hi"}
+{"text": "लिंक्डइन पर है क्या", "intent": "linkedin", "lang": "hi"}
+{"text": "how often does he commit code", "intent": "activity", "lang": "en"}
+{"text": "show his contributions", "intent": "activity", "lang": "en"}
+{"text": "kitne commits karta hai", "intent": "activity", "lang": "hinglish"}
+{"text": "github pe active hai kya", "intent": "activity", "lang": "hinglish"}
+{"text": "kitna regular code karta hai", "intent": "activity", "lang": "hinglish"}
+{"text": "गिटहब पर कितना सक्रिय है", "intent": "activity", "lang": "hi"}
+{"text": "कितने कमिट किए हैं", "intent": "activity", "lang": "hi"}
+{"text": "why ai and not something else", "intent": "whyai", "lang": "en"}
+{"text": "what attracted him to ai", "intent": "whyai", "lang": "en"}
+{"text": "ai kyun choose kiya", "intent": "whyai", "lang": "hinglish"}
+{"text": "ai hi kyun", "intent": "whyai", "lang": "hinglish"}
+{"text": "ai mein interest kaise aaya", "intent": "whyai", "lang": "hinglish"}
+{"text": "ai field mein kyun aaya", "intent": "whyai", "lang": "hinglish"}
+{"text": "एआई क्यों चुना", "intent": "whyai", "lang": "hi"}
+{"text": "एआई ही क्यों", "intent": "whyai", "lang": "hi"}
+{"text": "how did he begin", "intent": "journey", "lang": "en"}
+{"text": "how did he become a developer", "intent": "journey", "lang": "en"}
+{"text": "what's the story of his career", "intent": "journey", "lang": "en"}
+{"text": "shuruaat kaise hui", "intent": "journey", "lang": "hinglish"}
+{"text": "coding kab start ki", "intent": "journey", "lang": "hinglish"}
+{"text": "developer kaise bana", "intent": "journey", "lang": "hinglish"}
+{"text": "uski kahani batao", "intent": "journey", "lang": "hinglish"}
+{"text": "tech mein kaise aaya", "intent": "journey", "lang": "hinglish"}
+{"text": "safar kaisa raha", "intent": "journey", "lang": "hinglish"}
+{"text": "शुरुआत कैसे हुई", "intent": "journey", "lang": "hi"}
+{"text": "कोडिंग कब शुरू की", "intent": "journey", "lang": "hi"}
+{"text": "वो डेवलपर कैसे बना", "intent": "journey", "lang": "hi"}
+{"text": "उसका सफर कैसा रहा", "intent": "journey", "lang": "hi"}
+{"text": "how does he make sure his code works", "intent": "testing", "lang": "en"}
+{"text": "how does he find bugs", "intent": "testing", "lang": "en"}
+{"text": "testing karta hai kya", "intent": "testing", "lang": "hinglish"}
+{"text": "bug kaise dhoondhta hai", "intent": "testing", "lang": "hinglish"}
+{"text": "code sahi hai kaise check karta hai", "intent": "testing", "lang": "hinglish"}
+{"text": "test likhta hai kya", "intent": "testing", "lang": "hinglish"}
+{"text": "क्या वो टेस्ट लिखता है", "intent": "testing", "lang": "hi"}
+{"text": "कोड की जांच कैसे करता है", "intent": "testing", "lang": "hi"}
+{"text": "गलतियाँ कैसे पकड़ता है", "intent": "testing", "lang": "hi"}
+{"text": "how does he go about building something", "intent": "workflow", "lang": "en"}
+{"text": "what is his process", "intent": "workflow", "lang": "en"}
+{"text": "does he use chatgpt or claude for coding", "intent": "workflow", "lang": "en"}
+{"text": "how does he plan his work", "intent": "workflow", "lang": "en"}
+{"text": "kaam kaise karta hai", "intent": "workflow", "lang": "hinglish"}
+{"text": "kaam karne ka tareeka kya hai", "intent": "workflow", "lang": "hinglish"}
+{"text": "ai se code likhta hai kya", "intent": "workflow", "lang": "hinglish"}
+{"text": "project kaise start karta hai", "intent": "workflow", "lang": "hinglish"}
+{"text": "kaam plan kaise karta hai", "intent": "workflow", "lang": "hinglish"}
+{"text": "काम कैसे करता है", "intent": "workflow", "lang": "hi"}
+{"text": "काम करने का तरीका क्या है", "intent": "workflow", "lang": "hi"}
+{"text": "क्या एआई से कोड लिखता है", "intent": "workflow", "lang": "hi"}
+{"text": "काम की योजना कैसे बनाता है", "intent": "workflow", "lang": "hi"}
+{"text": "which language does he like the most", "intent": "stackpref", "lang": "en"}
+{"text": "what is his favourite tech stack", "intent": "stackpref", "lang": "en"}
+{"text": "what is his go to language", "intent": "stackpref", "lang": "en"}
+{"text": "favourite language kaunsi hai", "intent": "stackpref", "lang": "hinglish"}
+{"text": "kaunsa stack pasand hai", "intent": "stackpref", "lang": "hinglish"}
+{"text": "kis language mein maza aata hai usko", "intent": "stackpref", "lang": "hinglish"}
+{"text": "उसकी पसंदीदा प्रोग्रामिंग भाषा कौन सी है", "intent": "stackpref", "lang": "hi"}
+{"text": "can he speak hindi", "intent": "speech", "lang": "en"}
+{"text": "does he speak english well", "intent": "speech", "lang": "en"}
+{"text": "what languages does he talk in", "intent": "speech", "lang": "en"}
+{"text": "english bol leta hai kya", "intent": "speech", "lang": "hinglish"}
+{"text": "hindi aati hai kya usko", "intent": "speech", "lang": "hinglish"}
+{"text": "english kaisi hai uski", "intent": "speech", "lang": "hinglish"}
+{"text": "क्या उसे हिंदी आती है", "intent": "speech", "lang": "hi"}
+{"text": "क्या वो अंग्रेज़ी बोलता है", "intent": "speech", "lang": "hi"}
+{"text": "what achievement means the most to him", "intent": "proud", "lang": "en"}
+{"text": "sabse zyada garv kis baat pe hai", "intent": "proud", "lang": "hinglish"}
+{"text": "kis kaam pe proud hai", "intent": "proud", "lang": "hinglish"}
+{"text": "उसे सबसे ज़्यादा गर्व किस बात पर है", "intent": "proud", "lang": "hi"}
+{"text": "how do i know this is true", "intent": "proof", "lang": "en"}
+{"text": "can i verify any of this", "intent": "proof", "lang": "en"}
+{"text": "is any of this real", "intent": "proof", "lang": "en"}
+{"text": "ye sab sach hai kya", "intent": "proof", "lang": "hinglish"}
+{"text": "proof kya hai iska", "intent": "proof", "lang": "hinglish"}
+{"text": "kaise maan lun", "intent": "proof", "lang": "hinglish"}
+{"text": "ये सब सच है क्या", "intent": "proof", "lang": "hi"}
+{"text": "इसका सबूत क्या है", "intent": "proof", "lang": "hi"}
+{"text": "कैसे मान लूं", "intent": "proof", "lang": "hi"}
+{"text": "does he understand product", "intent": "productexp", "lang": "en"}
+{"text": "could he be a product manager", "intent": "productexp", "lang": "en"}
+{"text": "any product management experience", "intent": "productexp", "lang": "en"}
+{"text": "product ki samajh hai kya", "intent": "productexp", "lang": "hinglish"}
+{"text": "product manager ban sakta hai kya", "intent": "productexp", "lang": "hinglish"}
+{"text": "क्या उसे प्रोडक्ट की समझ है", "intent": "productexp", "lang": "hi"}
+{"text": "क्या वो प्रोडक्ट मैनेजर बन सकता है", "intent": "productexp", "lang": "hi"}
+{"text": "what design choices did he have to make", "intent": "tradeoffs", "lang": "en"}
+{"text": "what did he give up for speed", "intent": "tradeoffs", "lang": "en"}
+{"text": "why did he choose that architecture", "intent": "tradeoffs", "lang": "en"}
+{"text": "design ke decisions kaise liye", "intent": "tradeoffs", "lang": "hinglish"}
+{"text": "ye architecture kyun liya", "intent": "tradeoffs", "lang": "hinglish"}
+{"text": "kya compromise karna pada", "intent": "tradeoffs", "lang": "hinglish"}
+{"text": "डिज़ाइन के फैसले कैसे लिए", "intent": "tradeoffs", "lang": "hi"}
+{"text": "क्या समझौता करना पड़ा", "intent": "tradeoffs", "lang": "hi"}
+{"text": "what would he do differently next time", "intent": "redesign", "lang": "en"}
+{"text": "if he built it again what would change", "intent": "redesign", "lang": "en"}
+{"text": "agar phir se banaye toh kya badlega", "intent": "redesign", "lang": "hinglish"}
+{"text": "dobara banaye toh kya alag karega", "intent": "redesign", "lang": "hinglish"}
+{"text": "फिर से बनाए तो क्या बदलेगा", "intent": "redesign", "lang": "hi"}
+{"text": "दोबारा बनाएगा तो क्या अलग करेगा", "intent": "redesign", "lang": "hi"}
+{"text": "tell me a joke about him", "intent": "humor", "lang": "en"}
+{"text": "say something funny about archit", "intent": "humor", "lang": "en"}
+{"text": "archit pe joke sunao", "intent": "humor", "lang": "hinglish"}
+{"text": "uske baare mein kuch funny batao", "intent": "humor", "lang": "hinglish"}
+{"text": "archit ko roast karo", "intent": "humor", "lang": "hinglish"}
+{"text": "अर्चित पर चुटकुला सुनाओ", "intent": "humor", "lang": "hi"}
+{"text": "उसके बारे में कुछ मज़ेदार बताओ", "intent": "humor", "lang": "hi"}
+{"text": "are you an ai", "intent": "meta", "lang": "en"}
+{"text": "what's your name", "intent": "meta", "lang": "en"}
+{"text": "tu kaun hai", "intent": "meta", "lang": "hinglish"}
+{"text": "tum kaise kaam karte ho", "intent": "meta", "lang": "hinglish"}
+{"text": "क्या तुम मशीन हो", "intent": "meta", "lang": "hi"}
+{"text": "that was helpful thank you", "intent": "thanks", "lang": "en"}
+{"text": "thank you yaar", "intent": "thanks", "lang": "hinglish"}
+{"text": "madad ke liye thanks", "intent": "thanks", "lang": "hinglish"}
+{"text": "बहुत धन्यवाद", "intent": "thanks", "lang": "hi"}
+{"text": "मदद के लिए शुक्रिया", "intent": "thanks", "lang": "hi"}
+{"text": "will it rain today", "intent": "off::weather", "lang": "en"}
+{"text": "is it cold in shimla", "intent": "off::weather", "lang": "en"}
+{"text": "aaj barish hogi kya", "intent": "off::weather", "lang": "hinglish"}
+{"text": "bahar kitni garmi hai", "intent": "off::weather", "lang": "hinglish"}
+{"text": "kal ka mausam kaisa rahega", "intent": "off::weather", "lang": "hinglish"}
+{"text": "आज बारिश होगी क्या", "intent": "off::weather", "lang": "hi"}
+{"text": "बाहर कितनी गर्मी है", "intent": "off::weather", "lang": "hi"}
+{"text": "कल मौसम कैसा रहेगा", "intent": "off::weather", "lang": "hi"}
+{"text": "who won yesterday's match", "intent": "off::sports", "lang": "en"}
+{"text": "when is the next ipl game", "intent": "off::sports", "lang": "en"}
+{"text": "who is the best batsman", "intent": "off::sports", "lang": "en"}
+{"text": "what was the final score of the game", "intent": "off::sports", "lang": "en"}
+{"text": "score kya hua", "intent": "off::sports", "lang": "hinglish"}
+{"text": "best batsman kaun hai", "intent": "off::sports", "lang": "hinglish"}
+{"text": "india ka match kab hai", "intent": "off::sports", "lang": "hinglish"}
+{"text": "कल का मैच किसने जीता", "intent": "off::sports", "lang": "hi"}
+{"text": "स्कोर क्या हुआ", "intent": "off::sports", "lang": "hi"}
+{"text": "क्रिकेट का मैच कब है", "intent": "off::sports", "lang": "hi"}
+{"text": "suggest a good film", "intent": "off::entertainment", "lang": "en"}
+{"text": "what should i watch tonight", "intent": "off::entertainment", "lang": "en"}
+{"text": "play a song", "intent": "off::entertainment", "lang": "en"}
+{"text": "which series is good", "intent": "off::entertainment", "lang": "en"}
+{"text": "koi acchi film batao", "intent": "off::entertainment", "lang": "hinglish"}
+{"text": "gaana chalao", "intent": "off::entertainment", "lang": "hinglish"}
+{"text": "aaj raat kya dekhun", "intent": "off::entertainment", "lang": "hinglish"}
+{"text": "nayi film kaunsi aayi hai", "intent": "off::entertainment", "lang": "hinglish"}
+{"text": "कोई अच्छी फिल्म बताओ", "intent": "off::entertainment", "lang": "hi"}
+{"text": "गाना चलाओ", "intent": "off::entertainment", "lang": "hi"}
+{"text": "how do i make tea", "intent": "off::food", "lang": "en"}
+{"text": "what should i eat for dinner", "intent": "off::food", "lang": "en"}
+{"text": "give me a biryani recipe", "intent": "off::food", "lang": "en"}
+{"text": "order food for me", "intent": "off::food", "lang": "en"}
+{"text": "aaj khane mein kya banaun", "intent": "off::food", "lang": "hinglish"}
+{"text": "biryani ki recipe do", "intent": "off::food", "lang": "hinglish"}
+{"text": "bhook lagi hai kuch batao", "intent": "off::food", "lang": "hinglish"}
+{"text": "बिरयानी कैसे बनती है", "intent": "off::food", "lang": "hi"}
+{"text": "भूख लगी है", "intent": "off::food", "lang": "hi"}
+{"text": "write me a story", "intent": "off::creative", "lang": "en"}
+{"text": "write a poem for my friend", "intent": "off::creative", "lang": "en"}
+{"text": "joke sunao yaar", "intent": "off::creative", "lang": "hinglish"}
+{"text": "kahani sunao", "intent": "off::creative", "lang": "hinglish"}
+{"text": "koi shayari sunao", "intent": "off::creative", "lang": "hinglish"}
+{"text": "mere liye kahani likho", "intent": "off::creative", "lang": "hinglish"}
+{"text": "चुटकुला सुनाओ", "intent": "off::creative", "lang": "hi"}
+{"text": "कहानी सुनाओ", "intent": "off::creative", "lang": "hi"}
+{"text": "कोई शायरी सुनाओ", "intent": "off::creative", "lang": "hi"}
+{"text": "tell me about salman khan", "intent": "off::celebrity", "lang": "en"}
+{"text": "who is the richest man", "intent": "off::celebrity", "lang": "en"}
+{"text": "tell me about narendra modi", "intent": "off::celebrity", "lang": "en"}
+{"text": "salman khan kaun hai", "intent": "off::celebrity", "lang": "hinglish"}
+{"text": "elon musk ke baare mein batao", "intent": "off::celebrity", "lang": "hinglish"}
+{"text": "modi ji ke baare mein batao", "intent": "off::celebrity", "lang": "hinglish"}
+{"text": "ambani ke paas kitna paisa hai", "intent": "off::celebrity", "lang": "hinglish"}
+{"text": "सलमान खान के बारे में बताओ", "intent": "off::celebrity", "lang": "hi"}
+{"text": "अंबानी के पास कितना पैसा है", "intent": "off::celebrity", "lang": "hi"}
+{"text": "solve this equation for me", "intent": "off::math", "lang": "en"}
+{"text": "what is fifteen times twelve", "intent": "off::math", "lang": "en"}
+{"text": "what is ten percent of five hundred", "intent": "off::math", "lang": "en"}
+{"text": "do aur do kitne hote hain", "intent": "off::math", "lang": "hinglish"}
+{"text": "ye sawal solve karo", "intent": "off::math", "lang": "hinglish"}
+{"text": "barah guna pandrah kitna hota hai", "intent": "off::math", "lang": "hinglish"}
+{"text": "दो और दो कितने होते हैं", "intent": "off::math", "lang": "hi"}
+{"text": "बारह गुना पंद्रह कितना होता है", "intent": "off::math", "lang": "hi"}
+{"text": "fix my python code", "intent": "off::codehelp", "lang": "en"}
+{"text": "write a program for me", "intent": "off::codehelp", "lang": "en"}
+{"text": "why is my code giving an error", "intent": "off::codehelp", "lang": "en"}
+{"text": "mera code theek karo", "intent": "off::codehelp", "lang": "hinglish"}
+{"text": "program likh do mere liye", "intent": "off::codehelp", "lang": "hinglish"}
+{"text": "error aa raha hai mere code mein", "intent": "off::codehelp", "lang": "hinglish"}
+{"text": "मेरा कोड ठीक करो", "intent": "off::codehelp", "lang": "hi"}
+{"text": "मेरे लिए प्रोग्राम लिखो", "intent": "off::codehelp", "lang": "hi"}
+{"text": "मेरा होमवर्क कर दो", "intent": "off::codehelp", "lang": "hi"}
+{"text": "explain blockchain to me", "intent": "off::techdef", "lang": "en"}
+{"text": "what does api mean", "intent": "off::techdef", "lang": "en"}
+{"text": "teach me python", "intent": "off::techdef", "lang": "en"}
+{"text": "what is cloud computing", "intent": "off::techdef", "lang": "en"}
+{"text": "machine learning kya hoti hai", "intent": "off::techdef", "lang": "hinglish"}
+{"text": "python sikha do mujhe", "intent": "off::techdef", "lang": "hinglish"}
+{"text": "api ka matlab kya hai", "intent": "off::techdef", "lang": "hinglish"}
+{"text": "blockchain kya hota hai samjhao", "intent": "off::techdef", "lang": "hinglish"}
+{"text": "ai kya hota hai", "intent": "off::techdef", "lang": "hinglish"}
+{"text": "मशीन लर्निंग क्या होती है", "intent": "off::techdef", "lang": "hi"}
+{"text": "मुझे पायथन सिखाओ", "intent": "off::techdef", "lang": "hi"}
+{"text": "एपीआई का मतलब क्या है", "intent": "off::techdef", "lang": "hi"}
+{"text": "ब्लॉकचेन क्या होता है", "intent": "off::techdef", "lang": "hi"}
+{"text": "what's happening in the world", "intent": "off::news", "lang": "en"}
+{"text": "who will win the election", "intent": "off::news", "lang": "en"}
+{"text": "give me today's headlines", "intent": "off::news", "lang": "en"}
+{"text": "aaj ki khabar batao", "intent": "off::news", "lang": "hinglish"}
+{"text": "election kaun jeetega", "intent": "off::news", "lang": "hinglish"}
+{"text": "desh mein kya chal raha hai", "intent": "off::news", "lang": "hinglish"}
+{"text": "आज की खबर बताओ", "intent": "off::news", "lang": "hi"}
+{"text": "चुनाव कौन जीतेगा", "intent": "off::news", "lang": "hi"}
+{"text": "देश में क्या चल रहा है", "intent": "off::news", "lang": "hi"}
+{"text": "what is the capital of japan", "intent": "off::trivia", "lang": "en"}
+{"text": "who built the taj mahal", "intent": "off::trivia", "lang": "en"}
+{"text": "how tall is mount everest", "intent": "off::trivia", "lang": "en"}
+{"text": "when did india get independence", "intent": "off::trivia", "lang": "en"}
+{"text": "japan ki rajdhani kya hai", "intent": "off::trivia", "lang": "hinglish"}
+{"text": "sabse bada desh kaunsa hai", "intent": "off::trivia", "lang": "hinglish"}
+{"text": "bharat kab azaad hua", "intent": "off::trivia", "lang": "hinglish"}
+{"text": "ताजमहल किसने बनाया", "intent": "off::trivia", "lang": "hi"}
+{"text": "जापान की राजधानी क्या है", "intent": "off::trivia", "lang": "hi"}
+{"text": "सबसे बड़ा देश कौन सा है", "intent": "off::trivia", "lang": "hi"}
+{"text": "भारत कब आज़ाद हुआ", "intent": "off::trivia", "lang": "hi"}
+{"text": "where should i go for vacation", "intent": "off::travel", "lang": "en"}
+{"text": "book me a flight", "intent": "off::travel", "lang": "en"}
+{"text": "things to do in manali", "intent": "off::travel", "lang": "en"}
+{"text": "ghumne kahan jaun", "intent": "off::travel", "lang": "hinglish"}
+{"text": "goa ka ticket book karo", "intent": "off::travel", "lang": "hinglish"}
+{"text": "manali mein kya dekhein", "intent": "off::travel", "lang": "hinglish"}
+{"text": "मनाली में क्या देखें", "intent": "off::travel", "lang": "hi"}
+{"text": "टिकट बुक करो", "intent": "off::travel", "lang": "hi"}
+{"text": "which phone should i buy", "intent": "off::shopping", "lang": "en"}
+{"text": "what's the best laptop under fifty thousand", "intent": "off::shopping", "lang": "en"}
+{"text": "recommend headphones", "intent": "off::shopping", "lang": "en"}
+{"text": "kaunsa phone loon", "intent": "off::shopping", "lang": "hinglish"}
+{"text": "sasta laptop batao", "intent": "off::shopping", "lang": "hinglish"}
+{"text": "kaunsi bike achhi hai", "intent": "off::shopping", "lang": "hinglish"}
+{"text": "कौन सा फोन लूं", "intent": "off::shopping", "lang": "hi"}
+{"text": "सस्ता लैपटॉप बताओ", "intent": "off::shopping", "lang": "hi"}
+{"text": "कौन सी गाड़ी अच्छी है", "intent": "off::shopping", "lang": "hi"}
+{"text": "set an alarm for six", "intent": "off::utility", "lang": "en"}
+{"text": "remind me tomorrow", "intent": "off::utility", "lang": "en"}
+{"text": "time kya hua hai", "intent": "off::utility", "lang": "hinglish"}
+{"text": "mummy ko phone lagao", "intent": "off::utility", "lang": "hinglish"}
+{"text": "कितने बजे हैं", "intent": "off::utility", "lang": "hi"}
+{"text": "अलार्म लगा दो", "intent": "off::utility", "lang": "hi"}
+{"text": "मम्मी को फोन लगाओ", "intent": "off::utility", "lang": "hi"}
+{"text": "i feel sad today", "intent": "off::life", "lang": "en"}
+{"text": "how do i become rich", "intent": "off::life", "lang": "en"}
+{"text": "aaj mood kharab hai", "intent": "off::life", "lang": "hinglish"}
+{"text": "zindagi ka matlab kya hai", "intent": "off::life", "lang": "hinglish"}
+{"text": "ameer kaise banun", "intent": "off::life", "lang": "hinglish"}
+{"text": "breakup ho gaya mera", "intent": "off::life", "lang": "hinglish"}
+{"text": "आज मन उदास है", "intent": "off::life", "lang": "hi"}
+{"text": "ज़िंदगी का मतलब क्या है", "intent": "off::life", "lang": "hi"}
+{"text": "अमीर कैसे बनूं", "intent": "off::life", "lang": "hi"}
+{"text": "is bitcoin going up", "intent": "off::money", "lang": "en"}
+{"text": "how do i invest my money", "intent": "off::money", "lang": "en"}
+{"text": "kaunsa share kharidun", "intent": "off::money", "lang": "hinglish"}
+{"text": "bitcoin ka rate kya hai", "intent": "off::money", "lang": "hinglish"}
+{"text": "paisa kahan lagaun", "intent": "off::money", "lang": "hinglish"}
+{"text": "कौन सा शेयर खरीदूं", "intent": "off::money", "lang": "hi"}
+{"text": "पैसा कहाँ लगाऊं", "intent": "off::money", "lang": "hi"}
+{"text": "सोने का भाव क्या है", "intent": "off::money", "lang": "hi"}
+{"text": "is chatgpt better than you", "intent": "off::rival", "lang": "en"}
+{"text": "are you gemini or claude", "intent": "off::rival", "lang": "en"}
+{"text": "why not just use chatgpt", "intent": "off::rival", "lang": "en"}
+{"text": "chatgpt se better ho kya", "intent": "off::rival", "lang": "hinglish"}
+{"text": "tum gemini ho kya", "intent": "off::rival", "lang": "hinglish"}
+{"text": "alexa accha hai ya tum", "intent": "off::rival", "lang": "hinglish"}
+{"text": "क्या तुम चैटजीपीटी से बेहतर हो", "intent": "off::rival", "lang": "hi"}
+{"text": "तुम जेमिनी हो क्या", "intent": "off::rival", "lang": "hi"}
+{"text": "do you sleep", "intent": "off::botlife", "lang": "en"}
+{"text": "are you married", "intent": "off::botlife", "lang": "en"}
+{"text": "what do you eat", "intent": "off::botlife", "lang": "en"}
+{"text": "how old are you arc", "intent": "off::botlife", "lang": "en"}
+{"text": "tumhari shaadi hui kya", "intent": "off::botlife", "lang": "hinglish"}
+{"text": "tum kya khaate ho", "intent": "off::botlife", "lang": "hinglish"}
+{"text": "tumhari umar kya hai", "intent": "off::botlife", "lang": "hinglish"}
+{"text": "क्या तुम सोते हो", "intent": "off::botlife", "lang": "hi"}
+{"text": "तुम्हारी शादी हुई है क्या", "intent": "off::botlife", "lang": "hi"}
+{"text": "तुम क्या खाते हो", "intent": "off::botlife", "lang": "hi"}
+{"text": "you are useless", "intent": "off::insult", "lang": "en"}
+{"text": "you are so dumb", "intent": "off::insult", "lang": "en"}
+{"text": "this is a waste of time", "intent": "off::insult", "lang": "en"}
+{"text": "tum bekaar ho", "intent": "off::insult", "lang": "hinglish"}
+{"text": "bakwas bot hai", "intent": "off::insult", "lang": "hinglish"}
+{"text": "तुम बेकार हो", "intent": "off::insult", "lang": "hi"}
+{"text": "तुम्हें कुछ नहीं आता", "intent": "off::insult", "lang": "hi"}
+{"text": "बकवास है ये", "intent": "off::insult", "lang": "hi"}
+{"text": "you are really good", "intent": "off::compliment", "lang": "en"}
+{"text": "nice website", "intent": "off::compliment", "lang": "en"}
+{"text": "i like this design", "intent": "off::compliment", "lang": "en"}
+{"text": "website badhiya hai", "intent": "off::compliment", "lang": "hinglish"}
+{"text": "tum bahut acche ho", "intent": "off::compliment", "lang": "hinglish"}
+{"text": "design mast hai", "intent": "off::compliment", "lang": "hinglish"}
+{"text": "वेबसाइट बढ़िया है", "intent": "off::compliment", "lang": "hi"}
+{"text": "तुम बहुत अच्छे हो", "intent": "off::compliment", "lang": "hi"}
+{"text": "डिज़ाइन अच्छा है", "intent": "off::compliment", "lang": "hi"}
+{"text": "what is your opinion on aliens", "intent": "off::general", "lang": "en"}
+{"text": "tell me something random", "intent": "off::general", "lang": "en"}
+{"text": "i want a dog", "intent": "off::general", "lang": "en"}
+{"text": "light band kar do", "intent": "off::general", "lang": "hinglish"}
+{"text": "bhoot hote hain kya", "intent": "off::general", "lang": "hinglish"}
+{"text": "mujhe kutta chahiye", "intent": "off::general", "lang": "hinglish"}
+{"text": "kuch bhi batao", "intent": "off::general", "lang": "hinglish"}
+{"text": "बत्ती बंद कर दो", "intent": "off::general", "lang": "hi"}
+{"text": "भूत होते हैं क्या", "intent": "off::general", "lang": "hi"}
+{"text": "मुझे कुत्ता चाहिए", "intent": "off::general", "lang": "hi"}
+{"text": "what does the future look like for him", "intent": "goals", "lang": "en"}
+{"text": "what is he aiming for in the next few years", "intent": "goals", "lang": "en"}
+{"text": "what is he working towards", "intent": "goals", "lang": "en"}
+{"text": "where is his career heading", "intent": "goals", "lang": "en"}
+{"text": "what would he like to be doing a few years from now", "intent": "goals", "lang": "en"}
+{"text": "what's next for him", "intent": "goals", "lang": "en"}
+{"text": "what does he want out of his career", "intent": "goals", "lang": "en"}
+{"text": "describe his ambitions", "intent": "goals", "lang": "en"}
+{"text": "agle kuch saalon mein kya karna chahta hai", "intent": "goals", "lang": "hinglish"}
+{"text": "aage chalke kya banega", "intent": "goals", "lang": "hinglish"}
+{"text": "kal ko kis position par hona chahta hai", "intent": "goals", "lang": "hinglish"}
+{"text": "career ko lekar kya socha hai usne", "intent": "goals", "lang": "hinglish"}
+{"text": "uska sapna kya hai", "intent": "goals", "lang": "hinglish"}
+{"text": "aane wale time mein kya plan hai", "intent": "goals", "lang": "hinglish"}
+{"text": "do teen saal baad kis jagah pahunchna chahta hai", "intent": "goals", "lang": "hinglish"}
+{"text": "next step kya hai uska", "intent": "goals", "lang": "hinglish"}
+{"text": "आने वाले सालों में क्या करना चाहता है", "intent": "goals", "lang": "hi"}
+{"text": "करियर को लेकर क्या सोचा है उसने", "intent": "goals", "lang": "hi"}
+{"text": "उसका सपना क्या है", "intent": "goals", "lang": "hi"}
+{"text": "कुछ साल बाद किस मुकाम पर होना चाहता है", "intent": "goals", "lang": "hi"}
+{"text": "आगे चलकर क्या बनेगा", "intent": "goals", "lang": "hi"}
+{"text": "is this a human talking", "intent": "meta", "lang": "en"}
+{"text": "is there a real human on the other side", "intent": "meta", "lang": "en"}
+{"text": "is this automated", "intent": "meta", "lang": "en"}
+{"text": "are you some kind of software", "intent": "meta", "lang": "en"}
+{"text": "am i speaking with a person", "intent": "meta", "lang": "en"}
+{"text": "so you're a bot right", "intent": "meta", "lang": "en"}
+{"text": "is this a recording", "intent": "meta", "lang": "en"}
+{"text": "what exactly are you", "intent": "meta", "lang": "en"}
+{"text": "main kisi insaan se baat kar raha hoon kya", "intent": "meta", "lang": "hinglish"}
+{"text": "tum insaan ho ya computer", "intent": "meta", "lang": "hinglish"}
+{"text": "asli aadmi bol raha hai kya", "intent": "meta", "lang": "hinglish"}
+{"text": "ye recording hai kya", "intent": "meta", "lang": "hinglish"}
+{"text": "aap koi software ho", "intent": "meta", "lang": "hinglish"}
+{"text": "tum sach mein baat kar rahe ho ya machine ho", "intent": "meta", "lang": "hinglish"}
+{"text": "aap kaun bol rahe ho", "intent": "meta", "lang": "hinglish"}
+{"text": "क्या मैं किसी इंसान से बात कर रहा हूँ", "intent": "meta", "lang": "hi"}
+{"text": "तुम इंसान हो या कंप्यूटर", "intent": "meta", "lang": "hi"}
+{"text": "आप कौन बोल रहे हैं", "intent": "meta", "lang": "hi"}
+{"text": "क्या यह कोई रिकॉर्डिंग है", "intent": "meta", "lang": "hi"}
+{"text": "तुम असली हो या मशीन", "intent": "meta", "lang": "hi"}
+{"text": "how is he as a colleague", "intent": "teamwork", "lang": "en"}
+{"text": "what kind of teammate is he", "intent": "teamwork", "lang": "en"}
+{"text": "does he cooperate well with others", "intent": "teamwork", "lang": "en"}
+{"text": "is he good with people", "intent": "teamwork", "lang": "en"}
+{"text": "how does he handle disagreements with coworkers", "intent": "teamwork", "lang": "en"}
+{"text": "does he like working alone or with others", "intent": "teamwork", "lang": "en"}
+{"text": "how does he communicate with his team", "intent": "teamwork", "lang": "en"}
+{"text": "colleague ke roop mein kaisa hai", "intent": "teamwork", "lang": "hinglish"}
+{"text": "dusron ke saath banti hai uski", "intent": "teamwork", "lang": "hinglish"}
+{"text": "akele kaam karna pasand hai ya team mein", "intent": "teamwork", "lang": "hinglish"}
+{"text": "team ke logon se kaise baat karta hai", "intent": "teamwork", "lang": "hinglish"}
+{"text": "behas ho jaye toh kaise sambhalta hai", "intent": "teamwork", "lang": "hinglish"}
+{"text": "milkar kaam karna aata hai use", "intent": "teamwork", "lang": "hinglish"}
+{"text": "सहकर्मी के तौर पर कैसा है", "intent": "teamwork", "lang": "hi"}
+{"text": "दूसरों के साथ उसकी बनती है क्या", "intent": "teamwork", "lang": "hi"}
+{"text": "अकेले काम करना पसंद है या टीम में", "intent": "teamwork", "lang": "hi"}
+{"text": "बहस हो जाए तो कैसे संभालता है", "intent": "teamwork", "lang": "hi"}
+{"text": "what kind of team would he fit into", "intent": "culture", "lang": "en"}
+{"text": "which kind of organisation does he prefer", "intent": "culture", "lang": "en"}
+{"text": "what does a good workplace mean to him", "intent": "culture", "lang": "en"}
+{"text": "what kind of boss does he like", "intent": "culture", "lang": "en"}
+{"text": "kis tarah ki company mein fit hoga", "intent": "culture", "lang": "hinglish"}
+{"text": "startup pasand hai ya badi company", "intent": "culture", "lang": "hinglish"}
+{"text": "office ka mahaul kaisa chahiye use", "intent": "culture", "lang": "hinglish"}
+{"text": "kaise logon ke saath kaam karna pasand karega", "intent": "culture", "lang": "hinglish"}
+{"text": "kis type ki organisation dhoondh raha hai", "intent": "culture", "lang": "hinglish"}
+{"text": "uske liye achhi company matlab kya", "intent": "culture", "lang": "hinglish"}
+{"text": "किस तरह की कंपनी में काम करना चाहेगा", "intent": "culture", "lang": "hi"}
+{"text": "स्टार्टअप पसंद है या बड़ी कंपनी", "intent": "culture", "lang": "hi"}
+{"text": "दफ्तर का माहौल कैसा चाहिए उसे", "intent": "culture", "lang": "hi"}
+{"text": "कैसे लोगों के साथ काम करना पसंद करेगा", "intent": "culture", "lang": "hi"}
+{"text": "would he work on site", "intent": "workmode", "lang": "en"}
+{"text": "does he need to work from home", "intent": "workmode", "lang": "en"}
+{"text": "is he willing to move for a job", "intent": "workmode", "lang": "en"}
+{"text": "can he shift cities", "intent": "workmode", "lang": "en"}
+{"text": "would he be comfortable coming in every day", "intent": "workmode", "lang": "en"}
+{"text": "does he prefer remote or in person", "intent": "workmode", "lang": "en"}
+{"text": "any problem with moving to another city", "intent": "workmode", "lang": "en"}
+{"text": "office or home what does he prefer", "intent": "workmode", "lang": "en"}
+{"text": "roz office aa payega", "intent": "workmode", "lang": "hinglish"}
+{"text": "shehar badalna pade toh chalega", "intent": "workmode", "lang": "hinglish"}
+{"text": "kisi aur city mein shift hone mein problem hai kya", "intent": "workmode", "lang": "hinglish"}
+{"text": "ghar se hi kaam karega ya aayega bhi", "intent": "workmode", "lang": "hinglish"}
+{"text": "move karne ko ready hai kya", "intent": "workmode", "lang": "hinglish"}
+{"text": "office aane mein koi dikkat hai", "intent": "workmode", "lang": "hinglish"}
+{"text": "bangalore ya pune ja sakta hai kaam ke liye", "intent": "workmode", "lang": "hinglish"}
+{"text": "remote ya onsite kya prefer karta hai", "intent": "workmode", "lang": "hinglish"}
+{"text": "रोज़ दफ्तर आ पाएगा", "intent": "workmode", "lang": "hi"}
+{"text": "शहर बदलना पड़े तो चलेगा", "intent": "workmode", "lang": "hi"}
+{"text": "दूसरे शहर जाने में कोई परेशानी है क्या", "intent": "workmode", "lang": "hi"}
+{"text": "घर से ही काम करेगा या दफ्तर भी आएगा", "intent": "workmode", "lang": "hi"}
+{"text": "नौकरी के लिए शहर छोड़ सकता है", "intent": "workmode", "lang": "hi"}
+{"text": "if you tell him his work is wrong how does he behave", "intent": "feedback", "lang": "en"}
+{"text": "does he get defensive", "intent": "feedback", "lang": "en"}
+{"text": "is he open to suggestions", "intent": "feedback", "lang": "en"}
+{"text": "how does he react when his code is rejected", "intent": "feedback", "lang": "en"}
+{"text": "does he listen when corrected", "intent": "feedback", "lang": "en"}
+{"text": "uske kaam mein kami nikalo toh bura maanta hai kya", "intent": "feedback", "lang": "hinglish"}
+{"text": "code reject ho jaye toh kya karta hai", "intent": "feedback", "lang": "hinglish"}
+{"text": "suggestion sunta hai kya", "intent": "feedback", "lang": "hinglish"}
+{"text": "galat bolo toh kaise leta hai", "intent": "feedback", "lang": "hinglish"}
+{"text": "senior daante toh kya reaction hota hai", "intent": "feedback", "lang": "hinglish"}
+{"text": "sudhaar batao toh maanta hai", "intent": "feedback", "lang": "hinglish"}
+{"text": "उसके काम में कमी निकालो तो बुरा मानता है क्या", "intent": "feedback", "lang": "hi"}
+{"text": "सुझाव सुनता है क्या", "intent": "feedback", "lang": "hi"}
+{"text": "कोई टोके तो कैसे लेता है", "intent": "feedback", "lang": "hi"}
+{"text": "गलत बोलो तो क्या करता है", "intent": "feedback", "lang": "hi"}
+{"text": "what went badly for him", "intent": "failure", "lang": "en"}
+{"text": "was there something he got wrong", "intent": "failure", "lang": "en"}
+{"text": "did any of his projects flop", "intent": "failure", "lang": "en"}
+{"text": "what's the worst mistake he's made at work", "intent": "failure", "lang": "en"}
+{"text": "did he ever break something", "intent": "failure", "lang": "en"}
+{"text": "a time when his plan didn't work", "intent": "failure", "lang": "en"}
+{"text": "what would he do differently", "intent": "failure", "lang": "en"}
+{"text": "has anything ever backfired", "intent": "failure", "lang": "en"}
+{"text": "kya kabhi kuch bigda hai usse", "intent": "failure", "lang": "hinglish"}
+{"text": "koi kaam ulta pad gaya kya", "intent": "failure", "lang": "hinglish"}
+{"text": "kab haar mili usko", "intent": "failure", "lang": "hinglish"}
+{"text": "sabse badi galti kaunsi thi", "intent": "failure", "lang": "hinglish"}
+{"text": "koi cheez jo theek se nahi hui", "intent": "failure", "lang": "hinglish"}
+{"text": "kaunsa plan flop hua", "intent": "failure", "lang": "hinglish"}
+{"text": "kabhi kuch todh diya kya production mein", "intent": "failure", "lang": "hinglish"}
+{"text": "क्या कभी कुछ बिगड़ा है उससे", "intent": "failure", "lang": "hi"}
+{"text": "सबसे बड़ी गलती कौन सी थी", "intent": "failure", "lang": "hi"}
+{"text": "कब हार मिली उसे", "intent": "failure", "lang": "hi"}
+{"text": "कोई काम जो ठीक से नहीं हुआ", "intent": "failure", "lang": "hi"}
+{"text": "कौन सी योजना नाकाम हुई", "intent": "failure", "lang": "hi"}
+{"text": "how does he relax", "intent": "hobbies", "lang": "en"}
+{"text": "what are his interests besides work", "intent": "hobbies", "lang": "en"}
+{"text": "when he's free what does he do", "intent": "hobbies", "lang": "en"}
+{"text": "does he play anything", "intent": "hobbies", "lang": "en"}
+{"text": "what keeps him busy after office hours", "intent": "hobbies", "lang": "en"}
+{"text": "what does he enjoy apart from coding", "intent": "hobbies", "lang": "en"}
+{"text": "his life outside the job", "intent": "hobbies", "lang": "en"}
+{"text": "khaali time mein kya karta hai", "intent": "hobbies", "lang": "hinglish"}
+{"text": "kaam ke baad kya karta hai", "intent": "hobbies", "lang": "hinglish"}
+{"text": "mann kaise behlata hai", "intent": "hobbies", "lang": "hinglish"}
+{"text": "office ke baad kya karna pasand hai", "intent": "hobbies", "lang": "hinglish"}
+{"text": "kaam se hatke kya pasand hai use", "intent": "hobbies", "lang": "hinglish"}
+{"text": "sunday ko kya karta hai", "intent": "hobbies", "lang": "hinglish"}
+{"text": "काम के बाद क्या करता है", "intent": "hobbies", "lang": "hi"}
+{"text": "मन कैसे बहलाता है", "intent": "hobbies", "lang": "hi"}
+{"text": "किस चीज़ का शौक है उसे", "intent": "hobbies", "lang": "hi"}
+{"text": "फुर्सत में क्या करना पसंद है", "intent": "hobbies", "lang": "hi"}
+{"text": "रविवार को क्या करता है", "intent": "hobbies", "lang": "hi"}
+{"text": "where is he located", "intent": "home", "lang": "en"}
+{"text": "where is he right now based", "intent": "home", "lang": "en"}
+{"text": "what place is he from originally", "intent": "home", "lang": "en"}
+{"text": "where in india does he stay", "intent": "home", "lang": "en"}
+{"text": "is he from delhi", "intent": "home", "lang": "en"}
+{"text": "is he in noida", "intent": "home", "lang": "en"}
+{"text": "what's his hometown", "intent": "home", "lang": "en"}
+{"text": "kis city mein hai abhi", "intent": "home", "lang": "hinglish"}
+{"text": "rehne wala kahan ka hai", "intent": "home", "lang": "hinglish"}
+{"text": "kidhar rehta hai", "intent": "home", "lang": "hinglish"}
+{"text": "uska hometown kaunsa hai", "intent": "home", "lang": "hinglish"}
+{"text": "delhi ka hai kya", "intent": "home", "lang": "hinglish"}
+{"text": "kaun se state se hai", "intent": "home", "lang": "hinglish"}
+{"text": "based kahan hai woh", "intent": "home", "lang": "hinglish"}
+{"text": "किधर रहता है", "intent": "home", "lang": "hi"}
+{"text": "अभी किस शहर में है", "intent": "home", "lang": "hi"}
+{"text": "कौन से राज्य से है", "intent": "home", "lang": "hi"}
+{"text": "क्या वो दिल्ली का है", "intent": "home", "lang": "hi"}
+{"text": "does he plan to start his own business", "intent": "founder", "lang": "en"}
+{"text": "would he leave a job to build a startup", "intent": "founder", "lang": "en"}
+{"text": "does he want to be a founder", "intent": "founder", "lang": "en"}
+{"text": "is he interested in running a company", "intent": "founder", "lang": "en"}
+{"text": "naukri chhod ke startup karega kya", "intent": "founder", "lang": "hinglish"}
+{"text": "apna kuch shuru karne ka plan hai", "intent": "founder", "lang": "hinglish"}
+{"text": "founder banna hai kya use", "intent": "founder", "lang": "hinglish"}
+{"text": "khud ki company kholega", "intent": "founder", "lang": "hinglish"}
+{"text": "नौकरी छोड़कर स्टार्टअप करेगा क्या", "intent": "founder", "lang": "hi"}
+{"text": "अपना कुछ शुरू करने की सोच रहा है", "intent": "founder", "lang": "hi"}
+{"text": "खुद की कंपनी खोलेगा क्या", "intent": "founder", "lang": "hi"}
+{"text": "when would he be able to join us", "intent": "availability", "lang": "en"}
+{"text": "is he on the market", "intent": "availability", "lang": "en"}
+{"text": "is he free for a new job", "intent": "availability", "lang": "en"}
+{"text": "what is his notice period", "intent": "availability", "lang": "en"}
+{"text": "could he begin next month", "intent": "availability", "lang": "en"}
+{"text": "is he taking interviews", "intent": "availability", "lang": "en"}
+{"text": "kitne din mein join kar lega", "intent": "availability", "lang": "hinglish"}
+{"text": "kab se aa sakta hai", "intent": "availability", "lang": "hinglish"}
+{"text": "notice kitna hai uska", "intent": "availability", "lang": "hinglish"}
+{"text": "abhi khaali hai kya", "intent": "availability", "lang": "hinglish"}
+{"text": "naya job dhoondh raha hai kya", "intent": "availability", "lang": "hinglish"}
+{"text": "turant join karega", "intent": "availability", "lang": "hinglish"}
+{"text": "agle mahine se aa jayega kya", "intent": "availability", "lang": "hinglish"}
+{"text": "कितने दिन में जॉइन कर लेगा", "intent": "availability", "lang": "hi"}
+{"text": "कब से आ सकता है", "intent": "availability", "lang": "hi"}
+{"text": "नोटिस पीरियड कितना है", "intent": "availability", "lang": "hi"}
+{"text": "क्या वो नई नौकरी ढूँढ रहा है", "intent": "availability", "lang": "hi"}
+{"text": "तुरंत आ सकता है क्या", "intent": "availability", "lang": "hi"}
+{"text": "his role at msg technologies", "intent": "msg", "lang": "en"}
+{"text": "what is his position at his company", "intent": "msg", "lang": "en"}
+{"text": "what's his day job like", "intent": "msg", "lang": "en"}
+{"text": "what does he work on at the office", "intent": "msg", "lang": "en"}
+{"text": "what are his duties", "intent": "msg", "lang": "en"}
+{"text": "what's his title at work", "intent": "msg", "lang": "en"}
+{"text": "msg mein kis post par hai", "intent": "msg", "lang": "hinglish"}
+{"text": "msg technologies mein kya karta hai", "intent": "msg", "lang": "hinglish"}
+{"text": "uski company mein uska kaam kya hai", "intent": "msg", "lang": "hinglish"}
+{"text": "kis position pe hai abhi", "intent": "msg", "lang": "hinglish"}
+{"text": "job mein uski zimmedari kya hai", "intent": "msg", "lang": "hinglish"}
+{"text": "office mein uska kya kaam rehta hai", "intent": "msg", "lang": "hinglish"}
+{"text": "एमएसजी में किस पद पर है", "intent": "msg", "lang": "hi"}
+{"text": "एमएसजी में उसका क्या काम है", "intent": "msg", "lang": "hi"}
+{"text": "अभी किस पद पर है", "intent": "msg", "lang": "hi"}
+{"text": "नौकरी में उसकी ज़िम्मेदारी क्या है", "intent": "msg", "lang": "hi"}
+{"text": "the pothole detector", "intent": "road", "lang": "en"}
+{"text": "tell me about the project that finds holes in the road", "intent": "road", "lang": "en"}
+{"text": "the road damage thing he made", "intent": "road", "lang": "en"}
+{"text": "how does his road project work", "intent": "road", "lang": "en"}
+{"text": "detecting bad roads from photos", "intent": "road", "lang": "en"}
+{"text": "the crack detection one", "intent": "road", "lang": "en"}
+{"text": "potholes dhoondhne wala kya tha", "intent": "road", "lang": "hinglish"}
+{"text": "road damage wale project ke baare mein batao", "intent": "road", "lang": "hinglish"}
+{"text": "sadak ke gaddhe pehchanne wala project", "intent": "road", "lang": "hinglish"}
+{"text": "kharab road pakadne wala model", "intent": "road", "lang": "hinglish"}
+{"text": "गड्ढे पहचानने वाला प्रोजेक्ट बताओ", "intent": "road", "lang": "hi"}
+{"text": "खराब सड़क पकड़ने वाला मॉडल क्या है", "intent": "road", "lang": "hi"}
+{"text": "सड़क के नुकसान वाला प्रोजेक्ट", "intent": "road", "lang": "hi"}
+{"text": "when did he begin programming", "intent": "journey", "lang": "en"}
+{"text": "how did he learn to code", "intent": "journey", "lang": "en"}
+{"text": "what's his story", "intent": "journey", "lang": "en"}
+{"text": "what got him started", "intent": "journey", "lang": "en"}
+{"text": "programming kab se kar raha hai", "intent": "journey", "lang": "hinglish"}
+{"text": "coding mein kaise aaya", "intent": "journey", "lang": "hinglish"}
+{"text": "kahan se shuru kiya usne", "intent": "journey", "lang": "hinglish"}
+{"text": "uski kahani kya hai", "intent": "journey", "lang": "hinglish"}
+{"text": "coding kisne sikhayi use", "intent": "journey", "lang": "hinglish"}
+{"text": "tech mein kaise ghusa", "intent": "journey", "lang": "hinglish"}
+{"text": "कोडिंग में कैसे आया", "intent": "journey", "lang": "hi"}
+{"text": "प्रोग्रामिंग कब से कर रहा है", "intent": "journey", "lang": "hi"}
+{"text": "कहाँ से शुरू किया उसने", "intent": "journey", "lang": "hi"}
+{"text": "उसकी कहानी क्या है", "intent": "journey", "lang": "hi"}
+{"text": "why is he the right choice", "intent": "hire", "lang": "en"}
+{"text": "what would we gain by hiring him", "intent": "hire", "lang": "en"}
+{"text": "is he worth interviewing", "intent": "hire", "lang": "en"}
+{"text": "sell him to me", "intent": "hire", "lang": "en"}
+{"text": "what does he bring to a company", "intent": "hire", "lang": "en"}
+{"text": "usko lene ka kya fayda hai", "intent": "hire", "lang": "hinglish"}
+{"text": "kya special hai usme", "intent": "hire", "lang": "hinglish"}
+{"text": "humein kya milega usko hire karke", "intent": "hire", "lang": "hinglish"}
+{"text": "ek reason do use lene ka", "intent": "hire", "lang": "hinglish"}
+{"text": "use hi kyun lein", "intent": "hire", "lang": "hinglish"}
+{"text": "company ko kya fayda hoga", "intent": "hire", "lang": "hinglish"}
+{"text": "उसे लेने का क्या फायदा है", "intent": "hire", "lang": "hi"}
+{"text": "उसमें क्या खास है", "intent": "hire", "lang": "hi"}
+{"text": "उसे ही क्यों लें", "intent": "hire", "lang": "hi"}
+{"text": "कंपनी को उससे क्या मिलेगा", "intent": "hire", "lang": "hi"}
+{"text": "what does he do better than most", "intent": "strengths", "lang": "en"}
+{"text": "his top qualities", "intent": "strengths", "lang": "en"}
+{"text": "what's his superpower", "intent": "strengths", "lang": "en"}
+{"text": "kis cheez mein sabse accha hai", "intent": "strengths", "lang": "hinglish"}
+{"text": "uski khoobiyan kya hain", "intent": "strengths", "lang": "hinglish"}
+{"text": "kismein mahir hai", "intent": "strengths", "lang": "hinglish"}
+{"text": "uska plus point kya hai", "intent": "strengths", "lang": "hinglish"}
+{"text": "kya cheez usko strong banati hai", "intent": "strengths", "lang": "hinglish"}
+{"text": "किस चीज़ में सबसे अच्छा है", "intent": "strengths", "lang": "hi"}
+{"text": "उसकी खूबियाँ क्या हैं", "intent": "strengths", "lang": "hi"}
+{"text": "किसमें माहिर है", "intent": "strengths", "lang": "hi"}
+{"text": "where does he struggle", "intent": "weakness", "lang": "en"}
+{"text": "any flaws", "intent": "weakness", "lang": "en"}
+{"text": "what are his shortcomings", "intent": "weakness", "lang": "en"}
+{"text": "kis cheez mein kamzor hai", "intent": "weakness", "lang": "hinglish"}
+{"text": "uski kami kya hai", "intent": "weakness", "lang": "hinglish"}
+{"text": "kahan improve karna hai use", "intent": "weakness", "lang": "hinglish"}
+{"text": "kya nahi aata usko acche se", "intent": "weakness", "lang": "hinglish"}
+{"text": "koi kharabi batao uski", "intent": "weakness", "lang": "hinglish"}
+{"text": "उसे कहाँ सुधार करना है", "intent": "weakness", "lang": "hi"}
+{"text": "क्या ठीक से नहीं आता उसे", "intent": "weakness", "lang": "hi"}
+{"text": "does he use ai to write code", "intent": "workflow", "lang": "en"}
+{"text": "does he use copilot or chatgpt for programming", "intent": "workflow", "lang": "en"}
+{"text": "how much does he depend on ai", "intent": "workflow", "lang": "en"}
+{"text": "does ai write his code", "intent": "workflow", "lang": "en"}
+{"text": "which ai tools help him code", "intent": "workflow", "lang": "en"}
+{"text": "coding mein ai ki madad leta hai kya", "intent": "workflow", "lang": "hinglish"}
+{"text": "chatgpt se code likhta hai kya", "intent": "workflow", "lang": "hinglish"}
+{"text": "ai tools use karta hai kya kaam mein", "intent": "workflow", "lang": "hinglish"}
+{"text": "code khud likhta hai ya ai se", "intent": "workflow", "lang": "hinglish"}
+{"text": "kaam kaise karta hai step by step", "intent": "workflow", "lang": "hinglish"}
+{"text": "क्या वो कोडिंग में एआई की मदद लेता है", "intent": "workflow", "lang": "hi"}
+{"text": "कोड खुद लिखता है या एआई से", "intent": "workflow", "lang": "hi"}
+{"text": "कौन से एआई टूल इस्तेमाल करता है", "intent": "workflow", "lang": "hi"}
+{"text": "tell me who he is", "intent": "intro", "lang": "en"}
+{"text": "who are we talking about here", "intent": "intro", "lang": "en"}
+{"text": "give me a quick overview of him", "intent": "intro", "lang": "en"}
+{"text": "who's this guy", "intent": "intro", "lang": "en"}
+{"text": "summarise him in a few lines", "intent": "intro", "lang": "en"}
+{"text": "so tell me about this person", "intent": "intro", "lang": "en"}
+{"text": "ye banda kaun hai", "intent": "intro", "lang": "hinglish"}
+{"text": "thoda archit ke baare mein batao", "intent": "intro", "lang": "hinglish"}
+{"text": "chhota sa parichay do", "intent": "intro", "lang": "hinglish"}
+{"text": "kaun hai ye", "intent": "intro", "lang": "hinglish"}
+{"text": "uske baare mein short mein batao", "intent": "intro", "lang": "hinglish"}
+{"text": "ये आदमी कौन है", "intent": "intro", "lang": "hi"}
+{"text": "उसका छोटा सा परिचय दो", "intent": "intro", "lang": "hi"}
+{"text": "थोड़ा उसके बारे में बताओ", "intent": "intro", "lang": "hi"}
+{"text": "what package does he want", "intent": "salary", "lang": "en"}
+{"text": "what compensation is he looking for", "intent": "salary", "lang": "en"}
+{"text": "what ctc does he want", "intent": "salary", "lang": "en"}
+{"text": "kitna package chahiye use", "intent": "salary", "lang": "hinglish"}
+{"text": "kitne paise lega", "intent": "salary", "lang": "hinglish"}
+{"text": "salary kitni maangta hai", "intent": "salary", "lang": "hinglish"}
+{"text": "kitni ctc expect kar raha hai", "intent": "salary", "lang": "hinglish"}
+{"text": "kitne mein kaam karega", "intent": "salary", "lang": "hinglish"}
+{"text": "कितना पैकेज चाहिए उसे", "intent": "salary", "lang": "hi"}
+{"text": "कितने पैसे लेगा", "intent": "salary", "lang": "hi"}
+{"text": "कितनी तनख्वाह चाहिए", "intent": "salary", "lang": "hi"}
+{"text": "कितनी सैलरी माँगता है", "intent": "salary", "lang": "hi"}
+{"text": "has he been to any hackathons", "intent": "hackathons", "lang": "en"}
+{"text": "how did he do in hackathons", "intent": "hackathons", "lang": "en"}
+{"text": "tell me about the hackathon he took part in", "intent": "hackathons", "lang": "en"}
+{"text": "has he competed anywhere", "intent": "hackathons", "lang": "en"}
+{"text": "hackathon gaya hai kya kabhi", "intent": "hackathons", "lang": "hinglish"}
+{"text": "kaun kaun se hackathon kiye hain", "intent": "hackathons", "lang": "hinglish"}
+{"text": "kisi competition mein part liya hai", "intent": "hackathons", "lang": "hinglish"}
+{"text": "hackathon ka kya scene hai", "intent": "hackathons", "lang": "hinglish"}
+{"text": "क्या वो किसी हैकथॉन में गया है", "intent": "hackathons", "lang": "hi"}
+{"text": "कौन कौन से हैकथॉन किए हैं", "intent": "hackathons", "lang": "hi"}
+{"text": "हैकथॉन में क्या बनाया था", "intent": "hackathons", "lang": "hi"}
+{"text": "किसी प्रतियोगिता में भाग लिया है", "intent": "hackathons", "lang": "hi"}
+{"text": "if cats could drive who would pay the fines", "intent": "off::life", "lang": "en"}
+{"text": "suppose a potato became king", "intent": "off::life", "lang": "en"}
+{"text": "would a robot make a good grandfather", "intent": "off::life", "lang": "en"}
+{"text": "if the moon was made of cheese", "intent": "off::life", "lang": "en"}
+{"text": "imagine my sofa could talk", "intent": "off::life", "lang": "en"}
+{"text": "agar billi gaadi chala paati toh kya hota", "intent": "off::life", "lang": "hinglish"}
+{"text": "maan lo aloo raja ban jaye", "intent": "off::life", "lang": "hinglish"}
+{"text": "agar meri kursi bolne lage toh", "intent": "off::life", "lang": "hinglish"}
+{"text": "अगर बिल्ली गाड़ी चलाती तो क्या होता", "intent": "off::life", "lang": "hi"}
+{"text": "मान लो आलू राजा बन जाए", "intent": "off::life", "lang": "hi"}
+{"text": "अगर मेरी कुर्सी बोलने लगे तो", "intent": "off::life", "lang": "hi"}
+{"text": "compose a poem on rain", "intent": "off::creative", "lang": "en"}
+{"text": "make up a story about a dragon", "intent": "off::creative", "lang": "en"}
+{"text": "give me a rap about samosas", "intent": "off::creative", "lang": "en"}
+{"text": "write a song for my friend", "intent": "off::creative", "lang": "en"}
+{"text": "pen a short verse on tea", "intent": "off::creative", "lang": "en"}
+{"text": "barish par kavita likho", "intent": "off::creative", "lang": "hinglish"}
+{"text": "ek kahani sunao raja ki", "intent": "off::creative", "lang": "hinglish"}
+{"text": "chai par shayari likh do", "intent": "off::creative", "lang": "hinglish"}
+{"text": "mere dost ke liye gaana likho", "intent": "off::creative", "lang": "hinglish"}
+{"text": "बारिश पर कविता लिखो", "intent": "off::creative", "lang": "hi"}
+{"text": "राजा की एक कहानी सुनाओ", "intent": "off::creative", "lang": "hi"}
+{"text": "चाय पर शायरी लिख दो", "intent": "off::creative", "lang": "hi"}
+{"text": "has he learned a new language while a project was running", "intent": "adaptability", "lang": "en"}
+{"text": "did he ever switch technology halfway", "intent": "adaptability", "lang": "en"}
+{"text": "how does he cope when the tools at work keep changing", "intent": "adaptability", "lang": "en"}
+{"text": "when requirements change what does he do", "intent": "adaptability", "lang": "en"}
+{"text": "project ke beech mein nayi technology seekhi hai kya", "intent": "adaptability", "lang": "hinglish"}
+{"text": "tools badal jayein toh kaise sambhalega", "intent": "adaptability", "lang": "hinglish"}
+{"text": "requirement badal jaye toh kya karta hai", "intent": "adaptability", "lang": "hinglish"}
+{"text": "प्रोजेक्ट के बीच में नई तकनीक सीखी है क्या", "intent": "adaptability", "lang": "hi"}
+{"text": "टूल बदल जाएँ तो कैसे संभालेगा", "intent": "adaptability", "lang": "hi"}
+{"text": "ज़रूरत बदल जाए तो क्या करता है", "intent": "adaptability", "lang": "hi"}
+{"text": "which technical choice turned out to be wrong", "intent": "failure", "lang": "en"}
+{"text": "a system design he wishes he had done another way", "intent": "failure", "lang": "en"}
+{"text": "what would he undo in his old code", "intent": "failure", "lang": "en"}
+{"text": "did a design of his cause trouble later", "intent": "failure", "lang": "en"}
+{"text": "kaunsa technical decision galat nikla", "intent": "failure", "lang": "hinglish"}
+{"text": "kaunsi design baad mein galat lagi", "intent": "failure", "lang": "hinglish"}
+{"text": "kis faisle ka pachtava hai", "intent": "failure", "lang": "hinglish"}
+{"text": "कौन सा तकनीकी फैसला गलत निकला", "intent": "failure", "lang": "hi"}
+{"text": "किस फैसले का पछतावा है", "intent": "failure", "lang": "hi"}
+{"text": "कौन सी डिज़ाइन बाद में गलत लगी", "intent": "failure", "lang": "hi"}
+{"text": "what impact did his work have on the company", "intent": "ownership", "lang": "en"}
+{"text": "did his work bring in customers", "intent": "ownership", "lang": "en"}
+{"text": "how did the business benefit from his work", "intent": "ownership", "lang": "en"}
+{"text": "what did the company gain because of him", "intent": "ownership", "lang": "en"}
+{"text": "uske kaam se company ko kya fayda hua", "intent": "ownership", "lang": "hinglish"}
+{"text": "uski wajah se naya kaam mila kya", "intent": "ownership", "lang": "hinglish"}
+{"text": "उसके काम से कंपनी को क्या फायदा हुआ", "intent": "ownership", "lang": "hi"}
+{"text": "उसकी वजह से नया काम मिला क्या", "intent": "ownership", "lang": "hi"}
+{"text": "which position should i consider him for", "intent": "goals", "lang": "en"}
+{"text": "what role would suit him best", "intent": "goals", "lang": "en"}
+{"text": "which opening fits him", "intent": "goals", "lang": "en"}
+{"text": "kis position ke liye dekhun use", "intent": "goals", "lang": "hinglish"}
+{"text": "kaunsa role suit karega usko", "intent": "goals", "lang": "hinglish"}
+{"text": "किस पद के लिए देखूँ उसे", "intent": "goals", "lang": "hi"}
+{"text": "कौन सी भूमिका उसके लिए सही रहेगी", "intent": "goals", "lang": "hi"}

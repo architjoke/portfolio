@@ -28,7 +28,11 @@ def train():
     torch.set_num_threads(6)
     rows, _ = examples()
     texts = convert([r["text"] for r in rows])
-    model, tokenizer = prune(base_path(), texts)
+    if os.getenv("ARC_CONTINUE"):  # a copy of the last checkpoint, to train further with its vocabulary
+        from transformers import AutoModel, AutoTokenizer
+        model, tokenizer = AutoModel.from_pretrained(os.environ["ARC_CONTINUE"], attn_implementation="eager"), AutoTokenizer.from_pretrained(CHECKPOINT)
+    else:
+        model, tokenizer = prune(base_path(), texts)
     labels = sorted({r["intent"] for r in rows})
     y = torch.tensor([labels.index(r["intent"]) for r in rows])
     by_class = [torch.where(y == i)[0].tolist() for i in range(len(labels))]
@@ -50,7 +54,7 @@ def train():
     print("Cached", states.shape, round(time.time()-start), "s", flush=True)
     tuned.train()
     opt = torch.optim.AdamW(tuned.parameters(), lr=3e-5)
-    epochs, steps = 5, 50
+    epochs, steps = int(os.getenv("ARC_EPOCHS", 5)), 50
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=3e-5, total_steps=epochs*steps, pct_start=.12)
     for epoch in range(epochs):
         losses = []

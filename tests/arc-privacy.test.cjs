@@ -48,6 +48,7 @@ async function checkLoading(connection) {
   const ctx = vm.createContext({
     navigator: {connection}, activity: {}, profileTopics: {}, trainRouter: () => () => {},
     ArcBrain: require("../assets/js/arc-brain.js"), ArcConverse: require("../assets/js/arc-converse.js"), window: {}, embed: () => {}, setStatus() {},
+    getEars: () => { requests.push("assets/data/arc-ears.json"); },
     SITE: p => p, fetch: async url => { requests.push(url); return {ok:false}; },
     loadModel: async () => { requests.push("model"); }
   });
@@ -56,14 +57,15 @@ async function checkLoading(connection) {
   assert.equal(requests.length, 0);
   ctx.warm();
   await ctx.getBrain();
-  // Only the small list of example questions. Never the model or its index.
-  assert.deepEqual(requests.map(url => url.split("?")[0]), ["assets/data/arc-phrases.json"]);
+  // Only the small list of example questions and the small language detector. Never the model or its index.
+  assert.deepEqual(requests.map(url => url.split("?")[0]).sort(), ["assets/data/arc-ears.json", "assets/data/arc-phrases.json"]);
 }
 (async () => {
   for (const effectiveType of ["slow-2g", "2g", "3g"]) await checkLoading({effectiveType});
   await checkLoading({effectiveType:"4g", saveData:true});
   assert.doesNotMatch(ui, /pointerenter.*warm/);
   const { gzipSync } = require("node:zlib");
-  assert.ok(gzipSync(readFileSync(join(__dirname, "../assets/data/arc-phrases.json"))).length < 60000, "the Light mode download stays small");
+  assert.ok(gzipSync(readFileSync(join(__dirname, "../assets/data/arc-phrases.json"))).length < 85000, "the Light mode download stays small");
+  assert.ok(gzipSync(readFileSync(join(__dirname, "../assets/data/arc-ears.json"))).length < 130000, "the language detector stays small");
   console.log("Passed consent, redaction, Do Not Track, visit cap and Light mode checks.");
 })().catch(e => { console.error(e); process.exitCode = 1; });

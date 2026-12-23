@@ -116,8 +116,8 @@
     rephrase: ["Sure, let me put it another way.", "ज़रूर, दूसरे तरीके से बताता हूँ।", "Zaroor, doosre tareeke se batata hoon."],
     turn: ["Sure, let’s talk in English.", "ज़रूर, अब हिंदी में बात करते हैं।", "Haan bilkul, ab Hinglish mein baat karte hain."],
     think: ["Hmm, let me see.", "हम्म, एक सेकंड।", "Hmm, ek second."],
-    hello: ["Hello, and welcome!", "नमस्ते, आपका स्वागत है!", "Namaste, aapka swagat hai!"],
-    how: ["I’m doing very well, thank you for asking.", "मैं बहुत अच्छा हूँ, पूछने के लिए धन्यवाद।", "Main bahut accha hoon, poochne ke liye shukriya."],
+    hello: ["Hey, welcome!", "नमस्ते, आपका स्वागत है!", "Namaste, aapka swagat hai!"],
+    how: ["I’m doing great, thanks for asking!", "मैं एकदम बढ़िया, पूछने के लिए शुक्रिया!", "Main ekdum badhiya, poochne ke liye shukriya!"],
     wish: ["I hope your day is going well too.", "आशा है आपका दिन भी अच्छा जा रहा है।", "Umeed hai aapka din bhi accha ja raha hai."],
     fine: ["I’m glad to hear that.", "यह सुनकर अच्छा लगा।", "Yeh sunkar accha laga."],
     recruiter: ["It’s a pleasure to meet you, and thank you for considering Archit.", "आपसे मिलकर खुशी हुई। अर्चित में रुचि लेने के लिए धन्यवाद।", "Aapse milkar khushi hui. Archit mein interest lene ke liye shukriya."],
@@ -129,11 +129,13 @@
     there: ["Yes, I’m here and I can follow you clearly. Please go ahead.", "जी, मैं यहीं हूँ और आपकी बात समझ रहा हूँ। बताइए।", "Ji, main yahin hoon aur aapki baat samajh raha hoon. Bataiye."],
     again: ["I’m sorry, let me try that again. You can ask me about Archit’s projects, his experience or how soon he can join.", "माफ़ कीजिए, फिर से कोशिश करते हैं। आप अर्चित के प्रोजेक्ट, अनुभव या उपलब्धता के बारे में पूछ सकते हैं।", "Maaf kijiye, phir se koshish karte hain. Aap Archit ke projects, experience ya availability ke baare mein pooch sakte hain."],
     help: ["I can tell you about Archit’s projects, his work at MSG Technologies, his skills and how soon he can join. I can also help you choose a résumé or arrange an interview. Where would you like to start?", "मैं अर्चित के प्रोजेक्ट, MSG Technologies में उनके काम, उनके कौशल और वे कब जुड़ सकते हैं, यह सब बता सकता हूँ। रिज़्यूमे चुनने या इंटरव्यू तय करने में भी मदद कर सकता हूँ। कहाँ से शुरू करें?", "Main Archit ke projects, MSG Technologies mein unka kaam, unki skills aur woh kab join kar sakte hain, yeh sab bata sakta hoon. Résumé chunne ya interview arrange karne mein bhi madad kar sakta hoon. Kahan se shuru karein?"],
-    thanks: ["You’re most welcome. Is there anything else you’d like to know about Archit?", "आपका स्वागत है। अर्चित के बारे में कुछ और जानना चाहेंगे?", "Aapka swagat hai. Archit ke baare mein kuch aur jaanna chahenge?"],
-    bye: ["Thank you for stopping by. Archit would be glad to hear from you by email. Take care!", "आने के लिए धन्यवाद। अर्चित को आपके ईमेल का इंतज़ार रहेगा। अपना ध्यान रखिए!", "Aane ke liye shukriya. Archit ko aapke email ka intezaar rahega. Apna dhyan rakhiye!"],
+    thanks: ["Any time, that’s what I’m here for. Anything else you’d like to know about Archit?", "अरे, इसमें शुक्रिया कैसा! अर्चित के बारे में कुछ और जानना चाहेंगे?", "Arre, isme shukriya kaisa! Archit ke baare mein kuch aur jaanna chahenge?"],
+    bye: ["That was fun, thank you for stopping by. Do drop Archit an email, he’d be glad to hear from you. Take care!", "बात करके अच्छा लगा, आने के लिए शुक्रिया। अर्चित को एक ईमेल ज़रूर कीजिएगा। अपना ध्यान रखिए!", "Baat karke accha laga, aane ke liye shukriya. Archit ko ek email zaroor kijiyega. Apna dhyan rakhiye!"],
     wait: ["Of course, take your time. I’m listening.", "बिल्कुल, आराम से। मैं सुन रहा हूँ।", "Bilkul, aaram se. Main sun raha hoon."],
-    praise: ["Thank you, that’s kind of you. What else would you like to know about Archit?", "धन्यवाद, आपने अच्छा कहा। अर्चित के बारे में और क्या जानना चाहेंगे?", "Shukriya, aapne accha kaha. Archit ke baare mein aur kya jaanna chahenge?"],
+    praise: ["Aww, thank you! If I could blush, I would. What else would you like to know about Archit?", "अरे, शुक्रिया! शरमा सकता तो ज़रूर शरमाता। अर्चित के बारे में और क्या जानना चाहेंगे?", "Arre, shukriya! Sharma sakta toh zaroor sharmata. Archit ke baare mein aur kya jaanna chahenge?"],
     other: ["Of course. What else would you like to know about Archit?", "ठीक है। अर्चित के बारे में और क्या जानना चाहेंगे?", "Theek hai. Archit ke baare mein aur kya jaanna chahenge?"],
+    me: ["I’m Arc. I’m not a person, just a small AI that lives in your browser, and Archit built me. My whole job is to talk about him, so I’m a little biased, but I stick to the facts.", "मैं आर्क हूँ। इंसान नहीं, आपके ब्राउज़र में रहने वाला एक छोटा सा एआई, और मुझे अर्चित ने बनाया है। मेरा काम उनके बारे में बताना है, तो थोड़ा उनकी तरफ़ हूँ, पर बात सच्ची ही करता हूँ।", "Main Arc hoon. Insaan nahi, aapke browser mein rehne wala ek chhota sa AI, aur mujhe Archit ne banaya hai. Mera kaam unke baare mein batana hai, toh thoda unki taraf hoon, par baat sacchi hi karta hoon."],
+    faint: ["Sorry, I only caught part of that.", "माफ़ कीजिए, बात पूरी सुनाई नहीं दी।", "Maaf kijiye, baat poori sunai nahi di."],
     done: ["Of course. If anything comes to mind later, just ask.", "ठीक है। बाद में कुछ याद आए तो ज़रूर पूछिए।", "Theek hai. Baad mein kuch yaad aaye toh zaroor poochiye."]
   };
   // Other ways to say the same, for when it comes up again in one conversation.
@@ -143,7 +145,7 @@
     rephrase: [["Of course, here it is a little differently.", "बिल्कुल, थोड़ा अलग तरह से सुनिए।", "Bilkul, thoda alag tarah se suniye."], ["Happy to go over it again.", "हाँ, फिर से बता देता हूँ।", "Haan, phir se bata deta hoon."]],
     think: [["Okay, one moment.", "अच्छा, एक मिनट।", "Accha, ek minute."], ["Right, so.", "हाँ, तो।", "Haan, toh."]],
     hello: [["Hello again!", "जी, नमस्ते!", "Ji, namaste!"], ["Hi! Yes, I can hear you.", "हाँ जी, आपकी आवाज़ आ रही है।", "Haan ji, aapki aawaaz aa rahi hai."], ["Hey, I’m all ears.", "जी, बोलिए।", "Ji, boliye."]],
-    how: [["Still doing great, thanks!", "अब भी बढ़िया हूँ, शुक्रिया!", "Ab bhi badhiya hoon, shukriya!"], ["All good here, thank you.", "सब बढ़िया है, धन्यवाद।", "Sab badhiya hai, shukriya."]],
+    how: [["Still great! Nobody has closed my tab yet.", "अब भी बढ़िया! अभी तक किसी ने मेरा टैब बंद नहीं किया।", "Ab bhi badhiya! Abhi tak kisi ne mera tab band nahi kiya."], ["All good here, thank you.", "सब बढ़िया है, धन्यवाद।", "Sab badhiya hai, shukriya."]],
     wish: [["And I hope you’re well too.", "और उम्मीद है आप भी अच्छे हैं।", "Aur umeed hai aap bhi acche hain."]],
     fine: [["That’s good to know.", "बढ़िया, अच्छी बात है।", "Badhiya, acchi baat hai."]],
     nice: [["Likewise!", "मुझे भी अच्छा लगा!", "Mujhe bhi accha laga!"]],
@@ -152,7 +154,8 @@
     start: [["Where would you like to begin? His experience, or his projects?", "कहाँ से शुरू करें? उनके अनुभव से, या प्रोजेक्ट से?", "Kahan se shuru karein? Unke experience se, ya projects se?"]],
     there: [["Yes, loud and clear. What’s on your mind?", "जी हाँ, साफ़ सुनाई दे रहा है। पूछिए।", "Ji haan, saaf sunai de raha hai. Poochiye."], ["I can hear you just fine. Go ahead.", "आपकी आवाज़ ठीक आ रही है। बोलिए।", "Aapki aawaaz theek aa rahi hai. Boliye."]],
     again: [["Sorry about that. Could you ask me once more, maybe in a few words?", "माफ़ कीजिए। एक बार फिर, थोड़े शब्दों में पूछेंगे?", "Maaf kijiye. Ek baar phir, thode shabdon mein poochenge?"]],
-    thanks: [["Any time! Anything else on your mind?", "कोई बात नहीं! कुछ और पूछना है?", "Koi baat nahi! Kuch aur poochna hai?"], ["My pleasure. I’m here if you need more.", "खुशी हुई। और कुछ हो तो मैं यहीं हूँ।", "Khushi hui. Aur kuch ho toh main yahin hoon."]],
+    thanks: [["My pleasure! Anything else on your mind?", "कोई बात नहीं! कुछ और पूछना है?", "Koi baat nahi! Kuch aur poochna hai?"], ["Happy to help. I’m here if you need more.", "खुशी हुई। और कुछ हो तो मैं यहीं हूँ।", "Khushi hui. Aur kuch ho toh main yahin hoon."]],
+    faint: [["Hmm, that got a bit lost on the way.", "हम्म, आवाज़ बीच में थोड़ी कट गई।", "Hmm, aawaaz beech mein thodi cut gayi."]],
     wait: [["Sure, no rush at all.", "हाँ हाँ, कोई जल्दी नहीं।", "Haan haan, koi jaldi nahi."]],
     praise: [["That’s nice to hear, thank you! What next?", "सुनकर अच्छा लगा, शुक्रिया! आगे क्या बताऊँ?", "Sunkar accha laga, shukriya! Aage kya bataun?"]],
     other: [["No problem. What would you rather hear about?", "कोई बात नहीं। आप क्या सुनना चाहेंगे?", "Koi baat nahi. Aap kya sunna chahenge?"]]
@@ -176,7 +179,7 @@
   const variants = lang => Object.values(MORE).flat().map(x => x[lang === "hi" ? 1 : lang === "hinglish" ? 2 : 0]).filter(Boolean);
   const line = (key, lang) => LINES[key][lang === "hi" ? 1 : lang === "hinglish" ? 2 : 0];
   // A few warm words before an answer in a spoken conversation, as a person would.
-  const OPEN = { en: ["Sure!", "Good question.", "Happy to tell you.", "Of course.", "Glad you asked!"], hi: ["ज़रूर!", "अच्छा सवाल है।", "जी, बिल्कुल।", "मुझे खुशी है कि आपने पूछा।"], hinglish: ["Zaroor!", "Accha sawaal hai.", "Ji, bilkul.", "Khushi hui ki aapne poocha."] };
+  const OPEN = { en: ["Sure!", "Oh, good one.", "Right, so.", "Of course.", "Glad you asked!"], hi: ["ज़रूर!", "अच्छा सवाल है।", "जी, बिल्कुल।", "हाँ, सुनिए।"], hinglish: ["Zaroor!", "Accha sawaal hai.", "Ji, bilkul.", "Haan, suniye."] };
   // Several questions at once are answered in the order they were asked, with a word in between.
   const LINKS = { en: ["Sure, let me take those one by one.", "Coming to your next question.", "And to your last question.", "And, about the other thing you asked."], hi: ["ज़रूर, एक-एक करके बताता हूँ।", "अब आपके अगले सवाल पर आते हैं।", "और आपका आखिरी सवाल।", "और, आपने जो दूसरी बात पूछी।"], hinglish: ["Zaroor, ek ek karke batata hoon.", "Ab aapke agle sawaal par aate hain.", "Aur aapka aakhri sawaal.", "Aur, aapne jo doosri baat poochhi."] };
   const links = lang => LINKS[lang] || LINKS.en;
@@ -308,8 +311,17 @@
   // Words that only a Hindi speaker says. English in Devanagari ("व्हाट इज हिज") has none of them.
   const ONLY_HINDI = new Set("क्या कौन कौनसा कौनसे कब कैसे कैसा कैसी कितना कितने कितनी कहाँ कहां क्यों मुझे मुझको हमें उसका उसकी उसके उसने उसको उनका उनकी उनके उन्होंने इसका इसकी इसके बताओ बताइए बताइये बताएं बताना बारे नहीं करता करते करती करना करो काम हूँ हूं मैं अभी और भाई नमस्ते नमस्कार चाहिए सकता सकते सकती रहा रहे रही सबसे कुछ वह वो यह ये बात हैं आपका आपकी आपके अच्छा ठीक थोड़ा किया किए बनाया बनाए बनाई पढ़ाई जानना चाहता चाहते सुनो दिखाओ".split(" "));
   const hindiOnly = text => { const list = text.match(/[\u0900-\u097f]+/g) || [], sure = list.filter(w => ONLY_HINDI.has(w)).length; return sure >= 2 || sure / Math.max(1, list.length) >= .33; };
+  // Trained on real transcripts, so it decides whenever it has loaded. The word lists are the fallback.
+  const ears = () => typeof module !== "undefined" && module.exports ? require("./arc-ears.js") : window.ArcEars;
   // Takes both transcripts and returns the one that was really spoken, with the other as a second chance.
   function spoken({ en = "", hi = "" }, { setting = "en-IN", before = "en" } = {}) {
+    const j = en ? ears()?.judge({ en, hi }) : null;
+    if (j) {
+      if (j.lang.en >= .5) return { text: en, lang: "en", kind: j.kind };
+      const roman = hinglish(en), deva = hindi(hi);
+      return hi && j.lang.hi > j.lang.hinglish && (before !== "hinglish" || setting === "hi-IN")
+        ? { text: deva, alt: roman, lang: "hi", kind: j.kind } : { text: roman, alt: deva, lang: "hinglish", kind: j.kind };
+    }
     const share = hindiShare(en);
     if (!en) return { text: hindi(hi), lang: hi ? "hi" : "en" };
     // The English ear made nonsense of it, but the Hindi one heard a proper sentence.
@@ -359,16 +371,40 @@
   const ABOUT_HIM = /\b(he|his|him|archit|you|your|uska|uske|uski|unka|unke|unki|usne|unhone)\b/i;
   // Hindi speech has two transcripts. The second one is used when the first makes no sense.
   async function either(text, alt, options) {
-    const first = await understand(text, options), good = u => u.r.id ? (u.r.via === "semantic" ? u.r.confidence : 100) : u.r.kind === "small" || firm(u.r) ? 95 : u.r.kind === "clarify" ? 12 : 5;
+    const first = await understand(text, { ...options, other: alt }), good = u => u.r.id ? (u.r.via === "semantic" ? u.r.confidence : 100) : u.r.kind === "small" || firm(u.r) ? 95 : u.r.kind === "clarify" ? 12 : 5;
     if (!alt || good(first) >= 60) return first;
     const second = await understand(alt, options);
     return good(second) > good(first) + 5 ? second : first;
   }
+  const OWN = /^(?:(?:i|we)(?:['’](?:m|re|ve|d|ll))?|our|my|hum|hamari|hamare|hamara|main|mera|meri|हम|हमारी|हमारे|हमारा|मैं|मेरा|मेरी)(?=\s)(?!.*\?)/i;
   const strong = r => !!r.id && (r.via !== "semantic" || r.confidence >= 25);
   const firm = r => ["guard", "privacy", "meta", "lesson"].includes(r.kind);
   const sure = r => firm(r) || (!!r.id && (r.via !== "semantic" || r.confidence >= 45));
+  // "Uski padhai kahan hui aur aage kya karna hai": the model decides whether both sides of an "and"
+  // are questions of their own. "React and Node" is one question, because both sides ask the same thing.
+  const AND = /[\s,]+(?:(?:and|also|plus|then|aur|or|phir|और|फिर|तथा)\s+)+/giu;
+  const KIN = [["skills", "ml", "backend", "stackpref", "coding"], ["experience", "msg", "infosys"], ["hobbies", "interests"], ["challenge", "failure", "deadlines"], ["workflow", "testing", "tradeoffs"], ["hire", "strengths", "compare", "proof"], ["personality", "teamwork", "culture"], ["intro", "msg"]];
+  const related = (a, b) => a === b || KIN.some(g => g.includes(a) && g.includes(b));
+  async function halves(text, route) {
+    let best = null;
+    for (const m of [...text.matchAll(AND)].slice(0, 4)) {
+      const sides = [text.slice(0, m.index), text.slice(m.index + m[0].length)].map(s => s.replace(JOIN, "").trim());
+      if (sides.some(s => !s) || /\bbetween\b/i.test(sides[0])) continue;
+      const got = [];
+      for (const s of sides) {
+        const r = await route(core(plain(s)), "");
+        const enough = s.split(/\s+/).length < 3 ? 70 : 50;
+        if (!r.id || r.confidence < enough) break;
+        got.push(r);
+      }
+      if (got.length < 2 || related(got[0].id, got[1].id)) continue;
+      const least = Math.min(got[0].confidence, got[1].confidence);
+      if (!best || least > best.least) best = { least, sides };
+    }
+    return best ? best.sides : [text];
+  }
   // Returns { r, lead, extra, fixed }: the main route, an opening courtesy, a second route and the corrected words.
-  async function understand(text, { route, previous = "", lang = "en", words }) {
+  async function understand(text, { route, previous = "", lang = "en", words, other = "" }) {
     // Corrections come first, so a greeting with a slip in it still counts as one.
     let heard = greet(text, lang), fixed = "";
     const mended = repair(text, words, lang);
@@ -377,32 +413,40 @@
       if (again.only || (again.lead && !heard.lead)) heard = again;
     }
     if (heard.only) return { r: { kind: "small", social: heard.only, text: heard.text, lang, via: "guard", suggest: heard.hiring ? ["experience", "projects", "availability"] : ["intro", "projects", "availability"] }, hiring: heard.hiring };
-    const one = async (q, before = previous) => {
+    const one = async (q, before = previous, twin = "") => {
       q = core(q);
-      const first = await route(q, before);
+      const first = await route(q, before, undefined, undefined, twin);
       const better = repair(q, words, lang);
       if (better.toLowerCase() === q.toLowerCase() || firm(first)) return first;
       if (first.id && first.via !== "semantic") return first; // a follow-up or an exact rule needs no second guess
       // A question that isn't about him and still has unknown words really is about something else.
       const strange = !first.id && !ABOUT_HIM.test(better) && (better.toLowerCase().match(/[a-z]{4,}/g) || []).some(w => !words.has(w) && !COMMON.has(w));
       if (strange) return first;
-      const second = await route(better, before);
+      const second = await route(better, before, undefined, undefined, twin);
       const take = firm(second) || (sure(second) && !(first.id === second.id)) || (!first.id && (second.id || second.kind === "small")) || (second.confidence || 0) > (first.confidence || 0);
       if (take) fixed = better;
       return take ? second : first;
     };
-    const parts = split(heard.rest);
-    if (parts.length === 1) return { r: await one(heard.rest), lead: heard.lead, fixed, hiring: heard.hiring };
+    let parts = split(heard.rest);
+    if (parts.length === 1) parts = await halves(heard.rest, route);
+    if (parts.length === 1) return { r: await one(heard.rest, previous, heard.lead ? "" : other), lead: heard.lead, fixed, hiring: heard.hiring };
     const found = [];
-    for (const part of parts) {
+    let detour = null;
+    // "We are hiring for our AI team. What is he good at?" opens with the visitor's own situation.
+    // "We do three office days. Would that work for him?" needs both.
+    const asking = parts.filter(p => !OWN.test(plain(p).trim())), leans = asking.length < parts.length && /\b(?:that|this|it|there|yeh|ye|usse|isse)\b|\bयह|ये|इससे|उससे/i.test(asking[0] || "");
+    for (const part of asking.length && !leans ? asking : parts) {
       // "What did he learn from it" belongs to the story just told.
       const lesson = found.length && /\b(?:learn\w*|seekha|सीखा)\b.*\b(?:from|usse|isse)?\b ?(?:it|that|this|them|usse|isse)\b/i.test(part);
       const r = await one(lesson ? "what did he learn from that" : plain(part), found.at(-1)?.id);
       if (lesson) { if (r.kind === "lesson") found.push({ ...r, id: "" }); continue; }
       if (firm(r)) return { r, lead: heard.lead, hiring: heard.hiring }; // privacy and safety answers stand alone
-      if (strong(r) && !found.some(x => x.id === r.id)) found.push(r);
+      if (r.kind === "offtopic") detour = r;
+      if (strong(r) && !found.some(x => x.id === r.id)) found.push({ ...r, q: part });
     }
     fixed = "";
+    // "Odd one before I go. Who will win the cup?": the aside hints at a topic, the question is clear.
+    if (detour && found.every(x => x.via === "semantic" && x.confidence < 60)) return { r: detour, lead: heard.lead, hiring: heard.hiring };
     if (!found.length) return { r: await one(heard.rest), lead: heard.lead, fixed, hiring: heard.hiring };
     // The introduction already covers his current work, so give the other part of the question its turn.
     const rest = found.slice(1), fresh = rest.filter(x => found[0].id !== "intro" || !["msg", "experience"].includes(x.id));
@@ -410,7 +454,7 @@
     return { r: found[0], extra: extras[0], extras, lead: heard.lead, hiring: heard.hiring };
   }
 
-  const api = { understand, either, spoken, wants, invite, agrees, greet, split, plain, fresh, forget, welcome, variants, repair, vocabulary, openers, links, inTurn, line, keys: Object.keys(LINES) };
+  const api = { english: ENGLISH, settle: { en: hinglish, hi: hindi }, understand, either, spoken, wants, invite, agrees, greet, split, plain, fresh, forget, welcome, variants, repair, vocabulary, openers, links, inTurn, line, keys: Object.keys(LINES) };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else window.ArcConverse = api;
 })();

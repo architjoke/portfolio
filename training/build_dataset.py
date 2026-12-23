@@ -146,7 +146,13 @@ for label, by_lang in voices.items():
 
 # Additional natural speech and typo examples. Keep the original validation split
 # fixed and subject these examples to both raw and normalized overlap checks.
-for line in (DATA / "conversation.txt").read_text("utf8").splitlines():
+# talk.txt is how people talk rather than type. Nothing in it may resemble the blind speech test.
+blind = [key(line.split("|")[-1]) for f in ("speech_blind.txt", "speech_final.txt") for line in (DATA / f).read_text("utf8").splitlines() if line and line[0] != "#"]
+roman = js("""const lines = JSON.parse(require('fs').readFileSync(0,'utf8'));
+process.stdout.write(JSON.stringify(lines.map(require('./assets/js/arc-brain.js').toRoman)));""", blind)
+blind += list(map(key, roman))
+hold += blind
+for line in [x for f in ("conversation.txt", "talk.txt") for x in (DATA / f).read_text("utf8").splitlines()]:
     label, *groups = line.split("|")
     assert label in voices
     for lang, phrases in zip(("en", "hinglish", "hi"), groups, strict=True):

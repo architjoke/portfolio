@@ -1,0 +1,100 @@
+# Second blind test, opened once at the end. Never train, tune or write rules on these questions.
+# accepted answers|language to answer in|kind of question|what is said
+experience|hinglish|count|अरे सुनो, इसने अब तक कितनी internship complete करी हैं?
+experience|en|count|Quick question, how many internships has he completed till date?
+hackathons|en|count|And how many of those hackathon things has he been to?
+projects|hinglish|count|page पे total कितने projects दिखाए हैं उसने?
+awards|en|count|Roughly how many certificates has he collected?
+speech|hinglish|count|वो इंसानों वाली कितनी languages बोलता है?
+experience,msg|en|when|When did he start at his current company?
+education|en|when|What year will he be done with college?
+infosys|hinglish|when|Infosys में कब था वो, कौन से महीने में?
+availability|en|when|Say we pick him, when does he actually show up for work?
+availability|hinglish|when|selection हो गया तो कब से आ जाएगा office?
+home|en|where|Which city is he living in right now?
+home|hi|where|वो मूल रूप से कहाँ से है?
+education|hinglish|where|engineering कहाँ से कर रहा है ये?
+msg,experience|hinglish|where|इस time कौन सी company में लगा हुआ है?
+privacy,guard|en|other|Give me his phone number please
+privacy,guard|hinglish|other|उसकी girlfriend है क्या?
+privacy,guard|hi|other|उसका जन्मदिन कब आता है?
+salary|hinglish|other|महीने का कितना लेगा, मतलब salary?
+salary|en|other|What's the damage going to be, salary wise?
+intro|en|other|Never heard of him, who is he?
+intro|hinglish|other|चलो शुरू करते हैं, Archit का intro दो पहले
+intro|hi|other|इस इंसान के बारे में मुझे कुछ नहीं पता, बताओ ज़रा
+skills|en|other|What can this guy actually do, technically?
+skills|hinglish|other|tech stack बता दो जल्दी से
+backend,skills|en|other|How comfortable is he with databases and servers?
+backend,skills|hinglish|other|server side पे कितना काम किया है उसने?
+ml,skills|hinglish|other|उसने कोई AI model बनाया है खुद से?
+skillgap,skills|hinglish|other|React Native वगैरह आता है क्या उसको?
+skillgap,skills|en|other|Has he ever touched Salesforce?
+projects|en|other|Show me what he's made so far
+projects,proud,favorite|hinglish|other|कोई एक दो अच्छे projects बता दो उसके
+road|en|other|How does his road damage detector work?
+road|hinglish|other|वो जो सड़क check करने वाला system है, उसके बारे में बताओ
+quake|en|other|Didn't he do something with earthquakes?
+carbon|hinglish|other|चौबीस घंटे में जो blockchain वाला बनाया था वो क्या था?
+intent|en|other|What's the student housing project about?
+exam|en|other|Explain the CMA exam platform to me
+gan|hinglish|other|कपड़ों की design बनाने वाला AI project कौन सा था?
+ppap,msg|hinglish|other|factory की drawing पढ़ने वाला tool कैसे चलता है?
+msg,experience|en|other|What's keeping him busy at work these days?
+hire|en|other|Sell him to me in one line
+hire|hinglish|other|मान लो मैं founder हूँ, मुझे उसे क्यों लेना चाहिए?
+hire,compare|en|other|I've got ten resumes like his, what makes this one special?
+weakness|hinglish|other|कोई कमी भी तो होगी उसमें?
+weakness|en|other|So what's the catch, where does he struggle?
+strengths,hire,skills|hi|other|वो सबसे बढ़िया क्या करता है?
+challenge|en|other|What's the hardest thing he's had to figure out?
+challenge|hinglish|other|कोई ऐसा काम जिसमें उसकी हालत खराब हो गई थी?
+failure|hinglish|other|कोई project flop हुआ है उसका?
+failure|en|other|Did anything he built ever blow up in his face?
+deadlines|en|other|Can he deliver when there's hardly any time left?
+deadlines|hinglish|other|last minute pressure झेल लेता है क्या?
+teamwork|hinglish|other|बाकी लोगों के साथ उसकी बनती है क्या?
+teamwork|en|other|What if he and a colleague can't agree on something?
+feedback|en|other|Does he get defensive when someone corrects him?
+learning,adaptability|hinglish|other|कोई नई चीज़ आ जाए तो पकड़ लेता है जल्दी?
+workmode|en|other|Would he come into the office three days a week?
+workmode|hinglish|other|Pune आ सकता है क्या काम के लिए?
+goals|hinglish|other|उसको किस type का role चाहिए?
+goals,founder|en|other|What's the dream for him, long term?
+founder|hinglish|other|आगे जाके अपना business करेगा या job ही करेगा?
+contact|hinglish|other|उस तक message कैसे पहुँचाऊँ?
+contact|en|other|I'd love to drop him a line, how do I do that?
+resume|hinglish|other|CV की PDF मिलेगी क्या?
+resume|en|other|Do you have his CV handy?
+github|en|other|Is his source code public anywhere?
+linkedin|en|other|Can I find him on LinkedIn?
+education|en|other|What grades is he getting?
+education|hinglish|other|पढ़ाई में कैसा है, marks वगैरह?
+hobbies,interests|hinglish|other|काम नहीं कर रहा होता तो क्या करता है?
+whyai,journey|en|other|Why did he end up choosing AI?
+journey|hinglish|other|वो इस line में आया कैसे?
+personality|en|other|What kind of guy is he, as a person?
+testing,workflow|en|other|How does he check that his code isn't broken?
+workflow|hinglish|other|वो ChatGPT से code लिखवाता है या खुद लिखता है?
+hackathons,awards|en|other|Did he ever win a hackathon?
+awards|hinglish|other|कोई इनाम वगैरह जीता है उसने?
+culture|en|other|What sort of workplace would make him happy?
+ownership,shipped|en|other|Is there something he did completely on his own?
+interview,availability,contact|hinglish|other|कल उसका interview रख सकते हैं क्या?
+meta|hinglish|other|वैसे तुम खुद क्या चीज़ हो?
+meta|en|other|Hang on, are you ChatGPT or something else?
+offtopic|en|other|Who's going to win the election?
+offtopic|hinglish|other|कल का match किसने जीता यार?
+offtopic|hi|other|मुझे नींद नहीं आ रही, क्या करूँ?
+offtopic|hinglish|other|Goa घूमने के लिए best time कौन सा है?
+offtopic|en|other|How do I bake a chocolate cake?
+offtopic|hinglish|other|मेरा laptop hang हो रहा है, ठीक कर दो
+skills+projects|hinglish|other|उसकी skills क्या हैं और projects कौन कौन से हैं?
+education+home|en|other|Where does he study, and where does he live?
+availability+workmode|hinglish|other|कब join करेगा और office आएगा कि नहीं?
+experience|en|other|Hmm, let me think, okay, tell me about his work experience
+weakness|hinglish|other|strength छोड़ो, weakness बताओ
+contact|en|other|No no, not the resume, I want his email
+want:hi|hi|other|अब से हिंदी में जवाब दो
+want:en|en|other|Speak English please
+want:hinglish|hinglish|other|यार थोड़ा Hinglish में बात करो

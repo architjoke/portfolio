@@ -111,7 +111,7 @@ document.querySelector("button").onclick = async function () {
       const n = lab.spoken.length; lab.say("hi so I am the recruiter in the company"); await rest(2300); check(lab.spoken.length === n, "waits through an introduction");
       lab.say("and I want to know more about touching and what type of budget architect made"); await until(() => lab.spoken.length > n, "reply to the recruiter"); await listening();
       const said = lab.spoken.slice(n).map(s => s.text).join(" "); check(/welcome.*pleasure to meet you.*AI engineer.*Road Inspection/s.test(said), "greets and answers both parts: " + said.slice(0, 160)); }
-    let r = await turn("Hi everyone how are you"); check(/doing very well/.test(r.text), "small talk: " + r.text);
+    let r = await turn("Hi everyone how are you"); check(/doing great/.test(r.text), "small talk: " + r.text);
     r = await turn("Archit ne kaunse projects banaye hain?");
     check(/hain|chahenge/.test(r.text) && !/[\u0900-\u097f]/.test(r.text), "Hinglish question, Hinglish answer: " + r.text.slice(0, 80));
     { r = await turn("how many projects did he work on what were the projects and in which did he face difficulty and what kind of bugs did he face and how did he solve that");
@@ -147,7 +147,13 @@ document.querySelector("button").onclick = async function () {
       a = await both("Hindi mein bolo", "हिंदी में बोलो"); check(hi(a), "Hindi again: " + a); a = await both("Archit kaun hai", "अर्चित कौन है"); check(hi(a), "still Hindi: " + a.slice(0, 60));
       a = await both("age kya hai uski", "आगे क्या है उसकी"); check(/private|निजी/.test(a), "age isn't heard as aage: " + a.slice(0, 90)); check([...d.querySelectorAll(".arc-user p")].at(-1).textContent === "age kya hai uski", "the visitor's words are shown as spoken");
       a = await both("uski team mein kaam kaise karta hai", "उसकी टीम में काम कैसे करता है"); check(hl(a), "follows into Hinglish: " + a.slice(0, 90));
-      await turn("speak in English"); }
+      await turn("speak in English");
+      // Speech that came through badly: Arc checks what was meant instead of jumping to a topic.
+      const real = w.ArcConverse.either, weak = { r: { id: "education", via: "semantic", confidence: 14, lang: "en", trace: { top: [{ id: "education" }] } } };
+      w.ArcConverse.either = async () => { w.ArcConverse.either = real; return weak; };
+      a = await both("we are his call age from", "वी आर हिस कॉल एज फ्रॉम"); check(/hear about his education\?/.test(a) && !/Jaypee/.test(a), "unclear speech is checked first: " + a.slice(0, 90));
+      a = await both("yes", "यस"); check(/Jaypee/.test(a), "and yes takes it: " + a.slice(0, 90));
+      a = await both("how many internships did he do", "हाउ मेनी इंटर्नशिप डिड ही डू"); check(/^(?:Two|Three)\b/.test(a), "the number comes first: " + a.slice(0, 120)); }
     r = await turn("Hindi mein baat karo"); check(r.lang === "hi-IN" && q("#talk-language").value === "hi-IN", "switches to Hindi by voice");
     r = await turn("अर्चित कितने दिनों में काम शुरू कर सकते हैं?"); check(r.lang === "hi-IN" && /7 से 14/.test(r.text) && /[\u0900-\u097f]/.test(r.text), "Hindi question, Hindi answer: " + r.text.slice(0, 80));
     check(lab.sessions.at(-1).lang === "hi-IN", "listens in Hindi");
@@ -172,7 +178,7 @@ document.querySelector("button").onclick = async function () {
     check(lab.micOpen === 0 && !lab.sessions.at(-1).on && !lab.speaking, "closing Arc ends the conversation");
     q("#assistant").open || w.openAssistant(); q("#reset").click(); const typed = async text => { const n = replies().length; q("#query").value = text; q(".arc-send").click(); await until(() => d.querySelectorAll(".arc-bot > .arc-tools").length > n, "typed reply", 8000); return [...d.querySelectorAll(".arc-bot")].at(-1).textContent; };
     let t = await typed("wat is his notce peroid"); check(/7–14 days/.test(t) && /Read as “what is his notice period”/.test(t), "typing mistakes: " + t.slice(0, 120));
-    t = await typed("hello how are you"); check(/doing very well/.test(t), "typed small talk: " + t.slice(0, 100));
+    t = await typed("hello how are you"); check(/doing great/.test(t), "typed small talk: " + t.slice(0, 100));
     t = await typed("tell me about his education"); t = await typed("Hindi mein samjhao"); check(/विश्वविद्यालय/.test(t), "typed: the last answer in Hindi: " + t.slice(0, 100));
     t = await typed("what are his skills"); check(/[\u0900-\u097f]/.test(t), "typed: Hindi holds: " + t.slice(0, 80)); t = await typed("speak in English"); check(/talk in English/.test(t), "typed: English again: " + t.slice(0, 80));
     { const a = await typed("what is his notice period"), b = await typed("what is his notice period"); check(a !== b && /14/.test(b), "typed: asked twice, said differently: " + b.slice(0, 100)); }

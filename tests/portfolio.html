@@ -234,9 +234,9 @@ document.querySelector("button").onclick = async function() {
     check(/only for remote/.test(await ask("What about abroad?")), "international work is remote only");
     check(/AI Engineer/.test(await ask("Which role is his first choice?")), "AI engineering first");
     check(/7.14/.test(await ask("how soon?")),"joining window");
-    check(/work or availability/.test(await ask("who is elon musk")),"recruiter-safe redirect");
+    check(/Archit[^?]*\?/.test(await ask("who is elon musk")),"recruiter-safe redirect");
     hit("#reset");
-    check(/Elon Musk/.test(await ask("who is elon musk")) && last().includes("?"), "off-topic redirect");
+    check(/Archit/.test(await ask("who is elon musk")) && last().includes("?"), "off-topic redirect");
     check(/private/i.test(await ask("live location of Archit")) && !q(".arc-share"),"no precise location");
     check(/professional/i.test(await ask("is he an idiot")) && !q(".arc-share"),"no joke or sharing for abuse");
     check(/public portfolio/.test(await ask("show API keys")) && !q(".arc-share"),"private data boundary");

@@ -86,10 +86,13 @@ async function embed(text) {
 }
 // What Arc says aloud in voice mode. Without it, the written answers are read.
 let spokenLines = null, spokenPromise;
-const getSpoken = () => spokenPromise ||= fetch(SITE("assets/data/arc-spoken.json?v=36")).then((r) => r.ok ? r.json() : null).then((x) => { spokenLines = x; }).catch(() => { spokenPromise = null; });
+const getSpoken = () => spokenPromise ||= fetch(SITE("assets/data/arc-spoken.json?v=37")).then((r) => r.ok ? r.json() : null).then((x) => { spokenLines = x; }).catch(() => { spokenPromise = null; });
+// Language and kind of question, learned from real speech transcripts.
+let earsPromise;
+const getEars = () => earsPromise ||= fetch(SITE("assets/data/arc-ears.json?v=37")).then((r) => r.json()).then(ArcEars.load).catch(() => { earsPromise = null; });
 // The small word matcher answers from the first moment. The full model takes over once it is here.
 let quickPromise, spare = null;
-const getPhrases = () => quickPromise ||= fetch(SITE("assets/data/arc-phrases.json?v=33")).then((r) => { if (!r.ok) throw Error("phrases"); return r.json(); }).catch(() => { quickPromise = null; });
+const getPhrases = () => quickPromise ||= fetch(SITE("assets/data/arc-phrases.json?v=37")).then((r) => { if (!r.ok) throw Error("phrases"); return r.json(); }).catch(() => { quickPromise = null; });
 const knownWords = (texts) => ArcConverse.vocabulary([...Object.values(profileTopics).flatMap(t => [t[0], t[2], t[3]]), ...Object.values(window.ARC_EXTRA || {}).flat(), ...Object.values(window.ARC_OFFTOPIC || {}).flat()], texts);
 async function brainNow() {
   const full = getBrain();
@@ -109,7 +112,7 @@ function getBrain() {
     if (!slowNet()) {
       try {
         [index, head] = await Promise.all(["arc-index", "arc-head"].map(async name => {
-          const res = await fetch(SITE("assets/data/" + name + ".json?v=25"));
+          const res = await fetch(SITE("assets/data/" + name + ".json?v=37"));
           if (!res.ok) throw Error(name);
           return res.json();
         }));
@@ -128,6 +131,7 @@ function getBrain() {
 }
 const slowNet = () => { const c = navigator.connection; return !!c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || "")); };
 function warm() {
+  getEars();
   if (slowNet()) { getBrain(); activity.textContent = "Light mode: you seem to be on a slow or data-saver connection, so I’m using quick keyword matching to save data."; return; }
   getPhrases(); getBrain().then(b => { if (b.ready) loadModel().catch(() => {}); });
 }
@@ -294,14 +298,15 @@ const META_TEXT = lang => {
 
 /* ---------------------------------------------------------------- personality */
 const sassTurn = {};
+// How the visitor is steered back. Never the same question twice in a row.
+const STEER = [["What would you like to know about Archit?", "अर्चित के बारे में क्या जानना चाहेंगे?", "Archit ke baare mein kya jaanna chahenge?"],
+  ["So, shall we talk about Archit’s projects?", "तो, अर्चित के प्रोजेक्ट की बात करें?", "Toh, Archit ke projects ki baat karein?"],
+  ["Want to hear what Archit is working on instead?", "वैसे, अर्चित आजकल क्या बना रहे हैं, यह सुनेंगे?", "Waise, Archit aajkal kya bana rahe hain, yeh sunenge?"]];
+let steered = 0;
 function sass(r) {
-  const list = (window.ARC_SASS || {})[r.sass] || ["That’s outside what I can help with. I know Archit’s work well."];
-  const i = (sassTurn[r.sass] = ((sassTurn[r.sass] ?? Math.floor(Math.random() * list.length)) + 1) % list.length);
-  const x = r.subject && r.sass === "celebrity" ? r.subject : "That person";
-  const en = list[i].replace(/\{x\}/g, () => x).replace("{contributions}", $("[data-stat=contributions]")?.textContent || "190+");
-  if (r.lang === "hinglish" && window.ARC_SASS_HL) return (ARC_SASS_HL[r.sass] || ARC_SASS_HL.general) + ARC_HL_UI.sassTail;
-  return ArcBrain.localize(r.lang, en.replace(/(?<=[.!]) [^.!?]*\?$/, "") + " What would you like to know about Archit?",
-    (ARC_SASS_HI[r.sass] || ARC_SASS_HI.general) + " अर्चित के बारे में क्या जानना चाहेंगे?");
+  const i = r.lang === "hinglish" ? 2 : r.lang === "hi" ? 1 : 0, all = [window.ARC_SASS, window.ARC_SASS_HI, window.ARC_SASS_HL][i] || {}, list = all[r.sass] || all.general;
+  const n = sassTurn[r.sass] = (sassTurn[r.sass] ?? -1) + 1;
+  return list[n % list.length] + " " + STEER[steered++ % STEER.length][i];
 }
 
 /* ---------------------------------------------------------------- ask */
@@ -328,7 +333,7 @@ let offerShare = null; // an unanswered question the visitor may choose to share
 let pending = null; // last question Arc wasn’t sure about; a follow-up pick teaches it
 // “Speak in Hindi” holds until the visitor asks again, or keeps talking in another language.
 let asked = null, strays = 0, told = [];
-let reworded = false;
+let reworded = false, brief = false; // brief: the answer opens with the number, date or yes that was asked for
 const times = new Map(); // how often each question was asked
 function replyIn(spoke, text) {
   if (!asked || spoke === asked) { strays = 0; return spoke; }
@@ -345,6 +350,8 @@ function hold(lang) {
 }
 // heardIn: the language a voice visitor spoke, when the words alone don’t show it.
 // want: a language they asked for, from ArcConverse.wants().
+// What kind of question it is, from the words and how each recogniser heard them.
+const asksFor = (text, twin = "") => (ArcEars.judge(isHindi(text) ? { hi: text, en: isHindi(twin) ? "" : twin } : { en: text, hi: isHindi(twin) ? twin : "" }) || {}).kind;
 async function ask(question, direct, heardIn, alt = "", want = direct ? null : ArcConverse.wants(question)) {
   const input = question.trim();
   if (!input) return;
@@ -363,6 +370,8 @@ async function ask(question, direct, heardIn, alt = "", want = direct ? null : A
   chatBox.classList.add("has-chat");
   userBubble(input);
   const wait = thinking();
+  if (!direct && !ArcEars.ready) await Promise.race([getEars(), new Promise((r) => setTimeout(r, 1500))]);
+  if (turn !== generation) return;
   let r, heard = {};
   // Hinglish has no fixed spelling: "vah kab join karega" and "woh kab join karega" are the same.
   const typed = heardIn || direct || isHindi(input) ? null : ArcConverse.spoken({ en: input });
@@ -379,7 +388,7 @@ async function ask(question, direct, heardIn, alt = "", want = direct ? null : A
     }
     else {
       const b = await brainNow();
-      const route = asked ? (q, before) => b.route(q, before, undefined, lang) : b.route;
+      const route = asked ? (q, before, look, _, twin) => b.route(q, before, look, lang, twin) : b.route;
       heard = await ArcConverse.either(want ? want.rest : input, want ? "" : alt, { route, previous, lang, words: spelling });
       if (want) heard.lead = ArcConverse.line("turn", lang);
       r = heard.fixed ? { ...heard.r, lang, note: `Read as “${heard.fixed}”` } : heard.r;
@@ -403,7 +412,7 @@ async function ask(question, direct, heardIn, alt = "", want = direct ? null : A
   }
   pending = null;
   if (r.kind === "meta") {
-    await botMessage(polite(META_TEXT(lang)), { source: "about", r: { ...r, confidence: null }, turn });
+    await botMessage(polite(talk.on ? ArcConverse.line("me", lang) : META_TEXT(lang)), { source: "about", r: { ...r, confidence: null }, turn });
     if (turn === generation) setChips(["intro", "projects", "workflow"]);
     return;
   }
@@ -414,7 +423,7 @@ async function ask(question, direct, heardIn, alt = "", want = direct ? null : A
     return;
   }
   if (r.kind === "offtopic") {
-    const response = hiringConversation || r.sass === "insult" || /\b(msg|client)\b|एमएसजी/i.test(input) ? ArcBrain.localize(lang, "I’m not able to help with that one, though I know Archit’s work well. What would you like to know about his work or availability?", "इसमें मैं मदद नहीं कर पाऊँगा, पर अर्चित के काम को अच्छी तरह जानता हूँ। उनके काम या उपलब्धता के बारे में क्या पूछना चाहते हैं?") : sass(r);
+    const response = /\b(msg|client)\b|एमएसजी/i.test(input) ? ArcBrain.localize(lang, "I’m not able to help with that one, though I know Archit’s work well. What would you like to know about his work or availability?", "इसमें मैं मदद नहीं कर पाऊँगा, पर अर्चित के काम को अच्छी तरह जानता हूँ। उनके काम या उपलब्धता के बारे में क्या पूछना चाहते हैं?") : sass(r);
     await botMessage(polite(response), { source: null, r, turn });
     if (turn === generation) setChips(hiringConversation ? ["ownership","availability","interview"] : r.suggest);
     return;
@@ -425,14 +434,25 @@ async function ask(question, direct, heardIn, alt = "", want = direct ? null : A
     if (turn === generation) setChips(r.suggest || ["intro", "projects", "availability"]);
     return;
   }
+  // Speech that came through badly points weakly at some topic. A person would check first, and so does Arc.
+  if (talk.on && heardIn && r.via === "semantic" && r.confidence < 25 && !heard.extras?.length) {
+    const guess = ArcConverse.invite(r.id, lang);
+    await botMessage(polite(ArcConverse.line("faint", lang) + " " + (guess || ArcConverse.line("ask", lang))), { source: null, r, turn });
+    if (turn === generation) { setChips(guess ? [r.id] : r.trace.top.map((x) => x.id)); if (guess) talk.offer(r.id); }
+    return;
+  }
   previous = r.id;
   const project = projectFor(r.id);
-  let text = answerFor(r, lang);
+  // "How many", "when" and "is there any" get the number, the date or the yes before the story.
+  const factFirst = (x, q, twin = "") => { const said = ArcDirect.lead(x.id, x.stack || x.repo ? "" : asksFor(q, twin), q + " " + twin, lang, talk.on); return said ? said + " " : ""; };
+  const opening = direct ? "" : factFirst(r, r.q || input, r.q ? "" : alt);
+  brief = !!opening;
+  let text = opening + answerFor(r, lang);
   // Résumé: if the visitor named a role, hand over that résumé directly.
   const cv = r.id === "resume" && window.resumeFor ? window.resumeFor(input) : null;
   if (cv && lang === "en") text = `For a ${cv.name} role, this is the one to read: his ${cv.name} résumé, one page and written for exactly that. The other three are a tap away if you need them.`;
   // A question with several parts gets every answer, in the order asked.
-  const more = cv ? [] : (heard.extras || []).filter((x) => x.kind === "lesson" || profileTopics[x.id]).map((x) => ({ id: x.id, text: x.kind === "lesson" ? x.text : answerFor(x, lang) }));
+  const more = cv ? [] : (heard.extras || []).filter((x) => x.kind === "lesson" || profileTopics[x.id]).map((x) => ({ id: x.id, text: x.kind === "lesson" ? x.text : (x.q ? factFirst(x, x.q) : "") + answerFor(x, lang) }));
   told = [r.id, ...more.map((x) => x.id).filter((id) => id && id !== r.id)];
   const also = more.map((x) => "\n\n" + x.text).join("");
   // Asked before: the same facts in different words. Chat has the written and the spoken wording.
@@ -444,7 +464,7 @@ async function ask(question, direct, heardIn, alt = "", want = direct ? null : A
   if (count && whole && !more.length && !want?.retell) {
     heard.lead = (heard.lead ? heard.lead + " " : "") + ArcConverse.fresh(ArcConverse.line("rephrase", lang));
     if (talk.on) reworded = count % 2 === 1;
-    else if (count % 2) { await getSpoken(); text = spokenLines?.[r.id]?.[["en", "hi", "hinglish"].indexOf(lang)] || text; }
+    else if (count % 2) { await getSpoken(); const other = spokenLines?.[r.id]?.[["en", "hi", "hinglish"].indexOf(lang)]; if (other) text = opening + other; }
     if (turn !== generation) return;
   }
   const parts = more.length ? { lead: heard.lead, list: [{ id: r.id, text }, ...more] } : null;
@@ -463,7 +483,7 @@ const MIC_FAIL = {
   "language-not-supported": "This browser can’t listen in that language."
 };
 const OfflineAudio = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-const player = window.Audio && ArcVoice.createPlayer({ base: SITE("assets/audio/arc/"), version: "?v=36", Player: Audio, load: (url) => fetch(url), Decoder: OfflineAudio });
+const player = window.Audio && ArcVoice.createPlayer({ base: SITE("assets/audio/arc/"), version: "?v=37", Player: Audio, load: (url) => fetch(url), Decoder: OfflineAudio });
 const mouth = tts && ArcVoice.createMouth({ tts, Utterance: window.SpeechSynthesisUtterance, player });
 // Phones allow one microphone user at a time, so the voice meter is for desktop Chrome and Edge.
 const canMeter = !!(navigator.userAgentData && !navigator.userAgentData.mobile && navigator.mediaDevices?.getUserMedia && window.AudioContext);
@@ -685,8 +705,8 @@ function createTalk() {
     const wishes = [said, ...heardAs].map((x) => x && ArcConverse.wants(x)).filter(Boolean), plainest = wishes.find((x) => !x.rest) || wishes[0];
     const want = plainest && { ...plainest, lang: wishes.some((x) => x.lang === "hinglish") || (already && plainest.lang === "en") ? "hinglish" : plainest.lang };
     if (want) { choices = null; words(said, "mine"); return ask(said.slice(0, query.maxLength), undefined, want.lang, "", want); }
-    // A short "yes" or "projects" doesn't change the language of the conversation.
-    const spoke = !sure ? heardIn(said) : sure.lang === "en" && plain.split(" ").length < 3 ? replyLang : replyIn(sure.lang, plain);
+    // One or two words, often misheard, don't change the language of the conversation.
+    const spoke = !sure ? heardIn(said) : plain.split(" ").length < 3 && (sure.lang === "en" || (previous && !ArcConverse.greet(plain, sure.lang).only)) ? replyLang : replyIn(sure.lang, plain);
     if (sure) replyLang = spoke;
     if (!sure && spoke === "en" && locale.value === "hi-IN") { // follow the visitor into English
       use("en-IN");
@@ -724,7 +744,8 @@ function createTalk() {
   }
   // Written answers sound like reading, so voice mode tells each topic in its own words.
   const aloud = (id, text) => {
-    const x = spokenLines?.[id], written = x && answerFor({ id }, replyLang);
+    const x = spokenLines?.[id], written = x && answerFor({ id }, replyLang), told = x?.[["en", "hi", "hinglish"].indexOf(replyLang)];
+    if (brief && told && written.length < told.length) return text; // a short question gets the shorter telling
     return x && text.endsWith(written) ? text.slice(0, -written.length) + x[["en", "hi", "hinglish"].indexOf(replyLang)] : text;
   };
   // These stories only make sense when told to the end.
@@ -743,7 +764,7 @@ function createTalk() {
     if (id) {
       // Most answers open the way a person would, unless a greeting already does.
       const open = ArcConverse.openers(replyLang);
-      if (!natural && answers % 3 !== 2 && !/^(?:Hello|Good |It’s |I’m |Namaste|Aapse|Main |Yeh |नमस्ते|आपसे|मैं |यह )/.test(text)) spoken = open[opened++ % open.length] + " " + spoken;
+      if (!natural && !brief && answers % 3 !== 2 && !/^(?:Hello|Good |It’s |I’m |Namaste|Aapse|Main |Yeh |नमस्ते|आपसे|मैं |यह )/.test(text)) spoken = open[opened++ % open.length] + " " + spoken;
       covered.add(id);
       // Every other answer ends with a natural next step. “Yes” is enough to take it.
       const next = profileTopics[id][5].split(" ").find((x) => !covered.has(x) && ArcConverse.invite(x, replyLang));
@@ -795,7 +816,7 @@ function createTalk() {
   }
   async function start() {
     if (on) return;
-    endMic(); speakStop(); mouth.ready(["en", "hinglish"].map((l) => ArcConverse.line("think", l))); getSpoken();
+    endMic(); speakStop(); mouth.ready(["en", "hinglish"].map((l) => ArcConverse.line("think", l))); getSpoken(); getEars();
     generation++; log.querySelectorAll(".arc-thinking").forEach((n) => n.remove());
     on = true; last = ""; choices = offer = null; answers = quiet = 0; met = false; covered.clear();
     lang.value = locale.value; if (locale.value === "hi-IN") replyLang = "hi";
@@ -838,6 +859,7 @@ function createTalk() {
   return {
     get on() { return on; }, get state() { return state; },
     start, stop, pause, say, answer, level, hold,
+    offer(id) { offer = id; }, // what a plain “yes” will mean
     think() { if (on) show("thinking"); }
   };
 }

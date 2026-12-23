@@ -1,0 +1,967 @@
+{"text": "tell me about mark zuckerberg", "intent": "off::celebrity", "lang": "en", "en": "tell me about Mark Zuckerberg", "hi": "टेल मी अबाउट मार्क जुकरबर्ग", "noise": "clean"}
+{"text": "zara bata development ka tareeka", "intent": "workflow", "lang": "hinglish", "en": "Jara Bata development Ka Tarika", "hi": "जरा बता डेवलपमेंट का तरीका", "noise": "clean"}
+{"text": "अच्छा फिर मिलेंगे", "intent": "off::chitchat", "lang": "hi", "en": "Achcha FIR milenge", "hi": "अच्छा फिर मिलेंगे", "noise": "clean"}
+{"text": "sales calls को analyse करने वाला project कौन सा है?", "intent": "intent", "lang": "hinglish", "en": "sales calls ko analyse karne wala project kaun sa hai", "hi": "सेल्स कॉल्स को एनालाइज करने वाला प्रोजेक्ट कौन सा है", "noise": "babble"}
+{"text": "achha gemini ya tum", "intent": "off::rival", "lang": "hinglish", "en": "Achcha Gemini Ya Tum", "hi": "अच्छा gemini यादव", "noise": "babble"}
+{"text": "मॉडल सिखाए हैं", "intent": "ml", "lang": "hi", "en": "model sikhaye Hain", "hi": "मॉडल सिखाए हैं", "noise": "clean"}
+{"text": "arc student housing wala", "intent": "intent", "lang": "hinglish", "en": "are student housing wala", "hi": "अरे स्टूडेंट हाउसिंग वाला", "noise": "fan"}
+{"text": "springboard ka experience", "intent": "infosys", "lang": "hinglish", "en": "springboard ka experience", "hi": "स्प्रिंगबोर्ड का एक्सपीरियंस", "noise": "clean"}
+{"text": "ek baat bata blockchain pe kya banaya", "intent": "carbon", "lang": "hinglish", "en": "ek baat bata blockchain per kya Banaya", "hi": "एक बात बता ब्लॉकचेन पर क्या बनाया", "noise": "fan"}
+{"text": "waise resume ki pdf chahiye", "intent": "resume", "lang": "hinglish", "en": "vaise resume ki PDF chahie", "hi": "वैसे रिज्यूम की पीडीएफ चाहिए", "noise": "clean"}
+{"text": "fashion images generate करने वाला project बताओ", "intent": "gan", "lang": "hinglish", "en": "fashion images generate karne wala project batao", "hi": "फैशन इमेज जनरेट करने वाला प्रोजेक्ट बताओ", "noise": "fan"}
+{"text": "पेशेवर अनुभव बताएं", "intent": "experience", "lang": "hi", "en": "peshewar Anubhav bataen", "hi": "पेशेवर अनुभव बताएं", "noise": "room"}
+{"text": "yaar khana chahie", "intent": "off::food", "lang": "hinglish", "en": "yaar khana chahie", "hi": "यार खाना चाहिए", "noise": "clean"}
+{"text": "पसंदीदा प्रोग्रामिंग भाषा", "intent": "stackpref", "lang": "hi", "en": "pasandida programming bhasha", "hi": "पसंदीदा प्रोग्रामिंग भाषा", "noise": "clean"}
+{"text": "वैसे डेटाबेस किसे कहते हैं", "intent": "off::techdef", "lang": "hi", "en": "vaise database Kise Kahate Hain", "hi": "वैसे डेटाबेस किसे कहते हैं", "noise": "clean"}
+{"text": "ये बताओ अभी किस पर ध्यान है", "intent": "learning", "lang": "hi", "en": "yah batao abhi kis per Dhyan hai", "hi": "यह बताओ अभी किस पर ध्यान है", "noise": "clean"}
+{"text": "ek baat bata bahut sahi bot", "intent": "off::compliment", "lang": "hinglish", "en": "ek baat bata bahut sahi Baat", "hi": "एक बात बात बहुत सही बात", "noise": "room"}
+{"text": "zara bata bug fix karo", "intent": "off::codehelp", "lang": "hinglish", "en": "Jara Bata bag fix karo", "hi": "जरा बता बाग फिक्स करो", "noise": "clean"}
+{"text": "kaam ke alawa kya karta hai", "intent": "hobbies", "lang": "hinglish", "en": "kam ke alava Kya Karta Hai", "hi": "काम के अलावा क्या करता है", "noise": "babble"}
+{"text": "एक सवाल है खाना चाहिए", "intent": "off::food", "lang": "hi", "en": "Ek Sawal Hai khana chahie", "hi": "एक सवाल है खाना चाहिए", "noise": "babble"}
+{"text": "wat is the square roto of 144", "intent": "off::math", "lang": "en", "en": "what is the square root of 144", "hi": "व्हाट इस द स्क्वायर रूट ऑफ़ 144", "noise": "clean"}
+{"text": "जरा बताना परीक्षा की वेबसाइट", "intent": "exam", "lang": "hi", "en": "Jara batana Pariksha ki website", "hi": "जरा बताना परीक्षा की वेबसाइट", "noise": "room"}
+{"text": "achha database ka experience kaisa", "intent": "backend", "lang": "hinglish", "en": "Achcha database ka experience Kaisa", "hi": "अच्छा डेटाबेस का एक्सपीरियंस कैसा", "noise": "clean"}
+{"text": "वैसे आलोचना कैसे लेते हैं", "intent": "feedback", "lang": "hi", "en": "vaise aalochana Kaise Lete Hain", "hi": "वैसे आलोचना कैसे लेते हैं", "noise": "room"}
+{"text": "hey fun facts abt archit", "intent": "hobbies", "lang": "en", "en": "hey fun facts are urgent", "hi": "हे फन फैक्ट्स अरे अर्जेंट", "noise": "room"}
+{"text": "ये बताओ समय पर काम कैसे करते हैं", "intent": "deadlines", "lang": "hi", "en": "yah batao Samay per kam kaise karte hain", "hi": "यह बताओ समय पर काम कैसे करते हैं", "noise": "clean"}
+{"text": "सुनो कितनी रेटिंग दोगे", "intent": "compare", "lang": "hi", "en": "Suno Kitni rating Doge", "hi": "सुनो कितनी रेटिंग दोगे", "noise": "clean"}
+{"text": "भविष्य में क्या बनना है", "intent": "goals", "lang": "hi", "en": "Bhavishya mein kya Badla hai", "hi": "भविष्य में क्या बदला है", "noise": "room"}
+{"text": "एपीआई की सीमा का क्या किया", "intent": "redesign", "lang": "hi", "en": "CBI ki Seema Ka Kya Kiya", "hi": "सीबीआई की सीमा का क्या किया", "noise": "phone"}
+{"text": "जरा बताना खुद बनाया है क्या", "intent": "proof", "lang": "hi", "en": "Jara batana Khud banaya hai kya", "hi": "जरा बताना खुद बनाया है क्या", "noise": "room"}
+{"text": "full time के लिए कब ready होगा?", "intent": "availability", "lang": "hinglish", "en": "full time ke liye kab ready hoga", "hi": "फुल टाइम के लिए कब रेडी होगा", "noise": "room"}
+{"text": "एक सवाल है पीडीएफ से आयाम", "intent": "ppap", "lang": "hi", "en": "Ek Sawal Hai PDF se aaya", "hi": "एक सवाल है पीडीएफ से आयाम", "noise": "phone"}
+{"text": "is he a team player", "intent": "personality", "lang": "en", "en": "is he a team player", "hi": "इस है ए टीम प्लेयर", "noise": "clean"}
+{"text": "ये assistant कैसे काम करता है?", "intent": "meta", "lang": "hinglish", "en": "yah assistant Kaise kam karta hai", "hi": "यह असिस्टेंट कैसे काम करता है", "noise": "clean"}
+{"text": "सैलरी की उम्मीद", "intent": "salary", "lang": "hi", "en": "salary ki ummid", "hi": "सैलानी की उम्मीद", "noise": "clean"}
+{"text": "koi app hai jo abhi use kar sakte hai", "intent": "shipped", "lang": "hinglish", "en": "Koi Aap hai jo abhi use kar sakte hain", "hi": "कोई आप है जो अभी उसे कर सकते हैं", "noise": "clean"}
+{"text": "उससे connect कैसे कर सकते हैं?", "intent": "contact", "lang": "hinglish", "en": "use connect kaise kar sakte hain", "hi": "उसे कनेक्ट कैसे कर सकते हैं", "noise": "clean"}
+{"text": "bhai earthquake wala dikha", "intent": "quake", "lang": "hinglish", "en": "bhai earthquake wala dikha", "hi": "भाई अर्थक्वेक वाला दिखा", "noise": "clean"}
+{"text": "मॉडल बनाने का अनुभव", "intent": "ml", "lang": "hi", "en": "model banane ka Anubhav", "hi": "मॉडल बनाने का अनुभव", "noise": "room"}
+{"text": "आगे क्या करना चाहेगा", "intent": "goals", "lang": "hi", "en": "aage kya karna chahega", "hi": "आगे क्या करना चाहेगा", "noise": "babble"}
+{"text": "which programming languages can he write", "intent": "skills", "lang": "en", "en": "which programming languages can you", "hi": "विच प्रोग्रामिंग लैंग्वेज कैन यू", "noise": "babble"}
+{"text": "bill gates kon hai", "intent": "off::celebrity", "lang": "hinglish", "en": "Bill Gates kaun hai", "hi": "बिल गेट्स कौन है", "noise": "clean"}
+{"text": "अच्छा मुश्किल बग कैसे ठीक किया", "intent": "challenge", "lang": "hi", "en": "Achcha Mushkil bag Kaise theek Kiya", "hi": "अच्छा मुश्किल बैग कैसे ठीक किया", "noise": "clean"}
+{"text": "उसकी सबसे बड़ी ताकत क्या है?", "intent": "strengths", "lang": "hi", "en": "uski Sabse Badi takat kya hai", "hi": "उसकी सबसे बड़ी ताकत क्या है", "noise": "clean"}
+{"text": "bhai kitni jaldi seekh lega", "intent": "adaptability", "lang": "hinglish", "en": "bhai Kitni jaldi Sikh Lega", "hi": "भाई कितनी जल्दी सीख लेगा", "noise": "clean"}
+{"text": "yaar linkdin ka pata", "intent": "linkedin", "lang": "hinglish", "en": "yaar LinkedIn Ka Pata", "hi": "यार लिंकडइन का पता", "noise": "clean"}
+{"text": "kaun ho aap arc", "intent": "meta", "lang": "hinglish", "en": "kaun ho aap", "hi": "कौन हो आप आए", "noise": "clean"}
+{"text": "carbon credits वाला project explain करो ना", "intent": "carbon", "lang": "hinglish", "en": "Carbon credits wala project explain karo na", "hi": "कार्बन क्रेडिट वाला प्रोजेक्ट एक्सप्लेन करो", "noise": "phone"}
+{"text": "blockchain pe kya banaya", "intent": "carbon", "lang": "hinglish", "en": "blockchain per kya Banaya", "hi": "ब्लॉकचेन पर क्या बनाया", "noise": "clean"}
+{"text": "How many companies has he worked for so far?", "intent": "experience", "lang": "en", "en": "how many companies has he work for so far", "hi": "हाउ मान्य कंपनी हस है वर्क पर सो फर", "noise": "room"}
+{"text": "mae fun of he", "intent": "humor", "lang": "en", "en": "MI phone", "hi": "मी फोन अभी", "noise": "clean"}
+{"text": "मिलकर कैसे काम करते हैं", "intent": "teamwork", "lang": "hi", "en": "Milkar Kaise kam Karte Hain", "hi": "मिलकर कैसे काम करते हैं", "noise": "babble"}
+{"text": "how would his friends describe him", "intent": "personality", "lang": "en", "en": "how would his friends describe him", "hi": "हाउ वुड है फ्रेंड्स डिस्क्राइब हम", "noise": "babble"}
+{"text": "वह किस जगह का है", "intent": "home", "lang": "hi", "en": "vah kis jagah ka hai", "hi": "वह किस जगह का है", "noise": "room"}
+{"text": "pressure में कैसे काम करता है?", "intent": "deadlines", "lang": "hinglish", "en": "pressure Mein Kaise kam karta hai", "hi": "प्रेशर में कैसे काम करता है", "noise": "clean"}
+{"text": "explain image alignment when photos are taken from different angles", "intent": "challenge", "lang": "en", "en": "explain image alignment when photos are taken from different angles", "hi": "एक्सप्लेन इमेज एलाइनमेंट व्हेन फोटोज अरे टेकन फ्रॉम डिफरेंट एंगल्स", "noise": "clean"}
+{"text": "rules kab use karte ho", "intent": "redesign", "lang": "hinglish", "en": "rules ka use karte ho", "hi": "रूल्स कब उसे करते हो", "noise": "room"}
+{"text": "koi product banaya hai jo live hai", "intent": "shipped", "lang": "hinglish", "en": "Koi product banaya hai jo live hai", "hi": "कोई प्रोडक्ट बनाया है जो लाइव है", "noise": "clean"}
+{"text": "API design का कितना experience है?", "intent": "backend", "lang": "hinglish", "en": "API design ka Kitna experience hai", "hi": "एपी डिजाइन का कितना एक्सपीरियंस है", "noise": "room"}
+{"text": "यह पोर्टफोलियो किसका है", "intent": "intro", "lang": "hi", "en": "yah portfolio Kiska hai", "hi": "यह पोर्टफोलियो किसका है", "noise": "phone"}
+{"text": "number of projects", "intent": "projects", "lang": "en", "en": "number of project", "hi": "नंबर ऑफ़ प्रोजेक्ट", "noise": "phone"}
+{"text": "कौन हैं ये अर्चित गुप्ता", "intent": "intro", "lang": "hi", "en": "Kaun Hai yah Ajit Gupta", "hi": "कौन है यह अजीत गुप्ता", "noise": "clean"}
+{"text": "what is his biggest accomplishment so far", "intent": "proud", "lang": "en", "en": "accomplishment", "hi": "अकांप्लिशमेंट", "noise": "phone"}
+{"text": "अच्छा सार्वजनिक रिपॉजिटरी", "intent": "github", "lang": "hi", "en": "Achcha sarvjanik Re", "hi": "अच्छा सार्वजनिक रे", "noise": "phone"}
+{"text": "main preference kis job ki hai", "intent": "goals", "lang": "hinglish", "en": "main preference kis job ki hai", "hi": "मैं प्रेफरेंस कि जब की है", "noise": "fan"}
+{"text": "उसका घर कहाँ है?", "intent": "home", "lang": "hi", "en": "Uska Ghar kahan hai", "hi": "उसका घर कहां है", "noise": "clean"}
+{"text": "kaunse model use kiye hain", "intent": "ml", "lang": "hinglish", "en": "kaun se model use Kiye Hain", "hi": "कौन से मॉडल उसे किए हैं", "noise": "clean"}
+{"text": "सुनो कर्सर इस्तेमाल करते हैं", "intent": "workflow", "lang": "hi", "en": "Suno kar Sar istemal Karte Hain", "hi": "सुनो कर कर इस्तेमाल करते हैं", "noise": "room"}
+{"text": "exam module में duplicate submit को कैसे handle किया?", "intent": "exam", "lang": "hinglish", "en": "exam model mein submit ko kaise handle Kiya", "hi": "एग्जाम माजुल में सबमिट को कैसे हैंडल किया", "noise": "phone"}
+{"text": "khaas kya hai", "intent": "strengths", "lang": "hinglish", "en": "Khas kya hai", "hi": "खास क्या है", "noise": "babble"}
+{"text": "quick question wat is the meaning of life", "intent": "off::life", "lang": "en", "en": "question mark is the meaning of life", "hi": "क्वेश्चन मार्क इस द मीनिंग ऑफ़ लाइफ", "noise": "clean"}
+{"text": "गिटहब प्रोफाइल भेजिए", "intent": "github", "lang": "hi", "en": "GitHub profile bhejiye", "hi": "गिठूब प्रोफाइल भेजिए", "noise": "clean"}
+{"text": "ghar se kam karega", "intent": "workmode", "lang": "hinglish", "en": "Ghar Se Kam Karega", "hi": "घर से काम करेगा", "noise": "clean"}
+{"text": "जरा बताना रिज्यूमे डाउनलोड करना है", "intent": "resume", "lang": "hi", "en": "Jara batana resume download karna hai", "hi": "जरा बताना रिज्यूम डाउनलोड करना है", "noise": "babble"}
+{"text": "लोगों को दिशा कैसे देता है", "intent": "leadership", "lang": "hi", "en": "Logon Ko Disha Kaise deta hai", "hi": "लोगों को दिशा कैसे देता है", "noise": "clean"}
+{"text": "frontend भी आता है या सिर्फ backend?", "intent": "skills", "lang": "hinglish", "en": "frontend bhi aata hai ya sirf Vakil", "hi": "फ्रंट-एंड भी आता है या सिर्फ पटेल", "noise": "room"}
+{"text": "MSG Technologies कब join किया था?", "intent": "msg", "lang": "hinglish", "en": "MSG Technologies kab join kiya tha", "hi": "एमएसजी टेक्नोलॉजी कब ज्वाइन किया था", "noise": "clean"}
+{"text": "stack badal sakta hai", "intent": "adaptability", "lang": "hinglish", "en": "start Badal sakta hai", "hi": "क्या बदल सकता है", "noise": "fan"}
+{"text": "quick question minting credits on blockchani", "intent": "carbon", "lang": "en", "en": "Christian Wedding", "hi": "प्रिकॉशन मीनिंग", "noise": "clean"}
+{"text": "github profile bhej", "intent": "github", "lang": "hinglish", "en": "GitHub profile bhej", "hi": "गिठूब प्रोफाइल भेज", "noise": "clean"}
+{"text": "which applications can i try", "intent": "projects", "lang": "en", "en": "which applications can I drive", "hi": "विच एप्लीकेशंस कैन ई ड्राइव", "noise": "room"}
+{"text": "सड़क की जांच वाला काम", "intent": "road", "lang": "hi", "en": "Sadak ki jaanch wala kam", "hi": "सारंग की जांच वाला काम", "noise": "room"}
+{"text": "do you have feelings", "intent": "off::botlife", "lang": "en", "en": "do you have feelings", "hi": "दो यू हैव फीलींगस", "noise": "phone"}
+{"text": "टीम में क्यों लें", "intent": "hire", "lang": "hi", "en": "team", "hi": "टीम में", "noise": "babble"}
+{"text": "percentage या CGPA क्या है उसकी?", "intent": "education", "lang": "hinglish", "en": "percentage ya CGPA kya hai uski", "hi": "परसेंटेज या सीपीए क्या है उसकी", "noise": "room"}
+{"text": "वो कितनी languages बोल लेता है?", "intent": "speech", "lang": "hinglish", "en": "Tu Kitni languages bol leta hai", "hi": "तू कितनी लैंग्वेज बोल लेता है", "noise": "clean"}
+{"text": "arc khud ko kaunsa project pasand", "intent": "favorite", "lang": "hinglish", "en": "Har Khud Ko kaun sa project Pasand", "hi": "हर खुद को कौन सा प्रोजेक्ट पसंद", "noise": "room"}
+{"text": "what to watch on netflix", "intent": "off::entertainment", "lang": "en", "en": "what to watch on Netflix", "hi": "व्हाट टू वॉच ओं नेटफ्लिक्स", "noise": "phone"}
+{"text": "उसने AI field क्यों choose की?", "intent": "whyai", "lang": "hinglish", "en": "usne airfield Kyon Chus ki", "hi": "उसने और फूल क्यों कस की", "noise": "clean"}
+{"text": "resume का link दे दो please", "intent": "resume", "lang": "hinglish", "en": "resume ka link de do please", "hi": "रिज्यूम का लिंक दे दो प्लीज", "noise": "room"}
+{"text": "hackathons में उसकी rank क्या आई थी?", "intent": "hackathons", "lang": "hinglish", "en": "hair cutting Mein uski rank kya I thi", "hi": "पाकिस्तान में उसकी रैंक क्या आई थी", "noise": "fan"}
+{"text": "aajkal kidhar rehte ho", "intent": "home", "lang": "hinglish", "en": "aajkal Kidhar Rahte Ho", "hi": "आजकल किधर रहते हो", "noise": "babble"}
+{"text": "क्या वे एंड्रॉइड ऐप बनाते हैं", "intent": "skillgap", "lang": "hi", "en": "kya abhi Android app banate hain", "hi": "क्या अभी एंड्राइड ऐप बनाते हैं", "noise": "fan"}
+{"text": "एक सवाल है इन्फोसिस में क्या सीखा", "intent": "infosys", "lang": "hi", "en": "Ek Sawal Hai Infosys mein kya Sikha", "hi": "एक सवाल है इन्फोसिस में क्या सीखा", "noise": "clean"}
+{"text": "दोबारा बनाना हो तो क्या change करेगा?", "intent": "redesign", "lang": "hinglish", "en": "Dobara banana ho to", "hi": "दोबारा बनाना हो तो क्या", "noise": "phone"}
+{"text": "ये बताओ कुछ नहीं आता तुम्हें", "intent": "off::insult", "lang": "hi", "en": "yah batao Kuchh Nahin Aata Tumhen", "hi": "यह बताओ कुछ नहीं आता तुम्हें", "noise": "babble"}
+{"text": "वैसे किस बात पर गर्व है", "intent": "proud", "lang": "hi", "en": "vaise kis baat per Garv hai", "hi": "वैसे किस बात पर गर्व है", "noise": "clean"}
+{"text": "sense of humor", "intent": "humor", "lang": "en", "en": "sense of humour", "hi": "सेंस ऑफ़ ह्यूमर", "noise": "babble"}
+{"text": "एक सवाल है सीखने की गति", "intent": "adaptability", "lang": "hi", "en": "Ek Sawal hai sikhane ki gati", "hi": "एक सवाल है सीखने की गति", "noise": "room"}
+{"text": "किन प्रतियोगिताओं में हिस्सा लिया", "intent": "hackathons", "lang": "hi", "en": "kin pratiyogitaon mein hissa liya", "hi": "किन प्रतियोगिताओं में हिस्सा लिया", "noise": "room"}
+{"text": "arc which camra to buy", "intent": "off::shopping", "lang": "en", "en": "at which Camera to buy", "hi": "एट विच कैमरा तो बाय", "noise": "clean"}
+{"text": "duniya mein kitne desh hain", "intent": "off::trivia", "lang": "hinglish", "en": "Duniya Mein Kitne desh hain", "hi": "दुनिया में कितने देश हैं", "noise": "room"}
+{"text": "आर्क धन्यवाद दोस्त", "intent": "thanks", "lang": "hi", "en": "Ark dhanyvad dost", "hi": "अर्क धन्यवाद दोस्त", "noise": "clean"}
+{"text": "कब एआई की जगह नियम इस्तेमाल किए", "intent": "redesign", "lang": "hi", "en": "kab AI ki jagah Niyam istemal kiye", "hi": "कब आई की जगह नियम इस्तेमाल किया", "noise": "clean"}
+{"text": "ये बताओ दुनिया में क्या हुआ", "intent": "off::news", "lang": "hi", "en": "yah batao Duniya Mein Kya Hua", "hi": "यह बताओ दुनिया में क्या हुआ", "noise": "fan"}
+{"text": "kitne days mein join kar sakte ho", "intent": "availability", "lang": "hinglish", "en": "kitne Desh Mein join kar sakte ho", "hi": "कितने डेज में ज्वाइन कर सकते हो", "noise": "fan"}
+{"text": "काम का माहौल कैसा हो", "intent": "culture", "lang": "hi", "en": "Ganga mahaul kaisa hai", "hi": "राम का माहौल कैसा हो", "noise": "babble"}
+{"text": "is he open to internships now", "intent": "availability", "lang": "en", "en": "easy open to internships now", "hi": "इसी ओपन टू इंटर्नशिप नो", "noise": "clean"}
+{"text": "what was his hardest challenge", "intent": "challenge", "lang": "en", "en": "what was his hardest challenge", "hi": "व्हाट वास है हरदेस्ट चलेंगे", "noise": "room"}
+{"text": "i want a pet", "intent": "off::general", "lang": "en", "en": "I want", "hi": "आई वांट", "noise": "clean"}
+{"text": "testing कैसे करता है अपने code की?", "intent": "testing", "lang": "hinglish", "en": "testing Kaise karta hai apni code", "hi": "टेस्टिंग कैसे करता है अपनी कोड", "noise": "babble"}
+{"text": "choosing between rules and a model", "intent": "redesign", "lang": "en", "en": "choosing between rules and a model", "hi": "चूसिंग बिटवीन रूल्स एंड ए मॉडल", "noise": "clean"}
+{"text": "has he worked as a pm", "intent": "productexp", "lang": "en", "en": "as", "hi": "स ह कद स ए म", "noise": "room"}
+{"text": "road inspection वाले project में AI का क्या use है?", "intent": "road", "lang": "hinglish", "en": "Road inspection wale project Mein air ka kya use hai", "hi": "रोड इंस्पेक्शन वाले प्रोजेक्ट में आई का क्या उसे है", "noise": "clean"}
+{"text": "Angular आता है उसको?", "intent": "skillgap", "lang": "hinglish", "en": "angular aata hai usko", "hi": "एंगुलर आता है उसको", "noise": "clean"}
+{"text": "sed linkedin url", "intent": "linkedin", "lang": "en", "en": "Set link in url", "hi": "सेट लिंक इन यूआरएल", "noise": "phone"}
+{"text": "where does he see himself", "intent": "founder", "lang": "en", "en": "your does he see himself", "hi": "योर दोएस हे से हिमसेल्फ", "noise": "fan"}
+{"text": "एक सवाल है उसे क्या रोमांचक लगता है", "intent": "interests", "lang": "hi", "en": "Ek Sawal hai use kya romanchak lagta hai", "hi": "एक सवाल है उसे क्या रोमांचक लगता है", "noise": "room"}
+{"text": "hey world nesw", "intent": "off::news", "lang": "en", "en": "a bird nest", "hi": "ए बर्ड नेस्ट", "noise": "phone"}
+{"text": "who employs him right now", "intent": "msg", "lang": "en", "en": "who employees him right now", "hi": "हो एम्पलाइज हम राइट नाउ", "noise": "clean"}
+{"text": "github contribution count", "intent": "activity", "lang": "en", "en": "I have contribution can", "hi": "आई हैव कंट्रीब्यूशन कैन", "noise": "babble"}
+{"text": "सुनो भूकंप पर क्या बनाया", "intent": "quake", "lang": "hi", "en": "Suno Bhukamp per kya Banaya", "hi": "सुनो भूकंप पर क्या बनाया", "noise": "clean"}
+{"text": "How many years of experience does he have?", "intent": "experience", "lang": "en", "en": "how many years of experience does he have", "hi": "हाउ मान्य ईयर्स का एक्सपीरियंस दोएस हे हैव", "noise": "clean"}
+{"text": "turn off the light", "intent": "off::general", "lang": "en", "en": "turn off the light", "hi": "टर्न ऑफ द लाइट", "noise": "clean"}
+{"text": "सुनो चाय कैसे बनाते हैं", "intent": "off::food", "lang": "hi", "en": "Suno chai kaise banate hain", "hi": "सुनो चाय कैसे बनाते हैं", "noise": "clean"}
+{"text": "give one example of a shipped student feature", "intent": "shipped", "lang": "en", "en": "give one example of a ship student feature", "hi": "गिव वन एग्जांपल ऑफ़ अ शिप स्टूडेंट फीचर", "noise": "clean"}
+{"text": "aur india se bahar", "intent": "workmode", "lang": "hinglish", "en": "aur India Se Bahar", "hi": "और इंडिया से बाहर", "noise": "babble"}
+{"text": "what does he value in a team", "intent": "culture", "lang": "en", "en": "what does he value in a team", "hi": "व्हाट दोएस हे वैल्यू इन ए टीम", "noise": "room"}
+{"text": "naya kya sikha", "intent": "learning", "lang": "hinglish", "en": "naya kya Sikha", "hi": "नया क्या सीखा", "noise": "room"}
+{"text": "PostgreSQL पे काम किया है उसने?", "intent": "backend", "lang": "hinglish", "en": "post SQL per kam kiya hai usne", "hi": "पोस्ट एसक्यूएल पर काम किया है उसने", "noise": "fan"}
+{"text": "whereabouts is his hometown", "intent": "home", "lang": "en", "en": "where Birds is his home town", "hi": "वेयर बर्ड्स इस है होम टाउन", "noise": "clean"}
+{"text": "arc tough problem kya thi", "intent": "challenge", "lang": "hinglish", "en": "art of problem kya thi", "hi": "आर्ट का प्रॉब्लम क्या थी", "noise": "babble"}
+{"text": "drawing se report kaise", "intent": "ppap", "lang": "hinglish", "en": "drawing save report Kaise", "hi": "ड्राइंग सेव रिपोर्ट कैसे", "noise": "babble"}
+{"text": "क्या उन्हें पायथन आता है", "intent": "skills", "lang": "hi", "en": "kya unhen Python Aata Hai", "hi": "क्या उन्हें पाइथन आता है", "noise": "phone"}
+{"text": "उसका hometown कौन सा है?", "intent": "home", "lang": "hinglish", "en": "uska hometown kaun sa hai", "hi": "उसका होमटाउन कौन सा है", "noise": "clean"}
+{"text": "उसका behaviour कैसा है लोगों के साथ?", "intent": "personality", "lang": "hinglish", "en": "uska behaviour kaisa hai Logon ke sath", "hi": "उसका बिहेवियर कैसा है लोगों के साथ", "noise": "fan"}
+{"text": "which coding events did he enter", "intent": "hackathons", "lang": "en", "en": "which coding events did he", "hi": "विच कोडिंग इवेंट्स डिड है", "noise": "phone"}
+{"text": "अच्छा अर्चित का अपना योगदान क्या था", "intent": "ownership", "lang": "hi", "en": "Achcha Archit ka Apna yogdan kya tha", "hi": "अच्छा अर्चित का अपना योगदान क्या था", "noise": "clean"}
+{"text": "क्या वे कभी असफल हुए", "intent": "failure", "lang": "hi", "en": "kya Ve Kabhi asafal hue", "hi": "क्या वे कभी असफल हुए", "noise": "babble"}
+{"text": "सीखने की गति", "intent": "adaptability", "lang": "hi", "en": "sikhane ki gati", "hi": "सीखने की गति", "noise": "fan"}
+{"text": "how did he handle being late on delivery", "intent": "deadlines", "lang": "en", "en": "how did he handle being late on delivery", "hi": "हाउ डिड हे हैंडल बेंगल ओं डिलीवरी", "noise": "clean"}
+{"text": "अभी उपलब्ध हैं क्या", "intent": "availability", "lang": "hi", "en": "abhi uplabdh hai kya", "hi": "अभी उपलब्ध है क्या", "noise": "room"}
+{"text": "why pick ai over other fields", "intent": "whyai", "lang": "en", "en": "my pic AI over other fields", "hi": "माय पिक आई वर अदर फील्ड्स", "noise": "babble"}
+{"text": "LinkedIn profile है क्या उसकी?", "intent": "linkedin", "lang": "hinglish", "en": "link in profile Hai Kya Uski", "hi": "लिंक इन प्रोफाइल है क्या उसकी", "noise": "clean"}
+{"text": "so trasnlate this", "intent": "off::utility", "lang": "en", "en": "for translate this", "hi": "पर ट्रांसलेट दिस", "noise": "fan"}
+{"text": "अच्छा गिटहब गतिविधि", "intent": "activity", "lang": "hi", "en": "Achcha guitar gatividhi", "hi": "अच्छा गिटार गतिविधि", "noise": "babble"}
+{"text": "कोई project जो अकेले handle किया हो?", "intent": "ownership", "lang": "hinglish", "en": "Koi project Jo Akele handle kiya ho", "hi": "कोई प्रोजेक्ट जो अकेले हैंडल किया हो", "noise": "fan"}
+{"text": "ये बताओ आगे की योजना बताओ", "intent": "founder", "lang": "hi", "en": "yah batao Aage Ki Yojana batao", "hi": "यह बताओ आगे की योजना बताओ", "noise": "clean"}
+{"text": "wat socks should i buy", "intent": "off::money", "lang": "en", "en": "what song should I buy", "hi": "व्हाट सॉन्ग शोल्ड ई बाय", "noise": "room"}
+{"text": "isne banaya kya", "intent": "projects", "lang": "hinglish", "en": "kisne banaya kya", "hi": "किसने बनाया क्या", "noise": "room"}
+{"text": "कितने projects complete किए हैं इसने?", "intent": "projects", "lang": "hinglish", "en": "kitne projects complete Kiye Hain isane", "hi": "कितने प्रोजेक्ट्स कंप्लीट किए हैं इसने", "noise": "room"}
+{"text": "सुनो खाली समय", "intent": "hobbies", "lang": "hi", "en": "Suno Khali Samay", "hi": "सुनो खाली समय", "noise": "room"}
+{"text": "kaunsa design decision galat nikla", "intent": "failure", "lang": "hinglish", "en": "kaun sa design yah batao yadgar Jeet", "hi": "कौन सा डिजाइन यह बताओ यादगार जीत", "noise": "fan"}
+{"text": "quick question how r u doing", "intent": "off::chitchat", "lang": "en", "en": "quick question how are you doing", "hi": "क्विक क्वेश्चन हाउ आर यू डूइंग", "noise": "clean"}
+{"text": "आर्क फैशन का मॉडल", "intent": "gan", "lang": "hi", "en": "Ark fashion ka model", "hi": "अर्क फैशन का मॉडल", "noise": "clean"}
+{"text": "achha linkedin profile dikha", "intent": "linkedin", "lang": "hinglish", "en": "Achcha link in profile dikha", "hi": "अच्छा लिंक इन प्रोफाइल दिखा", "noise": "phone"}
+{"text": "जरा बताना दुनिया में कितने देश हैं", "intent": "off::trivia", "lang": "hi", "en": "Jara batana Duniya Mein Kitne", "hi": "जरा बताना दुनिया में कितने", "noise": "phone"}
+{"text": "what's an aera Archit needs to improve", "intent": "weakness", "lang": "en", "en": "what's an error urgent needs to improve", "hi": "व्हाट'एस एन एरर अर्जेंट नीड्स टू इंप्रूव", "noise": "room"}
+{"text": "ek baat bata kahan se start kiya", "intent": "journey", "lang": "hinglish", "en": "ek baat bata kahan se start Kiya", "hi": "एक बात बता कहां से स्टार्ट किया", "noise": "clean"}
+{"text": "कोई अच्छी web series बताओ", "intent": "off::entertainment", "lang": "hinglish", "en": "koi acchi web series batao", "hi": "कोई अच्छी वेब सीरीज बताओ", "noise": "babble"}
+{"text": "career का goal क्या है उसका?", "intent": "goals", "lang": "hinglish", "en": "Kabir ka Gol Kya Hai Uska", "hi": "कबीर का गोल क्या है उसका", "noise": "clean"}
+{"text": "एक सवाल है रिज़्यूमे की प्रति मिलेगी", "intent": "resume", "lang": "hi", "en": "Ek Sawal Hai resume ki Prati milegi", "hi": "एक सवाल है रिज्यूम की प्रति मिलेगी", "noise": "phone"}
+{"text": "एक प्रोग्राम बना दो", "intent": "off::codehelp", "lang": "hi", "en": "Ek program banaa do", "hi": "एक प्रोग्राम बना दो", "noise": "fan"}
+{"text": "hackathon jeeta kya", "intent": "hackathons", "lang": "hinglish", "en": "Decathlon Jita kya", "hi": "पैकेजिंग जीत क्या", "noise": "room"}
+{"text": "tell us about a setback", "intent": "failure", "lang": "en", "en": "how is about", "hi": "हाउ इस अबाउट", "noise": "clean"}
+{"text": "एआई में जाने का कारण", "intent": "whyai", "lang": "hi", "en": "Pyar Mein jaane ka Karan", "hi": "प्यार में जाने का कारण", "noise": "babble"}
+{"text": "sadak wale project ka demo", "intent": "road", "lang": "hinglish", "en": "shehad wali project ka demo", "hi": "शहर वाली प्रोजेक्ट का डेमो", "noise": "clean"}
+{"text": "जॉइन कब करेगा नई कंपनी में", "intent": "availability", "lang": "hi", "en": "join kab Karega Nahin company mein", "hi": "ज्वाइन कब करेगा नहीं कंपनी में", "noise": "babble"}
+{"text": "ये बताओ बड़ी कंपनी या स्टार्टअप", "intent": "culture", "lang": "hi", "en": "yah batao Badi company ya start", "hi": "यह बताओ बड़ी कंपनी या स्टार्टअप", "noise": "fan"}
+{"text": "कार्बनएक्स की कहानी", "intent": "carbon", "lang": "hi", "en": "carbonics ki kahani", "hi": "कार्बनिक की कहानी", "noise": "babble"}
+{"text": "आर्क होटल ढूंढो", "intent": "off::travel", "lang": "hi", "en": "Ark Hotel dhundho", "hi": "अर्क होटल ढूंढो", "noise": "clean"}
+{"text": "motivation kaha se aati hai", "intent": "interests", "lang": "hinglish", "en": "motivation kahan se Aati Hai", "hi": "मोटिवेशन कहां से आती है", "noise": "babble"}
+{"text": "ये बताओ एल्गोरिदम का अभ्यास", "intent": "coding", "lang": "hi", "en": "yah batao algoridam ka Abhyas", "hi": "यह बताओ एल्गोरिथम का अभ्यास", "noise": "clean"}
+{"text": "carbon credit tokens", "intent": "carbon", "lang": "en", "en": "carbon Credit tokens", "hi": "कार्बन क्रेडिट टोकेंस", "noise": "fan"}
+{"text": "kya aap bhi insaan hain", "intent": "off::botlife", "lang": "hinglish", "en": "Kya Aap Bhi Insan Hain", "hi": "क्या आप भी इंसान हैं", "noise": "room"}
+{"text": "कॉलेज का नाम", "intent": "education", "lang": "hi", "en": "college ka naam", "hi": "कॉलेज का नाम", "noise": "phone"}
+{"text": "coding kya kya aati h", "intent": "skills", "lang": "hinglish", "en": "coding kya kya Aati Hai", "hi": "कोडिंग क्या क्या आता है", "noise": "fan"}
+{"text": "अच्छा पसंदीदा भाषा", "intent": "stackpref", "lang": "hi", "en": "Achcha pasandida bhasha", "hi": "अच्छा पसंदीदा भाषा", "noise": "fan"}
+{"text": "bilkul akele shuru karke kya deliver kiya", "intent": "ownership", "lang": "hinglish", "en": "bilkul Akele Shuru Karke kya deliver Kiya", "hi": "बिल्कुल अकेले शुरू करके क्या डिलीवर किया", "noise": "room"}
+{"text": "सुनो संदेश कहाँ भेजें", "intent": "contact", "lang": "hi", "en": "Suno Sandesh kahan bheje", "hi": "सुनो संदेश कहां भेजें", "noise": "phone"}
+{"text": "हमारी company को उससे क्या फायदा होगा?", "intent": "hire", "lang": "hinglish", "en": "Hamari company ko usse kya fayda hoga", "hi": "हमारी कंपनी को उससे क्या फायदा होगा", "noise": "clean"}
+{"text": "does he collaborate well", "intent": "teamwork", "lang": "en", "en": "does he collaborate well", "hi": "दोएस हे कोलैबोरेट वेल", "noise": "room"}
+{"text": "उसका main project कौन सा है और बाकी क्या हैं?", "intent": "projects", "lang": "hinglish", "en": "uska main project kaun sa hai aur Baki kya hai", "hi": "उसका मैं प्रोजेक्ट कौन सा है और बाकी क्या है", "noise": "clean"}
+{"text": "कितना वेतन चाहिए", "intent": "salary", "lang": "hi", "en": "Kitna vetan chahie", "hi": "कितना वेतन चाहिए", "noise": "clean"}
+{"text": "इंटरव्यू के लिए समय निर्धारित करना है", "intent": "interview", "lang": "hi", "en": "interview ke liye Samay nirdharit karna hai", "hi": "इंटरव्यू के लिए समय निर्धारित करना है", "noise": "fan"}
+{"text": "college or university name", "intent": "education", "lang": "en", "en": "college or university name", "hi": "कॉलेज और यूनिवर्सिटी नेम", "noise": "clean"}
+{"text": "what is his own product", "intent": "personal", "lang": "en", "en": "what is his own product", "hi": "बट थिस इस ऑन प्रोडक्ट", "noise": "fan"}
+{"text": "model ko kitni baar call karta hai", "intent": "redesign", "lang": "hinglish", "en": "model ko Kitni bar call karta hai", "hi": "मॉडल को कितनी बार कॉल करता है", "noise": "clean"}
+{"text": "yaar zindagi ka matlab", "intent": "off::life", "lang": "hinglish", "en": "yaar Jindagi Ka Matlab", "hi": "यार जिंदगी का मतलब", "noise": "fan"}
+{"text": "university living mvp", "intent": "intent", "lang": "en", "en": "University living MVP", "hi": "यूनिवर्सिटी लिविंग एमपी", "noise": "phone"}
+{"text": "is he a genius", "intent": "compare", "lang": "en", "en": "Kaisi engineers", "hi": "कैसी इंजीनियर", "noise": "fan"}
+{"text": "waise thanks yaar", "intent": "thanks", "lang": "hinglish", "en": "vaise thanks yaar", "hi": "वैसे थैंक्स यार", "noise": "phone"}
+{"text": "चैनल कैसे जुड़ते हैं", "intent": "video", "lang": "hi", "en": "channel Kaise jute Hain", "hi": "चैनल कैसे जोड़ते हैं", "noise": "clean"}
+{"text": "अभी तक कहाँ काम किया", "intent": "experience", "lang": "hi", "en": "abhi tak kahan kam Kiya", "hi": "अभी तक कहां काम किया", "noise": "clean"}
+{"text": "उससे कोई mistake हुई है क्या project में?", "intent": "failure", "lang": "hinglish", "en": "usse Koi mistake Hui Hai Kya Park mein", "hi": "उससे कोई मिस्टेक हुई है क्या पार्क में", "noise": "room"}
+{"text": "Since when has he been at MSG?", "intent": "msg", "lang": "en", "en": "Sajjan app MSG", "hi": "सज्जन अप एमएसजी", "noise": "room"}
+{"text": "वैसे इसकी टांग खींचो", "intent": "humor", "lang": "hi", "en": "vaise iski Tang khincho", "hi": "वैसे इसकी टांग खींचे", "noise": "clean"}
+{"text": "thank you भाई बहुत अच्छा बताया", "intent": "thanks", "lang": "hinglish", "en": "thank u bhai bahut Achcha bataya", "hi": "थैंक यू भाई बहुत अच्छा बताया", "noise": "fan"}
+{"text": "what's his long term ambition", "intent": "founder", "lang": "en", "en": "what is long term ambition", "hi": "व्हाट इस लॉन्ग टर्म एंबीशन", "noise": "fan"}
+{"text": "joke suna de", "intent": "off::creative", "lang": "hinglish", "en": "joke Suna De", "hi": "जोक सुना दे", "noise": "clean"}
+{"text": "सुनो बारिश कब होगी", "intent": "off::weather", "lang": "hi", "en": "Suno Barish kab Hogi", "hi": "सुनो बारिश कब होगी", "noise": "fan"}
+{"text": "can he learn new technologies quickly", "intent": "adaptability", "lang": "en", "en": "can he learn new technologies quickly", "hi": "कैन वी लर्न न्यू टेक्नोलॉजी क्विकली", "noise": "clean"}
+{"text": "आजकल क्या काम चल रहा है", "intent": "msg", "lang": "hi", "en": "aajkal Kya Kam chal raha hai", "hi": "आजकल क्या काम चल रहा है", "noise": "babble"}
+{"text": "खरीदारी कहाँ करूं", "intent": "off::shopping", "lang": "hi", "en": "kharidari Kaha karo", "hi": "खरीदारी कहा करो", "noise": "room"}
+{"text": "yaar match kaun jeeta", "intent": "off::sports", "lang": "hinglish", "en": "yaar match Kaun Jita", "hi": "यार मैच कौन जीता", "noise": "clean"}
+{"text": "zara bata ctc chahiye kitna", "intent": "salary", "lang": "hinglish", "en": "Jara Bata CTC chahie Kitna", "hi": "जरा बता सीटीसी चाहिए कितना", "noise": "room"}
+{"text": "waise lead kar sakta h", "intent": "leadership", "lang": "hinglish", "en": "vaise lead kar sakta hai", "hi": "वैसे लीड कर सकता है", "noise": "clean"}
+{"text": "yaar CMA wala platform", "intent": "exam", "lang": "hinglish", "en": "yaar CMA wala platform", "hi": "यार मा वाला प्लेटफार्म", "noise": "clean"}
+{"text": "वैसे समय बताओ", "intent": "off::utility", "lang": "hi", "en": "vaise Samay batao", "hi": "वैसे समय बताओ", "noise": "clean"}
+{"text": "ek baat bata main projects ke alawa kuch", "intent": "side", "lang": "hinglish", "en": "ek baat bata main projects ke alava Kuchh", "hi": "एक बात बता मैं प्रोजेक्ट्स के अलावा कुछ", "noise": "phone"}
+{"text": "जरा बताना अलग से क्या बनाया", "intent": "side", "lang": "hi", "en": "Jara batana alag se kya Banaya", "hi": "जरा बताना अलग से क्या बनाया", "noise": "clean"}
+{"text": "iska naam kya hai", "intent": "intro", "lang": "hinglish", "en": "iska naam kya hai", "hi": "इसका नाम क्या है", "noise": "babble"}
+{"text": "कोई live product बनाया है जो लोग use करते हों?", "intent": "shipped", "lang": "hinglish", "en": "Koi life product banaya hai jo log use karte ho", "hi": "कोई लाइफ प्रोडक्ट बनाया है जो लोग उसे करते हो", "noise": "clean"}
+{"text": "explain machine learning to me", "intent": "off::techdef", "lang": "en", "en": "explain machine learning tummy", "hi": "एक्सप्लेन मशीन लर्निंग टमी", "noise": "clean"}
+{"text": "does he pick up frameworks quickly", "intent": "adaptability", "lang": "en", "en": "quick", "hi": "क्विक", "noise": "fan"}
+{"text": "rehta kidhar h", "intent": "home", "lang": "hinglish", "en": "rahata kidhar hai", "hi": "", "noise": "fan"}
+{"text": "उसके कितने resume हैं?", "intent": "resume", "lang": "hinglish", "en": "Uske kitne resume hai", "hi": "", "noise": "room"}
+{"text": "quick question cricket socres", "intent": "off::sports", "lang": "en", "en": "quick Western cricket showcase", "hi": "बिग वेस्टर्न क्रिकेट शोकेस", "noise": "room"}
+{"text": "where is france", "intent": "off::trivia", "lang": "en", "en": "there is point", "hi": "तेरे इस पॉइंट", "noise": "fan"}
+{"text": "coding के अलावा क्या करता है?", "intent": "hobbies", "lang": "hinglish", "en": "coding ke alava Kya Karta Hai", "hi": "कोडिंग के अलावा क्या करता है", "noise": "room"}
+{"text": "खुद बनाया है क्या", "intent": "proof", "lang": "hi", "en": "Khud banaya hai kya", "hi": "खुद बनाया है क्या", "noise": "clean"}
+{"text": "waise springboard ka experience", "intent": "infosys", "lang": "hinglish", "en": "vaise springboard ka experience", "hi": "वैसे स्प्रिंगबोर्ड का एक्सपीरियंस", "noise": "clean"}
+{"text": "preferred coding tools", "intent": "stackpref", "lang": "en", "en": "perfect coding tools", "hi": "प्रेफर्ड कोडिंग टूल्स", "noise": "clean"}
+{"text": "वैसे वीडियो वाली साइट", "intent": "video", "lang": "hi", "en": "vaise video wali shayari", "hi": "वैसे वीडियो वाली शायरी", "noise": "clean"}
+{"text": "अपनी company शुरू करेगा क्या वो?", "intent": "founder", "lang": "hinglish", "en": "apni company Shuru Karega kya vah", "hi": "अपनी कंपनी शुरू करेगा क्या वह", "noise": "phone"}
+{"text": "क्या उनमें प्रोडक्ट की समझ है", "intent": "productexp", "lang": "hi", "en": "kya unhen product ki samajh hai", "hi": "क्या उनमें प्रोडक्ट की समझ है", "noise": "fan"}
+{"text": "wo kya karta", "intent": "msg", "lang": "hinglish", "en": "vah Kya Karta Hai", "hi": "वह क्या करता है", "noise": "clean"}
+{"text": "ये बताओ उन्होंने क्या शिप किया है", "intent": "shipped", "lang": "hi", "en": "yah batao unhone kya shift Kiya Hai", "hi": "यह बताओ उन्होंने क्या शिफ्ट किया है", "noise": "room"}
+{"text": "कौन से पुरस्कार मिले", "intent": "awards", "lang": "hi", "en": "kaun si Puraskar mile", "hi": "कौन सी पुरस्कार मिले", "noise": "room"}
+{"text": "आर्क तकनीक की पसंद", "intent": "stackpref", "lang": "hi", "en": "Bharat taknik ki Pasand", "hi": "भारत तकनीक की पसंद", "noise": "babble"}
+{"text": "is chatgpt smarter than you", "intent": "off::rival", "lang": "en", "en": "step smarter than you", "hi": "स्टेप्स मार्केट इन यू", "noise": "room"}
+{"text": "ek baat bata aaj ka mausam batao", "intent": "off::weather", "lang": "hinglish", "en": "ek baat bata Aaj Ka Mausam batao", "hi": "एक बात बता आज का मौसम बताओ", "noise": "clean"}
+{"text": "how does he make sure code is correct", "intent": "testing", "lang": "en", "en": "how does he make sure code is correct", "hi": "हाउ दोएस हे मेक सुरे कर इस करेक्ट", "noise": "clean"}
+{"text": "meeting ka time batao", "intent": "interview", "lang": "hinglish", "en": "meeting ka time batao", "hi": "मीटिंग का टाइम बताओ", "noise": "room"}
+{"text": "arc machine learning sikha do", "intent": "off::techdef", "lang": "hinglish", "en": "Ark machine learning Sikha do", "hi": "अर्क मशीन लर्निंग सिखा दो", "noise": "phone"}
+{"text": "आर्क डीसीगैन क्या करते हैं", "intent": "gan", "lang": "hi", "en": "Ark DC gain kya karte hain", "hi": "अर्क डीसी गईं क्या करते हैं", "noise": "clean"}
+{"text": "arc salary batao", "intent": "salary", "lang": "hinglish", "en": "Aaj", "hi": "आज", "noise": "phone"}
+{"text": "bug fix karo", "intent": "off::codehelp", "lang": "hinglish", "en": "but fix karo", "hi": "बट फिक्स करो", "noise": "room"}
+{"text": "ek baat bata monolith kyon chuna", "intent": "tradeoffs", "lang": "hinglish", "en": "ek baat bata manoneet Kyon Chuna", "hi": "एक बात बता मनोनीत क्यों चुना", "noise": "clean"}
+{"text": "agar colleague disagree kare toh", "intent": "teamwork", "lang": "hinglish", "en": "Agar Kali disagree Kare to", "hi": "अगर काली डिसएग्री करें तो", "noise": "clean"}
+{"text": "kitna kaam apne aap kiya", "intent": "ownership", "lang": "hinglish", "en": "Kitna kam apne aap Kiya", "hi": "कितना काम अपने आप किया", "noise": "clean"}
+{"text": "hackathon कितनी बार गया है वो?", "intent": "hackathons", "lang": "hinglish", "en": "Pakistan Kitni bar gaya hai vah", "hi": "पाकिस्तान कितनी बार गया है वह", "noise": "fan"}
+{"text": "एक सवाल है भूकम्प का मॉडल", "intent": "quake", "lang": "hi", "en": "Ek Sawal Hai Bhukamp ka model", "hi": "एक सवाल है भूकंप का मॉडल", "noise": "fan"}
+{"text": "थोड़ा मजाक उड़ाओ उसका", "intent": "humor", "lang": "hi", "en": "thoda majak Hua uska", "hi": "थोड़ा मजाक हुआ उसका", "noise": "babble"}
+{"text": "archit par joke suna", "intent": "humor", "lang": "hinglish", "en": "Archit per joke suna", "hi": "अर्चित पर जोक सुना", "noise": "clean"}
+{"text": "एपीआई बनाता है क्या", "intent": "backend", "lang": "hi", "en": "API banata hai kya", "hi": "एपी बनता है क्या", "noise": "room"}
+{"text": "सुनो इन्फोसिस में क्या सीखा", "intent": "infosys", "lang": "hi", "en": "Suno Infosys mein kya Sikha", "hi": "सुनो इंफोसिस में क्या सीखा", "noise": "babble"}
+{"text": "अच्छा पसंदीदा प्रोजेक्ट", "intent": "favorite", "lang": "hi", "en": "Achcha pasandida project", "hi": "अच्छा पसंदीदा प्रोजेक्ट", "noise": "clean"}
+{"text": "how does he use ai tools", "intent": "workflow", "lang": "en", "en": "how does he use AI tools", "hi": "हाउ दोएस है उसे आई टूल्स", "noise": "babble"}
+{"text": "when did he replace ai with rules", "intent": "redesign", "lang": "en", "en": "when did he replace AI with rules", "hi": "व्हेन डिड हे रिप्लेस ए की रूल्स", "noise": "clean"}
+{"text": "archit ko chunne ka reason", "intent": "hire", "lang": "hinglish", "en": "Archit Ko chunne Ka reason", "hi": "अर्चित को चुनने का रीजन", "noise": "fan"}
+{"text": "वैसे एपीआई समझाओ", "intent": "off::techdef", "lang": "hi", "en": "vaise API samjhao", "hi": "वैसे एपी समझो", "noise": "clean"}
+{"text": "वो किस state से belong करता है?", "intent": "home", "lang": "hinglish", "en": "vah kis state se belong karta hai", "hi": "वह किस स्टेट से बिलॉन्ग करता है", "noise": "clean"}
+{"text": "उसको hire करने का reason बताओ", "intent": "hire", "lang": "hinglish", "en": "usko higher karne ka reason batao", "hi": "उसको हायर करने का रीजन बताओ", "noise": "fan"}
+{"text": "amazon ml challenge", "intent": "hackathons", "lang": "en", "en": "Amazon ml challenge", "hi": "अमेजॉन म चलेंगे", "noise": "clean"}
+{"text": "road inspection samjhao", "intent": "road", "lang": "hinglish", "en": "Road inspection samjhao", "hi": "रोड इंस्पेक्शन समझो", "noise": "babble"}
+{"text": "छात्र आवास के लिए उनका समाधान क्या है", "intent": "intent", "lang": "hi", "en": "chhatrawas ke liye Unka Samadhan kya hai", "hi": "छात्रावास के लिए उनका समाधान क्या है", "noise": "babble"}
+{"text": "लिंक्डइन खोल दो", "intent": "linkedin", "lang": "hi", "en": "weekend khol do", "hi": "वीकेंड खोल दो", "noise": "fan"}
+{"text": "work history in order", "intent": "experience", "lang": "en", "en": "block history in order", "hi": "ब्लाक हिस्ट्री इन ऑर्डर", "noise": "babble"}
+{"text": "experience kitne saal ka", "intent": "experience", "lang": "hinglish", "en": "experience kitne Sal Ka", "hi": "एक्सपीरियंस कितने साल का", "noise": "fan"}
+{"text": "artificial intelligence kyon pasand", "intent": "whyai", "lang": "hinglish", "en": "artificial intelligence Kyon Pasand", "hi": "आर्टिफिशियल इंटेलिजेंस क्यों पसंद", "noise": "room"}
+{"text": "एक सवाल है फीडबैक", "intent": "feedback", "lang": "hi", "en": "Ek Sawal Hai feedback", "hi": "एक सवाल है फीडबैक", "noise": "clean"}
+{"text": "joining के लिए कितना time लगेगा?", "intent": "availability", "lang": "hinglish", "en": "joining ke liye kitna time lagega", "hi": "जॉइनिंग के लिए कितना टाइम लगेगा", "noise": "room"}
+{"text": "सुनो आज क्या देखूं", "intent": "off::entertainment", "lang": "hi", "en": "Suno Aaj Kya Dekho", "hi": "सुनो आज क्या देखा", "noise": "fan"}
+{"text": "मनोरंजन के लिए क्या करते हैं", "intent": "hobbies", "lang": "hi", "en": "Manoranjan kya karte hain", "hi": "मनोरंजन यह क्या करते हैं", "noise": "phone"}
+{"text": "संपर्क करने का तरीका", "intent": "contact", "lang": "hi", "en": "Sampark Karne Ka Tarika", "hi": "करने का तरीका", "noise": "babble"}
+{"text": "आजकल क्या सीखना चल रहा है", "intent": "learning", "lang": "hi", "en": "aajkal kya sikhana chal raha hai", "hi": "आजकल क्या सीखना चल रहा है", "noise": "babble"}
+{"text": "उन्होंने कितनी कंपनियों में काम किया है?", "intent": "experience", "lang": "hi", "en": "unhone Kitni companiyon Mein kam Kiya Hai", "hi": "उन्होंने कितनी कंपनियों में काम किया है", "noise": "babble"}
+{"text": "just curious accomplishmnet", "intent": "proud", "lang": "en", "en": "just curious accomplishment", "hi": "जस्ट क्यूरोस अकांप्लिशमेंट", "noise": "clean"}
+{"text": "ek baat bata kam karne ka tarika", "intent": "workflow", "lang": "hinglish", "en": "ek baat bata Kam Karne Ka Tarika", "hi": "एक बात बता काम करने का तरीका", "noise": "room"}
+{"text": "isko job dene ki wajah", "intent": "hire", "lang": "hinglish", "en": "isko job Dene Ki vajah", "hi": "इसको जॉब देने की वजह", "noise": "babble"}
+{"text": "cna we interview him in english", "intent": "speech", "lang": "en", "en": "CID interview him in English", "hi": "सीआईडी इंटरव्यू हम इन इंग्लिश", "noise": "babble"}
+{"text": "उसकी खासियत बताइए", "intent": "strengths", "lang": "hi", "en": "uski khasiyat bataiye", "hi": "उसकी खासियत बताइए", "noise": "fan"}
+{"text": "ye jawab galat hai", "intent": "off::insult", "lang": "hinglish", "en": "jawab galat hai", "hi": "जवाब गलत है", "noise": "phone"}
+{"text": "tell me about a product he took to production", "intent": "shipped", "lang": "en", "en": "tell me about a product he took the production", "hi": "टेल मी अबाउट ए प्रोडक्ट हे टुक थे प्रोडक्शन", "noise": "clean"}
+{"text": "achha koi challenge tha", "intent": "challenge", "lang": "hinglish", "en": "Achcha Koi challenge tha", "hi": "अच्छा कोई चैलेंज था", "noise": "clean"}
+{"text": "How many coding problems has he solved?", "intent": "coding", "lang": "en", "en": "how many coding problems has he shall", "hi": "हाउ मान्य कोडिंग प्रॉब्लम्स हस हिस सैलेरी", "noise": "babble"}
+{"text": "ek baat bata paise bhejo", "intent": "off::money", "lang": "hinglish", "en": "ek baat bata paise bhejo", "hi": "एक बात बता पैसे भेजो", "noise": "clean"}
+{"text": "which resume should i use for an ai engineer opening", "intent": "resume", "lang": "en", "en": "which resolution open", "hi": "विच रेजोल्यूशन ओपन", "noise": "babble"}
+{"text": "ये बताओ कोडिंग में कैसे आए", "intent": "journey", "lang": "hi", "en": "yah batao coding Mein Kaise Aaye", "hi": "यह बताओ कोडिंग में कैसे आए", "noise": "phone"}
+{"text": "जरा बताना टेस्ट लिखता है", "intent": "testing", "lang": "hi", "en": "Jara batana test likhta hai", "hi": "जरा बताना टेस्ट लिखता है", "noise": "fan"}
+{"text": "earthquake wala dikha", "intent": "quake", "lang": "hinglish", "en": "earthquake wala dikha", "hi": "अर्थक्वेक वाला दिखा", "noise": "clean"}
+{"text": "time कम हो तो काम कैसे पूरा करता है?", "intent": "deadlines", "lang": "hinglish", "en": "time kam Ho To Kam Kaise pura karta hai", "hi": "टाइम कम हो तो काम कैसे पूरा करता है", "noise": "fan"}
+{"text": "what excites him", "intent": "interests", "lang": "en", "en": "1 excites him", "hi": "1 एक्साइट्स हम", "noise": "clean"}
+{"text": "fun facts about archit", "intent": "hobbies", "lang": "en", "en": "fun facts about origin", "hi": "फन फैक्ट्स अबाउट ओरिजन", "noise": "room"}
+{"text": "क्या वे अपना प्रोडक्ट बना रहे हैं", "intent": "personal", "lang": "hi", "en": "kya Ve Apna product banaa rahe hain", "hi": "क्या वे अपना प्रोडक्ट बना रहे हैं", "noise": "clean"}
+{"text": "ये बताओ पेशेवर प्रोफाइल", "intent": "linkedin", "lang": "hi", "en": "yah batao peshewar profile", "hi": "यह बताओ पेशेवर प्रोफाइल", "noise": "clean"}
+{"text": "आर्क गाने सुझाओ", "intent": "off::entertainment", "lang": "hi", "en": "aur gane sunao", "hi": "और गाने सुनाओ", "noise": "phone"}
+{"text": "hey r u alive", "intent": "off::botlife", "lang": "en", "en": "how are you Allah", "hi": "हे आर यू अल्लाह", "noise": "room"}
+{"text": "deep learning के models train किए हैं क्या?", "intent": "ml", "lang": "hinglish", "en": "deep learning ke Maharashtra train Kiye Hain Kya", "hi": "डीप लर्निंग के महाराष्ट्र ट्रेन किए हैं क्या", "noise": "room"}
+{"text": "kaha se aaya ye ladka", "intent": "home", "lang": "hinglish", "en": "Kahan Se Aaya yah Lanka", "hi": "कहां से आया यह लंका", "noise": "fan"}
+{"text": "student housing ai", "intent": "intent", "lang": "en", "en": "student housing AI", "hi": "स्टूडेंट हाउसिंग आई", "noise": "clean"}
+{"text": "ctc kitna chahiye", "intent": "salary", "lang": "hinglish", "en": "CTC Kitna chahie", "hi": "सीटीसी कितना चाहिए", "noise": "clean"}
+{"text": "अच्छा कमी बताओ", "intent": "weakness", "lang": "hi", "en": "Achcha Kami batao", "hi": "अच्छा कमी बताओ", "noise": "clean"}
+{"text": "wo kaisa insaan hai", "intent": "personality", "lang": "hinglish", "en": "vah Kaisa insan hai", "hi": "वह कैसा इंसान है", "noise": "clean"}
+{"text": "time kia hua", "intent": "off::utility", "lang": "hinglish", "en": "time kya hua", "hi": "टाइम क्या हुआ", "noise": "room"}
+{"text": "why did he pick ai", "intent": "journey", "lang": "en", "en": "why did he take care", "hi": "व्हाय डिड ही टेक केयर", "noise": "fan"}
+{"text": "पहले किस किस company में काम कर चुका है?", "intent": "experience", "lang": "hinglish", "en": "pahle kis kis company mein kam kar chuka hai", "hi": "पहले किस किस कंपनी में काम कर चुका है", "noise": "phone"}
+{"text": "what languages does he speak", "intent": "speech", "lang": "en", "en": "what languages does he speak", "hi": "व्हाट लैंग्वेज दोएस हे स्पीक", "noise": "room"}
+{"text": "DSA के कितने problems कर रखे हैं?", "intent": "coding", "lang": "hinglish", "en": "DSA Ke Kitne problems kar rakhe hain", "hi": "डीसा के कितने प्रॉब्लम्स कर रखे हैं", "noise": "babble"}
+{"text": "why is teh sky blue", "intent": "off::trivia", "lang": "en", "en": "Mystic sky blue", "hi": "माय हिस्ट्री स्काई ब्लू", "noise": "clean"}
+{"text": "उसे कितनी तनख्वाह चाहिए?", "intent": "salary", "lang": "hi", "en": "use Kitni tankhvah chahie", "hi": "उसे कितनी तनख्वाह चाहिए", "noise": "phone"}
+{"text": "interview कब ले सकते हैं उसका?", "intent": "interview", "lang": "hinglish", "en": "interview kab Le sakte hain uska", "hi": "इंटरव्यू कब ले सकते हैं उसका", "noise": "fan"}
+{"text": "khud ko kaunsa project pasand", "intent": "favorite", "lang": "hinglish", "en": "Khud Ko kaun sa project pasand hai", "hi": "खुद को कौन सा प्रोजेक्ट पसंद है", "noise": "clean"}
+{"text": "kaunsa stack pasand", "intent": "stackpref", "lang": "hinglish", "en": "kaun sa stack pasand hai", "hi": "कौन सा स्टेट पसंद है", "noise": "clean"}
+{"text": "make a case for hiring him", "intent": "hire", "lang": "en", "en": "make a case for hiring him", "hi": "मेक अ केस फॉर हायरिंग हम", "noise": "clean"}
+{"text": "is he ok coming to office", "intent": "workmode", "lang": "en", "en": "is he OK coming to office", "hi": "इस है ओके कमिंग तो ऑफिस", "noise": "clean"}
+{"text": "just curious where can i buy sheos", "intent": "off::shopping", "lang": "en", "en": "just curious where can I buy shoes", "hi": "जस्ट क्यूरोस व्हेयर कैन ए बॉय शूज", "noise": "phone"}
+{"text": "abhi kya ban raha", "intent": "msg", "lang": "hinglish", "en": "abhi kya ban raha", "hi": "अभी क्या बन रहा", "noise": "fan"}
+{"text": "ये बताओ धन्यवाद दोस्त", "intent": "thanks", "lang": "hi", "en": "yah batao dhanyvad dost", "hi": "यह बताओ धन्यवाद दोस्त", "noise": "fan"}
+{"text": "नया framework कितनी जल्दी सीख लेता है?", "intent": "learning", "lang": "hinglish", "en": "naya Framework Kitni jaldi Sikh leta hai", "hi": "नया फ्रेमवर्क कितनी जल्दी सीख लेता है", "noise": "fan"}
+{"text": "favourite language kya hai", "intent": "stackpref", "lang": "hinglish", "en": "favourite language kya hai", "hi": "फेवरेट लैंग्वेज क्या है", "noise": "clean"}
+{"text": "manager se conflict kaise handle karte ho", "intent": "teamwork", "lang": "hinglish", "en": "manager C conflict Kaise handle karte ho", "hi": "मैनेजर से कनफ्लिक्ट कैसे हैंडल करते हो", "noise": "phone"}
+{"text": "english mein baat kar sakta hai", "intent": "speech", "lang": "hinglish", "en": "English mein baat kar sakta hai", "hi": "इंग्लिश में बात कर सकता है", "noise": "room"}
+{"text": "where does he live", "intent": "home", "lang": "en", "en": "where does he lie", "hi": "व्हेयर दोएस हे लिए", "noise": "fan"}
+{"text": "personal product पे क्या चल रहा है?", "intent": "personal", "lang": "hinglish", "en": "personal product per kya chal raha hai", "hi": "पर्सनल प्रोडक्ट पर क्या चल रहा है", "noise": "fan"}
+{"text": "code review में negative feedback मिले तो क्या करता है?", "intent": "feedback", "lang": "hinglish", "en": "Core review Mein negative feedback Mile To Kya Karta Hai", "hi": "कर रिव्यू में नेगेटिव फीडबैक मिले तो क्या करता है", "noise": "fan"}
+{"text": "skills aur languages kaunsi aati hain", "intent": "skills", "lang": "hinglish", "en": "skills or languages kaun si Aati Hai", "hi": "स्किल और लैंग्वेज कौन सी आती है", "noise": "phone"}
+{"text": "when did his team fall behind schedule", "intent": "deadlines", "lang": "en", "en": "when did his team for behind schedule", "hi": "व्हेन डिड हिस टीम का बिहाइंड शेड्यूल", "noise": "phone"}
+{"text": "how did he begin his tech journey", "intent": "journey", "lang": "en", "en": "how did he begin his text journey", "hi": "हाउ डिड हे बेगिन है टेक्स्ट जर्नी", "noise": "clean"}
+{"text": "pizza order कर दो मेरे लिए", "intent": "off::food", "lang": "hinglish", "en": "pizza order Kar Do Mere Liye", "hi": "पिज़्ज़ा ऑर्डर कर दो मेरे लिए", "noise": "fan"}
+{"text": "बिज़नेस के फैसलों में हिस्सा लेना चाहते हैं", "intent": "productexp", "lang": "hi", "en": "business ke faslon mein Jina Chahte Hain", "hi": "बिजनेस के फसलों में जीना चाहते हैं", "noise": "babble"}
+{"text": "नौकरी की जगह कौन सी है", "intent": "msg", "lang": "hi", "en": "Naukari ki jagah kaun si hai", "hi": "नौकरी की जगह कौन सी है", "noise": "room"}
+{"text": "मेरे code का error fix कर दो", "intent": "off::codehelp", "lang": "hinglish", "en": "Meri code ka error fix kar do", "hi": "मेरी गुड का एरर फिक्स कर", "noise": "phone"}
+{"text": "एक सवाल है जनरेटर कैसे बनाया", "intent": "gan", "lang": "hi", "en": "Ek Sawal Hai generator kaise banaya", "hi": "एक सवाल है जनरेटर कैसे बनाया", "noise": "clean"}
+{"text": "fun ke liye kya karta", "intent": "hobbies", "lang": "hinglish", "en": "fan ke liye kya karta", "hi": "फन के लिए क्या करता", "noise": "clean"}
+{"text": "नई चीजें कितनी जल्दी सीखता है", "intent": "adaptability", "lang": "hi", "en": "nai chijen Kitni Jaldi sikhata Hai", "hi": "नई चीज कितनी जल्दी सिखाती है", "noise": "clean"}
+{"text": "विदेश में ऑफिस में काम करेंगे", "intent": "workmode", "lang": "hi", "en": "Videsh mein office", "hi": "विदेश में ऑफिस", "noise": "phone"}
+{"text": "watch history ka api", "intent": "video", "lang": "hinglish", "en": "what histry ka API", "hi": "व्हाट हिस्ट्री का एपी", "noise": "clean"}
+{"text": "is he free on monday", "intent": "interview", "lang": "en", "en": "Kisi free on Monday", "hi": "इस है फ्री ऑन मंडे", "noise": "phone"}
+{"text": "kaun se hackathons attend kiye", "intent": "hackathons", "lang": "hinglish", "en": "kaun se hath Hans attend kiye", "hi": "कौन से हाथ हंस अटेंड किए", "noise": "clean"}
+{"text": "chatgpt se compare karo", "intent": "off::rival", "lang": "hinglish", "en": "chaplusi compare karo", "hi": "जागृति कंपेयर करो", "noise": "phone"}
+{"text": "contact karne ka tarika", "intent": "contact", "lang": "hinglish", "en": "contact Karne Ka Tarika", "hi": "कांटेक्ट करने का तरीका", "noise": "fan"}
+{"text": "earthquake damage predict करने वाला project बताओ", "intent": "quake", "lang": "hinglish", "en": "earthquake damage predict karne wala project batao", "hi": "अर्थक्वेक डैमेज प्रिडिक्ट करने वाला प्रोजेक्ट बताओ", "noise": "clean"}
+{"text": "साथी आपकी बात न मानें तो क्या करते हैं", "intent": "teamwork", "lang": "hi", "en": "Sathi aapki baat Na Mane to kya karte hain", "hi": "साथी आपकी बात ना माने तो क्या करते हैं", "noise": "babble"}
+{"text": "कोई failure की story बताओ उसकी", "intent": "failure", "lang": "hinglish", "en": "Koi failure ki story batao uski", "hi": "कोई फैलियर की स्टोरी बताओ उसकी", "noise": "clean"}
+{"text": "क्या उन्हें पीएचपी आती है", "intent": "skillgap", "lang": "hi", "en": "kya unhen PHP Aati Hai", "hi": "क्या उन्हें एचपी आती है", "noise": "clean"}
+{"text": "पाइथन आती है क्या", "intent": "skills", "lang": "hi", "en": "Python aati hai kya", "hi": "पाइथन आती है क्या", "noise": "phone"}
+{"text": "सुनो मेरा नाम बताओ", "intent": "off::general", "lang": "hi", "en": "mera naam batao", "hi": "मेरा नाम बताओ", "noise": "babble"}
+{"text": "एक सवाल है हिंदी में बात कर पाएगा", "intent": "speech", "lang": "hi", "en": "Ek Sawal hai Hindi mein baat kar payega", "hi": "एक सवाल है हिंदी में बात कर पाएगा", "noise": "clean"}
+{"text": "steve jobs kon tha", "intent": "off::celebrity", "lang": "hinglish", "en": "Steve Jobs kaun tha", "hi": "स्टीव जॉब्स कौन था", "noise": "clean"}
+{"text": "वो कब से काम शुरू कर सकते हैं?", "intent": "availability", "lang": "hi", "en": "Bhukamp se kam Shuru kar sakte hain", "hi": "भूकंप से काम शुरू कर सकते हैं", "noise": "babble"}
+{"text": "ek baat bata news batao", "intent": "off::news", "lang": "hinglish", "en": "ek baat bata news batao", "hi": "एक बात बता न्यूज़ बताओ", "noise": "clean"}
+{"text": "तकनीकी फैसले का उदाहरण", "intent": "tradeoffs", "lang": "hi", "en": "takniki faisle ka udaharan", "hi": "तकनीकी फैसले का उदाहरण", "noise": "phone"}
+{"text": "आजकल office में किस चीज़ पे काम चल रहा है?", "intent": "msg", "lang": "hinglish", "en": "aajkal office mein kis chij per kam chal raha hai", "hi": "आजकल ऑफिस में किस चीज पर काम चल रहा है", "noise": "fan"}
+{"text": "इस बंदे का background क्या है?", "intent": "intro", "lang": "hinglish", "en": "is Bandi ka vyakaran kya hai", "hi": "इस बंदी का व्याकरण क्या है", "noise": "fan"}
+{"text": "बड़ी कंपनी या स्टार्टअप", "intent": "culture", "lang": "hi", "en": "Badi company ya starter", "hi": "बड़ी कंपनी या स्टार", "noise": "phone"}
+{"text": "aur kuch side main kiya", "intent": "side", "lang": "hinglish", "en": "aur kuchh side mein kiya", "hi": "और कुछ साइड में किया", "noise": "phone"}
+{"text": "सुनो कौन से पुरस्कार मिले", "intent": "awards", "lang": "hi", "en": "Suno kaun se Puraskar mile", "hi": "सुनो कौन से पुरस्कार मिले", "noise": "phone"}
+{"text": "ek baat bata feedback mila tha", "intent": "feedback", "lang": "hinglish", "en": "ek baat bata feedback mila tha", "hi": "एक बात बता फीडबैक मिला था", "noise": "clean"}
+{"text": "अर्चित का भविष्य का सपना", "intent": "founder", "lang": "hi", "en": "Archit ka bhavishya Ka Sapna", "hi": "अर्चित का भविष्य का सपना", "noise": "fan"}
+{"text": "CMA wala platform", "intent": "exam", "lang": "hinglish", "en": "semi wala platform", "hi": "सेमी वाला प्लेटफार्म", "noise": "phone"}
+{"text": "sabse badi jeet", "intent": "proud", "lang": "hinglish", "en": "Sabse Badi Jeet", "hi": "सबसे बड़ी जीत", "noise": "phone"}
+{"text": "आर्क खूबी क्या है", "intent": "strengths", "lang": "hi", "en": "aur khubi kya hai", "hi": "और खूबी क्या है", "noise": "babble"}
+{"text": "kahan se start kiya", "intent": "journey", "lang": "hinglish", "en": "kahan se start Kiya", "hi": "कहां से स्टार्ट किया", "noise": "clean"}
+{"text": "main projects ke alawa kuch", "intent": "side", "lang": "hinglish", "en": "main projects ke alava Kuchh", "hi": "मैं प्रोजेक्ट्स के अलावा कुछ", "noise": "babble"}
+{"text": "जरा बताना बढ़िया बनाया", "intent": "off::compliment", "lang": "hi", "en": "Jara batana bhaiya Banaya", "hi": "जरा बताना भैया बनाया", "noise": "babble"}
+{"text": "दूसरे developers से better क्यों है वो?", "intent": "compare", "lang": "hinglish", "en": "dusri developer se beta Kyon Hai vah", "hi": "दूसरी डेवलपर से बेटा क्यों है वह", "noise": "clean"}
+{"text": "एक सवाल है आपकी मदद के लिए शुक्रिया", "intent": "thanks", "lang": "hi", "en": "Ek Sawal hai aapki madad ke liye Shukriya", "hi": "एक सवाल है आपकी मदद के लिए शुक्रिया", "noise": "clean"}
+{"text": "आपने खुद कितना काम किया", "intent": "ownership", "lang": "hi", "en": "apni Khud Kitna kam Kiya", "hi": "अपनी खुद कितना काम किया", "noise": "babble"}
+{"text": "galti se kya seekha", "intent": "failure", "lang": "hinglish", "en": "galti se kya Sikha", "hi": "गलती से क्या सीखा", "noise": "room"}
+{"text": "python kitni aati h", "intent": "skills", "lang": "hinglish", "en": "Python Kitni Aati Hai", "hi": "पाइथन कितनी आती है", "noise": "clean"}
+{"text": "walk me through his product background", "intent": "productexp", "lang": "en", "en": "walk me to his product background", "hi": "वॉक में तो है प्रोडक्ट बैकग्राउंड", "noise": "fan"}
+{"text": "linkedin ka link", "intent": "linkedin", "lang": "hinglish", "en": "link in ka link", "hi": "लिंक इन का लिंक", "noise": "fan"}
+{"text": "कौन सा कोर्स कर रहा है", "intent": "education", "lang": "hi", "en": "kaun sa course kar raha hai", "hi": "कौन सा कोर्स कर रहा है", "noise": "clean"}
+{"text": "so wat has Achit been recognised for", "intent": "awards", "lang": "en", "en": "so what has achieved been recognised for", "hi": "सो व्हाट हस अचीव्ड बीन रिकॉग्नाइज्ड फॉर", "noise": "phone"}
+{"text": "system design knowledge", "intent": "backend", "lang": "en", "en": "system design knowledge", "hi": "सिस्टम डिजाइन नॉलेज", "noise": "babble"}
+{"text": "किस चीज़ पे सबसे ज़्यादा proud है वो?", "intent": "proud", "lang": "hinglish", "en": "kis chij per sabse Jyada Pran hai vah", "hi": "किस चीज पर सबसे ज्यादा प्राण है वह", "noise": "clean"}
+{"text": "one more thing conect on linked in", "intent": "linkedin", "lang": "en", "en": "one more thing connect on LinkedIn", "hi": "वन मोर थिंग कनेक्ट ओं लिंक्ड इन", "noise": "clean"}
+{"text": "engineering drawings से data कैसे निकालता है?", "intent": "ppap", "lang": "hinglish", "en": "engineering drawing se date kaise nikalta hai", "hi": "इंजीनियरिंग ड्राइंग से डेट कैसे निकलता है", "noise": "clean"}
+{"text": "पहली एआई इंटर्नशिप", "intent": "infosys", "lang": "hi", "en": "Pahli AI International", "hi": "पहले ए इंटरनेशनल", "noise": "fan"}
+{"text": "किस तरह के इंसान हैं", "intent": "personality", "lang": "hi", "en": "Kis Tarah Ki insan hai", "hi": "किस तरह की इंसान है", "noise": "clean"}
+{"text": "interview kab de sakta hai", "intent": "interview", "lang": "hinglish", "en": "interview kab de sakta hai", "hi": "इंटरव्यू कब दे सकता है", "noise": "fan"}
+{"text": "उनकी internships कहाँ कहाँ हुई थीं?", "intent": "experience", "lang": "hinglish", "en": "Unki internship Kahan kahan hui thi", "hi": "उनकी इंटर्नशिप कहां कहां हुई थी", "noise": "babble"}
+{"text": "impactsense kya karta", "intent": "quake", "lang": "hinglish", "en": "impact sense Kya Karta", "hi": "इंपैक्ट सेंस क्या करता", "noise": "clean"}
+{"text": "turning pdf dimensions into reports", "intent": "ppap", "lang": "en", "en": "turning PDF dimensions into report", "hi": "टर्निंग पीडीएफ डाइमेंशंस इन रिपोर्ट", "noise": "clean"}
+{"text": "ImpactSense project explain करो", "intent": "quake", "lang": "hinglish", "en": "impact sense project explain karo", "hi": "इंपैक्ट सैंस प्रोजेक्ट एक्सप्लेन करो", "noise": "babble"}
+{"text": "ये बताओ सबसे ऊंचा पहाड़", "intent": "off::trivia", "lang": "hi", "en": "yah batao Sabse Uncha Pahad", "hi": "यह बताओ सबसे ऊंचा पहाड़", "noise": "babble"}
+{"text": "ideal office kaisa hai", "intent": "culture", "lang": "hinglish", "en": "ideal office kaisa hai", "hi": "आइडियल ऑफिस कैसा है", "noise": "clean"}
+{"text": "अपने ऐप का खुलासा किया", "intent": "personal", "lang": "hi", "en": "apni App Ka khulasa Kiya", "hi": "अपनी अप का खुलासा किया", "noise": "clean"}
+{"text": "ये बताओ मॉडल का इस्तेमाल कैसे कम किया", "intent": "redesign", "lang": "hi", "en": "yah batao model ka istemal Kaise kam Kiya", "hi": "यह बताओ मॉडल का इस्तेमाल कैसे काम किया", "noise": "clean"}
+{"text": "खुद का प्रोडक्ट", "intent": "personal", "lang": "hi", "en": "khud ka product", "hi": "खुद का प्रोडक्ट", "noise": "clean"}
+{"text": "what is he learning now", "intent": "learning", "lang": "en", "en": "what is he learning now", "hi": "व्हाट इस है लर्निंग नो", "noise": "clean"}
+{"text": "ये बताओ परीक्षा", "intent": "exam", "lang": "hi", "en": "yah batao Pariksha", "hi": "यह बताओ परीक्षा", "noise": "clean"}
+{"text": "मुझे अर्चित के बारे में जानना है", "intent": "intro", "lang": "hi", "en": "Mujhe Archit ke bare mein Janna hai", "hi": "मुझे अर्चित के बारे में जानना है", "noise": "fan"}
+{"text": "उसके साथ एक call schedule करनी है", "intent": "interview", "lang": "hinglish", "en": "uske sath ek call schedule karni hai", "hi": "उसके साथ एक कॉल शेड्यूल करनी है", "noise": "clean"}
+{"text": "गुणवत्ता कैसे जांचते हैं", "intent": "testing", "lang": "hi", "en": "gunvatta Kaise Jaate Hain", "hi": "गुणवत्ता कैसे जाते हैं", "noise": "babble"}
+{"text": "just curious favouriet language", "intent": "stackpref", "lang": "en", "en": "just curious", "hi": "जस्ट क्यूरियस", "noise": "babble"}
+{"text": "आर्क उसे नौकरी क्यों दें", "intent": "hire", "lang": "hi", "en": "aap use Naukari Kyon den", "hi": "आप उसे नौकरी क्यों दें", "noise": "clean"}
+{"text": "resume download karna hai", "intent": "resume", "lang": "hinglish", "en": "resume download karna hai", "hi": "रिज्यूम डाउनलोड करना है", "noise": "clean"}
+{"text": "archit ka intro do", "intent": "intro", "lang": "hinglish", "en": "Archit ka introduction", "hi": "अर्चित का इंट्रोडक्शन", "noise": "clean"}
+{"text": "zara bata kaun si bhasha bolte hain", "intent": "speech", "lang": "hinglish", "en": "Jara Bata kaun si Bhasha bolate Hain", "hi": "जरा बता कौन सी भाषा बोलते हैं", "noise": "phone"}
+{"text": "सुनो एक प्रोग्राम बना दो", "intent": "off::codehelp", "lang": "hi", "en": "Suno Ek program banaa do", "hi": "सुनो एक प्रोग्राम बना दो", "noise": "clean"}
+{"text": "क्या उन्हें एसक्यूएल आता है", "intent": "skills", "lang": "hi", "en": "unhi SQL Aata Hai", "hi": "उन्हीं एसक्यूएल आता है", "noise": "babble"}
+{"text": "show smaller experiments", "intent": "side", "lang": "en", "en": "smaller experiment", "hi": "स्मॉलर एक्सपेरिमेंट", "noise": "babble"}
+{"text": "एक सवाल है गलती पकड़ने का तरीका", "intent": "testing", "lang": "hi", "en": "Ek Sawal hai galti pakane Ka Tarika", "hi": "एक सवाल है गलती पकाने का तरीका", "noise": "fan"}
+{"text": "achha university living samjha", "intent": "intent", "lang": "hinglish", "en": "Achcha University", "hi": "अच्छा यूनिवर्सिटी", "noise": "phone"}
+{"text": "can he train models", "intent": "ml", "lang": "en", "en": "cal hi train model", "hi": "कहीं ट्रेन", "noise": "room"}
+{"text": "मेरे लिए एक poem लिख दो", "intent": "off::creative", "lang": "hinglish", "en": "mere liye ek poem Likh Do", "hi": "मेरे लिए एक पोयम लिख दो", "noise": "fan"}
+{"text": "so bst beaches", "intent": "off::travel", "lang": "en", "en": "obviously beaches", "hi": "ओबवियसली बीचेज", "noise": "clean"}
+{"text": "कितनी बार हैकाथॉन में गया", "intent": "hackathons", "lang": "hi", "en": "Kitni bar hai cartoon mein Gaya", "hi": "कितनी बार है कार्टून में गया", "noise": "babble"}
+{"text": "ये बताओ रोड की मरम्मत", "intent": "road", "lang": "hi", "en": "yah batao Road ki marmmat", "hi": "यह बताओ रोड की मरम्मत", "noise": "babble"}
+{"text": "how many commits", "intent": "activity", "lang": "en", "en": "how many camel", "hi": "हाउ मान्य कैमल", "noise": "fan"}
+{"text": "आर्क चुनौती क्या थी", "intent": "challenge", "lang": "hi", "en": "Ark chunauti kya thi", "hi": "अर्क चुनौती क्या थी", "noise": "phone"}
+{"text": "sql aati hai", "intent": "backend", "lang": "hinglish", "en": "SQL Aati Hai", "hi": "एसक्यूएल आती है", "noise": "babble"}
+{"text": "अच्छा अरे हाय", "intent": "greet", "lang": "hi", "en": "Achcha are hay", "hi": "अच्छा अरे है", "noise": "fan"}
+{"text": "insaan ho tum ya koi aur", "intent": "off::botlife", "lang": "hinglish", "en": "Ishan Ho Tum Ya Koi Aur", "hi": "ईशान हो तुम या कोई और", "noise": "clean"}
+{"text": "कृत्रिम बुद्धिमत्ता में रुचि कैसे हुई", "intent": "whyai", "lang": "hi", "en": "kritrim buddhimatta Mein r", "hi": "कृत्रिम बुद्धिमत्ता में आर", "noise": "phone"}
+{"text": "relocate करने के लिए ready है क्या?", "intent": "workmode", "lang": "hinglish", "en": "relocate karne ke liye Veri hai kya", "hi": "रीलोकेट करने के लिए वेरी है क्या", "noise": "clean"}
+{"text": "is he building a startup right now", "intent": "personal", "lang": "en", "en": "is he building a Startup right now", "hi": "इस है बिल्डिंग ए स्टार्टअप राइट नाउ", "noise": "clean"}
+{"text": "What year does he finish college?", "intent": "education", "lang": "en", "en": "why you doesn't finish college", "hi": "व्हाई यू डीओईएसएन'टी फिनिश कॉलेज", "noise": "babble"}
+{"text": "iska khud ka kya role tha", "intent": "ownership", "lang": "hinglish", "en": "iska khud ka kya roll tha", "hi": "इसका खुद का क्या रोल था", "noise": "clean"}
+{"text": "Infosys में कितने time रहा वो?", "intent": "infosys", "lang": "hinglish", "en": "Infosys mein kitne time Raha", "hi": "इंफोसिस में कितने टाइम रहा हो", "noise": "fan"}
+{"text": "college ka naam kya h", "intent": "education", "lang": "hinglish", "en": "college ka naam kya hai", "hi": "कॉलेज का नाम क्या है", "noise": "clean"}
+{"text": "एक सवाल है किस चीज़ में कमज़ोर है", "intent": "weakness", "lang": "hi", "en": "Ek Sawal hai kis chij Mein kamjor hai", "hi": "एक सवाल है किस चीज में कमजोर है", "noise": "room"}
+{"text": "pls does Archit practise algorithms", "intent": "coding", "lang": "en", "en": "practice", "hi": "प्रैक्टिस", "noise": "fan"}
+{"text": "waise sabse badi jeet", "intent": "proud", "lang": "hinglish", "en": "vaise Sabse Badi Jeet", "hi": "वैसे सबसे बड़ी जीत", "noise": "clean"}
+{"text": "how can i reach him", "intent": "contact", "lang": "en", "en": "how can I reach him", "hi": "हाउ कैन ई रीच हम", "noise": "babble"}
+{"text": "so any oher projects", "intent": "side", "lang": "en", "en": "Sony over project", "hi": "सोनी आवर प्रोजेक्ट", "noise": "babble"}
+{"text": "how much salary does he want", "intent": "salary", "lang": "en", "en": "how much salary does he born", "hi": "हाउ मच सैलेरी दोएस हे बोर्न", "noise": "room"}
+{"text": "तुम AI हो या कोई इंसान?", "intent": "meta", "lang": "hinglish", "en": "tum yah ho ya koi Insan", "hi": "तुम यह हो या कोई इंसान", "noise": "room"}
+{"text": "ये बताओ जेमिनी या तुम", "intent": "off::rival", "lang": "hi", "en": "yah batao Gemini Yadav", "hi": "यह बताओ gemini या तुम", "noise": "clean"}
+{"text": "arc set a remnider", "intent": "off::utility", "lang": "en", "en": "WhatsApp", "hi": "व्हाट्सएप", "noise": "babble"}
+{"text": "What number of hackathons has he entered?", "intent": "hackathons", "lang": "en", "en": "what number of", "hi": "व्हाट नंबर का", "noise": "fan"}
+{"text": "product role ke liye kyu sahi hai", "intent": "productexp", "lang": "hinglish", "en": "product rule", "hi": "प्रोडक्ट", "noise": "phone"}
+{"text": "भूकंप के नुकसान का अनुमान", "intent": "quake", "lang": "hi", "en": "Bhukamp ke nuksan ka anuman", "hi": "भूकंप के नुकसान का अनुमान", "noise": "fan"}
+{"text": "चुनौती क्या थी", "intent": "challenge", "lang": "hi", "en": "chunauti kya thi", "hi": "चुनौती क्या थी", "noise": "phone"}
+{"text": "photo alignment for street repairs", "intent": "road", "lang": "en", "en": "photo alignment", "hi": "फोटो एलाइनमेंट", "noise": "phone"}
+{"text": "work from home करेगा या office?", "intent": "workmode", "lang": "hinglish", "en": "work from home karega ya office", "hi": "वर्क फ्रॉम होम करेगा या ऑफिस", "noise": "babble"}
+{"text": "which stock should i buy", "intent": "off::money", "lang": "en", "en": "which stock should I buy", "hi": "विच स्टॉक शोल्ड ई बाय", "noise": "clean"}
+{"text": "अब तक क्या बनाया", "intent": "projects", "lang": "hi", "en": "Ab Tak kya Banaya", "hi": "अब तक क्या बनाया", "noise": "fan"}
+{"text": "bhai sabse mushkil bug", "intent": "challenge", "lang": "hinglish", "en": "bhai sabse Mushkil bag", "hi": "भाई सबसे मुश्किल बाग", "noise": "clean"}
+{"text": "hybrid चलेगा उसको?", "intent": "workmode", "lang": "hinglish", "en": "hybrid chalega usko", "hi": "हाइब्रिड चलेगा उसको", "noise": "clean"}
+{"text": "परीक्षा की वेबसाइट", "intent": "exam", "lang": "hi", "en": "Pariksha ki website", "hi": "परीक्षा की वेबसाइट", "noise": "babble"}
+{"text": "आर्क यूनिवर्सिटी लिविंग का मॉडल", "intent": "intent", "lang": "hi", "en": "Arc University test Kaise likhta", "hi": "एआरसी यूनिवर्सिटी", "noise": "phone"}
+{"text": "test kaise likhta", "intent": "testing", "lang": "hinglish", "en": "", "hi": "टेस्ट कैसे लिखना", "noise": "babble"}
+{"text": "When could he join us?", "intent": "availability", "lang": "en", "en": "when could he join us", "hi": "व्हेन कोल्ड है जॉइन उस", "noise": "clean"}
+{"text": "sabse acha kaam konsa hai", "intent": "projects", "lang": "hinglish", "en": "sabse Achcha kam kaun sa hai", "hi": "सबसे अच्छा काम कौन सा है", "noise": "clean"}
+{"text": "kuch naya sikha", "intent": "learning", "lang": "hinglish", "en": "Kuchh naya sikhayen", "hi": "कुछ नया सीखने", "noise": "babble"}
+{"text": "who is taylor swift", "intent": "off::celebrity", "lang": "en", "en": "who is Taylor Swift", "hi": "हु इस टेलर स्विफ्ट", "noise": "babble"}
+{"text": "achha wo kaisa insaan h", "intent": "personality", "lang": "hinglish", "en": "Achcha vah Kaisa insan hai", "hi": "अच्छा वह कैसा इंसान है", "noise": "fan"}
+{"text": "आर्क और कौन सी चीजें बनाई", "intent": "side", "lang": "hi", "en": "Aankh aur kaun si chijen Banai", "hi": "आंख और कौन सी चीज बनाई", "noise": "room"}
+{"text": "कितने प्रोजेक्ट पूरे हुए", "intent": "projects", "lang": "hi", "en": "kitne project pure hue", "hi": "कितने प्रोजेक्ट पूरे हुए", "noise": "fan"}
+{"text": "arc carbon wala idea", "intent": "carbon", "lang": "hinglish", "en": "are carbon wala ETA", "hi": "अरे कार्बन वाला इडियट", "noise": "room"}
+{"text": "kotlin aata hai", "intent": "skillgap", "lang": "hinglish", "en": "kotlin Aata Hai", "hi": "कोटलिन आता है", "noise": "clean"}
+{"text": "GitHub profile का link दो", "intent": "github", "lang": "hinglish", "en": "GitHub profile ka link do", "hi": "गिठूब प्रोफाइल का लिंक दो", "noise": "clean"}
+{"text": "bhai is bande pe kuch bol", "intent": "intro", "lang": "hinglish", "en": "bhai is Bande per Kuchh Bol", "hi": "भाई इस बंदे पर कुछ बोल", "noise": "babble"}
+{"text": "हिंदी आती है उसे", "intent": "speech", "lang": "hi", "en": "Hindi Aati Hai use", "hi": "हिंदी आती है उसे", "noise": "babble"}
+{"text": "khud banaya h kya", "intent": "proof", "lang": "hinglish", "en": "Khud banaya hai kya", "hi": "खुद बनाया है क्या", "noise": "fan"}
+{"text": "बिल गेट्स की कहानी", "intent": "off::celebrity", "lang": "hi", "en": "Bil Gates ki kahani", "hi": "बिल गेट्स की कहानी", "noise": "babble"}
+{"text": "आर्क यादगार जीत", "intent": "proud", "lang": "hi", "en": "Ark yadgar ji", "hi": "अर्क यादगार जी", "noise": "babble"}
+{"text": "ये बताओ कार्बन क्रेडिट कैसे बनते हैं", "intent": "carbon", "lang": "hi", "en": "yah batao carbon Credit Kaise bante Hain", "hi": "यह बताओ कार्बन क्रेडिट कैसे बनते हैं", "noise": "clean"}
+{"text": "वो free कब है join करने के लिए?", "intent": "availability", "lang": "hinglish", "en": "vah free kab hai join karne ke liye", "hi": "वह फ्री कब है ज्वाइन करने के लिए", "noise": "clean"}
+{"text": "kitne commits hue", "intent": "activity", "lang": "hinglish", "en": "Kitni commits hue", "hi": "कितनी कमिट्स हुए", "noise": "clean"}
+{"text": "duniya main kitne desh hain", "intent": "off::trivia", "lang": "hinglish", "en": "Duniya Mein Kitne desh hain", "hi": "दुनिया में कितने देश हैं", "noise": "room"}
+{"text": "khud ka startup bana raha hai", "intent": "personal", "lang": "hinglish", "en": "khud ka startup banaa raha hai", "hi": "खुद का स्टार्टअप बना रहा है", "noise": "babble"}
+{"text": "उसकी technical skills क्या क्या हैं?", "intent": "skills", "lang": "hinglish", "en": "uski technical skills kya kya hai", "hi": "उसकी टेक्निकल स्किल्स क्या क्या है", "noise": "babble"}
+{"text": "सबसे difficult project या challenge कौन सा रहा?", "intent": "challenge", "lang": "hinglish", "en": "sabse difficult project ya challenge kaun sa Raha", "hi": "सब्सिडी डिफिकल्ट प्रोजेक्ट या चलेंगे कौन सा रहा", "noise": "clean"}
+{"text": "achha thanks bhai", "intent": "thanks", "lang": "hinglish", "en": "Achcha thanks bhai", "hi": "अच्छा थैंक्स भाई", "noise": "fan"}
+{"text": "जरा बताना बैकएंड", "intent": "backend", "lang": "hi", "en": "Jara batana packing", "hi": "जरा बताना पैकिंग", "noise": "babble"}
+{"text": "is he a fraud", "intent": "proof", "lang": "en", "en": "easy approach", "hi": "इसी अप्रोच", "noise": "babble"}
+{"text": "any llm experience", "intent": "ml", "lang": "en", "en": "any alarm experience", "hi": "अन्य अलार्म एक्सपीरियंस", "noise": "clean"}
+{"text": "सुनो लीटकोड पर कितने सवाल हल हुए", "intent": "coding", "lang": "hi", "en": "Suno lead code per kitne Sawal HAL hue", "hi": "सुनो लीड कोड पर कितने सवाल हल हुए", "noise": "clean"}
+{"text": "सुनो सबूत दिखाओ", "intent": "proof", "lang": "hi", "en": "Suno Saboot dikhao", "hi": "सुनो सबूत दिखाओ", "noise": "babble"}
+{"text": "send me his ml engineer resume", "intent": "resume", "lang": "en", "en": "send me his ml engineer resume", "hi": "सेंड में है म इंजीनियर रिज्यूम", "noise": "fan"}
+{"text": "kitne din ka notice hai", "intent": "availability", "lang": "hinglish", "en": "Kitne Din Ka notice hai", "hi": "कितने दिन का नोटिस है", "noise": "room"}
+{"text": "कितनी certifications complete की हैं?", "intent": "awards", "lang": "hinglish", "en": "kidney certifications complete Ki Hai", "hi": "किडनी सर्टिफिकेशन कंप्लीट की है", "noise": "fan"}
+{"text": "mock test platform", "intent": "exam", "lang": "en", "en": "mock test platform", "hi": "मॉक टेस्ट प्लेटफार्म", "noise": "room"}
+{"text": "php aati hai kya", "intent": "skillgap", "lang": "hinglish", "en": "PHP aati hai kya", "hi": "एचपी आती है क्या", "noise": "clean"}
+{"text": "ये बताओ मोनोलिथ क्यों चुना", "intent": "tradeoffs", "lang": "hi", "en": "yah batao monolith Kyon Chuna", "hi": "यह बताओ मोनोलिथ क्यों चुना", "noise": "babble"}
+{"text": "youtube clone backend", "intent": "video", "lang": "en", "en": "YouTube", "hi": "युटुब", "noise": "babble"}
+{"text": "coding ke alawa kya pasand hai", "intent": "hobbies", "lang": "hinglish", "en": "coding ke alava kya pasand hai", "hi": "कोडिंग के अलावा क्या पसंद है", "noise": "clean"}
+{"text": "kuch bhi bol", "intent": "off::general", "lang": "hinglish", "en": "Kuchh Bhi bol", "hi": "कुछ भी बोल", "noise": "babble"}
+{"text": "new environment में adjust कर लेगा?", "intent": "adaptability", "lang": "hinglish", "en": "new environment may adjust kar lega", "hi": "न्यू एनवायरमेंट में एडजस्ट कर लेगा", "noise": "babble"}
+{"text": "experience designing distributed systems", "intent": "backend", "lang": "en", "en": "experience designing distributed systems", "hi": "एक्सपीरियंस डिजाइनिंग डिसटीब्युटेड सिस्टम", "noise": "clean"}
+{"text": "उसकी सबसे बड़ी strength क्या है?", "intent": "strengths", "lang": "hinglish", "en": "uski Sabse Badi strength kya hai", "hi": "उसकी सबसे बड़ी स्ट्रैंथ क्या है", "noise": "babble"}
+{"text": "ये बताओ सुर्खियां बताओ", "intent": "off::news", "lang": "hi", "en": "yah batao surkhiyan batao", "hi": "यह बताओ सुर्खियां बताओ", "noise": "clean"}
+{"text": "predicting damage from tremors", "intent": "quake", "lang": "en", "en": "predicting damage from tremors", "hi": "प्रिडिक्टिंग डैमेज फ्रॉम ट्रीमर्स", "noise": "clean"}
+{"text": "zara bata do aur teen kitna", "intent": "off::math", "lang": "hinglish", "en": "Jara bata do aur teen Kitna", "hi": "जरा बता दो और तीन कितना", "noise": "babble"}
+{"text": "पहले चरण का साक्षात्कार कैसे रखें", "intent": "interview", "lang": "hi", "en": "pahle Charan ka sakshatkar Kaise rakhen", "hi": "पहले चरण का साक्षात्कार कैसे रखें", "noise": "fan"}
+{"text": "internship ke liye free hai", "intent": "availability", "lang": "hinglish", "en": "internship Ke Liye free hai", "hi": "इंटर्नशिप के लिए फ्री है", "noise": "clean"}
+{"text": "मार्क जुकरबर्ग कौन हैं", "intent": "off::celebrity", "lang": "hi", "en": "Mark Zuckerberg kaun hai", "hi": "मार्क जुकरबर्ग कौन है", "noise": "babble"}
+{"text": "student housing wale leads ka kya tha", "intent": "intent", "lang": "hinglish", "en": "student housing wale lease ka kya tha", "hi": "स्टूडेंट हाउसिंग वाले लीज का क्या था", "noise": "babble"}
+{"text": "what is the ppap project", "intent": "ppap", "lang": "en", "en": "what is the paper project", "hi": "व्हाट इस द पेपर प्रोजेक्ट", "noise": "clean"}
+{"text": "time pe finish nahi hua kabhi", "intent": "deadlines", "lang": "hinglish", "en": "Tambe finish Nahin Hua Kabhi", "hi": "तांबे फिनिश नहीं हुआ कभी", "noise": "clean"}
+{"text": "arc zindagi ka matlab", "intent": "off::life", "lang": "hinglish", "en": "Ark Jindagi Ka Matlab", "hi": "अर्क जिंदगी का मतलब", "noise": "fan"}
+{"text": "ab tak kya banaya", "intent": "projects", "lang": "hinglish", "en": "Ab Tak kya Banaya", "hi": "अब तक क्या बनाया", "noise": "phone"}
+{"text": "वो स्नातक कब होगा?", "intent": "education", "lang": "hi", "en": "bus natak kab hoga", "hi": "बस नाटक कब होगा", "noise": "clean"}
+{"text": "छात्र आवास की लीड कैसे छाँटी", "intent": "intent", "lang": "hi", "en": "Chhatra Awaaz ki lead Kaise Chanti", "hi": "छात्रावास की लीव कैसे छाती", "noise": "room"}
+{"text": "passing out year क्या है उसका?", "intent": "education", "lang": "hinglish", "en": "passing out yah Kya Hai Uska", "hi": "पासिंग आउट यह क्या है उसका", "noise": "fan"}
+{"text": "resume ki pdf chahiye", "intent": "resume", "lang": "hinglish", "en": "resume ki PDF chahie", "hi": "रिज्यूम की पीडीएफ चाहिए", "noise": "room"}
+{"text": "एक सवाल है किस हिस्से की जिम्मेदारी ली", "intent": "ownership", "lang": "hi", "en": "Ek Sawal hai kis Hisse ki jimmedari li", "hi": "एक सवाल है किस हिस्से की जिम्मेदारी ली", "noise": "clean"}
+{"text": "pehli choice kaunsi job hai", "intent": "goals", "lang": "hinglish", "en": "Pahli choice kaun si job hai", "hi": "पहली च्वाइस कौन सी जॉब है", "noise": "phone"}
+{"text": "एक सवाल है बकवास वेबसाइट", "intent": "off::insult", "lang": "hi", "en": "Ek Sawal Hai bakwas website", "hi": "एक सवाल है बकवास वेबसाइट", "noise": "phone"}
+{"text": "bhai kaunsa stack pasand", "intent": "stackpref", "lang": "hinglish", "en": "bhai kaun sa step", "hi": "भाई कौन सा स्टेप", "noise": "clean"}
+{"text": "उसका interest किस चीज़ में है?", "intent": "interests", "lang": "hinglish", "en": "uska interest", "hi": "उसका इंटरेस्ट कि", "noise": "fan"}
+{"text": "college का name क्या है और course कौन सा है?", "intent": "education", "lang": "hinglish", "en": "college ka name kya hai aur course kaun sa hai", "hi": "कॉलेज का नाम क्या है और कोर्स कौन सा है", "noise": "clean"}
+{"text": "वैसे दूसरों से बेहतर है", "intent": "compare", "lang": "hi", "en": "vaise dusron se behtar hai", "hi": "वैसे दूसरों से बेहतर है", "noise": "phone"}
+{"text": "bahut sahi bot", "intent": "off::compliment", "lang": "hinglish", "en": "bahut sahi Baat", "hi": "बहुत सही बात", "noise": "clean"}
+{"text": "arc drawing se report kaise", "intent": "ppap", "lang": "hinglish", "en": "Ark drawing se report Kaise", "hi": "अर्क ड्राइंग से रिपोर्ट कैसे", "noise": "clean"}
+{"text": "पैकेज कितना है", "intent": "salary", "lang": "hi", "en": "package kitna hai", "hi": "पैकेज कितना है", "noise": "room"}
+{"text": "just curious wat should i cook", "intent": "off::food", "lang": "en", "en": "just curious what should I cook", "hi": "जस्ट क्यूरोस व्हाट शोल्ड ई कुक", "noise": "clean"}
+{"text": "Python आती है उसे अच्छे से?", "intent": "skills", "lang": "hinglish", "en": "Python Aati Hai use", "hi": "पाइथन आती है उसे", "noise": "clean"}
+{"text": "tera naam kya hai bot", "intent": "meta", "lang": "hinglish", "en": "Tera naam kya hai baat", "hi": "तेरा नाम क्या है बात", "noise": "clean"}
+{"text": "worst assistant ever", "intent": "off::insult", "lang": "en", "en": "worst assistant ever", "hi": "वर्स्ट असिस्टेंट एवर", "noise": "clean"}
+{"text": "आज का मौसम बताओ", "intent": "off::weather", "lang": "hi", "en": "Aaj Ka Mausam batao", "hi": "आज का मौसम बताओ", "noise": "clean"}
+{"text": "data structures and algorithms skills", "intent": "coding", "lang": "en", "en": "in Android", "hi": "डाटा स्ट्रक्चर्स इन अमृतसर स्किल्स", "noise": "room"}
+{"text": "claude beats u", "intent": "off::rival", "lang": "en", "en": "plant beats you", "hi": "प्लांट बिट्स यू", "noise": "fan"}
+{"text": "उसकी सोच समझाओ", "intent": "personality", "lang": "hi", "en": "uski Soch samjhao", "hi": "उसकी सोच समझो", "noise": "fan"}
+{"text": "सबसे पहले कौन सा पद चुनेंगे", "intent": "goals", "lang": "hi", "en": "sabse pahle kaun sa pad chunenge", "hi": "सबसे पहले कौन सा पद चंगे", "noise": "room"}
+{"text": "टीम का काम समय पर पूरा न हो पाया हो", "intent": "deadlines", "lang": "hi", "en": "team ka kam Samay per pura Na Ho Paya Ho", "hi": "टीम का काम समय पर पूरा ना हो पाया हो", "noise": "babble"}
+{"text": "वैसे गाना गाओ", "intent": "off::creative", "lang": "hi", "en": "vaise gana Gao", "hi": "वैसे गाना गाओ", "noise": "babble"}
+{"text": "quick question ty acr", "intent": "thanks", "lang": "en", "en": "quick question tie a hacker", "hi": "क्विक क्वेश्चन थाई हैकर", "noise": "clean"}
+{"text": "product ka experience hai kya", "intent": "productexp", "lang": "hinglish", "en": "product ka experience hai kya", "hi": "प्रोडक्ट का एक्सपीरियंस है क्या", "noise": "fan"}
+{"text": "bhai tulna karo", "intent": "compare", "lang": "hinglish", "en": "bhai tulna karo", "hi": "भाई तुलना करो", "noise": "babble"}
+{"text": "what is 2 plus 2", "intent": "off::math", "lang": "en", "en": "what is 2 + 2", "hi": "बर्स्टिंग प्लास्टिक", "noise": "fan"}
+{"text": "उनसे सीधे संपर्क करना है किस पते पर ईमेल करें", "intent": "contact", "lang": "hi", "en": "Unse Sidhe Sampark karna hai kis Pate per email Karen", "hi": "उनसे सीधे संपर्क करना है कि पेट पर ईमेल करें", "noise": "clean"}
+{"text": "CarbonX project किस बारे में है?", "intent": "carbon", "lang": "hinglish", "en": "carbon eggs project kis bare mein hai", "hi": "कार्बन एग्स प्रोजेक्ट किस बारे में है", "noise": "room"}
+{"text": "कहाँ निवेश करूं", "intent": "off::money", "lang": "hi", "en": "kahan Nivesh karun", "hi": "कहां निवेश करूं", "noise": "phone"}
+{"text": "why a different job", "intent": "goals", "lang": "en", "en": "my different job", "hi": "माय डिफरेंट जॉब", "noise": "clean"}
+{"text": "What number of internships did he finish?", "intent": "experience", "lang": "en", "en": "number of internship did", "hi": "नंबर ऑफ़ इंटर्नशिप डिड", "noise": "clean"}
+{"text": "वैसे दस में कितने अंक दोगे", "intent": "compare", "lang": "hi", "en": "vaise 10 mein kitne ank Doge", "hi": "वैसे 10 में कितने अंक दोगे", "noise": "room"}
+{"text": "what has he recently learned", "intent": "learning", "lang": "en", "en": "what has he recently learn", "hi": "", "noise": "fan"}
+{"text": "प्रेरणा कहाँ से मिलती है", "intent": "interests", "lang": "hi", "en": "Prerna kahan se milati hai", "hi": "वन हस है रिसेंटली लर्न", "noise": "room"}
+{"text": "achha machine learning sikha do", "intent": "off::techdef", "lang": "hinglish", "en": "Achcha machine learning Sikha do", "hi": "", "noise": "clean"}
+{"text": "khud banaya hai kya", "intent": "proof", "lang": "hinglish", "en": "bhoot banaya hai kya", "hi": "भूत बनाया है क्या", "noise": "room"}
+{"text": "current company का नाम क्या है?", "intent": "msg", "lang": "hinglish", "en": "current company ka naam kya hai", "hi": "करंट कंपनी का नाम क्या है", "noise": "fan"}
+{"text": "जरा बताना खुश कैसे रहूं", "intent": "off::life", "lang": "hi", "en": "Jara batana Khush Kaise rahun", "hi": "जरा बताना खुश कैसे रहूं", "noise": "room"}
+{"text": "what college is this student attending", "intent": "education", "lang": "en", "en": "what causes the student attending", "hi": "व्हाट कॉसेस द स्टूडेंट अटेंडिंग", "noise": "fan"}
+{"text": "ek call ke liye time book karna tha", "intent": "interview", "lang": "hinglish", "en": "ykal ke liye TIME book karna tha", "hi": "अकाल के लिए टाइम बुक करना था", "noise": "clean"}
+{"text": "llm pe kaam hua", "intent": "ml", "lang": "hinglish", "en": "aniline per kam hua", "hi": "अनिलाइन पर काम हुआ", "noise": "phone"}
+{"text": "विश्वविद्यालय का नाम", "intent": "education", "lang": "hi", "en": "Vishwavidyalaya ka naam", "hi": "विश्वविद्यालय का नाम", "noise": "room"}
+{"text": "which project does he love", "intent": "favorite", "lang": "en", "en": "which project does Himalaya", "hi": "विच प्रोजेक्ट दोएस हिना", "noise": "clean"}
+{"text": "कौन सी चीज़ में improve करना है उसे?", "intent": "weakness", "lang": "hinglish", "en": "kaun si chij Mein improve karna hai use", "hi": "कौन सी चीज में इंप्रूव करना है उसे", "noise": "clean"}
+{"text": "जरा बताना मशीन लर्निंग में क्या आता है", "intent": "ml", "lang": "hi", "en": "Jara batana machine learning Mein Kya Aata Hai", "hi": "जरा बताना मशीन लर्निंग में क्या आता है", "noise": "room"}
+{"text": "achha copy kiya h", "intent": "proof", "lang": "hinglish", "en": "Achcha Kabhi Kiya Hai", "hi": "अच्छा कभी किया है", "noise": "room"}
+{"text": "yaar coding questions kitne kiye", "intent": "coding", "lang": "hinglish", "en": "yaar coding questions kitne Ki Hai", "hi": "यार कोडिंग क्वेश्चंस कितने की है", "noise": "babble"}
+{"text": "product side ka kaam kya kiya hai", "intent": "productexp", "lang": "hinglish", "en": "product size ka kam Kya Kiya Hai", "hi": "प्रोडक्ट साइज का काम क्या किया है", "noise": "room"}
+{"text": "कौन सी language में coding करता है?", "intent": "skills", "lang": "hinglish", "en": "kaun si language mein coding karta hai", "hi": "कौन सी लैंग्वेज में कोडिंग करता है", "noise": "fan"}
+{"text": "जरा बताना हैकाथॉन जीता क्या", "intent": "hackathons", "lang": "hi", "en": "Jara batana yah cartoon Jita", "hi": "जरा बताना यह कार्टून जीता", "noise": "phone"}
+{"text": "what should i call you", "intent": "meta", "lang": "en", "en": "but should I call you", "hi": "व्हाट शुड आई कॉल यू", "noise": "room"}
+{"text": "development ka tareeka", "intent": "workflow", "lang": "hinglish", "en": "development Ka Tarika", "hi": "डेवलपमेंट का तरीका", "noise": "babble"}
+{"text": "internships kitni hain", "intent": "experience", "lang": "hinglish", "en": "internships kitni hai", "hi": "इंटर्नशिप कितनी है", "noise": "clean"}
+{"text": "mock exam project", "intent": "exam", "lang": "en", "en": "mock exam project", "hi": "मॉक एक्जाम प्रोजेक्ट", "noise": "phone"}
+{"text": "ये बताओ फुटबॉल की खबर", "intent": "off::sports", "lang": "hi", "en": "yah batao football ki khabar", "hi": "यह बताओ फुटबॉल की खबर", "noise": "phone"}
+{"text": "recommend some dinner", "intent": "off::food", "lang": "en", "en": "recommend some dinner", "hi": "रिकमेंड सम डिनर", "noise": "fan"}
+{"text": "what is his work experience", "intent": "experience", "lang": "en", "en": "what is his work experience", "hi": "व्हाट इस है वर्क एक्सपीरियंस", "noise": "room"}
+{"text": "swift aata hai", "intent": "skillgap", "lang": "hinglish", "en": "shift Aata Hai", "hi": "शिफ्ट आता है", "noise": "phone"}
+{"text": "khud ki company banana hai", "intent": "founder", "lang": "hinglish", "en": "Khud ki company banana hai", "hi": "खुद की कंपनी बनाना है", "noise": "fan"}
+{"text": "तुम मजेदार हो", "intent": "off::compliment", "lang": "hi", "en": "Tum majedar Ho", "hi": "तुम मजेदार हो", "noise": "room"}
+{"text": "bhai sadak wale project ka demo", "intent": "road", "lang": "hinglish", "en": "bhai Sadak wale project ka demo", "hi": "भाई सड़क वाली प्रोजेक्ट का डेमो", "noise": "room"}
+{"text": "आर्क घूमने कहाँ जाऊं", "intent": "off::travel", "lang": "hi", "en": "aaj ghumne Kahan jaaun", "hi": "आज घूमने कहां जाऊं", "noise": "clean"}
+{"text": "number of projects बताओ उसके", "intent": "projects", "lang": "hinglish", "en": "number of projects batao Uske", "hi": "नंबर ऑफ़ प्रोजेक्ट्स बताओ उसके", "noise": "fan"}
+{"text": "secret project kya hai", "intent": "personal", "lang": "hinglish", "en": "secret project kya hai", "hi": "सीक्रेट प्रोजेक्ट क्या है", "noise": "clean"}
+{"text": "deadline miss hui kabhi", "intent": "deadlines", "lang": "hinglish", "en": "deadline miss Hui Kabhi", "hi": "डेडलाइन मिस हुई कभी", "noise": "clean"}
+{"text": "ये बताओ उसे कौन सा प्रोजेक्ट पसंद है", "intent": "favorite", "lang": "hi", "en": "yah batao use kaun sa project pasand hai", "hi": "यह बताओ उसे कौन सा प्रोजेक्ट पसंद है", "noise": "babble"}
+{"text": "arc eample of him taking charge", "intent": "leadership", "lang": "en", "en": "taking charge", "hi": "टेकिंग चार्ज", "noise": "clean"}
+{"text": "arc leetcode pe kitne solve hue", "intent": "coding", "lang": "hinglish", "en": "Anarkali kurti kitne Sal hue", "hi": "अनारकली कुर्ती कितने साल हुए", "noise": "phone"}
+{"text": "फुटबॉल की खबर", "intent": "off::sports", "lang": "hi", "en": "football ki khabar", "hi": "फुटबॉल की खबर", "noise": "clean"}
+{"text": "pls hllo there", "intent": "greet", "lang": "en", "en": "fearless", "hi": "फीयरलेस इस तेरे", "noise": "clean"}
+{"text": "University Living project में उसने क्या किया?", "intent": "intent", "lang": "hinglish", "en": "University living project Mein usne Kya Kiya", "hi": "यूनिवर्सिटी लिविंग प्रोजेक्ट में उसने क्या किया", "noise": "clean"}
+{"text": "can archit move overseas for a job", "intent": "workmode", "lang": "en", "en": "can urgent move Overseas for job", "hi": "कैन अर्जेंट मूव ओवरसीज का जॉब", "noise": "fan"}
+{"text": "coding के time AI tools use करता है?", "intent": "workflow", "lang": "hinglish", "en": "coding ke time ya tools use karta hai", "hi": "कोडिंग के टाइम और टूल्स उसे करता है", "noise": "room"}
+{"text": "तुम्हें दर्द होता है", "intent": "off::botlife", "lang": "hi", "en": "Tum Hi Dard Hota Hai", "hi": "तुम ही दर्द होता है", "noise": "room"}
+{"text": "नक्शे से माप निकालना", "intent": "ppap", "lang": "hi", "en": "nakshe se map nikalna", "hi": "नशे से मैप निकालना", "noise": "room"}
+{"text": "आर्क कब असफल हुआ", "intent": "failure", "lang": "hi", "en": "are Kab asafal Hua", "hi": "अरे कब असफल हुआ", "noise": "clean"}
+{"text": "IPL का match कौन जीतेगा?", "intent": "off::sports", "lang": "hinglish", "en": "Pipal ka match Kaun jitega", "hi": "पीपल का मैच कौन जीतेगा", "noise": "babble"}
+{"text": "सुनो हैलो आर्क", "intent": "greet", "lang": "hi", "en": "Suno hello ark", "hi": "सुनो हेलो अर्क", "noise": "clean"}
+{"text": "What's his role at the company right now?", "intent": "msg", "lang": "en", "en": "what is Rowlatt a company right now", "hi": "व्हाट इस रॉलेट कंपनी राइट नाउ", "noise": "clean"}
+{"text": "padhai ka record", "intent": "education", "lang": "hinglish", "en": "padhaai ka record", "hi": "पढ़ाई का रिकॉर्ड", "noise": "babble"}
+{"text": "how does he think about system design", "intent": "tradeoffs", "lang": "en", "en": "how does he think about system design", "hi": "हाउ दोएस हे थिंक अबाउट सिस्टम डिजाइन", "noise": "fan"}
+{"text": "एक सवाल है कौन से एआई टूल लेता है", "intent": "workflow", "lang": "hi", "en": "Ek Sawal Hai kaun se AI tool leta hai", "hi": "एक सवाल है कौन से ए टूल लेता है", "noise": "phone"}
+{"text": "वो immediately available है क्या?", "intent": "availability", "lang": "hinglish", "en": "vah immediately available hai kya", "hi": "वह इम्मीडिएटली अवेलेबल है क्या", "noise": "clean"}
+{"text": "is it hot in dlhi", "intent": "off::weather", "lang": "en", "en": "is it hard in delay", "hi": "इस आईटी हार्ड इन दिले", "noise": "phone"}
+{"text": "weakness kya hai uski", "intent": "weakness", "lang": "hinglish", "en": "weakness kya hai uski", "hi": "वीकनेस क्या है उसकी", "noise": "room"}
+{"text": "u look gerat", "intent": "off::compliment", "lang": "en", "en": "you look Jara", "hi": "यू लुक जरा", "noise": "clean"}
+{"text": "uski soch samjhao", "intent": "personality", "lang": "hinglish", "en": "uski Soch samjhao", "hi": "उसकी सोच समझो", "noise": "fan"}
+{"text": "एक सवाल है खरीदारी कहाँ करूं", "intent": "off::shopping", "lang": "hi", "en": "Ek Sawal hai kharidari kaha karo", "hi": "एक सवाल है खरीदारी कहा करो", "noise": "clean"}
+{"text": "how soon can he start", "intent": "availability", "lang": "en", "en": "how soon can he star", "hi": "हाउ सून कैन है स्टार", "noise": "clean"}
+{"text": "नौकरी कब करेंगे", "intent": "availability", "lang": "hi", "en": "Naukari kab Karenge", "hi": "नौकरी कब करेंगे", "noise": "fan"}
+{"text": "time kam ho toh", "intent": "deadlines", "lang": "hinglish", "en": "time kam ho to", "hi": "टाइम कम हो तो", "noise": "phone"}
+{"text": "उसकी journey कैसे start हुई?", "intent": "journey", "lang": "hinglish", "en": "uski journey Kaise start Hui", "hi": "उसकी जर्नी कैसे स्टार्ट हुई", "noise": "clean"}
+{"text": "सबसे अच्छा ऐप दिखाइए", "intent": "projects", "lang": "hi", "en": "sabse Achcha app dikhaiye", "hi": "सबसे अच्छा ऐप दिखाइए", "noise": "fan"}
+{"text": "जरा बताना आप कैसे हैं", "intent": "off::chitchat", "lang": "hi", "en": "Jara batana aap kaise hain", "hi": "जरा बताना आप कैसे हैं", "noise": "babble"}
+{"text": "wat to watch on netflix", "intent": "off::entertainment", "lang": "en", "en": "what on Netflix", "hi": "व्हाट ओं नेटफ्लिक्स", "noise": "clean"}
+{"text": "match kaun jeeta", "intent": "off::sports", "lang": "hinglish", "en": "match Kaun Jita", "hi": "मैच कौन जीता", "noise": "babble"}
+{"text": "दल की अगुवाई की है", "intent": "leadership", "lang": "hi", "en": "jal ki aguvae ki hai", "hi": "कल की अगुवाई की है", "noise": "phone"}
+{"text": "CMA assessment engine क्या है?", "intent": "exam", "lang": "hinglish", "en": "CME assessment engine ka hai", "hi": "सीएम असेसमेंट इंजन का है", "noise": "clean"}
+{"text": "इसने internships कितनी की हैं?", "intent": "experience", "lang": "hinglish", "en": "Kisne internship", "hi": "किसने इंटर्नशिप", "noise": "fan"}
+{"text": "कौन से एआई टूल लेता है", "intent": "workflow", "lang": "hi", "en": "kaun se AI tool leta hai", "hi": "कौन से ए टूल लेता है", "noise": "clean"}
+{"text": "weakness bata de", "intent": "weakness", "lang": "hinglish", "en": "weakness Bata De", "hi": "वीकनेस बता दे", "noise": "room"}
+{"text": "model train kiye hain", "intent": "ml", "lang": "hinglish", "en": "model train ki hai", "hi": "मॉडल ट्रेन की है", "noise": "room"}
+{"text": "Infosys Springboard में क्या किया था?", "intent": "infosys", "lang": "hinglish", "en": "Infosys spring Board mein kya kiya tha", "hi": "इंफोसिस स्प्रिंग बोर्ड में क्या किया था", "noise": "phone"}
+{"text": "जरा बताना कौन सा प्रोजेक्ट डिप्लॉय है", "intent": "shipped", "lang": "hi", "en": "Jara batana kaun sa project deploy hai", "hi": "जरा बताना कौन सा प्रोजेक्ट डेप्लॉय है", "noise": "phone"}
+{"text": "वो कौन सी भाषाएँ बोलता है?", "intent": "speech", "lang": "hi", "en": "vah kaun si bhashaen bolata hai", "hi": "वह कौन सी भाषाएं बोलते हैं", "noise": "clean"}
+{"text": "kya kami hai usme", "intent": "weakness", "lang": "hinglish", "en": "kya Kami hai usmein", "hi": "क्या कमी है उसमें", "noise": "phone"}
+{"text": "kaun si company ka intern hai", "intent": "msg", "lang": "hinglish", "en": "kaun si company ka intern hai", "hi": "कौन सी कंपनी का इंटर्न है", "noise": "clean"}
+{"text": "hey how r u doing", "intent": "off::chitchat", "lang": "en", "en": "hey how are you doing", "hi": "हेय हाउ आर यू डूइंग", "noise": "room"}
+{"text": "has he done .net", "intent": "skillgap", "lang": "en", "en": "has he done", "hi": "हस है डन", "noise": "clean"}
+{"text": "कोडिंग में कैसे आए", "intent": "journey", "lang": "hi", "en": "coding Mein Kaise Aaye", "hi": "कोडिंग में कैसे आए", "noise": "room"}
+{"text": "ab tak koi experience mila", "intent": "experience", "lang": "hinglish", "en": "ab tak Koi experience Mila", "hi": "अब तक कोई एक्सपीरियंस मिला", "noise": "babble"}
+{"text": "feedback mila tha", "intent": "feedback", "lang": "hinglish", "en": "feedback mila tha", "hi": "फीडबैक मिला था", "noise": "clean"}
+{"text": "कभी team lead किया है उसने?", "intent": "leadership", "lang": "hinglish", "en": "Kabhi team lead kiya hai usne", "hi": "कभी टीम लीड किया है उसने", "noise": "clean"}
+{"text": "use kaisa environment chahiye", "intent": "culture", "lang": "hinglish", "en": "use Kaisa environment chahie", "hi": "उसे कैसा एनवायरमेंट चाहिए", "noise": "fan"}
+{"text": "how does blockchain work", "intent": "off::techdef", "lang": "en", "en": "what is watching", "hi": "व्हाट इस", "noise": "fan"}
+{"text": "अच्छा पैसे कैसे कमाऊं", "intent": "off::money", "lang": "hi", "en": "Achcha paise Kaise kamae", "hi": "अच्छा पैसे कैसे कमाए", "noise": "room"}
+{"text": "hello भाई कैसे हो", "intent": "greet", "lang": "hinglish", "en": "hello bhai kaise ho", "hi": "हेलो भाई कैसे हो", "noise": "babble"}
+{"text": "आर्क तकनीकी फैसले का उदाहरण", "intent": "tradeoffs", "lang": "hi", "en": "art technique ki faisle ka udaharan", "hi": "अर्क तकनीक की फैसले का उदाहरण", "noise": "phone"}
+{"text": "ये बताओ किस तरह के इंसान हैं", "intent": "personality", "lang": "hi", "en": "yah batao Kis Tarah Ke insan hai", "hi": "यह बताओ किस तरह के इंसान है", "noise": "babble"}
+{"text": "khud kya banana hai future mein", "intent": "founder", "lang": "hinglish", "en": "Khud kya banana hai future mein", "hi": "खुद क्या बनाना है फ्यूचर में", "noise": "phone"}
+{"text": "जरा बताना तीन और चार कितने", "intent": "off::math", "lang": "hi", "en": "Jara batana 3 aur 4 kitne", "hi": "जरा बताना 3 और 4 कितने", "noise": "room"}
+{"text": "Kubernetes पे काम किया है क्या कभी?", "intent": "skillgap", "lang": "hinglish", "en": "kubernetes per kam kiya hai kya Kabhi", "hi": "कुबेरनेट्स पर काम किया है क्या कभी", "noise": "clean"}
+{"text": "सुनो सबसे बड़ा गुण", "intent": "strengths", "lang": "hi", "en": "Suno sabse Bahadur", "hi": "सुनो सबसे बहादुर", "noise": "fan"}
+{"text": "achha feedback mila tha", "intent": "feedback", "lang": "hinglish", "en": "Achcha feedback mila tha", "hi": "अच्छा फीडबैक मिला था", "noise": "babble"}
+{"text": "क्या वे टीम में काम कर सकते हैं", "intent": "teamwork", "lang": "hi", "en": "kya Ve team Mein kam kar sakte hain", "hi": "क्या वे टीम में काम कर सकते हैं", "noise": "babble"}
+{"text": "आर्क वीडियो वाली साइट", "intent": "video", "lang": "hi", "en": "video wali shayari", "hi": "वीडियो वाली शायरी", "noise": "fan"}
+{"text": "monolith kyon chuna", "intent": "tradeoffs", "lang": "hinglish", "en": "manoneet Kyon Chuna", "hi": "मनोनीत क्यों चुना", "noise": "clean"}
+{"text": "ये आर्क क्या है", "intent": "meta", "lang": "hi", "en": "yah R kya hai", "hi": "यह आर क्या है", "noise": "babble"}
+{"text": "जरा बताना शुरुआत", "intent": "journey", "lang": "hi", "en": "Jara batana shuruaat", "hi": "जरा बताना शुरुआत", "noise": "clean"}
+{"text": "आप कौन हैं", "intent": "meta", "lang": "hi", "en": "aap Kaun Hain", "hi": "आप कौन हैं", "noise": "babble"}
+{"text": "competitive programming करता है क्या वो?", "intent": "coding", "lang": "hinglish", "en": "competitive programming karta hai kya", "hi": "कॉम्पिटेटिव प्रोग्रामिंग करता है क्या", "noise": "babble"}
+{"text": "waise compare karo", "intent": "compare", "lang": "hinglish", "en": "basic compare karo", "hi": "बेसिक कंपेयर करो", "noise": "fan"}
+{"text": "khud ka product", "intent": "personal", "lang": "hinglish", "en": "bhoot ka product", "hi": "भूत का प्रोडक्ट", "noise": "phone"}
+{"text": "project that excites him", "intent": "favorite", "lang": "en", "en": "project science", "hi": "प्रोजेक्ट साइंस", "noise": "room"}
+{"text": "इस हफ्ते मीटिंग करनी है", "intent": "interview", "lang": "hi", "en": "is Hafte meeting karni hai", "hi": "इस हफ्ते मीटिंग करनी है", "noise": "clean"}
+{"text": "what's his expected stipend", "intent": "salary", "lang": "en", "en": "what's his expected stipend", "hi": "व्हाट'एस है एक्सपेक्टेड स्टाइपेंड", "noise": "room"}
+{"text": "job kyu de", "intent": "hire", "lang": "hinglish", "en": "job Kyon De", "hi": "जॉब क्यों दे", "noise": "babble"}
+{"text": "team में उसका role क्या रहता है?", "intent": "teamwork", "lang": "hinglish", "en": "team Mein uska bol kya rahata hai", "hi": "जिम में उसका रोल क्या रहता है", "noise": "fan"}
+{"text": "individual work versus team efforts", "intent": "ownership", "lang": "en", "en": "individual work process team effect", "hi": "इंडिविजुअल वर्क प्रोसेस टीम एफर्ट्स", "noise": "babble"}
+{"text": "waise archit par joke suna", "intent": "humor", "lang": "hinglish", "en": "vaise Archit per joke suna", "hi": "वैसे अर्चित पर जोक सुना", "noise": "clean"}
+{"text": "अच्छा कार्बन क्रेडिट कैसे बनते हैं", "intent": "carbon", "lang": "hi", "en": "Achcha carbon Credit Kaise bante Hain", "hi": "अच्छा कार्बन क्रेडिट कैसे बनते हैं", "noise": "clean"}
+{"text": "bhai architecture kyun chuna", "intent": "tradeoffs", "lang": "hinglish", "en": "bhai architecture Kyon Chuna", "hi": "भाई आर्किटेक्चर क्यों चुना", "noise": "clean"}
+{"text": "इंटर्नशिप का ब्योरा", "intent": "experience", "lang": "hi", "en": "internship ka byaura", "hi": "इंटर्नशिप का बुरा", "noise": "clean"}
+{"text": "leetcode pe kitne solve hue", "intent": "coding", "lang": "hinglish", "en": "Flipkart per kitne Sal hue", "hi": "फ्लिपकार्ट पर कितने साल हुए", "noise": "room"}
+{"text": "अच्छा समय बताओ", "intent": "off::utility", "lang": "hi", "en": "Achcha Samay batao", "hi": "अच्छा समय बताओ", "noise": "fan"}
+{"text": "कितने कमिट किए", "intent": "activity", "lang": "hi", "en": "kitne commit kiye", "hi": "कितनी कम किया", "noise": "room"}
+{"text": "achha watch history ka api", "intent": "video", "lang": "hinglish", "en": "Achcha baat histry ka API", "hi": "अच्छा बात हिस्ट्री का एपी", "noise": "fan"}
+{"text": "अर्चित का वर्तमान शहर", "intent": "home", "lang": "hi", "en": "Harshit ka vartman shahar", "hi": "हर्षित का वर्तमान शहर", "noise": "fan"}
+{"text": "debug this error", "intent": "off::codehelp", "lang": "en", "en": "Deepak", "hi": "दीपक", "noise": "babble"}
+{"text": "डेडलाइन पूरी करने का तरीका", "intent": "deadlines", "lang": "hi", "en": "deadline Puri Karne Ka Tarika", "hi": "डेडलाइन पूरी करने का तरीका", "noise": "clean"}
+{"text": "कोई ऐप दिखाइए जो अभी चलता हो", "intent": "shipped", "lang": "hi", "en": "Koi app dikhaiye jo abhi chalta Ho", "hi": "कोई ऐप दिखाइए जो अभी चलता हो", "noise": "room"}
+{"text": "thank you so much", "intent": "thanks", "lang": "en", "en": "thank you so much", "hi": "थैंक यू सो मच", "noise": "room"}
+{"text": "hisaab laga do", "intent": "off::math", "lang": "hinglish", "en": "hisab laga do", "hi": "हिसाब लगा दो", "noise": "clean"}
+{"text": "usse connect karna hai", "intent": "contact", "lang": "hinglish", "en": "use connect karna hai", "hi": "उसे कनेक्ट करना है", "noise": "clean"}
+{"text": "the youtube clone backend", "intent": "video", "lang": "en", "en": "the YouTube clone backend", "hi": "द युटुब क्लोन बटन", "noise": "babble"}
+{"text": "अच्छा प्रमाण पत्र कितने हैं", "intent": "awards", "lang": "hi", "en": "Achcha Praman Patra kitne hain", "hi": "अच्छा प्रमाण पत्र कितने हैं", "noise": "clean"}
+{"text": "अच्छा बैकएंड में क्या किया", "intent": "backend", "lang": "hi", "en": "Achcha baking Mein Kya Kiya", "hi": "अच्छा बेकिंग में क्या किया", "noise": "room"}
+{"text": "how good is this guy", "intent": "strengths", "lang": "en", "en": "Agar is", "hi": "अगर इस", "noise": "fan"}
+{"text": "kaise test karega", "intent": "testing", "lang": "hinglish", "en": "KC test Karega", "hi": "के टेस्ट करेगा", "noise": "clean"}
+{"text": "has his work ever brought in a client", "intent": "ownership", "lang": "en", "en": "this is book ever brought in a client", "hi": "दिस इस बुक एवर बरोट इन ए क्लाइंट", "noise": "clean"}
+{"text": "meri age bata", "intent": "off::general", "lang": "hinglish", "en": "Meri age Bata", "hi": "मेरी एज बता", "noise": "clean"}
+{"text": "quiz ka backend", "intent": "exam", "lang": "hinglish", "en": "Krish ka bhajan", "hi": "कृष का भजन", "noise": "room"}
+{"text": "agar team oppose kare toh kaise handle karega", "intent": "teamwork", "lang": "hinglish", "en": "Agar team oppose karen to Kaise handle Karega", "hi": "अगर टीम अफसोस करें तो कैसे हैंडल करेगा", "noise": "room"}
+{"text": "ये बताओ पसंदीदा प्रोजेक्ट", "intent": "favorite", "lang": "hi", "en": "yah batao pasandida project", "hi": "यह बताओ पसंदीदा प्रोजेक्ट", "noise": "phone"}
+{"text": "zara bata galti kya ki", "intent": "failure", "lang": "hinglish", "en": "Jara Bata Galti kya ki", "hi": "जरा बता गलती क्या की", "noise": "babble"}
+{"text": "job switch kyun karna hai", "intent": "goals", "lang": "hinglish", "en": "Jab switch Kyon karna hai", "hi": "जब स्विच क्यों करना है", "noise": "phone"}
+{"text": "how did he use gans", "intent": "gan", "lang": "en", "en": "how did he you can", "hi": "हाउ डिड हे यू कैन", "noise": "babble"}
+{"text": "isko roast kar de", "intent": "humor", "lang": "hinglish", "en": "isko rost kar de", "hi": "इसको रोस्ट कर दे", "noise": "babble"}
+{"text": "आपका नाम बताएं", "intent": "meta", "lang": "hi", "en": "aapka naam bataen", "hi": "आपका नाम बताएं", "noise": "clean"}
+{"text": "ek baat bata acchi series suggest karo", "intent": "off::entertainment", "lang": "hinglish", "en": "ek baat bata acchi series suggest karo", "hi": "एक बात बात अच्छी सीरीज सजेस्ट करो", "noise": "room"}
+{"text": "database ka experience kaisa", "intent": "backend", "lang": "hinglish", "en": "database ka experience Kaisa", "hi": "डेट बेस का एक्सपीरियंस कैसा", "noise": "clean"}
+{"text": "कल बारिश होगी क्या Mumbai में?", "intent": "off::weather", "lang": "hinglish", "en": "cal Barish Hogi kya Mumbai mein", "hi": "कल बारिश होगी क्या मुंबई में", "noise": "babble"}
+{"text": "so tempearture outside", "intent": "off::weather", "lang": "en", "en": "the temperature outside", "hi": "द टेंपरेचर आउटसाइड", "noise": "clean"}
+{"text": "अलग से क्या बनाया", "intent": "side", "lang": "hi", "en": "alag se kya Banaya", "hi": "अलग से क्या बनाया", "noise": "phone"}
+{"text": "waise test kaise likhta", "intent": "testing", "lang": "hinglish", "en": "vaise test Kaise likhta", "hi": "वैसे टेस्ट कैसे लिखना", "noise": "phone"}
+{"text": "just curious gituhb", "intent": "github", "lang": "en", "en": "just curious YouTube", "hi": "जस्ट क्यूरोस युटुब", "noise": "clean"}
+{"text": "वैसे गड्ढे कैसे पहचानता है", "intent": "road", "lang": "hi", "en": "vaise gandi kaise pahchanta hai", "hi": "वैसे गांधी कैसे पहचानता है", "noise": "babble"}
+{"text": "आर्क कितने कमिट किए", "intent": "activity", "lang": "hi", "en": "aur kitne commit kiye", "hi": "और कितने कम किया", "noise": "phone"}
+{"text": "bhai sabse badi jeet", "intent": "proud", "lang": "hinglish", "en": "bhai Sabse Badi Jeet", "hi": "भाई सबसे बड़ी जीत", "noise": "phone"}
+{"text": "do they test everything", "intent": "testing", "lang": "en", "en": "do the chest everything", "hi": "दो थे चेस्ट एवरीथिंग", "noise": "fan"}
+{"text": "your name please", "intent": "meta", "lang": "en", "en": "name please", "hi": "नेम प्लीज", "noise": "clean"}
+{"text": "CTC कितना चाहिए उसको?", "intent": "salary", "lang": "hinglish", "en": "CTC Kitna chahie usko", "hi": "सीटीसी कितना चाहिए उसको", "noise": "room"}
+{"text": "उसकी weakness क्या है सच सच बताओ", "intent": "weakness", "lang": "hinglish", "en": "uski weekness Kya Hai Sach Sach batao", "hi": "उसकी वीकनेस क्या है सच सच बताओ", "noise": "fan"}
+{"text": "pls where can i dop him a message", "intent": "contact", "lang": "en", "en": "what can I do", "hi": "दो इन ए", "noise": "fan"}
+{"text": "aaj ka mausam batao", "intent": "off::weather", "lang": "hinglish", "en": "Aaj Ka Mausam batao", "hi": "आज का मौसम बताओ", "noise": "phone"}
+{"text": "abhi kya naya seekha", "intent": "learning", "lang": "hinglish", "en": "abhi kya naya Sikha", "hi": "अभी क्या नया सीखा", "noise": "clean"}
+{"text": "tell me about a technical decision he made", "intent": "tradeoffs", "lang": "en", "en": "tell me about a technical decision he may", "hi": "टेल मी अबाउट ए टेक्निकल डिसीजन है मे", "noise": "clean"}
+{"text": "वो किस विश्वविद्यालय में पढ़ता है?", "intent": "education", "lang": "hi", "en": "vah kis Vishwavidyalay Mein padta hai", "hi": "वह किस विश्वविद्यालय में पड़ता है", "noise": "room"}
+{"text": "hindi aati hai use", "intent": "speech", "lang": "hinglish", "en": "Hindi Aati Hai use", "hi": "हिंदी आती है उसे", "noise": "fan"}
+{"text": "about this person", "intent": "intro", "lang": "en", "en": "about this person", "hi": "अबाउट दिस पर्सन", "noise": "phone"}
+{"text": "वैसे समस्या हल करने की क्षमता", "intent": "coding", "lang": "hi", "en": "vaise samasya HAL karne ki kshamta", "hi": "वैसे समस्या हल करने की क्षमता", "noise": "fan"}
+{"text": "tell me about a conflict with a teammate", "intent": "teamwork", "lang": "en", "en": "tell me about a conflict between", "hi": "टेल मी अबाउट ए कनफ्लिक्ट विद ए टीममेट", "noise": "clean"}
+{"text": "bhai news batao", "intent": "off::news", "lang": "hinglish", "en": "bhai news batao", "hi": "भाई न्यूज़ बताओ", "noise": "babble"}
+{"text": "आर्क तुम इंसान हो", "intent": "off::botlife", "lang": "hi", "en": "Aaj Tum Insan Ho", "hi": "आज तुम इंसान हो", "noise": "room"}
+{"text": "tell me about a time he got critical feedback", "intent": "feedback", "lang": "en", "en": "tell me about a time you got critical feedback", "hi": "टेल मी अबाउट ए टाइम यू गो क्रिटिकल फीडबैक", "noise": "fan"}
+{"text": "stack badal sakta h", "intent": "adaptability", "lang": "hinglish", "en": "star Badal sakta hai", "hi": "स्टार बदल सकता है", "noise": "babble"}
+{"text": "वैसे बायोडाटा चाहिए", "intent": "resume", "lang": "hi", "en": "vaise biodata chahie", "hi": "वैसे बायोडाटा चाहिए", "noise": "room"}
+{"text": "coding assistants he uses", "intent": "workflow", "lang": "en", "en": "coding assistant he user", "hi": "कोडिंग असिस्टेंट है यूजर", "noise": "clean"}
+{"text": "live link do kisi project ka", "intent": "shipped", "lang": "hinglish", "en": "Live link do Kisi park ka", "hi": "लाइव लिंक दो किसी पार्क का", "noise": "room"}
+{"text": "ज़रा Archit के बारे में short में बताना", "intent": "intro", "lang": "hinglish", "en": "Jara Archit ke bare mein short Mein batana", "hi": "जरा अर्चित के बारे में शॉर्ट में बताना", "noise": "phone"}
+{"text": "उसकी email id बता दो", "intent": "contact", "lang": "hinglish", "en": "uski email id bata do", "hi": "उसकी ईमेल आईडी बता दो", "noise": "clean"}
+{"text": "arc fashion minst", "intent": "gan", "lang": "en", "en": "hot fashion", "hi": "ऑक्शन मिंस", "noise": "phone"}
+{"text": "उसकी salary expectation क्या है?", "intent": "salary", "lang": "hinglish", "en": "uski salary expectation kya hai", "hi": "उसकी सैलेरी एक्सपेक्टेशन क्या है", "noise": "babble"}
+{"text": "स्टार्टअप का सपना है क्या", "intent": "founder", "lang": "hi", "en": "startup Ka Sapna Hai Kya", "hi": "स्टार्टअप का सपना है क्या", "noise": "babble"}
+{"text": "क्या उन्होंने लाइव प्रोडक्ट में बग सुधारे", "intent": "msg", "lang": "hi", "en": "kya unhone live product Mein bags sudhare", "hi": "क्या उन्होंने लाइव प्रोडक्ट में बैग्स सुधारे", "noise": "clean"}
+{"text": "कारोबार में दिलचस्पी क्यों है", "intent": "interests", "lang": "hi", "en": "Karobar Mein dilchaspi Kyon Hai", "hi": "कारोबार में दिलचस्पी क्यों है", "noise": "phone"}
+{"text": "what does he need to improve", "intent": "weakness", "lang": "en", "en": "what does he need to improve", "hi": "व्हाट दोएस हे नीड टू इंप्रूव", "noise": "clean"}
+{"text": "वे यूज़र की ज़रूरत कैसे समझते हैं", "intent": "productexp", "lang": "hi", "en": "pay user ki jarurat kaise samajhte hain", "hi": "पे यूजर की जरूरत कैसे समझते हैं", "noise": "clean"}
+{"text": "सुनो दल की अगुवाई की है", "intent": "leadership", "lang": "hi", "en": "Suno dal ki aguvae ki hai", "hi": "सुनो दल की अगुवाई की है", "noise": "room"}
+{"text": "leader kab bana", "intent": "leadership", "lang": "hinglish", "en": "leader kab banaa", "hi": "लीडर कब बना", "noise": "fan"}
+{"text": "सड़क के damage को detect कैसे करता है?", "intent": "road", "lang": "hinglish", "en": "Chanakya damage ko detect Kaise karta hai", "hi": "चाणक्य डैमेज को डिटेक्टर कैसे करता है", "noise": "clean"}
+{"text": "introduce this engineer", "intent": "intro", "lang": "en", "en": "introduce this engineer", "hi": "इंट्रोड्यूस दिस इंजीनियर", "noise": "phone"}
+{"text": "आर्क नाकाम कोशिश", "intent": "failure", "lang": "hi", "en": "Bharat nakam Koshish", "hi": "भारत नाकाम कोशिश", "noise": "room"}
+{"text": "सबसे बड़ी कमजोरी", "intent": "weakness", "lang": "hi", "en": "Sabse Badi kamjori", "hi": "सबसे बड़ी कमजोरी", "noise": "phone"}
+{"text": "abroad ka kya", "intent": "workmode", "lang": "hinglish", "en": "abroad ka kya", "hi": "एब्रॉड का क्या", "noise": "babble"}
+{"text": "is he better than others", "intent": "compare", "lang": "en", "en": "is he better than others", "hi": "इस ही बेटर थन अदर", "noise": "phone"}
+{"text": "video platform का backend कैसा बनाया?", "intent": "video", "lang": "hinglish", "en": "video platform ka bucket Kaisa Banaya", "hi": "वीडियो प्लेटफार्म का बकेट कैसा बनाया", "noise": "fan"}
+{"text": "फिलहाल क्या सीख रहे हैं", "intent": "learning", "lang": "hi", "en": "filhal kya Sikh rahe hain", "hi": "फिलहाल क्या सीख रहे हैं", "noise": "room"}
+{"text": "वैसे अर्चित पर चुटकुला", "intent": "humor", "lang": "hi", "en": "vaise Arjit per chutkula", "hi": "वैसे अर्जित पर चुटकुला", "noise": "clean"}
+{"text": "ये बताओ शौक", "intent": "hobbies", "lang": "hi", "en": "yah batao Shauk", "hi": "यह बताओ शौक", "noise": "clean"}
+{"text": "total कितने साल का experience है उसका?", "intent": "experience", "lang": "hinglish", "en": "total kitne Sal Ka experience hai uska", "hi": "टोटल कितने साल का एक्सपीरियंस है उसका", "noise": "babble"}
+{"text": "रहता कहाँ है", "intent": "home", "lang": "hi", "en": "Rehta Kahan hai", "hi": "रहता कहां है", "noise": "room"}
+{"text": "side projects भी हैं क्या कुछ?", "intent": "side", "lang": "hinglish", "en": "side products bhi hai kya Kuchh", "hi": "साइड प्रोडक्ट्स भी है क्या कुछ", "noise": "clean"}
+{"text": "अर्चित को ही क्यों चुनें", "intent": "hire", "lang": "hi", "en": "Archit ko hi kyon chune", "hi": "अर्चित को ही क्यों चुने", "noise": "fan"}
+{"text": "अपने बारे में बताओ", "intent": "intro", "lang": "hi", "en": "Apne bare mein batao", "hi": "अपने बारे में बताओ", "noise": "phone"}
+{"text": "infosys springboadr internship", "intent": "infosys", "lang": "en", "en": "Infosys spring border in township", "hi": "इंफोसिस स्प्रिंग बॉर्डर इंटर्नशिप", "noise": "clean"}
+{"text": "naam kya hai tumhara", "intent": "meta", "lang": "hinglish", "en": "naam kya hai tumhara", "hi": "नाम क्या है तुम्हारा", "noise": "clean"}
+{"text": "arc github pe active h", "intent": "activity", "lang": "hinglish", "en": "Ark GitHub be active hai", "hi": "अर्क गिठूब बे एक्टिव है", "noise": "clean"}
+{"text": "ये बताओ प्रणाम", "intent": "greet", "lang": "hi", "en": "yah batao Pranam", "hi": "यह बताओ प्रणाम", "noise": "clean"}
+{"text": "आर्क लिंकडिन का पता", "intent": "linkedin", "lang": "hi", "en": "are LinkedIn Ka Pata", "hi": "डार्क लिंकडइन का पता", "noise": "babble"}
+{"text": "zara bata sab badhiya", "intent": "off::chitchat", "lang": "hinglish", "en": "Jara Bata Sab badhiya", "hi": "जरा बता सब बढ़िया", "noise": "room"}
+{"text": "does he know node.js", "intent": "skills", "lang": "en", "en": "does he know node JS", "hi": "दोएस हे नो नोड जेएस", "noise": "clean"}
+{"text": "ये बताओ खुश कैसे रहूं", "intent": "off::life", "lang": "hi", "en": "yah batao Khush Kaise rahun", "hi": "यह बताओ खुश कैसे रहूं", "noise": "room"}
+{"text": "work experience के बारे में थोड़ा बताओ", "intent": "experience", "lang": "hinglish", "en": "the experience ke bare mein thoda batao", "hi": "थे एक्सपीरियंस के बारे में थोड़ा बताओ", "noise": "fan"}
+{"text": "वो कौन से semester में है?", "intent": "education", "lang": "hinglish", "en": "vah kaun si semester mein hai", "hi": "वह कौन सी सेमेस्टर में है", "noise": "fan"}
+{"text": "lead kar sakta h", "intent": "leadership", "lang": "hinglish", "en": "Veer kar sakta hai", "hi": "वीर कर सकता है", "noise": "babble"}
+{"text": "और विदेश में", "intent": "workmode", "lang": "hi", "en": "aur Videsh mein", "hi": "और विदेश में", "noise": "babble"}
+{"text": "एक सवाल है वर्गमूल निकालो", "intent": "off::math", "lang": "hi", "en": "Ek Sawal Hai vargarmul nikaalo", "hi": "एक सवाल है वर्गमूल निकाले", "noise": "fan"}
+{"text": "college ki details", "intent": "education", "lang": "hinglish", "en": "college ki details", "hi": "कॉलेज की डिटेल्स", "noise": "phone"}
+{"text": "available to meet this week", "intent": "interview", "lang": "en", "en": "available to meet this", "hi": "अवेलेबल टू मीट थिस", "noise": "phone"}
+{"text": "is he good enough", "intent": "strengths", "lang": "en", "en": "is it good enough", "hi": "इस इट गुड इनफ", "noise": "room"}
+{"text": "कैसा work culture पसंद है उसे?", "intent": "culture", "lang": "hinglish", "en": "Kaisa work culture pasand hai use", "hi": "कैसा वर्क कलर पसंद है उसे", "noise": "clean"}
+{"text": "startup ka plan", "intent": "founder", "lang": "hinglish", "en": "startup ka plan", "hi": "स्टार्टअप का प्लान", "noise": "clean"}
+{"text": "current affairs update", "intent": "off::news", "lang": "en", "en": "can't affairs update", "hi": "करंट अफेयर्स अपडेट", "noise": "clean"}
+{"text": "multiple providers ka issue kaise handle kiya", "intent": "redesign", "lang": "hinglish", "en": "multiple providers ka issue Kaise handle Kiya", "hi": "मल्टीपल प्रोवाइड्स का इशू कैसे हैंडल किया", "noise": "fan"}
+{"text": "Shah Rukh Khan कौन है?", "intent": "off::celebrity", "lang": "hinglish", "en": "Shahrukh Khan kaun hai", "hi": "शाहरुख खान कौन है", "noise": "babble"}
+{"text": "what topics does he enjoy", "intent": "interests", "lang": "en", "en": "what topics does he enjoy", "hi": "व्हाट टॉपिक दोएस है एंजॉय", "noise": "room"}
+{"text": "favourite build kya hai", "intent": "favorite", "lang": "hinglish", "en": "favourite Bil kya hai", "hi": "फेवरेट बिल क्या है", "noise": "room"}
+{"text": "achha contribution kitna h", "intent": "activity", "lang": "hinglish", "en": "Achcha contribution kitna hai", "hi": "अच्छा कंट्रीब्यूशन कितना है", "noise": "babble"}
+{"text": "teammates के साथ conflict हो जाए तो?", "intent": "teamwork", "lang": "hinglish", "en": "image ke sath conflict Ho Jaaye to", "hi": "इमेज के साथ कनफ्लिक्ट हो जाए तो", "noise": "phone"}
+{"text": "ड्राइंग से रिपोर्ट कैसे बनती है", "intent": "ppap", "lang": "hi", "en": "drawing se report kaise banti hai", "hi": "ड्राइंग से रिपोर्ट कैसे बनती है", "noise": "phone"}
+{"text": "PPAP project क्या है थोड़ा explain करो", "intent": "ppap", "lang": "hinglish", "en": "FIFA project kya hai thoda explain karo", "hi": "फीफा प्रोजेक्ट क्या है थोड़ा एक्सप्लेन करो", "noise": "babble"}
+{"text": "would he fit a team where ideas are encouraged", "intent": "culture", "lang": "en", "en": "ideas are encourage", "hi": "अरे इनकरेज्ड", "noise": "phone"}
+{"text": "baat kaise hogi", "intent": "contact", "lang": "hinglish", "en": "Baat Kaise Hogi", "hi": "बात कैसे होगी", "noise": "clean"}
+{"text": "has he led a team", "intent": "leadership", "lang": "en", "en": "I feel like a team", "hi": "ई फील लाइक ए टीम", "noise": "clean"}
+{"text": "क्या वे दूसरे देश में शिफ्ट होंगे", "intent": "workmode", "lang": "hi", "en": "kya Ve dusre Desh Mein shift Honge", "hi": "क्या वे दूसरे देश में शिफ्ट होंगे", "noise": "clean"}
+{"text": "arc aur sunao", "intent": "off::chitchat", "lang": "hinglish", "en": "Ark aur sunao", "hi": "अर्क और सुनाओ", "noise": "clean"}
+{"text": "achha paise bhejo", "intent": "off::money", "lang": "hinglish", "en": "Achcha paise bhejo", "hi": "अच्छा पैसे भेजो", "noise": "phone"}
+{"text": "उसका favourite project कौन सा है और क्यों?", "intent": "favorite", "lang": "hinglish", "en": "uska favourite project kaun sa hai aur kyon", "hi": "उसका फेवरेट प्रोजेक्ट कौन सा है और क्यों", "noise": "clean"}
+{"text": "अच्छा गिटहब प्रोफाइल भेजिए", "intent": "github", "lang": "hi", "en": "Achcha guitar profile bhejiye", "hi": "अच्छा गिटार प्रोफाइल भेजिए", "noise": "room"}
+{"text": "कौन कौन से awards जीते हैं उसने?", "intent": "awards", "lang": "hinglish", "en": "kaun-kaun se awards jite Hain usne", "hi": "कौन कौन से अवार्ड जीते हैं उसने", "noise": "fan"}
+{"text": "zara bata acchi series suggest karo", "intent": "off::entertainment", "lang": "hinglish", "en": "Jara Bata", "hi": "जरा बता", "noise": "phone"}
+{"text": "कोई ऐसी problem जिसमें वो अटक गया था?", "intent": "challenge", "lang": "hinglish", "en": "Koi Aisi problem jismein vah", "hi": "कोई ऐसी प्रॉब्लम जिसमें वह", "noise": "phone"}
+{"text": "achha kitni baar hackathon gaya", "intent": "hackathons", "lang": "hinglish", "en": "Achcha Kitni bar Hak Din Gaya", "hi": "अच्छा कितनी बार हक दिन गया", "noise": "room"}
+{"text": "arc tulna karo", "intent": "compare", "lang": "hinglish", "en": "Aaj tulna karo", "hi": "भारत तुलना करो", "noise": "room"}
+{"text": "bhai time kia hua", "intent": "off::utility", "lang": "hinglish", "en": "2:30 time kya hua", "hi": "भाई टाइम क्या हुआ", "noise": "phone"}
+{"text": "architecture choose करते time क्या सोचा था?", "intent": "tradeoffs", "lang": "hinglish", "en": "architecture chuj Karte time kya socha tha", "hi": "आर्किटेक्चर चूज करते टाइम क्या सोचा था", "noise": "fan"}
+{"text": "सुनो एआई चुनने की वजह", "intent": "whyai", "lang": "hi", "en": "Suno AI chumme ki vajah", "hi": "सुनो ए छूने की वजह", "noise": "fan"}
+{"text": "ये बताओ जोक बोलो", "intent": "off::creative", "lang": "hi", "en": "yah batao joke bolo", "hi": "यह बताओ जोक बोलो", "noise": "clean"}
+{"text": "haiku abt the sae", "intent": "off::creative", "lang": "en", "en": "app DSA", "hi": "अप डीसा", "noise": "phone"}
+{"text": "which github account is his", "intent": "github", "lang": "en", "en": "which get have account is his", "hi": "विच गेट हैव अकाउंट इस है", "noise": "clean"}
+{"text": "क्लॉड बेहतर है", "intent": "off::rival", "lang": "hi", "en": "cloth behtar hai", "hi": "क्लॉथ बेहतर है", "noise": "fan"}
+{"text": "kitna acha hai banda", "intent": "strengths", "lang": "hinglish", "en": "Kitna Achcha hai Banda", "hi": "कितना अच्छा है बंदा", "noise": "fan"}
+{"text": "github dikha do bhai", "intent": "github", "lang": "hinglish", "en": "Kitab Dikha Do Bhai", "hi": "गिठूब दिखा दो भाई", "noise": "clean"}
+{"text": "will you marry me", "intent": "off::life", "lang": "en", "en": "will you marry me", "hi": "विल यू मैरी मी", "noise": "phone"}
+{"text": "क्या उन्हें रस्ट आता है", "intent": "skillgap", "lang": "hi", "en": "kya unhin rest Aata Hai", "hi": "क्या उन्हें रेस्ट आता है", "noise": "phone"}
+{"text": "interview mein poocha tha kaisi team chahiye", "intent": "culture", "lang": "hinglish", "en": "interview Mein poochha Tha Kaisi team chahie", "hi": "इंटरव्यू में पूछा था कैसी टीम चाहिए", "noise": "fan"}
+{"text": "कितनी भाषाओं में बातचीत कर लेता है", "intent": "speech", "lang": "hi", "en": "Kitni bhashaon Mein batchit Kar leta hai", "hi": "कितनी भाषाओं में बातचीत कर लेता है", "noise": "room"}
+{"text": "future में क्या बनना चाहता है?", "intent": "goals", "lang": "hinglish", "en": "future mein kya Banna Chahta Hai", "hi": "फ्यूचर में क्या बनना चाहता है", "noise": "fan"}
+{"text": "can he write haskell", "intent": "skillgap", "lang": "en", "en": "can we write a scale", "hi": "कैन वी राइट हॉस्टल", "noise": "clean"}
+{"text": "आलोचना कैसे लेते हैं", "intent": "feedback", "lang": "hi", "en": "aalochana Kaise Lete Hain", "hi": "आलोचना कैसे लेते हैं", "noise": "fan"}
+{"text": "pls worst asisstant ever", "intent": "off::insult", "lang": "en", "en": "Fearless burst assistant ever", "hi": "फीयरलेस वर्स्ट असिस्टेंट एवर", "noise": "clean"}
+{"text": "AI models के साथ उसका experience कैसा है?", "intent": "ml", "lang": "hinglish", "en": "AI models ke sath uska experience kaisa hai", "hi": "ए मॉडल के साथ उसका एक्सपीरियंस कैसा है", "noise": "clean"}
+{"text": "सुनो बत्ती बंद करो", "intent": "off::general", "lang": "hi", "en": "Suno Batti band karo", "hi": "सुनो बत्ती बंद करो", "noise": "clean"}
+{"text": "What's the total count of his projects?", "intent": "projects", "lang": "en", "en": "what's the total count of his projects", "hi": "व्हाट'एस थे टोटल काउंट का है प्रोजेक्ट्स", "noise": "clean"}
+{"text": "पच्चीस into चार कितना होता है?", "intent": "off::math", "lang": "hinglish", "en": "25 x 4 kitna hota hai", "hi": "25 एक 4 कितना होता है", "noise": "clean"}
+{"text": "which stock should i buy", "intent": "off::money", "lang": "en", "en": "which stock should I buy", "hi": "विच स्टॉक शोल्ड ई बाय", "noise": "phone"}
+{"text": "write me a story", "intent": "off::creative", "lang": "en", "en": "white", "hi": "राइट में ए स्टोरी", "noise": "fan"}
+{"text": "kaisa insaan hai woh", "intent": "personality", "lang": "hinglish", "en": "Kaisa insan hai vah", "hi": "कैसा इंसान है वह", "noise": "phone"}
+{"text": "what's the story of his career", "intent": "journey", "lang": "en", "en": "what's the story of his career", "hi": "व्हाट'एस द स्टोरी ऑफ़ हिज करियर", "noise": "phone"}
+{"text": "what kind of company does he want to work in", "intent": "culture", "lang": "en", "en": "what kind of company does he want", "hi": "व्हाट काइंड ऑफ़ कंपनी दोएस हे वांट", "noise": "fan"}
+{"text": "list his internships", "intent": "experience", "lang": "en", "en": "is internships", "hi": "इस इंटर्नशिप", "noise": "clean"}
+{"text": "tell me about salman khan", "intent": "off::celebrity", "lang": "en", "en": "tell me about Salman Khan", "hi": "टेल मी अबाउट सलमान खान", "noise": "babble"}
+{"text": "is he on linkedin", "intent": "linkedin", "lang": "en", "en": "is he unlinked in", "hi": "इस है अनलिंक्ड में", "noise": "clean"}
+{"text": "can you describe him briefly", "intent": "intro", "lang": "en", "en": "can you describe him briefly", "hi": "कैन यू डिस्क्राइब हम ब्रीफ्लाई", "noise": "clean"}
+{"text": "main projects ke alawa kya banaya", "intent": "side", "lang": "hinglish", "en": "main projects ke alava kya Banaya", "hi": "मैं प्रोजेक्ट्स के अलावा क्या बनाया", "noise": "clean"}
+{"text": "ye sab sach hai kya", "intent": "proof", "lang": "hinglish", "en": "yah sab sach hai kya", "hi": "यह सब सच है क्या", "noise": "fan"}
+{"text": "which hackathons did he go to", "intent": "hackathons", "lang": "en", "en": "which harappans did he go to", "hi": "विच हरपपंस डिड हे गो टू", "noise": "room"}
+{"text": "why ai and not something else", "intent": "whyai", "lang": "en", "en": "why I am not something else", "hi": "व्हाई आई एम नॉट समथिंग एल्स", "noise": "clean"}
+{"text": "are you gemini or claude", "intent": "off::rival", "lang": "en", "en": "are you Gemini or cloth", "hi": "आर यू gemini और क्लॉथ", "noise": "clean"}
+{"text": "kaunse hackathon mein gaya tha", "intent": "hackathons", "lang": "hinglish", "en": "kaun si Hakim Mein gaya tha", "hi": "कौन सी हकीकत में गया था", "noise": "fan"}
+{"text": "kal ka mausam kaisa rahega", "intent": "off::weather", "lang": "hinglish", "en": "cal Ka Mausam Kaisa rahega", "hi": "कल का मौसम कैसा रहेगा", "noise": "fan"}
+{"text": "has any of his work gone live", "intent": "shipped", "lang": "en", "en": "is any of his work online", "hi": "इस अन्य का है वर्क ऑनलाइन", "noise": "room"}
+{"text": "work experience batao", "intent": "experience", "lang": "hinglish", "en": "work experience batao", "hi": "वर्क एक्सपीरियंस बताओ", "noise": "phone"}
+{"text": "the project that makes pictures of clothes", "intent": "gan", "lang": "en", "en": "the correct that makes pictures of clothes", "hi": "द करेक्टर तथा मैक्स पिक्चर्स ऑफ़ क्लॉथस", "noise": "fan"}
+{"text": "the project about earthquakes", "intent": "quake", "lang": "en", "en": "the project about earthquakes", "hi": "द प्रोजेक्ट अबाउट अर्थक्वेक", "noise": "phone"}
+{"text": "which language does he like the most", "intent": "stackpref", "lang": "en", "en": "which language does he like the most", "hi": "व्हिच लैंग्वेज दोएस ही लिखे थे मोस्ट", "noise": "fan"}
+{"text": "tell me about his previous work", "intent": "experience", "lang": "en", "en": "tell me about his previous work", "hi": "टेल मी अबाउट हिस प्रीवियस वर्क", "noise": "room"}
+{"text": "how does he manage his time", "intent": "deadlines", "lang": "en", "en": "how does he manage his time", "hi": "हाउ दोएस हे मैनेज है टाइम", "noise": "fan"}
+{"text": "what are his strong points", "intent": "strengths", "lang": "en", "en": "very strong point", "hi": "वेरी स्ट्रांग पॉइंट", "noise": "room"}
+{"text": "how does he plan his work", "intent": "workflow", "lang": "en", "en": "how does he", "hi": "हाउ दोएस है", "noise": "room"}
+{"text": "expected ctc kya hai", "intent": "salary", "lang": "hinglish", "en": "expected CTC kya hai", "hi": "एक्सपेक्टेड सीटीसी क्या है", "noise": "phone"}
+{"text": "kya improve karna chahiye usko", "intent": "weakness", "lang": "hinglish", "en": "kya improve karna chahie usko", "hi": "क्या इंप्रूव करना चाहिए उसको", "noise": "room"}
+{"text": "is he planning to be an entrepreneur", "intent": "founder", "lang": "en", "en": "planning to be an entrepreneur", "hi": "प्लानिंग टू बी एन एंटरप्रेन्योर", "noise": "room"}
+{"text": "what does he do for fun", "intent": "interests", "lang": "en", "en": "what does he do for fun", "hi": "व्हाट दोएस हे दो फॉर फन", "noise": "fan"}
+{"text": "who is the richest man", "intent": "off::celebrity", "lang": "en", "en": "who is the richest man", "hi": "हु इस द रिचेस्ट मैन", "noise": "fan"}
+{"text": "thanks a lot", "intent": "thanks", "lang": "en", "en": "thanks a lot", "hi": "थैंक्स ए लोट", "noise": "fan"}
+{"text": "what achievement means the most to him", "intent": "proud", "lang": "en", "en": "what achievement means the most Ahem", "hi": "व्हाट अचीवमेंट मिंस थे मोस्ट अहम", "noise": "clean"}
+{"text": "kuch launch kiya hai kya", "intent": "shipped", "lang": "hinglish", "en": "Kuchh launch kiya hai kya", "hi": "कुछ लॉन्च किया है क्या", "noise": "room"}
+{"text": "are you an ai", "intent": "meta", "lang": "en", "en": "are you an air", "hi": "आर यू एन और", "noise": "room"}
+{"text": "kaisi company chahiye usko", "intent": "culture", "lang": "hinglish", "en": "Kaisi company chahie usko", "hi": "कैसी कंपनी चाहिए उसको", "noise": "babble"}
+{"text": "how does he spend his weekends", "intent": "hobbies", "lang": "en", "en": "how does he spend his weekends", "hi": "हाउ दोएस हे स्पेंड है वीकेंड्स", "noise": "phone"}
+{"text": "kaunsa stack pasand hai", "intent": "stackpref", "lang": "hinglish", "en": "kaun sa stock pasand hai", "hi": "कौन सा स्टॉक पसंद है", "noise": "fan"}
+{"text": "what is his linkedin profile", "intent": "linkedin", "lang": "en", "en": "Mauritius link in profile", "hi": "मॉरीशस लिंक इन प्रोफाइल", "noise": "clean"}
+{"text": "who won yesterday's match", "intent": "off::sports", "lang": "en", "en": "", "hi": "हु वोन यस्टरडे'एस मैच", "noise": "room"}
+{"text": "what are his salary expectations", "intent": "salary", "lang": "en", "en": "where are his salary expectations", "hi": "वेयर आर है सैलेरी एक्सपेक्टशंस", "noise": "room"}
+{"text": "which series is good", "intent": "off::entertainment", "lang": "en", "en": "which series is good", "hi": "व्हिच सीरीज इस गुड", "noise": "fan"}
+{"text": "what happens when teammates don't agree with him", "intent": "teamwork", "lang": "en", "en": "what happens when we don't agree with him", "hi": "डॉन'टी", "noise": "phone"}
+{"text": "can he work from anywhere", "intent": "workmode", "lang": "en", "en": "can we work from anywhere", "hi": "कैन वे वर्क फ्रॉम एनीव्हेयर", "noise": "fan"}
+{"text": "tum kaise kaam karte ho", "intent": "meta", "lang": "hinglish", "en": "tum kaise kam karte ho", "hi": "तुम कैसे काम करते हो", "noise": "room"}
+{"text": "things to do in manali", "intent": "off::travel", "lang": "en", "en": "things to do in Manali", "hi": "थिंग्स तो दो इन मनाली", "noise": "babble"}
+{"text": "database pe kaam kiya hai kya", "intent": "backend", "lang": "hinglish", "en": "database per kam kiya hai kya", "hi": "डेटाबेस पर काम किया है क्या", "noise": "fan"}
+{"text": "are you married", "intent": "off::botlife", "lang": "en", "en": "are you married", "hi": "आर यू मैरिड", "noise": "babble"}
+{"text": "what is he learning now", "intent": "learning", "lang": "en", "en": "but ISI learning now", "hi": "बट इसी लर्निंग नो", "noise": "fan"}
+{"text": "kaunsa role chahiye usko", "intent": "goals", "lang": "hinglish", "en": "kaun sa roll chahie usko", "hi": "कौन सा रूल चाहिए उसको", "noise": "phone"}
+{"text": "what should i be worried about", "intent": "weakness", "lang": "en", "en": "what should I be worried about", "hi": "व्हाट शोल्ड ई बी वॉरिड अबाउट", "noise": "babble"}
+{"text": "is he a team player", "intent": "personality", "lang": "en", "en": "is he a team player", "hi": "इस है ए टीम प्लेयर", "noise": "room"}
+{"text": "is bitcoin going up", "intent": "off::money", "lang": "en", "en": "is bitcoin going up", "hi": "इस बिटकॉइन ग्रोइंग अप", "noise": "clean"}
+{"text": "what is the dcgan", "intent": "gan", "lang": "en", "en": "what is Rishikesh", "hi": "व्हाट इस ऋषिकेश", "noise": "fan"}
+{"text": "inspection report wala software", "intent": "ppap", "lang": "hinglish", "en": "Inspection Report wala software", "hi": "इंस्पेक्शन रिपोर्ट वाला सॉफ्टवेयर", "noise": "clean"}
+{"text": "when did he start coding", "intent": "journey", "lang": "en", "en": "when did he start coding", "hi": "व्हेन डिड ही स्टार्ट कोडिंग", "noise": "phone"}
+{"text": "archit hai kaun bhai", "intent": "intro", "lang": "hinglish", "en": "Archit Hai Kaun bhai", "hi": "अर्चित है कौन भाई", "noise": "clean"}
+{"text": "what are his responsibilities at work", "intent": "msg", "lang": "en", "en": "responsibilities", "hi": "", "noise": "room"}
+{"text": "how would his friends describe him", "intent": "personality", "lang": "en", "en": "how would his friends describe him", "hi": "हाउ वुड है फ्रेंड्स डिस्क्राइब हम", "noise": "fan"}
+{"text": "what awards does he have", "intent": "awards", "lang": "en", "en": "what awards does he have", "hi": "व्हाट अवार्ड दोएस हे हैव", "noise": "clean"}
+{"text": "teammates ke saath kaisa hai", "intent": "teamwork", "lang": "hinglish", "en": "image ke sath kaisa hai", "hi": "इमेज के साथ कैसा है", "noise": "fan"}
+{"text": "does he do leetcode", "intent": "coding", "lang": "en", "en": "does", "hi": "दोएस है", "noise": "phone"}
+{"text": "what problem took him the longest", "intent": "challenge", "lang": "en", "en": "one problem took him the longest", "hi": "व्हाट प्रॉब्लम टुक हिम द लांगेस्ट", "noise": "room"}
+{"text": "can he handle criticism", "intent": "feedback", "lang": "en", "en": "when he handle criticism", "hi": "फनी हैंडल क्रिटिसिजम", "noise": "fan"}
+{"text": "kyun hire karein usko", "intent": "hire", "lang": "hinglish", "en": "Kyon higher Karen usko", "hi": "क्यों हायर करें उसको", "noise": "fan"}
+{"text": "do aur do kitne hote hain", "intent": "off::math", "lang": "hinglish", "en": "Do Aur Do kitne Hote Hain", "hi": "दो और दो कितने होते हैं", "noise": "room"}
+{"text": "i want to interview him", "intent": "interview", "lang": "en", "en": "I want to interview him", "hi": "आई वांट टू इंटरव्यू हम", "noise": "babble"}
+{"text": "can i see his repositories", "intent": "github", "lang": "en", "en": "can I see his repositories", "hi": "कैन आई सी है रिपोजिटरीज", "noise": "fan"}
+{"text": "sabse zyada kaunsa project pasand hai", "intent": "favorite", "lang": "hinglish", "en": "sabse Jyada kaun sa project pasand hai", "hi": "सबसे ज्यादा कौन सा प्रोजेक्ट पसंद है", "noise": "fan"}
+{"text": "what languages does he talk in", "intent": "speech", "lang": "en", "en": "what language", "hi": "व्हाट लैंग्वेज", "noise": "room"}
+{"text": "how much would he cost us", "intent": "salary", "lang": "en", "en": "how much would he coasters", "hi": "हाउ मच वाउल्ड हे कोस्टर", "noise": "phone"}
+{"text": "dobara banaye toh kya alag karega", "intent": "redesign", "lang": "hinglish", "en": "Dobara banae to kya alag Karega", "hi": "दोबारा बने तो क्या अलग करेगा", "noise": "fan"}
+{"text": "has he done web3", "intent": "carbon", "lang": "en", "en": "has he done web series", "hi": "हस है डन वेब सीरीज", "noise": "fan"}
+{"text": "test lene wala platform", "intent": "exam", "lang": "hinglish", "en": "best Lene wala platform", "hi": "टेस्ट लेने वाला प्लेटफार्म", "noise": "fan"}
+{"text": "fix my python code", "intent": "off::codehelp", "lang": "en", "en": "fix my python code", "hi": "फिक्स माय पाइथन कोड", "noise": "clean"}
+{"text": "could he be a product manager", "intent": "productexp", "lang": "en", "en": "could you be a product manager", "hi": "कोल्ड यू बी ए प्रोडक्ट मैनेजर", "noise": "clean"}
+{"text": "abhi kya kaam kar raha hai", "intent": "msg", "lang": "hinglish", "en": "abhi kya kam kar raha hai", "hi": "अभी क्या काम कर रहा है", "noise": "phone"}
+{"text": "how often does he commit code", "intent": "activity", "lang": "en", "en": "how often does he commit code", "hi": "हाउ ऑफ्टन दोएस हे कम कोड", "noise": "fan"}
+{"text": "let's fix a meeting", "intent": "interview", "lang": "en", "en": "let's", "hi": "लेट'एस", "noise": "phone"}
+{"text": "the one that listens to sales calls", "intent": "intent", "lang": "en", "en": "sales call", "hi": "सेल्स कॉल", "noise": "babble"}
+{"text": "what's his city", "intent": "home", "lang": "en", "en": "what is Siri", "hi": "व्हाट इस सिरी", "noise": "fan"}
+{"text": "which phone should i buy", "intent": "off::shopping", "lang": "en", "en": "which phone should I buy", "hi": "व्हिच फोन शोल्ड ई बाय", "noise": "clean"}
+{"text": "dsa kaisa hai uska", "intent": "coding", "lang": "hinglish", "en": "B.Sc Kaisa Hai Uska", "hi": "B.Sc कैसा है उसका", "noise": "babble"}
+{"text": "teach me python", "intent": "off::techdef", "lang": "en", "en": "teach me python", "hi": "टीच मी पाइथन", "noise": "babble"}
+{"text": "match kaun jeeta", "intent": "off::sports", "lang": "hinglish", "en": "match Kaun Jita", "hi": "मैच कौन जीता", "noise": "fan"}
+{"text": "how does he make sure his code works", "intent": "testing", "lang": "en", "en": "how does he make sure his core works", "hi": "हाउ दोएस हे मेक सुरे है कर वर्क", "noise": "phone"}
+{"text": "kahan sabse zyada dikkat aayi", "intent": "challenge", "lang": "hinglish", "en": "kahan sabse Jyada dikkat I", "hi": "कहां सबसे ज्यादा दिक्कत आई", "noise": "room"}
+{"text": "what's your name", "intent": "meta", "lang": "en", "en": "what's your name", "hi": "व्हाट'एस योर नेम", "noise": "room"}
+{"text": "machine learning aati hai kya", "intent": "ml", "lang": "hinglish", "en": "machine learning aati hai kya", "hi": "मशीन लर्निंग आती है क्या", "noise": "babble"}
+{"text": "how does he learn new things", "intent": "learning", "lang": "en", "en": "how does he learn new things", "hi": "हाउ दोएस हे लर्न न्यू थिंग्स", "noise": "fan"}
+{"text": "which languages does he code in", "intent": "skills", "lang": "en", "en": "which languages does he code", "hi": "व्हिच लैंग्वेज दोएस हे कोड", "noise": "babble"}
+{"text": "chatgpt se better ho kya", "intent": "off::rival", "lang": "hinglish", "en": "Jagriti Bator ho kya", "hi": "जागृति बेटर हो क्या", "noise": "phone"}
+{"text": "virtual internship kya thi", "intent": "infosys", "lang": "hinglish", "en": "virtual internship kya thi", "hi": "वर्चुअल इंटर्नशिप क्या थी", "noise": "phone"}
+{"text": "can he deliver on time", "intent": "deadlines", "lang": "en", "en": "can we deliver on time", "hi": "कैन वे डिलीवर ओं टाइम", "noise": "babble"}
+{"text": "meeting fix karni hai usse", "intent": "interview", "lang": "hinglish", "en": "meeting fix karni hai usse", "hi": "मीटिंग फिक्स करनी है उसे", "noise": "fan"}
+{"text": "what does he know about ai", "intent": "ml", "lang": "en", "en": "what do you know about", "hi": "व्हाट दो यू नो अबाउट", "noise": "phone"}
+{"text": "what design choices did he have to make", "intent": "tradeoffs", "lang": "en", "en": "what design choices did he have to make", "hi": "व्हाट डिजाइन च्वाइस डिड हे हैव टू मेक", "noise": "clean"}
+{"text": "what is he building on his own", "intent": "personal", "lang": "en", "en": "vah ISI building on his own", "hi": "वह इसी बिल्डिंग ओं हिस ओन", "noise": "fan"}
+{"text": "is any of this real", "intent": "proof", "lang": "en", "en": "is any of this real", "hi": "इस अन्य ऑफ़ थिस रियल", "noise": "fan"}
+{"text": "when did things go wrong for him", "intent": "failure", "lang": "en", "en": "when did things go wrong for him", "hi": "व्हेन डिड थिंग्स को रंग का हम", "noise": "room"}
+{"text": "what is the video platform project", "intent": "video", "lang": "en", "en": "what is the video cartoon", "hi": "व्हाट इस द वीडियो कार्टून", "noise": "fan"}
+{"text": "what else has he built besides the main ones", "intent": "side", "lang": "en", "en": "besides the main", "hi": "बेसाइड्स थे मैं", "noise": "babble"}
+{"text": "how does he resolve conflicts", "intent": "teamwork", "lang": "en", "en": "how does he resolve conflicts", "hi": "हाउ दोएस हे रिजॉल्व कनफ्लिक्ट", "noise": "babble"}
+{"text": "where does he come from", "intent": "home", "lang": "en", "en": "where does he", "hi": "व्हेयर दोएस है", "noise": "phone"}
+{"text": "what is his ideal team", "intent": "culture", "lang": "en", "en": "what is his ideal team", "hi": "वेयर इस है आइडियल टीम", "noise": "phone"}
+{"text": "what is ten percent of five hundred", "intent": "off::math", "lang": "en", "en": "what is 10% of 500", "hi": "व्हाट इस 10% का 500", "noise": "babble"}
+{"text": "koi secret product hai kya", "intent": "personal", "lang": "hinglish", "en": "Koi cigaret product hai kya", "hi": "कोई सिगरेट प्रोडक्ट है क्या", "noise": "room"}
+{"text": "what kind of job is he after", "intent": "goals", "lang": "en", "en": "what kind of job is after", "hi": "व्हाट काइंड ऑफ़ जॉब्स आफ्टर", "noise": "fan"}
+{"text": "what is the capital of japan", "intent": "off::trivia", "lang": "en", "en": "what is the capital of Japan", "hi": "व्हाट इस द कैपिटल ऑफ़ जापान", "noise": "babble"}
+{"text": "the inspection report software", "intent": "ppap", "lang": "en", "en": "the Inspection Report software", "hi": "थे इंस्पेक्शन रिपोर्ट सॉफ्टवेयर", "noise": "fan"}
+{"text": "the youtube like backend", "intent": "video", "lang": "en", "en": "the YouTube like back and", "hi": "द युटुब लाइक बैक एंड", "noise": "fan"}
+{"text": "akele koi project banaya hai", "intent": "ownership", "lang": "hinglish", "en": "Akele Koi project banaya hai", "hi": "अकेले कोई प्रोजेक्ट बनाया है", "noise": "babble"}
+{"text": "what's his best work", "intent": "favorite", "lang": "en", "en": "once his best work", "hi": "ओंस है बेस्ट वर्क", "noise": "fan"}
+{"text": "which one is his favourite", "intent": "favorite", "lang": "en", "en": "which one is his favourite", "hi": "व्हिच वन इस है फेवरेट", "noise": "clean"}
+{"text": "university living kya hai", "intent": "intent", "lang": "hinglish", "en": "University living kya hai", "hi": "यूनिवर्सिटी लिविंग क्या है", "noise": "room"}
+{"text": "how long before he can join", "intent": "availability", "lang": "en", "en": "how long before I can join", "hi": "हाउ लोंग आईएफ ई कैन जॉइन", "noise": "room"}
+{"text": "how does he find bugs", "intent": "testing", "lang": "en", "en": "how does he find bugs", "hi": "हाउ दोएस हे फाइंड बग्स", "noise": "phone"}
+{"text": "tech mein kaise aaya", "intent": "journey", "lang": "hinglish", "en": "take me kaise Aaya", "hi": "टेक में कैसे आया", "noise": "fan"}
+{"text": "thank you yaar", "intent": "thanks", "lang": "hinglish", "en": "thank u yaar", "hi": "थैंक यू यार", "noise": "phone"}
+{"text": "what is his go to language", "intent": "stackpref", "lang": "en", "en": "bus", "hi": "बस", "noise": "room"}
+{"text": "what is his college", "intent": "education", "lang": "en", "en": "where is his college", "hi": "वेयर इस है कॉलेज", "noise": "clean"}
+{"text": "what does he want to become", "intent": "goals", "lang": "en", "en": "what does he want to become", "hi": "व्हाट दोएस हे वांट टू बिकम", "noise": "babble"}
+{"text": "what's the best laptop under fifty thousand", "intent": "off::shopping", "lang": "en", "en": "what's the best laptop under 50000", "hi": "व्हाट'एस थे बेस्ट लैपटॉप अंडर 50000", "noise": "fan"}
+{"text": "give me relationship advice", "intent": "off::life", "lang": "en", "en": "give me relationship advice", "hi": "गिव मी रिलेशनशिप एडवाइस", "noise": "clean"}
+{"text": "the project for student housing", "intent": "intent", "lang": "en", "en": "the project for student housing", "hi": "द प्रोजेक्ट फॉर स्टूडेंट हाउसिंग", "noise": "phone"}
+{"text": "github pe active hai kya", "intent": "activity", "lang": "hinglish", "en": "GitHub bhi active hai kya", "hi": "गिठूब भी एक्टिव है क्या", "noise": "phone"}
+{"text": "road damage kaise pata karta hai", "intent": "road", "lang": "hinglish", "en": "Google damage Kaise Pata karta hai", "hi": "हो डैमेज कैसे पता करता है", "noise": "fan"}
+{"text": "aajkal kya seekh raha hai", "intent": "learning", "lang": "hinglish", "en": "aajkal kya Sikh raha hai", "hi": "आजकल क्या सीख रहा है", "noise": "fan"}
+{"text": "impactsense kya karta hai", "intent": "quake", "lang": "hinglish", "en": "Impex sense Kya Karta Hai", "hi": "इंपैक्स सेंस क्या करता है", "noise": "fan"}
+{"text": "what does he do when someone points out a mistake", "intent": "feedback", "lang": "en", "en": "what does he do when someone points out a mistake", "hi": "व्हाट दोएस हे दो व्हेन समवन प्वाइंट्स आउट ए मिस्टेक", "noise": "babble"}
+{"text": "time kya hua hai", "intent": "off::utility", "lang": "hinglish", "en": "time kya hua hai", "hi": "टाइम क्या हुआ है", "noise": "babble"}
+{"text": "kahan rehta hai woh", "intent": "home", "lang": "hinglish", "en": "kahan rahata hai vah", "hi": "कहां रहता है वह", "noise": "room"}
+{"text": "the quiz project", "intent": "exam", "lang": "en", "en": "the quiz project", "hi": "थे क्वीज प्रोजेक्ट", "noise": "clean"}
+{"text": "how good is he with servers", "intent": "backend", "lang": "en", "en": "how good is he with servant", "hi": "हो अच्छा इस है की सर्वर", "noise": "fan"}
+{"text": "how was the infosys springboard internship", "intent": "infosys", "lang": "en", "en": "I was the Infosys springboard in terms of", "hi": "ई वास द इंफोसिस स्प्रिंग बोर्ड इंटर्नशिप", "noise": "fan"}
+{"text": "can he adjust to a new stack", "intent": "adaptability", "lang": "en", "en": "to new", "hi": "तो न्यू", "noise": "fan"}
+{"text": "kaam plan kaise karta hai", "intent": "workflow", "lang": "hinglish", "en": "Complan Kaise karta hai", "hi": "कॉम्प्लान कैसे करता है", "noise": "fan"}
+{"text": "can i verify any of this", "intent": "proof", "lang": "en", "en": "can I verify any updates", "hi": "कैन ई वेरीफाई एनी अपडेट्स", "noise": "fan"}
+{"text": "error aa raha hai mere code mein", "intent": "off::codehelp", "lang": "hinglish", "en": "ever a Raha Hai Meri Court mein", "hi": "अवर आ रहा है मेरी कोर्ट में", "noise": "room"}
+{"text": "what is carbonx", "intent": "carbon", "lang": "en", "en": "what is carbox", "hi": "व्हाट इस कोबॉक्स", "noise": "room"}
+{"text": "is there a secret project", "intent": "personal", "lang": "en", "en": "is there a secret project", "hi": "इस थेरे ए सीक्रेट प्रोजेक्ट", "noise": "babble"}
+{"text": "show me his work", "intent": "projects", "lang": "en", "en": "show me his wife", "hi": "शो मी हिस वाइफ", "noise": "fan"}
+{"text": "what is the seismic project", "intent": "quake", "lang": "en", "en": "what is the size of project", "hi": "व्हाट इस द साइंटिफिक प्रोजेक्ट", "noise": "babble"}
+{"text": "i need his resume", "intent": "resume", "lang": "en", "en": "I need his resume", "hi": "आई नीड है रिज्यूम", "noise": "room"}
+{"text": "what databases has he worked with", "intent": "backend", "lang": "en", "en": "what databases has he worked with", "hi": "व्हाट डाटाबेस हस हे वर्क्ड विद", "noise": "babble"}
+{"text": "can he do ios apps", "intent": "skillgap", "lang": "en", "en": "can you do iOS apps", "hi": "कैन यू दो आईओएस एप्स", "noise": "clean"}
+{"text": "what do you eat", "intent": "off::botlife", "lang": "en", "en": "what do you", "hi": "व्हाट दो यू ईट", "noise": "babble"}
+{"text": "college khatam ho gaya kya", "intent": "education", "lang": "hinglish", "en": "college khatm ho gaya kya", "hi": "कॉलेज खत्म हो गया क्या", "noise": "phone"}
+{"text": "how does the road damage project work", "intent": "road", "lang": "en", "en": "how does the word damage project work", "hi": "हाउ दोएस थे वर्ड डैमेज प्रोजेक्ट वर्क", "noise": "room"}
+{"text": "what projects has he worked on", "intent": "projects", "lang": "en", "en": "what projects is he worked on", "hi": "व्हाट प्रोजेक्ट्स इस हे वर्क्ड ओं", "noise": "clean"}
+{"text": "what can't he do well", "intent": "weakness", "lang": "en", "en": "what can you do", "hi": "व्हाट कैन यू दो वेल", "noise": "fan"}
+{"text": "what is his github", "intent": "github", "lang": "en", "en": "what is his GitHub", "hi": "व्हाट इस है गिठूब", "noise": "phone"}
+{"text": "how good is he at coding problems", "intent": "coding", "lang": "en", "en": "Aghori Si and coding problems", "hi": "अघोरी सी एंड कोडिंग प्रॉब्लम्स", "noise": "room"}
+{"text": "uske projects dikhao", "intent": "projects", "lang": "hinglish", "en": "uski project dikhao", "hi": "उसकी प्रोजेक्ट दिखाओ", "noise": "phone"}
+{"text": "what is his process", "intent": "workflow", "lang": "en", "en": "what is this process", "hi": "व्हाट इस थिस प्रोसेस", "noise": "babble"}
+{"text": "mere liye kahani likho", "intent": "off::creative", "lang": "hinglish", "en": "Mere Liye Kahani likho", "hi": "मेरे लिए कहानी लिखो", "noise": "clean"}
+{"text": "what is ppap", "intent": "ppap", "lang": "en", "en": "when is Biba", "hi": "व्हेन इस बीबा", "noise": "fan"}
+{"text": "what is the meaning of life", "intent": "off::life", "lang": "en", "en": "what is the meaning of life", "hi": "व्हाट इस द मीनिंग ऑफ़ लाइफ", "noise": "fan"}
+{"text": "how does he compare with other applicants", "intent": "compare", "lang": "en", "en": "how does", "hi": "हाउ दोएस", "noise": "phone"}
+{"text": "has he ever failed", "intent": "failure", "lang": "en", "en": "have you ever failed", "hi": "हैव यू एवर फेल्ड", "noise": "phone"}
+{"text": "what's happening in the world", "intent": "off::news", "lang": "en", "en": "what's happening in the world", "hi": "व्हाट'एस हैपनिंग इन द वर्ल्ड", "noise": "room"}
+{"text": "what are his marks", "intent": "education", "lang": "en", "en": "what is", "hi": "व्हाट अरे", "noise": "phone"}
+{"text": "what was the hardest thing he solved", "intent": "challenge", "lang": "en", "en": "what was the hardest Hindi song", "hi": "व्हाट वास थे हरदेस्ट हिंदी सॉन्ग", "noise": "fan"}
+{"text": "what are his technical skills", "intent": "skills", "lang": "en", "en": "where are his", "hi": "वेयर आर है", "noise": "phone"}
+{"text": "order food for me", "intent": "off::food", "lang": "en", "en": "order food for me", "hi": "ऑर्डर फूड फॉर मी", "noise": "fan"}
+{"text": "has he built anything by himself", "intent": "ownership", "lang": "en", "en": "anything by himself", "hi": "एनीथिंग बाय हिमसेल्फ", "noise": "fan"}
+{"text": "how do i make tea", "intent": "off::food", "lang": "en", "en": "how do I mix", "hi": "हाउ दो आई नेक्स्ट", "noise": "clean"}
+{"text": "how does it spot broken roads", "intent": "road", "lang": "en", "en": "how does it start broken roads", "hi": "हाउ दोएस आईटी स्टार्ट ब्रोकन रोड्स", "noise": "babble"}
+{"text": "tell me a joke", "intent": "off::creative", "lang": "en", "en": "tell me a joke", "hi": "टेल मी ए जोक", "noise": "phone"}
+{"text": "office aa sakta hai kya", "intent": "workmode", "lang": "hinglish", "en": "office a sakta hai kya", "hi": "ऑफिस आ सकता है क्या", "noise": "clean"}
+{"text": "how much notice does he need", "intent": "availability", "lang": "en", "en": "how much notice does he need", "hi": "हाउ मच नोटिस दोएस हे नीड", "noise": "clean"}
+{"text": "will he start a company", "intent": "founder", "lang": "en", "en": "will he start a company", "hi": "विल ही स्टार्ट ए कंपनी", "noise": "fan"}
+{"text": "i want to message him", "intent": "contact", "lang": "en", "en": "I want the message him", "hi": "आई वांट द मैसेज हम", "noise": "phone"}
+{"text": "kab join karega", "intent": "availability", "lang": "hinglish", "en": "kab join Karega", "hi": "कब ज्वाइन करेगा", "noise": "clean"}
+{"text": "what is his biggest strength", "intent": "strengths", "lang": "en", "en": "what is", "hi": "व्हाट इस", "noise": "phone"}
+{"text": "english bol leta hai kya", "intent": "speech", "lang": "hinglish", "en": "English bol leta hai kya", "hi": "इंग्लिश बोल लेता है क्या", "noise": "clean"}
+{"text": "tell me about the virtual internship", "intent": "infosys", "lang": "en", "en": "tell me about the virtual internship", "hi": "टेल मी अबाउट थे वर्चुअल इंटर्नशिप", "noise": "fan"}
+{"text": "what should i watch tonight", "intent": "off::entertainment", "lang": "en", "en": "what should I watch tonight", "hi": "व्हाट शोल्ड ई वॉच टुनाइट", "noise": "room"}
+{"text": "does he speak english well", "intent": "speech", "lang": "en", "en": "speak English", "hi": "दोएस स्पीक इंग्लिश", "noise": "fan"}
+{"text": "what is your opinion on aliens", "intent": "off::general", "lang": "en", "en": "what is your opinion on Aliens", "hi": "व्हाट इस योर ऑपिनियन ओं एलियंस", "noise": "room"}
+{"text": "what is fifteen times twelve", "intent": "off::math", "lang": "en", "en": "what is 15 x 12", "hi": "व्हाट इस 15 एक 12", "noise": "phone"}
+{"text": "api ka matlab kya hai", "intent": "off::techdef", "lang": "hinglish", "en": "API ka matlab kya hai", "hi": "यूपीआई का मतलब क्या है", "noise": "fan"}
+{"text": "does he understand product", "intent": "productexp", "lang": "en", "en": "", "hi": "दोएस", "noise": "phone"}
+{"text": "is chatgpt better than you", "intent": "off::rival", "lang": "en", "en": "is Chakra better than you", "hi": "इस चक्र बेटर थन यू", "noise": "babble"}
+{"text": "why is he a good fit", "intent": "hire", "lang": "en", "en": "why is he a good friend", "hi": "व्हाई इस है ए गुड फ्रेंड", "noise": "phone"}
+{"text": "tell me a joke about him", "intent": "humor", "lang": "en", "en": "tell me a joke about him", "hi": "टेल मी ए जोक अबाउट हिम", "noise": "fan"}
+{"text": "i like this design", "intent": "off::compliment", "lang": "en", "en": "latest design", "hi": "लेटेस्ट डिजाइन", "noise": "room"}
+{"text": "give me today's headlines", "intent": "off::news", "lang": "en", "en": "give me today's headlines", "hi": "गिव मी टुडे'एस हैडलाइंस", "noise": "phone"}
+{"text": "send me his cv", "intent": "resume", "lang": "en", "en": "send me hey Siri", "hi": "सेंड मी हे सिरी", "noise": "room"}
+{"text": "thank you so much", "intent": "thanks", "lang": "en", "en": "thank u so Mach", "hi": "थैंक यू सो मच", "noise": "babble"}
+{"text": "set an alarm for six", "intent": "off::utility", "lang": "en", "en": "set an alarm for", "hi": "सेट एन अलार्म का", "noise": "fan"}
+{"text": "can he write java", "intent": "skillgap", "lang": "en", "en": "can we write Java", "hi": "कैन वी राइट जावा", "noise": "room"}

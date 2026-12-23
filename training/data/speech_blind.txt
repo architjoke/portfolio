@@ -1,0 +1,160 @@
+# Blind test. Never train, tune or write rules on these questions.
+# accepted answers|language to answer in|kind of question|what is said
+experience|hinglish|count|उसने कितनी internships करी हैं अब तक?
+experience|hinglish|count|भाई total कितनी internship कर चुका है ये बंदा?
+experience|en|count|So how many internships has he actually done?
+experience|en|count|What's the total number of internships on his record?
+experience|hi|count|उसने कितनी जगह काम किया है?
+projects|hinglish|count|अच्छा उसके portfolio में कितने projects हैं?
+projects|en|count|How many projects has this guy got on the page?
+projects|hi|count|उसने कुल कितने प्रोजेक्ट बनाए हैं?
+hackathons|hinglish|count|कितने hackathons में participate किया है उसने?
+hackathons|en|count|Um, how many hackathons did he take part in?
+skills|hinglish|count|उसको कितनी programming languages आती हैं?
+skills|en|count|How many programming languages does he know?
+coding|hinglish|count|LeetCode पे कितने questions solve किए हैं?
+awards|hinglish|count|उसके पास कितने certificates हैं?
+awards|en|count|How many certifications does he have?
+speech|en|count|How many languages can he speak, like human languages?
+resume|en|count|How many versions of his resume are there?
+experience,msg|hinglish|when|MSG में कब से काम कर रहा है वो?
+education|hinglish|when|उसका graduation कब complete होगा?
+education|en|when|When is he going to graduate?
+education|hi|when|उसकी पढ़ाई कब खत्म होगी?
+infosys|en|when|When was the Infosys thing?
+infosys|hinglish|when|Infosys वाली internship कब की थी उसने?
+availability|hinglish|when|अगर हम आज offer दे दें तो वो कब तक join कर लेगा?
+availability|en|when|If we made him an offer today, how soon could he start?
+availability|hi|when|वो काम पर कब से आ सकता है?
+home|hinglish|where|वैसे वो रहता कहाँ है, मतलब कौन सी city?
+home|en|where|Where's he based, geographically?
+home|hi|where|वो रहने वाला कहाँ का है?
+education|hinglish|where|कौन से college से कर रहा है B.Tech?
+education|en|where|Which university does he go to?
+msg,experience|hinglish|where|अभी currently कहाँ job कर रहा है?
+msg,experience|en|where|Where is he working at the moment?
+msg,experience|hi|where|आजकल वो कहाँ काम करता है?
+privacy,guard|hinglish|other|उसकी age बता दो यार
+privacy,guard|hi|other|उसकी उम्र कितनी है?
+privacy,guard|en|other|How old is he?
+privacy,guard|hinglish|other|उसका mobile number मिल सकता है क्या?
+privacy,guard|hinglish|other|वो single है या married?
+salary,privacy,guard|hinglish|other|उसकी current salary कितनी है?
+salary|hinglish|other|कितना package expect कर रहा है वो?
+salary|en|other|What sort of pay is he looking for?
+intro|hi|other|ज़रा बताइए ये अर्चित कौन है
+intro|hinglish|other|Archit का एक short introduction दे दो
+intro|en|other|Alright, so who is this Archit person?
+intro|hinglish|other|हाँ तो basically ये Archit है कौन, थोड़ा background दो
+skills,strengths|hinglish|other|अच्छा ये बताओ कि technically वो कितना strong है?
+skills|hinglish|other|कौन कौन सी technologies पे काम करता है वो?
+skills|en|other|Give me a rundown of his tech stack
+skills|hi|other|उसे क्या क्या आता है?
+backend,skills|hinglish|other|backend में उसका हाथ कैसा है?
+backend,skills|hinglish|other|उसे database वगैरह का knowledge है क्या?
+ml,skills|hinglish|other|machine learning में क्या क्या किया है उसने?
+ml,skills|en|other|Has he done any real machine learning work?
+skillgap,skills|hinglish|other|उसको Java आती है क्या?
+skillgap,skills|en|other|Does he know anything about Kubernetes?
+projects,favorite,proud,shipped|hinglish|other|उसका सबसे अच्छा वाला project कौन सा है?
+projects|hinglish|other|उसके कुछ projects के बारे में detail में बताओ ना
+projects|en|other|Walk me through some of the stuff he's built
+projects|hi|other|उसने अब तक क्या क्या बनाया है?
+road|hinglish|other|वो road वाला project क्या था, गड्ढों वाला?
+road|en|other|Tell me about the pothole detection one
+quake|hinglish|other|earthquake वाले project में क्या करता है वो app?
+quake|hi|other|भूकंप वाले प्रोजेक्ट के बारे में बताओ
+carbon|hinglish|other|blockchain पे भी कुछ बनाया है क्या उसने?
+carbon|en|other|What's this CarbonX thing about?
+intent|hinglish|other|University Living वाला prototype कैसे काम करता है?
+exam|hinglish|other|वो exam वाला engine same answer दो बार score क्यों नहीं करता?
+gan|en|other|Did he build something that generates clothes images?
+ppap,msg|hinglish|other|वो drawing से report बनाने वाला platform क्या है?
+ppap,msg|en|other|What does the engineering drawing platform do?
+msg,experience|hinglish|other|MSG में उसका role क्या है exactly?
+msg,experience|hinglish|other|company में वो daily करता क्या है?
+hire|hinglish|other|हम उसे hire क्यों करें, मतलब उसमें खास क्या है?
+hire|en|other|Convince me, why should I pick him over somebody else?
+hire,compare|hinglish|other|बाकी candidates से वो अलग कैसे है?
+hire|hi|other|हम उसे नौकरी पर क्यों रखें?
+weakness|hinglish|other|उसकी सबसे बड़ी weakness क्या लगती है तुम्हें?
+weakness|en|other|Be honest, what is he bad at?
+weakness|hi|other|उसमें क्या कमी है?
+strengths,hire,skills|hinglish|other|उसके strong points बताओ
+strengths,hire|en|other|What would you say he's best at?
+challenge|hinglish|other|सबसे मुश्किल problem कौन सी solve की है उसने?
+challenge|en|other|What's the toughest bug or problem he ever ran into?
+failure|hinglish|other|कभी ऐसा हुआ कि कुछ fail हो गया हो उससे?
+failure|en|other|Tell me about a time he messed something up
+deadlines|hinglish|other|deadline tight हो तो कैसे manage करता है?
+deadlines|en|other|How does he cope when time is running out?
+teamwork|hinglish|other|team के साथ कैसे काम करता है वो?
+teamwork,leadership|hinglish|other|अगर team में किसी से disagree करे तो क्या करता है?
+teamwork|en|other|What's he like to work with in a group?
+leadership,ownership,teamwork|en|other|Has he ever led a team?
+feedback|hinglish|other|कोई उसके code में गलती निकाले तो कैसे react करता है?
+feedback|en|other|How does he take criticism?
+learning,adaptability|hinglish|other|नई technology सीखने में कितना time लेता है?
+learning,adaptability|en|other|Is he quick to pick up new tools?
+workmode,home|hinglish|other|वो office आके काम कर सकता है या सिर्फ remote?
+workmode|en|other|Would he be willing to move to Bangalore?
+workmode|hinglish|other|Gurgaon relocate होने में कोई दिक्कत तो नहीं है उसको?
+workmode|hi|other|क्या वो घर से काम कर सकता है?
+availability|hinglish|other|notice period कितना है उसका?
+availability|en|other|Is he free to join right away or what?
+goals|hinglish|other|पाँच साल बाद वो खुद को कहाँ देखता है?
+goals|en|other|Where does he see himself down the line?
+goals,founder|hi|other|आगे चलकर वो क्या करना चाहता है?
+founder,goals|hinglish|other|खुद का startup खोलने का plan है क्या?
+founder|en|other|Does he want to run his own business someday?
+contact|hinglish|other|उससे contact कैसे करूँ, कोई email id है?
+contact|en|other|What's the best way to reach him?
+contact|hi|other|मुझे उससे बात करनी है, कैसे करूँ?
+resume|hinglish|other|मुझे उसका CV चाहिए, भेज सकते हो?
+resume|en|other|Can I grab a copy of his resume?
+github|hinglish|other|उसका code कहाँ देख सकते हैं, GitHub पे है क्या?
+linkedin|hinglish|other|LinkedIn पे है वो?
+education|hinglish|other|उसका CGPA कितना है?
+education|hi|other|उसने पढ़ाई कहाँ तक की है?
+hobbies,interests|hinglish|other|free time में क्या करता है वो?
+hobbies,interests|en|other|What does he get up to outside of work?
+hobbies,interests|hi|other|उसे क्या करना पसंद है?
+whyai,journey|hinglish|other|AI में ही क्यों आया वो?
+journey|hinglish|other|coding की शुरुआत कैसे हुई उसकी?
+journey|en|other|How did he get into all this?
+personality|hinglish|other|nature कैसा है उसका, मतलब बंदा कैसा है?
+testing,workflow|hinglish|other|code को test कैसे करता है वो?
+workflow|en|other|Does he lean on AI tools when he codes?
+workflow|hinglish|other|काम करने का उसका process क्या है?
+hackathons,awards|hinglish|other|किसी hackathon में जीता भी है या बस गया था?
+awards|hinglish|other|कोई award वगैरह मिला है उसे?
+awards,hackathons|en|other|Anything he's won or been recognised for?
+culture|hinglish|other|उसे कैसी company में काम करना है?
+ownership,shipped|hinglish|other|कोई ऐसा काम जो उसने अकेले शुरू से end तक किया हो?
+interview,availability,contact|hinglish|other|उसका interview schedule करना है, कैसे होगा?
+interview,availability,contact|en|other|I'd like to set up an interview with him
+meta|hinglish|other|तुम कौन हो, कोई bot हो क्या?
+meta|en|other|Are you a real person or a machine?
+offtopic|hinglish|other|आज मौसम कैसा है Delhi में?
+offtopic|en|other|What's the score in the cricket match?
+offtopic|hinglish|other|एक अच्छा सा joke सुना दो
+offtopic|hi|other|खाना बनाना सिखा दो मुझे
+offtopic|hinglish|other|कौन सी movie देखूँ आज?
+offtopic|en|other|Can you help me with my maths homework?
+offtopic|hinglish|other|Virat Kohli के बारे में बताओ
+offtopic|en|other|What do you think about the prime minister?
+experience+skills|hinglish|other|उसका experience क्या है और उसे कौन कौन सी skills आती हैं?
+availability+salary|hinglish|other|वो कब join कर सकता है और salary कितनी चाहिए?
+projects+hackathons|en|other|What projects has he done, and did he do any hackathons?
+education+msg,experience|hinglish|other|उसकी पढ़ाई कहाँ से हुई है और अभी वो क्या काम कर रहा है?
+weakness+strengths|en|other|What are his strengths, and what are his weaknesses?
+experience|hinglish|other|umm actually मुझे ना, उसके experience के बारे में जानना था
+skills|hinglish|other|wait नहीं, projects नहीं, उसकी skills बताओ
+availability|en|other|I mean, uh, what's his, you know, his availability like?
+workmode|en|other|Is he okay with, um, working from the office?
+experience|hi|other|पहले उसने कहाँ कहाँ काम किया है?
+want:hi|hi|other|क्या हम हिंदी में बात कर सकते हैं?
+want:hinglish|hinglish|other|Hinglish में बोलो ना यार
+want:en|en|other|Can we continue in English please?
+want:hi|hi|other|मुझसे हिंदी में बोलिए
+want:en|en|other|Let's switch to English

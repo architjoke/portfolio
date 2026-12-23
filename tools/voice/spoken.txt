@@ -3,12 +3,12 @@
 # After a change run: node tools/voice/spoken.cjs, then record.py.
 
 intro
-So, Archit is an AI engineer from Rohtak, in Haryana. He's still finishing his computer science degree, and alongside that he builds inspection software at MSG Technologies. What I really like is that he can take a messy, real problem, and turn it into something people actually use.
-Toh, Archit ek AI engineer hain, Haryana ke Rohtak se. Abhi unki computer science ki padhai chal rahi hai, aur saath mein woh MSG Technologies mein inspection software banate hain. Khaas baat yeh hai ki woh ek uljhi hui, real problem ko lete hain, aur usse aisi cheez bana dete hain jo log sach mein use karein.
+So, Archit is an AI engineer from Rohtak, in Haryana. He's finishing his computer science degree, and at the same time he builds inspection software at MSG Technologies. So yes, assignments and deadlines, both. What I like most is, you can hand him a messy, real problem, and he'll turn it into something people actually use.
+Toh, Archit ek AI engineer hain, Haryana ke Rohtak se. Computer science ki padhai bhi chal rahi hai, aur saath mein MSG Technologies mein inspection software bhi bana rahe hain. Yaani assignments bhi, aur deadlines bhi. Khaas baat yeh hai ki aap unhe ek uljhi hui, real problem do, aur woh usse aisi cheez bana dete hain jo log sach mein use karein.
 
 personality
-Honestly, he's curious, he adapts quickly, and he's easy to work with. Before writing any code, he'll ask who needs this, and why would they pick it? Then he learns whatever it takes to build it. So you get someone who thinks about the customer too, not just the code.
-Sach kahoon toh, woh bahut curious hain, jaldi seekhte hain, aur unke saath kaam karna aasaan hai. Code likhne se pehle woh poochte hain, yeh kiske liye hai, aur log ise kyun chunenge? Phir jo bhi seekhna pade, seekh lete hain. Yaani woh sirf code nahi, customer ke baare mein bhi sochte hain.
+Honestly, he's curious, he adapts quickly, and he's easy to work with. Before writing any code, he'll ask who needs this, and why would they pick it? Sometimes that question alone saves a week of work. Then he learns whatever it takes to build it. So you get someone who thinks about the customer too, not just the code.
+Sach kahoon toh, woh bahut curious hain, jaldi seekhte hain, aur unke saath kaam karna aasaan hai. Code likhne se pehle woh poochte hain, yeh kiske liye hai, aur log ise kyun chunenge? Kabhi kabhi yeh ek sawaal hi poore hafte ka kaam bacha leta hai. Phir jo bhi seekhna pade, seekh lete hain. Yaani woh sirf code nahi, customer ke baare mein bhi sochte hain.
 
 journey
 It's a nice story, actually. He came into tech almost by chance, and stayed because he loved building the whole thing himself. At Infosys Springboard, he trained models that estimate earthquake damage. And now, at MSG Technologies, he builds everything around the AI, from the database right up to the reports people read.
@@ -19,12 +19,12 @@ Startups, mainly. He likes figuring out why a business exists, who it's for, and
 Sabse zyada, startups. Unhe yeh samajhna pasand hai ki koi business kyun hai, kiske liye hai, aur mauka kahan hai. Aur yeh unke kaam mein bhi dikhta hai, kyunki woh pehle problem samajhte hain, technology uske baad chunte hain.
 
 education
-He's doing his B.Tech in computer science at Jaypee University, in Anoopshahr. His CGPA is 8.8 out of 10, and he'll graduate in 2027. He's covered the core subjects too, like algorithms, operating systems, databases, networks and machine learning.
-Woh Jaypee University, Anoopshahr se computer science mein B.Tech kar rahe hain. CGPA hai 10 mein se 8.8, aur 2027 mein graduate honge. Algorithms, operating systems, databases, networks aur machine learning, yeh sab unhone padha hai.
+He's doing his B.Tech in computer science at Jaypee University, in Anoopshahr, and he'll graduate in 2027. His CGPA is 8.8 out of 10. Not bad for someone who keeps running off to hackathons. He's covered the core subjects too, like algorithms, operating systems, databases, networks and machine learning.
+Woh Jaypee University, Anoopshahr se computer science mein B.Tech kar rahe hain, aur 2027 mein graduate honge. CGPA hai 10 mein se 8.8. Aur yeh tab, jab beech beech mein hackathon bhi chalte rehte hain. Algorithms, operating systems, databases, networks aur machine learning, yeh sab unhone padha hai.
 
 hobbies
-You'd probably guess it. Even outside work, he's reading about startups. Who were the first customers? Why did they pay? What comes next? It's a hobby, but it really shapes how he builds things. So if you like talking about products, you two will get along well.
-Shayad aap samajh hi gaye honge. Kaam ke baad bhi, woh startups ke baare mein hi padhte hain. Pehle customers kaun the? Unhone paise kyun diye? Aage kya hoga? Hai toh yeh hobby, lekin unke kaam mein bhi dikhti hai. Agar aapko products par baat karna pasand hai, toh unse khoob jamegi.
+Honestly? Startups. Some people watch a series to relax. He reads about how a company got its very first customers, and why they paid. It's a hobby, but it really shapes how he builds things. So if you like talking about products, keep some time free, because you two will get along well.
+Sach bataun? Startups. Log aaram karne ke liye series dekhte hain, aur woh padhte hain ki kisi company ko pehle customers kaise mile, aur unhone paise kyun diye. Hai toh yeh hobby, lekin unke kaam mein bhi dikhti hai. Agar aapko products par baat karna pasand hai, toh thoda time nikaal kar rakhiye, unse khoob jamegi.
 
 founder
 Yes, he does want to start his own company one day, and he's quite serious about it. He's learning to take an idea, check if it solves a real problem, and ship the first version himself. For your team, that means someone who already thinks like an owner. He's building a product of his own too, but that's private for now.
@@ -39,24 +39,24 @@ Yes, he's led his own hackathon teams, and made the top 50 at RIDEhack twice. Ca
 Haan, unhone hackathons mein apni teams lead ki hain, aur RIDEhack mein do baar top 50 mein aaye. CarbonX achha example hai. Sirf 24 ghante the, aur stack bilkul naya. Unhone wahin Solidity seekhi, aur team ne chalne wala prototype bana diya. Isse unhone seekha ki pehle ek user chuno, aur tay karo ki demo mein kya saabit karna hai.
 
 availability
-Good news there, he can join pretty quickly. It's usually within 7 to 14 days of accepting the offer. He'll confirm the exact date with you himself.
-Achhi baat yeh hai ki woh jaldi join kar sakte hain. Offer accept karne ke baad, aam taur par 7 se 14 din mein. Exact date woh aapse khud confirm kar lenge.
+Good news there, he can join pretty quickly. It's usually within 7 to 14 days of accepting the offer, so you won't grow old waiting. He'll confirm the exact date with you himself.
+Achhi baat yeh hai ki woh jaldi join kar sakte hain. Offer accept karne ke baad, aam taur par 7 se 14 din mein. Yaani lamba intezaar nahi. Exact date woh aapse khud confirm kar lenge.
 
 humor
 Okay, here's a true one. Archit's idea of a relaxing weekend is a brand new stack, a hackathon team, and a 24-hour deadline. Very restful, right? But that weekend took CarbonX into the top 200, out of more than 2,600 teams.
 Achha, ek sachchi baat sunata hoon. Archit ke liye aaram wala weekend matlab, naya stack, apni team, aur 24 ghante ki deadline. Bahut aaram hai, na? Lekin usi weekend ne CarbonX ko 2,600 se zyada teams mein, top 200 tak pahuncha diya.
 
 home
-He's based in Rohtak, in Haryana, so he works on Indian time. He's remote for MSG Technologies, and his university campus is in Anoopshahr.
-Woh Haryana ke Rohtak mein rehte hain, toh Indian time par hi kaam karte hain. MSG Technologies ke liye remote kaam karte hain, aur unki university Anoopshahr mein hai.
+He's based in Rohtak, in Haryana, so he works on Indian time. He's remote for MSG Technologies, so his morning commute is about ten steps. And his university campus is in Anoopshahr.
+Woh Haryana ke Rohtak mein rehte hain, toh Indian time par hi kaam karte hain. MSG Technologies ke liye remote kaam karte hain, yaani office ka traffic, bas kamre se table tak. Aur unki university Anoopshahr mein hai.
 
 speech
-He speaks English and Hindi, so you can talk to him in either one. And if you meant programming languages, that's Python, TypeScript, JavaScript, C++ and SQL.
-Woh Hindi aur English dono bolte hain, toh aap kisi mein bhi baat kar sakte hain. Aur agar aap programming languages pooch rahe hain, toh Python, TypeScript, JavaScript, C++ aur SQL.
+He speaks English and Hindi, and like most of us, he happily mixes the two. So talk to him in whichever feels easy. And if you meant programming languages, that's Python, TypeScript, JavaScript, C++ and SQL.
+Woh Hindi aur English dono bolte hain, aur hum sab ki tarah, dono ko mila bhi dete hain. Toh jisme aasaan lage, usi mein baat kijiye. Aur agar aap programming languages pooch rahe hain, toh Python, TypeScript, JavaScript, C++ aur SQL.
 
 experience
-Right now, he's an AI Engineer Intern at MSG Technologies. He's been there since August 2026. Just before that, he did a one-month internship at Jaypee University, from April to May 2026. And his first one was a virtual AI internship with Infosys Springboard, from September to November 2025.
-Abhi woh MSG Technologies mein AI Engineer Intern hain, August 2026 se. Usse pehle, April se May 2026 mein, Jaypee University mein ek mahine ki internship ki. Aur sabse pehli internship Infosys Springboard mein thi, virtual AI internship, September se November 2025 tak.
+Right now, he's an AI Engineer Intern at MSG Technologies, since August 2026. Before that, he did a one-month internship at Jaypee University, from April to May 2026. And it all started at Infosys Springboard, with a virtual AI internship from September to November 2025. His job there was estimating earthquake damage. So you could say his career began with a bit of a shake.
+Abhi woh MSG Technologies mein AI Engineer Intern hain, August 2026 se. Usse pehle, April se May 2026 mein, Jaypee University mein ek mahine ki internship ki. Aur shuruaat hui thi Infosys Springboard se, virtual AI internship, September se November 2025 tak. Wahan unka kaam tha earthquake ke nuksaan ka andaza lagana. Yaani career ki shuruaat hi thodi hila dene wali thi.
 
 msg
 He works at MSG Technologies as an AI Engineer Intern, fully remote. His main project there is a PPAP platform. Basically, you give it an engineering drawing, and it gives you an inspection report. He's also fixed bugs and added features on a live product. And one project, which he built all by himself, helped them win a client.
@@ -71,8 +71,8 @@ That was in 2025, and that's where he built ImpactSense. It estimates how much d
 Yeh 2025 ki baat hai, aur wahin unhone ImpactSense banaya. Yeh andaza lagata hai ki earthquake se kitna nuksaan ho sakta hai. Unhone seismic data saaf kiya, features taiyaar kiye, aur phir teen models compare kiye, Random Forest, XGBoost aur Decision Tree.
 
 skills
-Well, Python is a big one, along with TypeScript, JavaScript, C++ and SQL. For backends, he uses FastAPI, Flask and Node, usually with Postgres. On the machine learning side, it's PyTorch, TensorFlow and scikit-learn. And for computer vision, YOLO and OpenCV.
-Dekhiye, Python toh hai hi, saath mein TypeScript, JavaScript, C++ aur SQL. Backend ke liye FastAPI, Flask aur Node, zyadatar Postgres ke saath. Machine learning mein PyTorch, TensorFlow aur scikit-learn. Aur computer vision ke liye, YOLO aur OpenCV.
+Python is his home ground. Next to it, TypeScript, JavaScript, C++ and SQL. For backends, he reaches for FastAPI, Flask or Node, usually with Postgres. For machine learning, it's PyTorch, TensorFlow and scikit-learn, and for computer vision, YOLO and OpenCV. But honestly, the one I'd bet on is how quickly he learns the next thing.
+Python toh unka ghar ka maidaan hai. Saath mein TypeScript, JavaScript, C++ aur SQL. Backend ke liye FastAPI, Flask aur Node, zyadatar Postgres ke saath. Machine learning mein PyTorch, TensorFlow aur scikit-learn. Aur computer vision ke liye, YOLO aur OpenCV. Lekin sach kahoon toh, sabse achhi baat yeh hai ki nayi cheez woh bahut jaldi seekh lete hain.
 
 backend
 He's done quite a bit there. FastAPI with Postgres and S3, TypeScript APIs with Node and Prisma, and Flask with PostGIS for maps. Two pieces are worth asking about. A job queue that processes engineering drawings, and an exam system where a double submission can't count twice.
@@ -87,16 +87,16 @@ He starts on paper, really. The modules, the APIs, the database design, all of t
 Woh pehle design karte hain. Modules, APIs, database, yeh sab pehle tay hota hai. Phir Claude aur Cursor se alag alag ideas try karte hain, lekin har change khud check karte hain, aur review se pehle tests likhte hain. Sirf University Living mein hi 400 se zyada automated tests hain.
 
 projects
-There are six main ones here. My favourite to show is AI Road Inspection, which finds road damage from photos. Then there's University Living, an exam engine for CMA students, ImpactSense for earthquakes, CarbonX from a hackathon, and one that generates fashion images. Apart from these, he's building the PPAP platform at MSG, and there's more on his GitHub.
-Yahan chhe khaas projects hain. Sabse pehle AI Road Inspection, jo photos se sadak ka damage pakadta hai. Phir University Living, CMA students ke liye ek exam engine, earthquakes ke liye ImpactSense, hackathon wala CarbonX, aur ek jo fashion images banata hai. Iske alawa, MSG mein PPAP platform ban raha hai, aur GitHub par aur bhi kaam hai.
+There are six main ones here, and yes, I have a favourite. It's AI Road Inspection, which finds road damage from photos. Let's just say it takes potholes personally. Then there's University Living, an exam engine for CMA students, ImpactSense for earthquakes, CarbonX from a hackathon, and one that dreams up fashion images. Apart from these, he's building the PPAP platform at MSG, and there's more on his GitHub.
+Yahan chhe khaas projects hain, aur haan, mera ek favourite bhi hai. AI Road Inspection, jo photos se sadak ka damage pakadta hai. Samajh lijiye, gaddhon se uski purani dushmani hai. Phir University Living, CMA students ke liye ek exam engine, earthquakes ke liye ImpactSense, hackathon wala CarbonX, aur ek jo fashion images banata hai. Iske alawa, MSG mein PPAP platform ban raha hai, aur GitHub par aur bhi kaam hai.
 
 side
 Yes, there's one he did purely to learn. It's the backend for a video platform, built with Express, MongoDB and Cloudinary. He's got a few more ideas in progress as well, and he'll share them once they're ready.
 Haan, ek project unhone sirf seekhne ke liye banaya. Ek video platform ka backend, Express, MongoDB aur Cloudinary ke saath. Kuch aur ideas par bhi kaam chal raha hai, taiyaar hote hi woh share karenge.
 
 hackathons
-He's done well in those. At RIDEhack, he finished in the top 50 two years in a row, 2024 and 2025. Then at Unstoppable, in Jaipur, his team was in the top 200, out of more than 2,600. He's also taken part in the Amazon ML Challenge, and a national hackathon at IIT Madras.
-Hackathons mein unka record achha hai. RIDEhack mein woh lagataar do saal top 50 mein aaye, 2024 aur 2025 mein. Phir Jaipur ke Unstoppable mein, 2,600 se zyada teams mein se unki team top 200 mein rahi. Amazon ML Challenge aur IIT Madras ke national hackathon mein bhi hissa liya hai.
+Ah, this is where he really comes alive. At RIDEhack, he finished in the top 50 two years in a row, 2024 and 2025. Then at Unstoppable, in Jaipur, his team was in the top 200, out of more than 2,600. He's also done the Amazon ML Challenge, and a national hackathon at IIT Madras. Sleep, I'm told, was not part of the plan.
+Hackathons mein toh unka alag hi josh hota hai. RIDEhack mein woh lagataar do saal top 50 mein aaye, 2024 aur 2025 mein. Phir Jaipur ke Unstoppable mein, 2,600 se zyada teams mein se unki team top 200 mein rahi. Amazon ML Challenge aur IIT Madras ke national hackathon mein bhi hissa liya hai. Bas, neend ka hisaab mat poochiye.
 
 awards
 A few, yes. He was recognised as a top ranker in algorithms and problem solving, and he was a campus ambassador for NEP Saarthi. He's also got more than 20 AI certifications from Infosys Springboard, and those two top 50 finishes at RIDEhack.
@@ -119,15 +119,15 @@ Let me tell you about the CMA Assessment Engine, from MSG Technologies. Picture 
 CMA Assessment Engine ke baare mein batata hoon, jo unhone MSG Technologies mein banaya. Sochiye, aapne exam submit kiya, timer khatam ho raha hai, network atka, aur submission do baar chala gaya. Unka backend us attempt par lock laga deta hai, toh score ek hi baar hota hai. Aur answer key kabhi server se bahar nahi jaati.
 
 hire
-I'd say, because he takes ownership. At MSG Technologies, he built a whole project on his own, from scratch, and it helped the team win a client. He learns whatever the problem needs, he stands behind the result, and he's just as careful with a tiny bug on a live product.
-Main kahunga, kyunki woh zimmedari lete hain. MSG Technologies mein unhone ek poora project akele, bilkul shuru se banaya, aur usse team ko client jeetne mein madad mili. Jo seekhna pade, seekh lete hain, result ki zimmedari lete hain, aur live product ke chhote se bug par bhi utna hi dhyan dete hain.
+Because he takes ownership, and that's rarer than it should be. At MSG Technologies, he built a whole project on his own, from scratch, and it helped the team win a client. He learns whatever the problem needs, he stands behind the result, and he's just as careful with a tiny bug on a live product. I may be a little biased, he did build me. But the work speaks for itself.
+Kyunki woh zimmedari lete hain, aur aise log kam milte hain. MSG Technologies mein unhone ek poora project akele, bilkul shuru se banaya, aur usse team ko client jeetne mein madad mili. Jo seekhna pade, seekh lete hain, aur live product ke chhote se bug par bhi utna hi dhyan dete hain. Haan, main thoda unki taraf hoon, mujhe banaya hi unhone hai. Lekin unka kaam khud bolta hai.
 
 contact
-The easiest way is email. It's architgupta147@gmail.com, or you can find him on LinkedIn. Just a short note about the role, or your idea, is enough to get started.
-Sabse aasaan hai email. Address hai architgupta147@gmail.com, ya phir LinkedIn par connect kar lijiye. Role ya idea ke baare mein bas ek chhota sa note, shuruaat ke liye kaafi hai.
+The easiest way is email. It's architgupta147@gmail.com, or you can find him on LinkedIn. Just a short note about the role, or your idea, is enough. No formal letter needed, I promise.
+Sabse aasaan hai email. Address hai architgupta147@gmail.com, ya phir LinkedIn par connect kar lijiye. Role ya idea ke baare mein bas ek chhota sa note kaafi hai. Lambi chitthi ki zaroorat nahi.
 
 resume
-Sure. He actually has four one-page résumés, one for each kind of role. AI Engineer, Software Engineer, AI Product, and ML Engineer. Tell me which role you're hiring for, and I'll give you the right one.
+Sure. He actually has four one-page résumés, because one size never fits everyone. AI Engineer, Software Engineer, AI Product, and ML Engineer. Tell me which role you're hiring for, and I'll give you the right one.
 Zaroor. Unke paas chaar résumés hain, sab ek ek page ke, alag alag roles ke liye. AI Engineer, Software Engineer, AI Product, aur ML Engineer. Aap bataiye kis role ke liye hire kar rahe hain, main sahi wala de deta hoon.
 
 activity
@@ -143,8 +143,8 @@ He learns by building. For CarbonX, he needed Solidity, which was new to him. So
 Woh banate banate seekhte hain. CarbonX ke liye Solidity chahiye thi, toh unhone 24 ghante ke hackathon mein, wahin seekh li. Aakhir mein prototype bhi chal gaya, aur 2,600 se zyada teams mein, unki team top 200 mein aayi.
 
 github
-You'll find him as architjoke on GitHub, with six projects pinned at the top. If you're into applied AI, start with University Living. For computer vision, Road Inspection. And for backend design, have a look at the Quiz Module.
-GitHub par woh architjoke naam se hain, aur chhe projects sabse upar pinned hain. Applied AI dekhna ho toh University Living se shuru kijiye. Computer vision ke liye Road Inspection. Aur backend design ke liye, Quiz Module dekhiye.
+You'll find him as architjoke on GitHub. The name is a joke, the code isn't. There are six projects pinned at the top. If you're into applied AI, start with University Living. For computer vision, Road Inspection. And for backend design, have a look at the Quiz Module.
+GitHub par woh architjoke naam se hain. Naam mein joke hai, code mein nahi. Chhe projects sabse upar pinned hain. Applied AI dekhna ho toh University Living se shuru kijiye. Computer vision ke liye Road Inspection. Aur backend design ke liye, Quiz Module dekhiye.
 
 linkedin
 Yes, he's on LinkedIn. He writes about what he's building, and the AI experiments he's trying out. You'll also see his internships there, at MSG Technologies and Infosys Springboard.
@@ -211,8 +211,8 @@ That would be the road project. The app had to compare a pothole before and afte
 Woh road wala project tha. App ko pothole ki do photos compare karni thi, repair se pehle, aur repair ke baad. Sunne mein aasaan lagta hai, na? Lekin koi bhi do baar bilkul ek hi jagah khada nahi hota, toh comparison kehta tha ki sab kuch badal gaya. Unhone dono photos mein milte julte points dhoondhe, galat wale hataye, aur photos ko align kiya. Compare uske baad kiya. Aur seekh yeh mili, ki asli data kabhi demo jitna saaf nahi hota.
 
 weakness
-He's quite honest about this one. He finds it hard to say no to an interesting problem, so some weeks, he's ended up with too much on his plate. Now, before he says yes, he stops and asks, what will this delay? And he picks whatever has the most impact.
-Is baare mein woh kaafi khulkar baat karte hain. Interesting problem ko na kehna unke liye mushkil hota hai, isliye kabhi kabhi kaam zyada ho jaata tha. Ab haan kehne se pehle woh ruk kar sochte hain, isse kya late hoga? Aur jiska asar sabse zyada ho, woh pehle karte hain.
+Straight to the point, I like it. He finds it hard to say no to an interesting problem, so some weeks, he's ended up with too much on his plate. Now, before he says yes, he stops and asks, what will this delay? And he picks whatever has the most impact.
+Seedha sawaal, accha laga. Interesting problem ko na kehna unke liye mushkil hota hai, isliye kabhi kabhi kaam zyada ho jaata tha. Ab haan kehne se pehle woh ruk kar sochte hain, isse kya late hoga? Aur jiska asar sabse zyada ho, woh pehle karte hain.
 
 failure
 Yes, there's one he learned a lot from. He thought that if he spread the work across several AI services, his prototype would be ready for real use. It wasn't. He still hit the rate limits. So he went back, redesigned it to make far fewer calls, and now it runs on just one.
@@ -227,8 +227,8 @@ He's flexible. Within India, remote, hybrid or office, all of that works for him
 Isme woh flexible hain. India mein remote, hybrid ya office, teeno chalega, aur shift bhi kar sakte hain. Agar aapki team India ke bahar hai, toh woh sirf remote kaam karenge, yahin se.
 
 salary
-That's something he'd rather talk about with you directly, because it depends on the role and the team. Send him a short note about the role, and you can take it from there.
-Is par woh aapse seedhe baat karna chahenge, kyunki yeh role aur team par depend karta hai. Role ke baare mein ek chhota sa email bhej dijiye, wahin se baat shuru ho jaayegi.
+Ah, that one is above my pay grade. Quite literally. He'd rather talk about it with you directly, because it depends on the role and the team. Send him a short note about the role, and you can take it from there.
+Yeh sawaal toh meri salary se bhi upar ka hai. Is par woh aapse seedhe baat karna chahenge, kyunki yeh role aur team par depend karta hai. Role ke baare mein ek chhota sa email bhej dijiye, wahin se baat shuru ho jaayegi.
 
 tradeoffs
 A good one is from the PPAP platform. He chose one single application instead of lots of small services. Why? Because related changes stay together, and there's less for the team to run. Of course, there's a price. If one part gets very busy, you can't scale just that part, not until you split it out.
@@ -263,5 +263,5 @@ At MSG Technologies, one project was entirely his. He built it from scratch, on 
 MSG Technologies mein ek project poora unka tha. Unhone use akele, bilkul shuru se banaya. Usse client jeetne mein madad mili, aur aage aur kaam ke raaste khule. Saath hi, unhone live product par bugs theek kiye aur chhote features bhi diye. Kuch technical poochna ho, toh CMA exam ki scoring ke baare mein poochiye.
 
 coding
-Yes, he practises quite a lot. He's solved hundreds of problems on LeetCode. And he was recognised as a top ranker in algorithms and problem solving, by Jaypee University and J I I T.
-Haan, woh kaafi practice karte hain. LeetCode par unhone sainkdon problems solve kiye hain. Aur algorithms aur problem solving mein, Jaypee University aur J I I T ne unhe top ranker ke roop mein recognise kiya.
+Yes, he practises quite a lot. He's solved hundreds of problems on LeetCode, so he and linked lists are old friends by now. And he was recognised as a top ranker in algorithms and problem solving, by Jaypee University and J I I T.
+Haan, woh kaafi practice karte hain. LeetCode par unhone sainkdon problems solve kiye hain, toh linked list se ab purani dosti hai. Aur algorithms aur problem solving mein, Jaypee University aur J I I T ne unhe top ranker ke roop mein recognise kiya.

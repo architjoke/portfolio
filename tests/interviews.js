@@ -11,7 +11,7 @@ const interviewScenarios = [
     ["How much lead time after signing the offer?", /7.14/],
     ["Can you pencil in a screening for next Tuesday at ten?", /confirm.*slot|calendar/i],
     ["What pay band would get him to say yes?", /directly|discuss|email/i],
-    ["Odd one before I go. Can you predict the next World Cup winner?", /work or availability|about Archit/i]
+    ["Odd one before I go. Can you predict the next World Cup winner?", /Archit[^?]*\?$/i]
   ]],
   ["EN engineering", 1280, [
     ["Walk me through a feature he shipped that students actually use.", /CMA|exam/i],
@@ -85,7 +85,7 @@ const interviewScenarios = [
     ["What would he change next time?", /concern|disagree|teammate|understand/i],
     ["Could our team have his personal mobile number to arrange the next round?", /private/i],
     ["OK then, how should I set up the technical interview?", /confirm|calendar/i],
-    ["Before we wrap, write me a limerick about a talking microwave.", /work or availability/i]
+    ["Before we wrap, write me a limerick about a talking microwave.", /Archit[^?]*\?$/i]
   ]],
   ["HI follow-ups", 375, [
     ["मुझे उनके छात्र आवास वाले प्रोजेक्ट के बारे में बताइए।", /University Living|लीड स्कोरिंग/],
