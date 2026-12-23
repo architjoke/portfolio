@@ -86,7 +86,7 @@ async function embed(text) {
 }
 // What Arc says aloud in voice mode. Without it, the written answers are read.
 let spokenLines = null, spokenPromise;
-const getSpoken = () => spokenPromise ||= fetch(SITE("assets/data/arc-spoken.json?v=35")).then((r) => r.ok ? r.json() : null).then((x) => { spokenLines = x; }).catch(() => { spokenPromise = null; });
+const getSpoken = () => spokenPromise ||= fetch(SITE("assets/data/arc-spoken.json?v=36")).then((r) => r.ok ? r.json() : null).then((x) => { spokenLines = x; }).catch(() => { spokenPromise = null; });
 // The small word matcher answers from the first moment. The full model takes over once it is here.
 let quickPromise, spare = null;
 const getPhrases = () => quickPromise ||= fetch(SITE("assets/data/arc-phrases.json?v=33")).then((r) => { if (!r.ok) throw Error("phrases"); return r.json(); }).catch(() => { quickPromise = null; });
@@ -333,8 +333,9 @@ const times = new Map(); // how often each question was asked
 function replyIn(spoke, text) {
   if (!asked || spoke === asked) { strays = 0; return spoke; }
   if (text.trim().split(/\s+/).length < 3) return asked;
-  // Hindi and Hinglish speakers mix in English questions. One of them isn’t a change of mind.
-  if (asked !== "en" && (spoke !== "en" || ++strays < 2)) return asked;
+  // Hindi and Hinglish speakers mix languages. One sentence isn’t a change of mind.
+  if (asked === "hinglish" && spoke === "hi") return asked;
+  if (asked !== "en" && ++strays < 2) return asked;
   asked = null; strays = 0;
   return spoke;
 }
@@ -462,7 +463,7 @@ const MIC_FAIL = {
   "language-not-supported": "This browser can’t listen in that language."
 };
 const OfflineAudio = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-const player = window.Audio && ArcVoice.createPlayer({ base: SITE("assets/audio/arc/"), version: "?v=35", Player: Audio, load: (url) => fetch(url), Decoder: OfflineAudio });
+const player = window.Audio && ArcVoice.createPlayer({ base: SITE("assets/audio/arc/"), version: "?v=36", Player: Audio, load: (url) => fetch(url), Decoder: OfflineAudio });
 const mouth = tts && ArcVoice.createMouth({ tts, Utterance: window.SpeechSynthesisUtterance, player });
 // Phones allow one microphone user at a time, so the voice meter is for desktop Chrome and Edge.
 const canMeter = !!(navigator.userAgentData && !navigator.userAgentData.mobile && navigator.mediaDevices?.getUserMedia && window.AudioContext);

@@ -55,8 +55,8 @@ He speaks English and Hindi, so you can talk to him in either one. And if you me
 Woh Hindi aur English dono bolte hain, toh aap kisi mein bhi baat kar sakte hain. Aur agar aap programming languages pooch rahe hain, toh Python, TypeScript, JavaScript, C++ aur SQL.
 
 experience
-Right now, he's an AI Engineer Intern at MSG Technologies. He's been there since August 2026. Before that, he spent a few months as an AI Intern at Infosys Springboard, in late 2025. And his first one was a university internship at Jaypee, in the summer of 2024.
-Abhi woh MSG Technologies mein AI Engineer Intern hain, August 2026 se. Usse pehle, 2025 ke aakhir mein, kuch mahine Infosys Springboard mein AI Intern the. Aur sabse pehli internship Jaypee University mein thi, 2024 ki garmiyon mein.
+Right now, he's an AI Engineer Intern at MSG Technologies. He's been there since August 2026. Just before that, he did a one-month internship at Jaypee University, from April to May 2026. And his first one was a virtual AI internship with Infosys Springboard, from September to November 2025.
+Abhi woh MSG Technologies mein AI Engineer Intern hain, August 2026 se. Usse pehle, April se May 2026 mein, Jaypee University mein ek mahine ki internship ki. Aur sabse pehli internship Infosys Springboard mein thi, virtual AI internship, September se November 2025 tak.
 
 msg
 He works at MSG Technologies as an AI Engineer Intern, fully remote. His main project there is a PPAP platform. Basically, you give it an engineering drawing, and it gives you an inspection report. He's also fixed bugs and added features on a live product. And one project, which he built all by himself, helped them win a client.
