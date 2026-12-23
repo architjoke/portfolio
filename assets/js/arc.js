@@ -86,7 +86,7 @@ async function embed(text) {
 }
 // What Arc says aloud in voice mode. Without it, the written answers are read.
 let spokenLines = null, spokenPromise;
-const getSpoken = () => spokenPromise ||= fetch(SITE("assets/data/arc-spoken.json?v=34")).then((r) => r.ok ? r.json() : null).then((x) => { spokenLines = x; }).catch(() => { spokenPromise = null; });
+const getSpoken = () => spokenPromise ||= fetch(SITE("assets/data/arc-spoken.json?v=35")).then((r) => r.ok ? r.json() : null).then((x) => { spokenLines = x; }).catch(() => { spokenPromise = null; });
 // The small word matcher answers from the first moment. The full model takes over once it is here.
 let quickPromise, spare = null;
 const getPhrases = () => quickPromise ||= fetch(SITE("assets/data/arc-phrases.json?v=33")).then((r) => { if (!r.ok) throw Error("phrases"); return r.json(); }).catch(() => { quickPromise = null; });
@@ -328,6 +328,8 @@ let offerShare = null; // an unanswered question the visitor may choose to share
 let pending = null; // last question Arc wasn’t sure about; a follow-up pick teaches it
 // “Speak in Hindi” holds until the visitor asks again, or keeps talking in another language.
 let asked = null, strays = 0, told = [];
+let reworded = false;
+const times = new Map(); // how often each question was asked
 function replyIn(spoke, text) {
   if (!asked || spoke === asked) { strays = 0; return spoke; }
   if (text.trim().split(/\s+/).length < 3) return asked;
@@ -386,7 +388,8 @@ async function ask(question, direct, heardIn, alt = "", want = direct ? null : A
   if (turn !== generation) return;
   replyLang = lang;
   if (heard.hiring) hiringConversation = true;
-  const polite = text => heard.lead ? heard.lead + " " + text : text;
+  if (heard.lead) heard.lead = ArcConverse.fresh(heard.lead);
+  const polite = text => (heard.lead ? heard.lead + " " : "") + ArcConverse.fresh(text);
   wait.remove();
   if (["interview","hire","availability","workmode","salary","resume","goals","culture","ownership","teamwork","deadlines","feedback","failure"].includes(r.id)) hiringConversation = true;
   if (!direct && window.arcInbox) {
@@ -431,6 +434,18 @@ async function ask(question, direct, heardIn, alt = "", want = direct ? null : A
   const more = cv ? [] : (heard.extras || []).filter((x) => x.kind === "lesson" || profileTopics[x.id]).map((x) => ({ id: x.id, text: x.kind === "lesson" ? x.text : answerFor(x, lang) }));
   told = [r.id, ...more.map((x) => x.id).filter((id) => id && id !== r.id)];
   const also = more.map((x) => "\n\n" + x.text).join("");
+  // Asked before: the same facts in different words. Chat has the written and the spoken wording.
+  // A new question on the same topic isn't a repeat.
+  const whole = !cv && !r.stack && !r.repo, before = times.get(lang + r.id), asks = new Set(input.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu));
+  const same = before ? [...asks].filter((w) => before.asks.has(w)).length / Math.max(asks.size, before.asks.size) : 0, count = same >= .6 ? before.count : 0;
+  if (whole) times.set(lang + r.id, { count: count + 1, asks });
+  reworded = false;
+  if (count && whole && !more.length && !want?.retell) {
+    heard.lead = (heard.lead ? heard.lead + " " : "") + ArcConverse.fresh(ArcConverse.line("rephrase", lang));
+    if (talk.on) reworded = count % 2 === 1;
+    else if (count % 2) { await getSpoken(); text = spokenLines?.[r.id]?.[["en", "hi", "hinglish"].indexOf(lang)] || text; }
+    if (turn !== generation) return;
+  }
   const parts = more.length ? { lead: heard.lead, list: [{ id: r.id, text }, ...more] } : null;
   await botMessage(polite(text) + also, { source: r.id === "interview" ? "interview" : cv ? cv.href : r.repo && project ? project.dataset.repo : topic[1], topic: cv ? [cv.name + " résumé"] : r.repo ? ["View on GitHub"] : topic, r, id: r.id, turn, parts });
   if (turn === generation) setChips(topic[5].split(" "), "Follow-up topics");
@@ -447,7 +462,7 @@ const MIC_FAIL = {
   "language-not-supported": "This browser can’t listen in that language."
 };
 const OfflineAudio = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-const player = window.Audio && ArcVoice.createPlayer({ base: SITE("assets/audio/arc/"), version: "?v=34", Player: Audio, load: (url) => fetch(url), Decoder: OfflineAudio });
+const player = window.Audio && ArcVoice.createPlayer({ base: SITE("assets/audio/arc/"), version: "?v=35", Player: Audio, load: (url) => fetch(url), Decoder: OfflineAudio });
 const mouth = tts && ArcVoice.createMouth({ tts, Utterance: window.SpeechSynthesisUtterance, player });
 // Phones allow one microphone user at a time, so the voice meter is for desktop Chrome and Edge.
 const canMeter = !!(navigator.userAgentData && !navigator.userAgentData.mobile && navigator.mediaDevices?.getUserMedia && window.AudioContext);
@@ -613,7 +628,7 @@ function createTalk() {
   }
   const speech = () => locale.value === "hi-IN" && !byPhrase ? "hi" : replyLang;
   const hint = () => met ? ArcBrain.localize(speech() === "hi" ? "hi" : "en", "I’m listening…", "मैं सुन रहा हूँ…")
-    : locale.value === "hi-IN" ? "आराम से बोलिए। आपकी बात पूरी होने पर ही मैं जवाब दूँगा।" : "Speak naturally and pause whenever you like. I’ll answer once you’ve finished.";
+    : locale.value === "hi-IN" ? "आराम से बोलिए। आपकी बात पूरी होने पर ही मैं जवाब दूँगा।" : "Speak in English या हिंदी में, whichever is easier. I’ll answer once you’ve finished.";
   function hold() { clearTimeout(timer); turn++; }
   function use(value) { asked = null; locale.value = lang.value = value; replyLang = value === "hi-IN" ? "hi" : "en"; }
   function pause(title = "Microphone off", text = "Tap the orb whenever you’re ready to continue.") {
@@ -632,7 +647,7 @@ function createTalk() {
     show("listening", hint());
     ear.start({
       lang: locale.value, also: locale.value === "hi-IN" ? "en-IN" : locale.value === "en-IN" ? "hi-IN" : "", patience: patience(), wait,
-      onText: (said) => { words(said, "mine"); caption.scrollTop = caption.scrollHeight; if (!capture?.on) { level(.35 + Math.random() * .5); setTimeout(() => level(0), 260); } },
+      onText: (said, other) => { words(other ? ArcConverse.spoken(locale.value === "hi-IN" ? { en: other, hi: said } : { en: said, hi: other }, { setting: locale.value, before: replyLang }).text : said, "mine"); caption.scrollTop = caption.scrollHeight; if (!capture?.on) { level(.35 + Math.random() * .5); setTimeout(() => level(0), 260); } },
       onWait: (part) => orb?.hold(part), // a ring closes around the orb. Speaking again opens it
       onDone: heard,
       onFail: (why, said) => said ? heard(said) : lost(why)
@@ -678,7 +693,7 @@ function createTalk() {
       if (isHindi(said)) return say("I’ve switched to English for you. Could you please say that once more?");
     }
     const yes = promised && ArcConverse.agrees(plain);
-    if (yes === false) return say(ArcConverse.line("other", speech()));
+    if (yes === false) return say(ArcConverse.fresh(ArcConverse.line("other", speech())));
     const pick = yes ? promised : chosen(said);
     const choiceLang = replyLang; // naming an option in English doesn’t change the conversation’s language
     choices = null;
@@ -722,7 +737,7 @@ function createTalk() {
       return say((parts.lead ? parts.lead + " " : "") + ArcConverse.inTurn(short, replyLang), null, true);
     }
     choices = options || null; offer = null;
-    const told = id ? aloud(id, text) : text, natural = told !== text;
+    const told = id && !reworded ? aloud(id, text) : text, natural = reworded || told !== text;
     let spoken = options ? text + " " + options.map((x) => profileTopics[x][0].replace(/[^?!.]$/, "$&.")).join(" ") : told;
     if (id) {
       // Most answers open the way a person would, unless a greeting already does.
@@ -795,7 +810,9 @@ function createTalk() {
     if (!on || mine !== turn) return;
     if (blocked) lost(blocked); else greet();
   }
-  const greet = () => say(locale.value === "hi-IN" ? "नमस्ते, मैं आर्क हूँ, अर्चित का सहायक। आपसे मिलकर अच्छा लगा। उनके बारे में क्या जानना चाहेंगे?" : "Hello, I’m Arc, Archit’s assistant. It’s good to have you here. What would you like to know about him?");
+  // A different welcome each visit. It introduces Arc, so later replies don't.
+  let visit = Math.floor(Math.random() * 3);
+  const greet = () => { ArcConverse.forget("arc", "ask"); say(ArcConverse.welcome(locale.value === "hi-IN" ? "hi" : "en", visit++)); };
   function stop(now) {
     if (!on) return;
     on = false; state = "off"; hold(); choices = offer = null;
@@ -832,7 +849,7 @@ $("#talk-start").onclick = talk.start;
 function autosize() { query.style.height = "auto"; query.style.height = Math.min(query.scrollHeight, 120) + "px"; }
 function resetAssistant() {
   hiringConversation = false;
-  replyLang = "en"; offerShare = pending = asked = null; told = [];
+  replyLang = "en"; offerShare = pending = asked = null; told = []; times.clear(); ArcConverse.forget();
   $("#arc-settings-btn").setAttribute("aria-expanded", "false");
   generation++; talk.stop(); endMic(); speakStop(); previous = ""; query.value = ""; autosize();
   chatBox.classList.remove("has-chat");

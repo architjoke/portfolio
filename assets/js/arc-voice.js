@@ -182,7 +182,10 @@
       if (r.twin) try { r.twin.stop(); } catch {}
       const s = r.twin = new Recognition(), slot = r.other.push("") - 1;
       s.lang = r.also; s.continuous = false; s.interimResults = true; s.maxAlternatives = 1;
-      s.onresult = e => { let all = ""; for (const x of e.results) all = merge(all, x[0].transcript); r.other[slot] = all; twinHeard = true; };
+      s.onresult = e => { let all = ""; for (const x of e.results) all = merge(all, x[0].transcript); r.other[slot] = all; twinHeard = true;
+        // Hindi that the English ear can't write down still counts as speech.
+        if (run === r && !r.finishing) { if (all && !text(r)) r.changed = now(); r.onText(polish(text(r)), otherText(r)); }
+      };
       s.onerror = e => { if (!twinHeard && !/no-speech|aborted/.test(e.error)) twinWorks = false; };
       s.onend = () => { if (r.twin !== s) return; r.twin = null; if (r.waited) complete(r); };
       try { s.start(track.clone?.() || track); } catch { r.twin = null; twinWorks = false; }
@@ -216,7 +219,7 @@
         const after = text(r);
         if (!after || after === before) return;
         r.changed = now();
-        r.onText(polish(after));
+        r.onText(polish(after), otherText(r));
         if (after.length >= r.limit) finish();
       };
       s.onerror = e => {
@@ -250,7 +253,7 @@
       const r = run = { lang, also, other: [], patience, wait, limit, onText, onWait, onDone, onFail, base: "", live: "", began: t, changed: 0, voiced: 0, voicedFor: 0, errors: 0, quick: 0 };
       capture?.fresh();
       r.timer = setInterval(() => {
-        const t = now(), said = text(r);
+        const t = now(), said = text(r) || otherText(r);
         if (said) {
           // Still talking but no new words yet? Hold on, though not forever in a noisy room.
           const active = Math.max(r.changed, Math.min(r.voiced, r.changed + 5000)) + (r.usingTrack ? (capture?.lag || 0) * 1000 : 0);

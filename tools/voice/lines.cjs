@@ -47,7 +47,7 @@ function lines() {
   const code = read("assets/js/arc.js"), brain = read("assets/js/arc-brain.js");
   for (const [, en, hi] of (code + brain).matchAll(/"([^"\\\n]{4,})",\s*"([^"\\\n]+)"/g)) if (DEVANAGARI.test(hi) && !DEVANAGARI.test(en) && /[.?!]$/.test(en.trim())) both(en.trim(), hi.trim());
   for (const [, s] of code.matchAll(/\bsay\((?:[^"()]*\? )?"([^"\n]+)"/g)) add(DEVANAGARI.test(s) ? "hi" : "en", s);
-  add("en", code.match(/: "(Hello, I’m Arc,[^"]+)"/)[1]);
+  for (const lang in out) for (const s of [...ArcConverse.variants(lang), ...ArcConverse.keys.map((k) => ArcConverse.line(k, lang))]) add(lang, s);
   for (const s of Object.values(ARC_HL_UI)) if (typeof s === "string") add("hinglish", s);
   for (const [s, hl] of Object.entries(ARC_HL_TEXT)) { add("en", s); add("hinglish", hl); }
   for (const s of Object.values(ARC_SASS).flat()) add("en", s.replace(/\{x\}/g, "That person").replace("{contributions}", count("contributions")).replace(/(?<=[.!]) [^.!?]*\?$/, ""));

@@ -208,7 +208,7 @@ function conversation(router) {
     ...require(join(site, "assets/js/arc-hinglish.js")),
     ...require(join(site, "assets/js/arc-extra.js")),
     profileTopics, ArcBrain: require(join(site,"assets/js/arc-brain.js")), ArcConverse, spelling,
-    getBrain: async () => router, brainNow: async () => router, isHindi: text => /[\u0900-\u097f]/.test(text),
+    getBrain: async () => router, talk: { on: false }, getSpoken: async () => {}, spokenLines: null, brainNow: async () => router, isHindi: text => /[\u0900-\u097f]/.test(text),
     endMic:noop, speakStop:noop, autosize:noop, userBubble:noop,
     log:{querySelectorAll:()=>[],querySelector:()=>null}, chips:{replaceChildren:noop},
     query:{}, activity:{}, chatBox:{classList:{add:noop}}, projects,

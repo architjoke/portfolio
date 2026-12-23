@@ -112,6 +112,8 @@
   const NOTHING = ALL("(?:no|nope|nah|nahi|नहीं)?[ ,]*(?:nothing(?: else)?(?: for now)?|that(?:'?s| is| will be) (?:all|it)(?: for now)?|i(?:'m| am) (?:done|good)|bas|kuch nahi|बस|कुछ नहीं)");
 
   const LINES = {
+    welcome: ["Hello, I’m Arc, Archit’s assistant. You can talk to me in English, Hindi or Hinglish. What would you like to know about him?", "नमस्ते, मैं आर्क हूँ, अर्चित का सहायक। आप हिंदी या English, जिसमें चाहें बात कीजिए। उनके बारे में क्या जानना चाहेंगे?", "Namaste, main Arc hoon, Archit ka assistant. Aap Hindi ya English, jisme chahein baat kijiye. Unke baare mein kya jaanna chahenge?"],
+    rephrase: ["Sure, let me put it another way.", "ज़रूर, दूसरे तरीके से बताता हूँ।", "Zaroor, doosre tareeke se batata hoon."],
     turn: ["Sure, let’s talk in English.", "ज़रूर, अब हिंदी में बात करते हैं।", "Haan bilkul, ab Hinglish mein baat karte hain."],
     think: ["Hmm, let me see.", "हम्म, एक सेकंड।", "Hmm, ek second."],
     hello: ["Hello, and welcome!", "नमस्ते, आपका स्वागत है!", "Namaste, aapka swagat hai!"],
@@ -134,6 +136,44 @@
     other: ["Of course. What else would you like to know about Archit?", "ठीक है। अर्चित के बारे में और क्या जानना चाहेंगे?", "Theek hai. Archit ke baare mein aur kya jaanna chahenge?"],
     done: ["Of course. If anything comes to mind later, just ask.", "ठीक है। बाद में कुछ याद आए तो ज़रूर पूछिए।", "Theek hai. Baad mein kuch yaad aaye toh zaroor poochiye."]
   };
+  // Other ways to say the same, for when it comes up again in one conversation.
+  const MORE = {
+    welcome: [["Hi there, and namaste! I’m Arc, and I help people get to know Archit. English, Hindi or Hinglish, whatever feels easy. So, where shall we start?", "नमस्ते जी! मैं आर्क हूँ, और अर्चित के बारे में बताता हूँ। हिंदी या English, जैसे आपको आसान लगे। तो, कहाँ से शुरू करें?", "Namaste ji! Main Arc hoon, aur Archit ke baare mein batata hoon. Hindi ya English, jaise aapko aasaan lage. Toh, kahan se shuru karein?"],
+      ["Hello! Good to have you here. I’m Arc, Archit’s assistant. Ask me anything about his work, in English or Hindi.", "नमस्ते! अच्छा लगा कि आप आए। मैं आर्क हूँ, अर्चित का सहायक। उनके काम के बारे में कुछ भी पूछिए।", "Namaste! Accha laga ki aap aaye. Main Arc hoon, Archit ka assistant. Unke kaam ke baare mein kuch bhi poochiye."]],
+    rephrase: [["Of course, here it is a little differently.", "बिल्कुल, थोड़ा अलग तरह से सुनिए।", "Bilkul, thoda alag tarah se suniye."], ["Happy to go over it again.", "हाँ, फिर से बता देता हूँ।", "Haan, phir se bata deta hoon."]],
+    think: [["Okay, one moment.", "अच्छा, एक मिनट।", "Accha, ek minute."], ["Right, so.", "हाँ, तो।", "Haan, toh."]],
+    hello: [["Hello again!", "जी, नमस्ते!", "Ji, namaste!"], ["Hi! Yes, I can hear you.", "हाँ जी, आपकी आवाज़ आ रही है।", "Haan ji, aapki aawaaz aa rahi hai."], ["Hey, I’m all ears.", "जी, बोलिए।", "Ji, boliye."]],
+    how: [["Still doing great, thanks!", "अब भी बढ़िया हूँ, शुक्रिया!", "Ab bhi badhiya hoon, shukriya!"], ["All good here, thank you.", "सब बढ़िया है, धन्यवाद।", "Sab badhiya hai, shukriya."]],
+    wish: [["And I hope you’re well too.", "और उम्मीद है आप भी अच्छे हैं।", "Aur umeed hai aap bhi acche hain."]],
+    fine: [["That’s good to know.", "बढ़िया, अच्छी बात है।", "Badhiya, acchi baat hai."]],
+    nice: [["Likewise!", "मुझे भी अच्छा लगा!", "Mujhe bhi accha laga!"]],
+    arc: [["", "", ""]], // one introduction is enough
+    ask: [["So, what can I tell you about Archit?", "तो बताइए, अर्चित के बारे में क्या बताऊँ?", "Toh bataiye, Archit ke baare mein kya bataun?"], ["What about Archit shall we talk about, his projects, or how soon he can join?", "अर्चित के बारे में क्या जानना है, उनके प्रोजेक्ट, या वे कब जुड़ सकते हैं?", "Archit ke baare mein kya jaanna hai, unke projects, ya woh kab join kar sakte hain?"], ["What would be most useful for you to know about Archit?", "अर्चित के बारे में क्या जानना आपके सबसे काम आएगा?", "Archit ke baare mein kya jaanna aapke sabse kaam aayega?"]],
+    start: [["Where would you like to begin? His experience, or his projects?", "कहाँ से शुरू करें? उनके अनुभव से, या प्रोजेक्ट से?", "Kahan se shuru karein? Unke experience se, ya projects se?"]],
+    there: [["Yes, loud and clear. What’s on your mind?", "जी हाँ, साफ़ सुनाई दे रहा है। पूछिए।", "Ji haan, saaf sunai de raha hai. Poochiye."], ["I can hear you just fine. Go ahead.", "आपकी आवाज़ ठीक आ रही है। बोलिए।", "Aapki aawaaz theek aa rahi hai. Boliye."]],
+    again: [["Sorry about that. Could you ask me once more, maybe in a few words?", "माफ़ कीजिए। एक बार फिर, थोड़े शब्दों में पूछेंगे?", "Maaf kijiye. Ek baar phir, thode shabdon mein poochenge?"]],
+    thanks: [["Any time! Anything else on your mind?", "कोई बात नहीं! कुछ और पूछना है?", "Koi baat nahi! Kuch aur poochna hai?"], ["My pleasure. I’m here if you need more.", "खुशी हुई। और कुछ हो तो मैं यहीं हूँ।", "Khushi hui. Aur kuch ho toh main yahin hoon."]],
+    wait: [["Sure, no rush at all.", "हाँ हाँ, कोई जल्दी नहीं।", "Haan haan, koi jaldi nahi."]],
+    praise: [["That’s nice to hear, thank you! What next?", "सुनकर अच्छा लगा, शुक्रिया! आगे क्या बताऊँ?", "Sunkar accha laga, shukriya! Aage kya bataun?"]],
+    other: [["No problem. What would you rather hear about?", "कोई बात नहीं। आप क्या सुनना चाहेंगे?", "Koi baat nahi. Aap kya sunna chahenge?"]]
+  };
+  const SOCIAL = Object.keys(MORE).filter(k => k !== "welcome"), told = new Map();
+  // Says a line differently each time it returns. forget() starts a new conversation.
+  function fresh(text) {
+    for (const key of SOCIAL) for (const i of [0, 1, 2]) {
+      const base = LINES[key][i];
+      if (!text.includes(base)) continue;
+      const n = told.get(key) || 0, all = [base, ...MORE[key].map(x => x[i])];
+      told.set(key, n + 1);
+      // After the first round, the introduction isn't needed any more.
+      text = text.replace(base, () => all[n < all.length || key === "ask" ? n % all.length : 1 + (n - 1) % (all.length - 1)]);
+      break;
+    }
+    return text.replace(/ {2,}/g, " ").trim();
+  }
+  const forget = (...known) => { told.clear(); for (const k of known) told.set(k, 1); };
+  const welcome = (lang, n) => { const i = lang === "hi" ? 1 : lang === "hinglish" ? 2 : 0, all = [LINES.welcome, ...MORE.welcome]; return all[n % all.length][i]; };
+  const variants = lang => Object.values(MORE).flat().map(x => x[lang === "hi" ? 1 : lang === "hinglish" ? 2 : 0]).filter(Boolean);
   const line = (key, lang) => LINES[key][lang === "hi" ? 1 : lang === "hinglish" ? 2 : 0];
   // A few warm words before an answer in a spoken conversation, as a person would.
   const OPEN = { en: ["Sure!", "Good question.", "Happy to tell you.", "Of course.", "Glad you asked!"], hi: ["ज़रूर!", "अच्छा सवाल है।", "जी, बिल्कुल।", "मुझे खुशी है कि आपने पूछा।"], hinglish: ["Zaroor!", "Accha sawaal hai.", "Ji, bilkul.", "Khushi hui ki aapne poocha."] };
@@ -258,16 +298,21 @@
     .replace(/[A-Za-z]+/g, w => Object.hasOwn(SPELL, w.toLowerCase()) ? SPELL[w.toLowerCase()] : SPOKEN_HINDI.has(w.toLowerCase()) ? w.toLowerCase() : w);
   const DEVA = [[/हीरे (?=क्यों|कर)/g, "हायर "], [/(?:एस्को|अस्को)/g, "उसको"], [/(?:पेपर|पेप्पर|पीपल) प्रोजेक्ट/g, "PPAP प्रोजेक्ट"], [/हेडफ़?ोन(?= में)/g, "हैकथॉन"], [/लाइफ (?=प्रोडक्ट|प्रोजेक्ट)/g, "लाइव "], [/(?:हंसी|एसी|हँसी) (?=\S*(?:स्किल|वीकनेस|टेक्निकल|कमज))/g, "उसकी "], [/असली (?=कंस|कौन|कोई)/g, "उसने "], [/कंस /g, "कौन से "]];
   const hindi = text => DEVA.reduce((s, [a, b]) => s.replace(a, b), text);
+  // Words that only a Hindi speaker says. English in Devanagari ("व्हाट इज हिज") has none of them.
+  const ONLY_HINDI = new Set("क्या कौन कौनसा कौनसे कब कैसे कैसा कैसी कितना कितने कितनी कहाँ कहां क्यों मुझे मुझको हमें उसका उसकी उसके उसने उसको उनका उनकी उनके उन्होंने इसका इसकी इसके बताओ बताइए बताइये बताएं बताना बारे नहीं करता करते करती करना करो काम हूँ हूं मैं अभी और भाई नमस्ते नमस्कार चाहिए सकता सकते सकती रहा रहे रही सबसे कुछ वह वो यह ये बात हैं आपका आपकी आपके अच्छा ठीक थोड़ा किया किए बनाया बनाए बनाई पढ़ाई जानना चाहता चाहते सुनो दिखाओ".split(" "));
+  const hindiOnly = text => { const list = text.match(/[\u0900-\u097f]+/g) || [], sure = list.filter(w => ONLY_HINDI.has(w)).length; return sure >= 2 || sure / Math.max(1, list.length) >= .33; };
   // Takes both transcripts and returns the one that was really spoken, with the other as a second chance.
   function spoken({ en = "", hi = "" }, { setting = "en-IN", before = "en" } = {}) {
     const share = hindiShare(en);
     if (!en) return { text: hindi(hi), lang: hi ? "hi" : "en" };
+    // The English ear made nonsense of it, but the Hindi one heard a proper sentence.
+    if (!share && hindiOnly(hi)) return { text: hindi(hi), lang: before === "hinglish" && setting !== "hi-IN" ? "hinglish" : "hi" };
     if (!share) return { text: en, lang: "en" };
     const roman = hinglish(en), mixed = latin(en).some(w => w.length > 2 && !SPOKEN_HINDI.has(w) && !SPELL[w] && ENGLISH_TALK.test(w));
     const lang = setting !== "hi-IN" && (mixed || before === "hinglish" || !hi) ? "hinglish" : "hi";
     return lang === "hinglish" || !hi ? { text: roman, alt: hi ? hindi(hi) : "", lang } : { text: hindi(hi), alt: roman, lang };
   }
-  const ENGLISH_TALK = /^(?:project|experience|skill|interview|join|notice|period|salary|resume|cv|hire|office|remote|team|product|live|life|work|education|college|degree|cgpa|weakness|strength|technical|language|programming|contact|email|number|hackathon|testing|test|explain|schedule|expectation|company|job|role|internship|github|linkedin|website|portfolio|backend|frontend|machine|learning|coding|code|app|built|build|database|python|java|react|thank|thanks|please|hello|sorry|problem|pressure|deadline|bug|time|start|available|availability|location|relocate|background|detail|difficult|solve|kind|type|achievement|certificate|award|startup|goal|future|carbon|software|engineer|developer|data|model|profile|call|meeting|current)/i;
+  const ENGLISH_TALK = /^(?:project|experience|skill|interview|join|notice|period|salary|resume|cv|hire|office|remote|team|product|live|life|work|education|college|degree|cgpa|weakness|strength|technical|language|programming|contact|email|number|hackathon|testing|test|explain|schedule|expectation|company|job|role|internship|github|linkedin|website|portfolio|backend|frontend|machine|learning|coding|code|app|built|build|database|python|java|react|problem|pressure|deadline|bug|time|start|available|availability|location|relocate|background|detail|difficult|solve|kind|type|achievement|certificate|award|startup|goal|future|carbon|software|engineer|developer|data|model|profile|call|meeting|current)/i;
 
   /* ---------------------------------------------------------------- "speak in Hindi" */
   const TONGUE = "(hinglish|hin glish|hing lish|hindi|english|angre[jz]i|हिंग्लिश|हिंगलिश|हिंग्लिस|हिंदी|हिन्दी|हिंदि|इंग्लिश|इंगलिश|अंग्रेज़ी|अंग्रेजी)";
@@ -357,7 +402,7 @@
     return { r: found[0], extra: extras[0], extras, lead: heard.lead, hiring: heard.hiring };
   }
 
-  const api = { understand, either, spoken, wants, invite, agrees, greet, split, plain, repair, vocabulary, openers, links, inTurn, line, keys: Object.keys(LINES) };
+  const api = { understand, either, spoken, wants, invite, agrees, greet, split, plain, fresh, forget, welcome, variants, repair, vocabulary, openers, links, inTurn, line, keys: Object.keys(LINES) };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else window.ArcConverse = api;
 })();

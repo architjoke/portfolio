@@ -98,7 +98,7 @@ document.querySelector("button").onclick = async function () {
     check(q(".arc").classList.contains("talking") && q(".arc-shell").inert, "the chat steps aside");
     check(q("#talk").getAnimations().length || w.matchMedia("(prefers-reduced-motion:reduce)").matches, "the window transforms");
     await listening(); await rest(1100);
-    check(/^Hello, I’m Arc/.test(lab.spoken[0].text), "Arc greets first"); fits("375");
+    const hi0 = lab.spoken.map(s => s.text).join(" "); check(/I’m Arc/.test(hi0) && /Hindi/.test(hi0), "Arc greets first"); fits("375");
     { const a = q("#talk").getBoundingClientRect(), b = q("#assistant").getBoundingClientRect(); check(Math.abs(a.width - b.width) < 3 && Math.abs(a.height - b.height) < 3, "voice mode fills Arc’s window"); }
     check(![...q("#talk").querySelectorAll("button")].some(b => /send/i.test(b.textContent + b.ariaLabel)), "there is nothing to send");
     lab.say("what is his"); await rest(1200); lab.say("notice period");
@@ -127,6 +127,12 @@ document.querySelector("button").onclick = async function () {
       a = await both("uski Pahadi Kahan Se Hui Hai", "उसकी पढ़ाई कहां से हुई है"); check(/[\u0900-\u097f]/.test(a) && /विश्वविद्यालय|यूनिवर्सिटी|Jaypee/.test(a), "Hindi speech, Hindi answer: " + a.slice(0, 90));
       a = await both("vah kab join kar sakta hai", "वह कब ज्वाइन कर सकता है"); check(/7 se 14/.test(a), "back to Hinglish: " + a.slice(0, 90));
       check(q("#talk-language").value === "en-IN", "no setting was changed"); await turn("tell me about his skills");
+      // Hindi that the English ear misses completely, or turns into nonsense.
+      await listening(); await until(() => lab.twin?.on, "the second ear"); { const n = lab.spoken.length; lab.twin.onresult({ results: [Object.assign([{ transcript: "अर्चित के हैकथॉन के बारे में बताओ", confidence: 0 }], { isFinal: true })] }); await rest(50);
+        check(/हैकथॉन/.test(q("#talk-caption").textContent), "Hindi appears in Hindi: " + q("#talk-caption").textContent); await until(() => lab.spoken.length > n, "an answer to words only the Hindi ear heard"); await listening(); a = lab.spoken.slice(n).map(s => s.text).join(" "); check(/[\u0900-\u097f]/.test(a) && /RIDEhack/.test(a), "it is answered: " + a.slice(0, 80)); }
+      a = await both("he is a cow hey", "अर्चित कौन है"); check(/[\u0900-\u097f]/.test(a) && /AI/.test(a), "nonsense in English, sense in Hindi: " + a.slice(0, 80)); await turn("where is he based");
+      { const hellos = []; for (let i = 0; i < 4; i++) hellos.push((await turn("hello")).text); check(new Set(hellos).size === 4, "four hellos, four replies: " + hellos.join(" / "));
+        const one = (await turn("what are his strengths")).text, two = (await turn("what are his strengths")).text; check(one !== two && /blank page/.test(one) && /blank page/.test(two), "a repeated question is answered in other words: " + two.slice(0, 90)); }
       // Asked for in the middle of a conversation. English ears write "Hinglish" as "English".
       const hl = s => /\b(?:hai|hain|mein)\b/.test(s) && !/[\u0900-\u097f]/.test(s), hi = s => /[\u0900-\u097f]/.test(s), en = s => !hl(s) && !hi(s);
       a = await both("can you speak in English", "कैन यू स्पीक इन इंग्लिश"); check(hl(a), "asked for Hinglish: " + a);
@@ -165,6 +171,7 @@ document.querySelector("button").onclick = async function () {
     t = await typed("hello how are you"); check(/doing very well/.test(t), "typed small talk: " + t.slice(0, 100));
     t = await typed("tell me about his education"); t = await typed("Hindi mein samjhao"); check(/विश्वविद्यालय/.test(t), "typed: the last answer in Hindi: " + t.slice(0, 100));
     t = await typed("what are his skills"); check(/[\u0900-\u097f]/.test(t), "typed: Hindi holds: " + t.slice(0, 80)); t = await typed("speak in English"); check(/talk in English/.test(t), "typed: English again: " + t.slice(0, 80));
+    { const a = await typed("what is his notice period"), b = await typed("what is his notice period"); check(a !== b && /14/.test(b), "typed: asked twice, said differently: " + b.slice(0, 100)); }
     // Arc's recorded voice
     lab.recorded = true; { const n = lab.spoken.length;
       q("#talk-start").click(); await listening(); check(lab.played === 1 && lab.spoken.length === n, "the greeting is a recording: " + lab.played);

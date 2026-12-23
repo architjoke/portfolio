@@ -18,6 +18,7 @@ aasaan आसान
 aata आता
 aate आते
 aati आती
+aawaaz आवाज़
 aaya आया
 aaye आए
 aayega आएगा
@@ -27,6 +28,8 @@ aayi आई
 ab अब
 abhi अभी
 accha अच्छा
+acche अच्छे
+acchi अच्छी
 achchhi अच्छी
 achha अच्छा
 achhe अच्छे
@@ -95,7 +98,6 @@ batai बताई
 bataiye बताइए
 batane बताने
 batata बताता
-batata बताता
 batate बताते
 bataun बताऊँ
 batayenge बताएँगे
@@ -107,9 +109,11 @@ bhej भेज
 bheja भेजा
 bhi भी
 bilkul बिल्कुल
+boliye बोलिए
 bolte बोलते
 chaar चार
 chahe चाहे
+chahein चाहें
 chahen चाहें
 chahenge चाहेंगे
 chahiye चाहिए
@@ -358,6 +362,7 @@ lagane लगाने
 lagata लगाता
 lagataar लगातार
 lagbhag लगभग
+lage लगे
 lagega लगेगा
 lagein लगें
 lagi लगी
@@ -557,7 +562,9 @@ sochte सोचते
 subah सुबह
 sun सुन
 suna सुना
+sunai सुनाई
 sunata सुनाता
+suniye सुनिए
 sunkar सुनकर
 sunna सुनना
 sunne सुनने
@@ -584,6 +591,7 @@ the थे
 theek ठीक
 thi थी
 thoda थोड़ा
+thode थोड़े
 toh तो
 tulna तुलना
 uljhi उलझी
