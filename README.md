@@ -44,7 +44,8 @@ The microphone button dictates into the text box. **Talk with Arc** turns the wh
 - `arc-orb.js` draws the orb. Without WebGL a still orb is shown.
 - The microphone is off while Arc speaks, and released when the chat closes, is muted or the tab is hidden.
 - Arc recognises English, Hindi and Hinglish by itself and replies in the same language. In Chrome on a computer it listens in both languages at once. Other browsers use the language chosen in the menu.
-- Saying “Hindi mein bolo” or “speak in English” switches the language.
+- Asking in any wording (“Hindi mein bolo”, “tell me about his projects in Hinglish”, “say that in English”) switches the language, by voice or typing. The switch holds until the visitor asks again or keeps talking in another language.
+- Voice mode doesn’t read the written answers. `tools/voice/spoken.txt` has each topic the way a person would say it, with the same facts. After a change, run `node tools/voice/spoken.cjs` and record again.
 - Voice chat needs Chrome, Edge or Safari. Firefox has no speech recognition.
 - Arc's voice is recorded. `assets/audio/arc/` holds one small MP3 per answer, named after its text, and only what is being said is downloaded. Text without a recording, a slow connection or another voice picked in Arc's settings use the browser's voice.
 

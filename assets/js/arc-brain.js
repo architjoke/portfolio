@@ -282,8 +282,9 @@ const toRoman = (s) => s.replace(/[\u0900-\u097f]+/g, (w) => DV_WORDS[w] || roma
       } catch {}
     }
     try { for (const x of JSON.parse(localStorage.getItem("arc-learned") || "[]")) learn(x.q, x.id, false); } catch {}
-    async function route(question, previous = "", inspectVector) {
-      const raw = question.trim(), lang = language(raw);
+    // answerIn: the language to answer in, when the visitor asked for one.
+    async function route(question, previous = "", inspectVector, answerIn = "") {
+      const raw = question.trim(), lang = answerIn || language(raw);
       const q = norm(raw.normalize("NFKC").replace(/[\u200b-\u200f\ufeff]/g, ""));
       const forms = HI.test(raw) ? [q, norm(toRoman(raw))] : [q];
       const matches = re => forms.some(x => re.test(x));

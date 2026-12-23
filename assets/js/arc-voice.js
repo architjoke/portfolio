@@ -348,15 +348,16 @@
   }
   const LANGS = ["en", "hi", "hinglish"], STEP = .04;
   function createPlayer({ base, version = "", Player, load, Decoder }) {
-    let index = null, opening = null, audio = null, now = null;
+    let index = null, same = {}, opening = null, audio = null, now = null;
     const cache = new Map();
     // The list of recordings is fetched on first use, then one sentence at a time.
-    const open = () => opening ||= load(base + "index.json" + version).then(r => r.ok ? r.json() : null).then(x => { index = Object.fromEntries(LANGS.map(l => [l, new Set(x[l])])); }).catch(() => { opening = null; });
+    const open = () => opening ||= load(base + "index.json" + version).then(r => r.ok ? r.json() : null).then(x => { index = Object.fromEntries(LANGS.map(l => [l, new Set(x[l])])); same = x.same || {}; }).catch(() => { opening = null; });
     // The longest recording that starts with the next sentence.
     function find(queue, lang) {
       if (index) for (let n = Math.min(queue.length, 12); n; n--) {
         const key = clipKey(queue.slice(0, n)), at = [lang, ...LANGS].find(l => index[l]?.has(key));
         if (at) return { name: at + "/" + key, n };
+        if (same[key]) return { name: "hinglish/" + same[key], n }; // Hindi wording, same words aloud
       }
       return null;
     }
@@ -408,7 +409,7 @@
     }
     const soon = (work, ms) => new Promise((done, fail) => { setTimeout(() => fail(Error("Too slow")), ms); work.then(done, fail); });
     // own: use Arc's recorded voice where there is one. mute: this device has no voice for the language.
-    function say(text, { lang, speech, voice, rate = 1, own = false, mute = false, onPiece = () => {}, onProgress = () => {}, onEnd = () => {}, onError = () => {} }) {
+    function say(text, { lang, speech, voice, rate = 1, own = false, mute = false, fill = "", onPiece = () => {}, onProgress = () => {}, onEnd = () => {}, onError = () => {} }) {
       const busy = tts.speaking || tts.pending;
       stop();
       if (busy) tts.cancel();
@@ -428,7 +429,18 @@
       async function recorded(list, name) {
         const spokenFrom = i => { r.own = false; r.queue.unshift(...list.slice(i)); next(); };
         let sound;
-        try { sound = await soon(player.get(name), 5000); }
+        const mine = player.get(name), first = fill && !r.began; r.began = true;
+        if (first) { // still on its way after half a second: "Hmm, let me see", as a person would
+          const hum = player.find([fill], speech), ready = await Promise.race([mine.then(() => 1, () => 1), new Promise(f => setTimeout(f, 550))]);
+          if (run !== r) return;
+          if (!ready && hum) {
+            const bit = await Promise.race([player.get(hum.name).catch(() => null), mine.then(() => null, () => null)]);
+            if (run !== r) return;
+            if (bit) await new Promise(f => { player.play(bit, rate, { onEnd: f, onError: f }); setTimeout(f, 2500); });
+            if (run !== r) return;
+          }
+        }
+        try { sound = await soon(mine, 5000); }
         catch { if (run === r) spokenFrom(0); return; } // keep one voice for the rest of the reply
         if (run !== r) return;
         const length = (sound.levels?.length * STEP || list.join(" ").length * .075), marks = captions(list, sound, length);
@@ -436,7 +448,7 @@
         const over = () => { clearInterval(r.follow); clearTimeout(r.timer); };
         r.follow = setInterval(() => { if (run !== r) return clearInterval(r.follow); const t = player.time(); while (marks[shown + 1] && t >= marks[shown + 1].at) onPiece(marks[++shown].piece); const from = marks[shown].at, to = marks[shown + 1]?.at ?? length; onProgress(Math.min(1, (t - from) / Math.max(.1, to - from))); }, 60);
         r.timer = setTimeout(() => { if (run === r) { over(); player.stop(); after("", 0); } }, 5000 + length * 1000 / rate);
-        player.play(sound, rate, { onEnd: () => { if (run === r) { over(); after("", list.join("").length < 30 ? 170 : 330); } }, onError: () => { if (run === r) { over(); spokenFrom(shown); } } });
+        player.play(sound, rate, { onEnd: () => { if (run === r) { over(); after("", list.join("").length < 30 ? 60 : 170); } }, onError: () => { if (run === r) { over(); spokenFrom(shown); } } });
       }
       function next() {
         if (run !== r) return;
@@ -473,7 +485,7 @@
       // Chrome can swallow speech that is queued right after a cancel.
       if (busy) r.timer = setTimeout(next, 80); else next();
     }
-    return { say, stop, ready() { player?.wake(); player?.open(); }, level: () => player?.level() ?? null, get active() { return !!run; } };
+    return { say, stop, ready(soonNeeded = []) { player?.wake(); player?.open().then(() => { for (const x of soonNeeded) { const c = player.find([x], "en"); if (c) player.get(c.name).catch(() => {}); } }); }, level: () => player?.level() ?? null, get active() { return !!run; } };
   }
 
   const api = { createCapture, createEar, createMouth, createPlayer, clipKey, merge, join, polish, endDelay, pieces, passages, steady, aloud, pickVoice };

@@ -187,10 +187,11 @@ async function recordings() {
   const run = async ms => { for (let i = 0; i < ms; i += 100) { await flush(); wait(100); } await flush(); };
   URL.createObjectURL = b => "blob:" + b.size; URL.revokeObjectURL = () => {};
   const files = {}, asked = [], played = [], said = [], log = []; let broken = false, online = true;
-  files["index.json"] = { json: async () => ({ en: ["One.", "Two.", "It’s lovely to meet you.", ["He builds tools.", "He tests them."]].map(V.clipKey), hi: [V.clipKey("नमस्ते।")], hinglish: [], }) };
+  files["index.json"] = { json: async () => ({ en: ["One.", "Two.", "It’s lovely to meet you.", ["He builds tools.", "He tests them."]].map(V.clipKey), hi: [V.clipKey("नमस्ते।")], hinglish: ["Hmm.", "Late answer."].map(V.clipKey), same: { [V.clipKey("देर से जवाब।")]: V.clipKey("Late answer.") } }) };
+  const late = `hinglish/${V.clipKey("Late answer.")}.mp3`; let delay = 0;
   class Player { get currentTime() { return this.from === undefined ? 0 : (performance.now() - this.from) / 1000; } play() { if (this.src.startsWith("data:")) return Promise.resolve(); this.from = performance.now(); played.push(this.src); log.push("clip"); if (broken) return Promise.reject(Error("no")); setTimeout(() => this.onended?.(), 1000); return Promise.resolve(); } pause() { log.push("pause"); } }
   class Decoder { decodeAudioData() { return Promise.resolve({ sampleRate: 1000, getChannelData: () => new Float32Array(1000).fill(.1) }); } }
-  const load = async url => { if (!online) throw Error("offline"); const name = url.replace("base/", ""); asked.push(name); const f = files[name]; return f ? { ok: true, ...f } : name.endsWith(".mp3") ? { ok: true, arrayBuffer: async () => new ArrayBuffer(8) } : { ok: false }; };
+  const load = async url => { if (!online) throw Error("offline"); const name = url.replace("base/", ""); asked.push(name); if (name === late && delay) await new Promise(r => setTimeout(r, delay)); const f = files[name]; return f ? { ok: true, ...f } : name.endsWith(".mp3") ? { ok: true, arrayBuffer: async () => new ArrayBuffer(8) } : { ok: false }; };
   const tts = { speaking: false, cancel() { this.current = null; }, resume() {}, speak(u) { said.push(u.text); log.push("browser"); this.current = u; setTimeout(() => { if (this.current === u) { u.onstart(); u.onend(); } }, 100); } };
   class Utterance { constructor(text) { this.text = text; } }
   const player = V.createPlayer({ base: "base/", Player, load, Decoder }), m = V.createMouth({ tts, Utterance, player });
@@ -208,7 +209,13 @@ async function recordings() {
   m.say("One. Two.", how); await run(300); m.stop(); await run(3000);
   assert.equal(ended, 3, "stopping is final"); assert.equal(log.at(-1), "pause");
   m.say("One.", { ...how, own: false }); await run(500); assert.equal(said.at(-1), "One.", "another voice can be chosen");
-  { const n = played.length; seen.length = 0; m.say("One. He builds tools. He tests them.", how); await run(1700); assert.deepEqual(seen, ["One.", "He builds tools."]); await run(700); assert.deepEqual(seen.slice(2), ["He tests them."], "captions follow the voice"); await run(2000); assert.equal(played.length, n + 2, "an answer plays as one recording"); ended = 3; }
+  { const n = played.length; seen.length = 0; m.say("One. He builds tools. He tests them.", how); await run(1400); assert.deepEqual(seen, ["One.", "He builds tools."]); await run(1000); assert.deepEqual(seen.slice(2), ["He tests them."], "captions follow the voice"); await run(2000); assert.equal(played.length, n + 2, "an answer plays as one recording"); ended = 3; }
+  { // A slow answer starts with a short "Hmm", and only then. Hindi wording plays the Hinglish recording.
+    const slow = { ...how, speech: "hinglish", fill: "Hmm." }, n = played.length; delay = 1200; seen.length = 0;
+    m.say("Late answer.", slow); await run(500); assert.equal(played.length, n, "no hurry to fill the silence"); await run(400); assert.equal(played.length, n + 1, "Hmm"); assert.deepEqual(seen, [], "it isn't captioned");
+    await run(3500); assert.equal(played.length, n + 2, "then the answer"); assert.deepEqual(seen, ["Late answer."]);
+    m.say("Late answer.", slow); await run(300); assert.equal(played.length, n + 3, "nothing is added when the answer is ready"); await run(3000);
+    m.say("देर से जवाब।", { ...slow, speech: "hi", mute: true }); await run(2500); assert.equal(played.length, n + 4); assert.equal(seen.at(-1), "देर से जवाब।"); ended = 3; }
   broken = true; m.say("Two. One.", how); await run(2000); assert.deepEqual(said.slice(-2), ["Two.", "One."], "one voice for the rest of the reply if a recording fails"); broken = false;
   m.say("नमस्ते।", { ...how, speech: "hi", mute: true }); await run(2500); assert.equal(why, null, "recorded Hindi needs no Hindi voice on the device");
   m.say("नया वाक्य।", { ...how, speech: "hi", mute: true }); await run(500); assert.equal(why, "missing");

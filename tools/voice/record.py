@@ -122,6 +122,7 @@ def main():
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
     redo = sys.argv[sys.argv.index("--redo") + 1] if "--redo" in sys.argv else None
     lines = json.loads(subprocess.run(["node", os.path.join(HERE, "lines.cjs")], capture_output=True, check=True, encoding="utf-8").stdout)
+    same = lines.pop("same")  # Hindi wording that shares a Hinglish recording
     if "--print" in sys.argv:
         setup(folder)
         for lang, l in lines.items():
@@ -149,8 +150,9 @@ def main():
                 if i % 100 == 0:
                     print(i, round(total / 60, 1), "minutes", flush=True)
     kept = {lang: [k for k in keys if os.path.exists(os.path.join(OUT, lang, k + ".mp3"))] for lang, keys in index.items()}
+    kept_same = {k: v for k, v in same.items() if v in kept["hinglish"]}
     with open(os.path.join(OUT, "index.json"), "w", newline="\n") as f:
-        json.dump(kept, f, separators=(",", ":"))
+        json.dump({**kept, "same": kept_same}, f, separators=(",", ":"))
     size = sum(os.path.getsize(os.path.join(OUT, lang, k + ".mp3")) for lang in kept for k in kept[lang])
     stale = [f for lang in kept for f in os.listdir(os.path.join(OUT, lang)) if f[:-4] not in kept[lang]]
     print(round(total / 60, 1), "minutes recorded,", {k: len(v) for k, v in kept.items()}, round(size / 1e6, 1), "MB,", len(stale), "files no longer used:", stale[:5])

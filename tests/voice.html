@@ -27,7 +27,7 @@ function simulate() {
     s.list.push(Object.assign([{ transcript: words, confidence: .9 }], { isFinal: final }));
     s.onresult({ results: s.list });
   };
-  lab.sayBoth = (en, hi) => { lab.twin.onresult({ results: [Object.assign([{ transcript: hi, confidence: 0 }], { isFinal: true })] }); lab.say(en); };
+  lab.sayBoth = (en, hi) => { if (lab.sessions.at(-1).lang === "hi-IN") [en, hi] = [hi, en]; lab.twin.onresult({ results: [Object.assign([{ transcript: hi, confidence: 0 }], { isFinal: true })] }); lab.say(en); };
   const voices = [["Test English", "en-IN"], ["Test Hindi", "hi-IN"]].map(([name, lang]) => ({ name, lang, voiceURI: name }));
   let current;
   Object.defineProperty(window, "speechSynthesis", { value: {
@@ -115,7 +115,7 @@ document.querySelector("button").onclick = async function () {
     r = await turn("Archit ne kaunse projects banaye hain?");
     check(/hain|chahenge/.test(r.text) && !/[\u0900-\u097f]/.test(r.text), "Hinglish question, Hinglish answer: " + r.text.slice(0, 80));
     { r = await turn("how many projects did he work on what were the projects and in which did he face difficulty and what kind of bugs did he face and how did he solve that");
-      check(/one by one.*Six featured.*last question.*pothole.*fixed it/s.test(r.text), "a long question gets every answer: " + r.text.slice(0, 200));
+      check(/six main ones.*other thing you asked.*pothole.*line the pictures up/s.test(r.text), "a long question gets every answer: " + r.text.slice(0, 200));
       r = await turn("where does he live what are his skills and how does he handle pressure and when can he join");
       check(/Rohtak.*next question.*Python.*next question.*last question.*7 to 14/s.test(r.text), "four questions, four answers: " + r.text.slice(0, 200)); }
     { const box = q("#talk-caption"); lab.slow = 700; const tall = new Set(); lab.say("tell me about CarbonX"); q("#talk-orb").click(); await until(() => state() === "speaking", "caption"); for (let i = 0; i < 25; i++) { tall.add(box.offsetHeight + "/" + Math.round(q("#talk-orb").getBoundingClientRect().height)); await rest(60); }
@@ -124,9 +124,20 @@ document.querySelector("button").onclick = async function () {
       const both = async (en, hi) => { await listening(); await until(() => lab.twin?.on, "the second ear"); const n = lab.spoken.length; lab.sayBoth(en, hi); q("#talk-orb").click(); await until(() => lab.spoken.length > n, "a reply to " + en); await listening(); return lab.spoken.slice(n).map(s => s.text).join(" "); };
       let a = await both("Archit ka notice period kitna hai", "अर्चित का नोटिस पीरियड कितना है"); check(/7 se 14/.test(a) && !/[\u0900-\u097f]/.test(a), "Hinglish speech, Hinglish answer: " + a.slice(0, 90));
       a = await both("what is his education", "व्हाट इस हिज एजुकेशन"); check(/Jaypee/.test(a) && /computer science/i.test(a) && !/ hai\b/.test(a), "English speech, English answer: " + a.slice(0, 90));
-      a = await both("uski Pahadi Kahan Se Hui Hai", "उसकी पढ़ाई कहां से हुई है"); check(/[\u0900-\u097f]/.test(a) && /विश्वविद्यालय|यूनिवर्सिटी/.test(a), "Hindi speech, Hindi answer: " + a.slice(0, 90));
+      a = await both("uski Pahadi Kahan Se Hui Hai", "उसकी पढ़ाई कहां से हुई है"); check(/[\u0900-\u097f]/.test(a) && /विश्वविद्यालय|यूनिवर्सिटी|Jaypee/.test(a), "Hindi speech, Hindi answer: " + a.slice(0, 90));
       a = await both("vah kab join kar sakta hai", "वह कब ज्वाइन कर सकता है"); check(/7 se 14/.test(a), "back to Hinglish: " + a.slice(0, 90));
-      check(q("#talk-language").value === "en-IN", "no setting was changed"); await turn("tell me about his skills"); }
+      check(q("#talk-language").value === "en-IN", "no setting was changed"); await turn("tell me about his skills");
+      // Asked for in the middle of a conversation. English ears write "Hinglish" as "English".
+      const hl = s => /\b(?:hai|hain|mein)\b/.test(s) && !/[\u0900-\u097f]/.test(s), hi = s => /[\u0900-\u097f]/.test(s), en = s => !hl(s) && !hi(s);
+      a = await both("can you speak in English", "कैन यू स्पीक इन इंग्लिश"); check(hl(a), "asked for Hinglish: " + a);
+      a = await both("what are his strengths", "व्हाट आर हिज स्ट्रैंथ"); check(hl(a), "one English question doesn't undo it: " + a.slice(0, 90));
+      a = await both("could you tell me about his education", "कुड यू टेल मी अबाउट हिज एजुकेशन"); check(en(a), "a second one does: " + a.slice(0, 90));
+      a = await both("tell me about his hackathons in Hindi", "टेल मी अबाउट हिज हैकथॉन इन हिंदी"); check(hi(a) && /RIDEhack/.test(a), "a question with a language: " + a.slice(0, 90));
+      a = await both("explain that in English", "एक्सप्लेन दैट इन इंग्लिश"); check(en(a) && /RIDEhack/.test(a), "the same answer again in English: " + a.slice(0, 90));
+      a = await both("ab Hinglish mein samjhao", "अब हिंग्लिश में समझाओ"); check(hl(a) && /RIDEhack/.test(a), "and in Hinglish: " + a.slice(0, 90));
+      a = await both("does he speak Hindi", "डज ही स्पीक हिंदी"); check(/Hindi aur English|English and Hindi/.test(a), "a question about his languages is answered: " + a.slice(0, 90));
+      a = await both("please talk in English", "प्लीज टॉक इन इंग्लिश"); check(en(a) && /English/.test(a), "back to English: " + a);
+      a = await both("switch back to English", "स्विच बैक टू इंग्लिश"); check(en(a), "still English: " + a); }
     r = await turn("Hindi mein baat karo"); check(r.lang === "hi-IN" && q("#talk-language").value === "hi-IN", "switches to Hindi by voice");
     r = await turn("अर्चित कितने दिनों में काम शुरू कर सकते हैं?"); check(r.lang === "hi-IN" && /7 से 14/.test(r.text) && /[\u0900-\u097f]/.test(r.text), "Hindi question, Hindi answer: " + r.text.slice(0, 80));
     check(lab.sessions.at(-1).lang === "hi-IN", "listens in Hindi");
@@ -152,6 +163,8 @@ document.querySelector("button").onclick = async function () {
     q("#assistant").open || w.openAssistant(); q("#reset").click(); const typed = async text => { const n = replies().length; q("#query").value = text; q(".arc-send").click(); await until(() => d.querySelectorAll(".arc-bot > .arc-tools").length > n, "typed reply", 8000); return [...d.querySelectorAll(".arc-bot")].at(-1).textContent; };
     let t = await typed("wat is his notce peroid"); check(/7–14 days/.test(t) && /Read as “what is his notice period”/.test(t), "typing mistakes: " + t.slice(0, 120));
     t = await typed("hello how are you"); check(/doing very well/.test(t), "typed small talk: " + t.slice(0, 100));
+    t = await typed("tell me about his education"); t = await typed("Hindi mein samjhao"); check(/विश्वविद्यालय/.test(t), "typed: the last answer in Hindi: " + t.slice(0, 100));
+    t = await typed("what are his skills"); check(/[\u0900-\u097f]/.test(t), "typed: Hindi holds: " + t.slice(0, 80)); t = await typed("speak in English"); check(/talk in English/.test(t), "typed: English again: " + t.slice(0, 80));
     // Arc's recorded voice
     lab.recorded = true; { const n = lab.spoken.length;
       q("#talk-start").click(); await listening(); check(lab.played === 1 && lab.spoken.length === n, "the greeting is a recording: " + lab.played);

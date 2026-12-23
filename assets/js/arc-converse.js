@@ -112,6 +112,8 @@
   const NOTHING = ALL("(?:no|nope|nah|nahi|नहीं)?[ ,]*(?:nothing(?: else)?(?: for now)?|that(?:'?s| is| will be) (?:all|it)(?: for now)?|i(?:'m| am) (?:done|good)|bas|kuch nahi|बस|कुछ नहीं)");
 
   const LINES = {
+    turn: ["Sure, let’s talk in English.", "ज़रूर, अब हिंदी में बात करते हैं।", "Haan bilkul, ab Hinglish mein baat karte hain."],
+    think: ["Hmm, let me see.", "हम्म, एक सेकंड।", "Hmm, ek second."],
     hello: ["Hello, and welcome!", "नमस्ते, आपका स्वागत है!", "Namaste, aapka swagat hai!"],
     how: ["I’m doing very well, thank you for asking.", "मैं बहुत अच्छा हूँ, पूछने के लिए धन्यवाद।", "Main bahut accha hoon, poochne ke liye shukriya."],
     wish: ["I hope your day is going well too.", "आशा है आपका दिन भी अच्छा जा रहा है।", "Umeed hai aapka din bhi accha ja raha hai."],
@@ -136,9 +138,9 @@
   // A few warm words before an answer in a spoken conversation, as a person would.
   const OPEN = { en: ["Sure!", "Good question.", "Happy to tell you.", "Of course.", "Glad you asked!"], hi: ["ज़रूर!", "अच्छा सवाल है।", "जी, बिल्कुल।", "मुझे खुशी है कि आपने पूछा।"], hinglish: ["Zaroor!", "Accha sawaal hai.", "Ji, bilkul.", "Khushi hui ki aapne poocha."] };
   // Several questions at once are answered in the order they were asked, with a word in between.
-  const LINKS = { en: ["Sure, let me take those one by one.", "Coming to your next question.", "And to your last question."], hi: ["ज़रूर, एक-एक करके बताता हूँ।", "अब आपके अगले सवाल पर आते हैं।", "और आपका आखिरी सवाल।"], hinglish: ["Zaroor, ek ek karke batata hoon.", "Ab aapke agle sawaal par aate hain.", "Aur aapka aakhri sawaal."] };
+  const LINKS = { en: ["Sure, let me take those one by one.", "Coming to your next question.", "And to your last question.", "And, about the other thing you asked."], hi: ["ज़रूर, एक-एक करके बताता हूँ।", "अब आपके अगले सवाल पर आते हैं।", "और आपका आखिरी सवाल।", "और, आपने जो दूसरी बात पूछी।"], hinglish: ["Zaroor, ek ek karke batata hoon.", "Ab aapke agle sawaal par aate hain.", "Aur aapka aakhri sawaal.", "Aur, aapne jo doosri baat poochhi."] };
   const links = lang => LINKS[lang] || LINKS.en;
-  function inTurn(parts, lang) { const [first, next, last] = links(lang); return parts.map((p, i) => (i === 0 ? first : i === parts.length - 1 ? last : next) + " " + p).join(" "); }
+  function inTurn(parts, lang) { const [first, next, last, other] = links(lang); if (parts.length === 2) return parts.join(" " + other + " "); return parts.map((p, i) => (i === 0 ? first : i === parts.length - 1 ? last : next) + " " + p).join(" "); }
   const openers = lang => OPEN[lang] || OPEN.en;
   // How Arc offers the next topic in a spoken conversation.
   const NEXT = {
@@ -267,6 +269,39 @@
   }
   const ENGLISH_TALK = /^(?:project|experience|skill|interview|join|notice|period|salary|resume|cv|hire|office|remote|team|product|live|life|work|education|college|degree|cgpa|weakness|strength|technical|language|programming|contact|email|number|hackathon|testing|test|explain|schedule|expectation|company|job|role|internship|github|linkedin|website|portfolio|backend|frontend|machine|learning|coding|code|app|built|build|database|python|java|react|thank|thanks|please|hello|sorry|problem|pressure|deadline|bug|time|start|available|availability|location|relocate|background|detail|difficult|solve|kind|type|achievement|certificate|award|startup|goal|future|carbon|software|engineer|developer|data|model|profile|call|meeting|current)/i;
 
+  /* ---------------------------------------------------------------- "speak in Hindi" */
+  const TONGUE = "(hinglish|hin glish|hing lish|hindi|english|angre[jz]i|हिंग्लिश|हिंगलिश|हिंग्लिस|हिंदी|हिन्दी|हिंदि|इंग्लिश|इंगलिश|अंग्रेज़ी|अंग्रेजी)";
+  const tongue = w => /^hin.?g|^हिंग/i.test(w) ? "hinglish" : /^hin|^हि/i.test(w) ? "hi" : "en";
+  // "in Hindi", "Hindi mein", "to Hindi". A bare "Hindi" counts only if nothing else is asked.
+  const NAMED = new RegExp("(?<![\\p{L}\\p{M}])(?:(in|into|to|इन|टू) )?" + TONGUE + "(?: (?:language|bhasha|भाषा))?(?: (mein|me|main|mai|mey|में|मे|मैं))?(?![\\p{L}\\p{M}])", "giu");
+  const MANNER = new Set(("mein me main in to में मे don't dont can't cannot please pls plz can could would will you we i i'd i'm am me us let let's lets want wanna to like speak talk speaking talking chat chatting continue switch change reply answer respond converse conversation communicate with now back again from on onwards ok okay hey arc so then just only it is do know understand prefer comfortable more my language start in the your be yes and but not instead rather if possible sir voice " +
+    "kya aap tum hum mujhse mujhe mere mera saath se baat baatein karo kar kare karein karte karna kariye kijiye karenge karoge sakte sakta sakti ho hain hai hoon bolo boliye bol bolna bolte jawab jawaab do dijiye dena ab abhi zara yaar bhai toh to na chahta chahte chahiye aati aata ata samajh samajhte haan ji aur nahi nahin hi bhi thoda accha acha theek " +
+    "प्लीज़ प्लीज कृपया क्या आप तुम हम मुझसे मुझे मेरे साथ से बात बातें करो कर करें करते करना करिए कीजिए करेंगे सकते सकता सकती हो हैं है हूँ हूं बोलो बोलिए बोल बोलना बोलते जवाब दो दीजिए देना अब अभी ज़रा यार भाई तो ना चाहता चाहते आती आता समझ समझते हाँ हां जी और नहीं ही भी थोड़ा अच्छा ठीक स्पीक टॉक कैन यू लेट्स").split(" "));
+  const RETELL = new Set("say that this tell explain repeat once same thing one last translate batao bataiye bata batana samjhao samjhaiye samjha phir dobara wahi yeh ye isko ise ek baar बताओ बताइए बता बताना समझाओ समझाइए समझा फिर दोबारा वही यह ये इसको इसे एक बार".split(" "));
+  const HIS_SPEECH = /\b(?:speaks?|talks?|fluent|good|weak|comfortable|bolt[aei]|bol|aati|likht[aei]|writes?|reads?|marks|score|work)\b|बोलत|आती|आता/i;
+  // { lang, rest, retell }: the language asked for, the question that remains, and whether to say the last answer again.
+  function wants(text) {
+    const s = text.replace(/[’‘]/g, "'").replace(/[.,!?।]+/g, " ").replace(/\s+/g, " ").trim(), found = [...s.matchAll(NAMED)];
+    if (!found.length || found.length > 3) return null;
+    const refused = m => /(?:\bnot|\bno|\bfrom|n't(?: \w+)?)$/i.test(s.slice(0, m.index).trim()) || /^(?:nahin?|नहीं|mat|से|se)(?!\S)/i.test(s.slice(m.index + m[0].length).trim());
+    const left = found.filter(m => !refused(m)), kinds = [...new Set(left.map(m => tongue(m[2])))];
+    if (!left.length) return null;
+    const mixed = kinds.length === 2 && !kinds.includes("hinglish");
+    if (mixed && /\b(?:or|ya)\b|(?:^| )या /i.test(s)) return null;
+    const lang = mixed ? "hinglish" : kinds.at(-1), placed = left.some(m => m[1] || m[3]);
+    let rest = s; for (const m of found) rest = rest.replace(m[0], " ");
+    rest = rest.replace(/\b(?:mix(?:ed)?|dono|both)\b|दोनों|मिक्स/gi, " ").replace(/\s+/g, " ").trim();
+    let words = rest ? rest.split(" ") : [];
+    const manner = w => MANNER.has(w.toLowerCase()), retell = w => RETELL.has(w.toLowerCase());
+    if (words.every(w => manner(w) || retell(w))) return { lang, rest: "", retell: words.some(retell) };
+    if (!placed || (ABOUT_HIM.test(rest) && HIS_SPEECH.test(rest) && !/\b(?:and|aur)\b|(?:^| )और /i.test(s))) return null;
+    // "Speak in Hindi and tell me about his projects" leaves the question.
+    const joint = words.findIndex(w => /^(?:and|aur|और)$/i.test(w));
+    if (joint > 0 && words.slice(0, joint).every(manner)) words = words.slice(joint + 1);
+    else if (joint > 0 && words.slice(joint).every(w => manner(w) || retell(w))) words = words.slice(0, joint);
+    return { lang, rest: words.join(" "), retell: false };
+  }
+
   /* ---------------------------------------------------------------- putting it together */
   const ABOUT_HIM = /\b(he|his|him|archit|you|your|uska|uske|uski|unka|unke|unki|usne|unhone)\b/i;
   // Hindi speech has two transcripts. The second one is used when the first makes no sense.
@@ -322,7 +357,7 @@
     return { r: found[0], extra: extras[0], extras, lead: heard.lead, hiring: heard.hiring };
   }
 
-  const api = { understand, either, spoken, invite, agrees, greet, split, plain, repair, vocabulary, openers, links, inTurn, line, keys: Object.keys(LINES) };
+  const api = { understand, either, spoken, wants, invite, agrees, greet, split, plain, repair, vocabulary, openers, links, inTurn, line, keys: Object.keys(LINES) };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else window.ArcConverse = api;
 })();

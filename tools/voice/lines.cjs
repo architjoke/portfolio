@@ -3,6 +3,7 @@
 const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
 const root = path.join(__dirname, "..", "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
+const spoken = require("./spoken.cjs");
 const DEVANAGARI = /[\u0900-\u097f]/;
 
 function lines() {
@@ -24,6 +25,8 @@ function lines() {
     if (t[6]) for (const lang in out) add(lang, t[6][lang]);
     for (const lang in out) { add(lang, t[0].replace(/[^?!.]$/, "$&.")); add(lang, ArcConverse.invite(id, lang)); }
   }
+  // Voice mode has its own wording for each topic. Hindi shares the Hinglish recordings.
+  for (const [en, , hinglish] of Object.values(spoken.topics)) { add("en", en); add("hinglish", hinglish); }
   // Projects: what they were built with and where the code is.
   for (const [, id, body] of page.matchAll(/data-topic="([a-z]+)"[\s\S]*?<template>([\s\S]*?)<\/template>/g)) {
     const tools = body.match(/class="tools">([^<]+)/)?.[1].trim(), name = topics[id]?.[0];
@@ -63,7 +66,7 @@ function lines() {
 }
 module.exports = { lines };
 if (require.main === module) {
-  const { aloud } = require(path.join(root, "assets/js/arc-voice.js")), all = lines();
+  const voice = require(path.join(root, "assets/js/arc-voice.js")), { aloud } = voice, all = lines();
   // [what Arc shows, how it is read]
-  process.stdout.write(JSON.stringify(Object.fromEntries(Object.entries(all).map(([lang, list]) => [lang, list.map((s) => [s, aloud(s, lang)])]))));
+  process.stdout.write(JSON.stringify(Object.fromEntries(Object.entries(all).map(([lang, list]) => [lang, list.map((s) => [s, aloud(s, lang)])]).concat([["same", spoken.shared(voice)]]))));
 }

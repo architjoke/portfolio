@@ -14,6 +14,16 @@ for (const [lang, list] of Object.entries(lines())) {
   }
   assert.ok(list.length > 100, lang + " sentences were found");
 }
+// Voice mode's own wording: every topic has it, Hindi shares the Hinglish recordings, and the facts match the written answers.
+const { topics: spoken, shared } = require("../tools/voice/spoken.cjs"), voice = require("../assets/js/arc-voice.js"), { profileTopics } = require("../assets/js/knowledge.js");
+assert.deepEqual(JSON.parse(fs.readFileSync(path.join(__dirname, "../assets/data/arc-spoken.json"), "utf8")), spoken, "run tools/voice/spoken.cjs");
+assert.deepEqual(Object.keys(spoken).sort(), Object.keys(profileTopics).sort());
+for (const [hi, clip] of Object.entries(shared(voice))) { assert.equal(index.same[hi], clip); assert.ok(index.hinglish.includes(clip)); }
+for (const [id, said] of Object.entries(spoken)) for (const text of said) {
+  assert.ok(!/[()]/.test(text), id + " has no brackets to read out");
+  const written = profileTopics[id].slice(0, 5).join(" ") + JSON.stringify(profileTopics[id][6] || "");
+  for (const n of text.match(/\d[\d,.]*\d|\d/g) || []) assert.ok(written.includes(n), id + " mentions " + n + ", which the written answer doesn't");
+}
 assert.deepEqual(missing, [], "texts without a recording"); assert.deepEqual(small, [], "recordings that look cut off");
 assert.equal(steady("It’s lovely to meet you, Priya."), "It’s lovely to meet you."); assert.equal(steady("Archit has solved 312+ LeetCode problems."), "Archit has solved hundreds of LeetCode problems.");
 assert.equal(clipKey("Archit has solved 312 LeetCode problems."), clipKey("Archit has solved 271 LeetCode problems."), "live numbers keep their recording");
